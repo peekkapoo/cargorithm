@@ -68,5 +68,10 @@ js = ["/* Real data for S3, made by tools/pack-retail.py. See the sources `ret` 
       "  const customers = '" + " ".join(f"{round(r.v)},{r.o},{r.l}" for r in cust.itertuples()) + "'.split(' ').map(s => { const [value, orders, lines] = s.split(',').map(Number); return { value, orders, lines }; });",
       "  /* Orange juice at Dominick's, Chicago, 61 stores: week, brand, cartons of 64 ounces, price in dollars, sales, gross profit, 1 = in the newspaper ad */",
       "  const juice = '" + " ".join(juice) + "'.split(' ').map(s => { const [week, brand, cartons, price, sales, profit, ad] = s.split(',').map(Number); return { week, brand, cartons, price, sales, profit, ad }; });",
-      "  return { products, customers, juice }; })();", ""]
+      "  return { products, customers, juice }; })();",
+      '/* The same data as files for Python. */',
+      "Store.files['weekly.csv'] = 'code,week,units\\n' + Real.products.flatMap(p => p.weeks.map((v, i) => v ? `${p.code},${i + 1},${v}` : '').filter(Boolean)).join('\\n') + '\\n';",
+      "Store.files['shop_customers.csv'] = 'value,orders,lines\\n' + Real.customers.map(c => `${c.value},${c.orders},${c.lines}`).join('\\n') + '\\n';",
+      "Store.files['juice.csv'] = 'week,brand,cartons,price,sales,profit,ad\\n' + Real.juice.map(x => `${x.week},${x.brand},${x.cartons},${x.price},${x.sales},${x.profit},${x.ad}`).join('\\n') + '\\n';",
+      ""]
 (OUT / "store-s3.js").write_text("\n".join(js), encoding="utf-8")

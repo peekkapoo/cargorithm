@@ -11,7 +11,7 @@ An interactive self-study course that leads from basic algebra to operations res
 | Stage | Content | State |
 |---|---|---|
 | 0. Warm-up | T1 algebra, T2 functions, S1 supply chain overview, D1 Python, D2 tables, S2 measuring a chain, project | Ready |
-| 1. Describe and doubt | T3 statistics, T4 probability, S3 demand management, D3 SQL. T5, D4, S4, T6 and R0 follow | 4 of 9 ready |
+| 1. Describe and doubt | T3 statistics, T4 probability, S3 demand management, D3 SQL, T5 random variables, D4 cleaning and charts. S4, T6 and R0 follow | 6 of 9 ready |
 | 2 to 7 | 52 more lessons | Planned in `course.js` |
 
 Three early samples also open: S6 forecasting, S8 newsvendor, S9 bullwhip. They will be rewritten in stage 2.
@@ -35,8 +35,8 @@ Then open <http://localhost:8000>.
 | `core.js` | Saving, formulas, charts, questions, drills, code editor |
 | `motion.js` | Sliding charts, step-by-step players, the parcel, keyboard answers |
 | `pages.js` | Home, sources, entry test, review, routing |
-| `study.js` | Practice (218 kinds of problems, free Python and SQL) and progress |
-| `handbook.js` | Terms taken from the lessons, 80 formulas with examples, and the search |
+| `study.js` | Practice (272 kinds of problems, free Python and SQL) and progress |
+| `handbook.js` | Terms taken from the lessons, 98 formulas with examples, and the search |
 | `lesson.js` | The lesson page: one part at a time, contents list, progress, feedback |
 | `lesson-*.js` | One lesson per file |
 | `entry.js` | The 25 questions of the entry test |
@@ -45,7 +45,9 @@ Then open <http://localhost:8000>.
 | `py/` | Python 3.12 in the browser. `run.js` is ours, the rest is Pyodide |
 | `py/pkg/` | numpy 2.0 and pandas 2.2 for the browser, 36 MB. Loaded only when a program imports them |
 | `sql/` | SQLite in the browser. `run.js` is ours, `sql-wasm.*` is sql.js 1.17, `export.json` holds 46,431 real order lines |
-| `tools/pack-pandas.py` | Makes `py/pkg/` from the official Pyodide release |
+| `py/chart/` | matplotlib 3.8 for the browser, 14 MB. Loaded only when a program imports it |
+| `tools/pack-python.py` | Makes `py/pkg/` and `py/chart/` from the official Pyodide release |
+| `catalog.js`, `words.js` | Names and parts of all lessons, and the text for handbook and search. Made by `tools/build-index.cjs`: run `node tools/build-index.cjs` after every change to a lesson |
 | `tools/pack-retail.py` | Makes `sql/export.json` and `store-s3.js` from the public data sets |
 | `lib/` | KaTeX and its fonts |
 
@@ -76,7 +78,7 @@ A movement must explain a change, answer an action, or show where the reader is.
 
 ## Data
 
-- Online Retail: Chen, D. (2015), UCI Machine Learning Repository, [10.24432/C5BW33](https://doi.org/10.24432/C5BW33), CC BY 4.0. Changed: selected rows, split into tables, cancelled orders removed in `store-s3.js`. The zones and freight prices in `sql/run.js` are invented.
+- Online Retail: Chen, D. (2015), UCI Machine Learning Repository, [10.24432/C5BW33](https://doi.org/10.24432/C5BW33), CC BY 4.0. Changed: selected rows, split into tables, cancelled orders removed in `store-s3.js`. `store-d4.js` holds one week, 17 to 23 January 2011, unchanged. The zones and freight prices in `sql/run.js` are invented.
 - Orange juice at Dominick's: Montgomery (1997), from the R package bayesm. Weekly totals of 58 stores.
 
 ## Third-party software
@@ -84,5 +86,6 @@ A movement must explain a change, answer an action, or show where the reader is.
 - [Pyodide](https://pyodide.org) 0.27.7, MPL 2.0
 - [Python](https://www.python.org) 3.12 standard library, PSF License. `py/stdlib.json` holds its source files as text, without modules that the course does not need
 - [NumPy](https://numpy.org) 2.0.2 and [pandas](https://pandas.pydata.org) 2.2.3, BSD licenses, with python-dateutil, pytz and six. See `py/pkg/LICENSES.txt`
+- [Matplotlib](https://matplotlib.org) 3.8.4 with Pillow, contourpy, kiwisolver, cycler, pyparsing and packaging. See `py/chart/LICENSES.txt`
 - [sql.js](https://github.com/sql-js/sql.js) 1.17.0 with SQLite, MIT License. See `sql/LICENSE.txt`
 - [KaTeX](https://katex.org), MIT License

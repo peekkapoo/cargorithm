@@ -39,9 +39,6 @@
   HI = 30, LO = 13, share = y => LATE.filter(d => d > y).length / LATE.length,
   gain = (y, C = 60) => LO * (C - y) + HI * mean(LATE.map(d => Math.min(d, y))),
   bestY = Array.from({ length: 61 }, (_, y) => y).reduce((a, y) => gain(y) > gain(a) + 1e-9 ? y : a, 0);
-Store.files['weekly.csv'] = 'code,week,units\n' + Real.products.flatMap(p => p.weeks.map((v, i) => v ? `${p.code},${i + 1},${v}` : '').filter(Boolean)).join('\n') + '\n';
-Store.files['shop_customers.csv'] = 'value,orders,lines\n' + CU.map(c => `${c.value},${c.orders},${c.lines}`).join('\n') + '\n';
-Store.files['juice.csv'] = 'week,brand,cartons,price,sales,profit,ad\n' + Real.juice.map(x => `${x.week},${x.brand},${x.cartons},${x.price},${x.sales},${x.profit},${x.ad}`).join('\n') + '\n';
 Lessons.s3 = { code: 'S3', title: 'Demand management', cpim: 3, lead: 'Demand is not only something that happens to you. Part of it you never see, part of it you can calculate, and part of it you create yourself with a price and an advertisement. This lesson shows how to tell them apart, which customers and products deserve your time, and what to do when there is not enough for everyone.', strands: {},
   days: [['What did customers want?', ['hole', 'words', 'censor', 'calm', 'hours', 'drill1'], 65, 'You will see why sales data hide a part of the demand, and estimate what is hidden.'],
     ['Forecast it or calculate it?', ['cart', 'explode', 'lumpy', 'why', 'both', 'drill2'], 60, 'You will learn which demand you must never forecast, because you already know it.'],

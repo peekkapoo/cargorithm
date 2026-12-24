@@ -186,3 +186,5 @@ svg.plot .pick{opacity:1;stroke:var(--ink);stroke-width:3}svg.plot .hit{cursor:p
 /* Loading on demand, and charts drawn by a program */
 .loading #bar::after{content:"";position:absolute;inset:auto 0 -2px;height:3px;background:var(--coral);transform-origin:0 0;animation:load 6s cubic-bezier(.1,.7,.2,1) both}@keyframes load{from{transform:scaleX(0)}to{transform:scaleX(.95)}}.loading main{opacity:.55;transition:opacity .2s .15s}
 .code .figs{display:grid;gap:12px}.code .figs img{display:block;width:100%;max-width:760px;height:auto;border-radius:12px;background:#fff;margin-top:14px}
+.cut2{display:flex;height:44px;border-radius:12px;overflow:hidden;gap:3px;margin:8px 0}.cut2 i{transition:width .3s var(--ease)}.heat td,.heat th{text-align:center;font-variant-numeric:tabular-nums}.heat td{font-size:18px}
+.fig button.tog[aria-pressed=true]{background:var(--teal);color:var(--mist)}.tog[aria-pressed=true]::before{content:"✓ "}
