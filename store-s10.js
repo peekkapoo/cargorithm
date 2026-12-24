@@ -1,0 +1,3 @@
+/* Monthly sales of product A of a plastics manufacturer, 60 months. From Makridakis, Wheelwright and Hyndman (1998), exercise 3.5, taken from the R package fma (GPL-3). */
+const Plastic = [742, 697, 776, 898, 1030, 1107, 1165, 1216, 1208, 1131, 971, 783, 741, 700, 774, 932, 1099, 1223, 1290, 1349, 1341, 1296, 1066, 901, 896, 793, 885, 1055, 1204, 1326, 1303, 1436, 1473, 1453, 1170, 1023, 951, 861, 938, 1109, 1274, 1422, 1486, 1555, 1604, 1600, 1403, 1209, 1030, 1032, 1126, 1285, 1468, 1637, 1611, 1608, 1528, 1420, 1119, 1013];
+Store.files['plastics.csv'] = 'year,month,sales\n' + Plastic.map((v, i) => `${1 + Math.floor(i / 12)},${1 + i % 12},${v}`).join('\n') + '\n';

@@ -47,7 +47,8 @@ Then open <http://localhost:8000>.
 | `py/pkg/` | numpy 2.0 and pandas 2.2 for the browser, 36 MB. Loaded only when a program imports them |
 | `sql/` | SQLite in the browser. `run.js` is ours, `sql-wasm.*` is sql.js 1.17, `export.json` holds 46,431 real order lines |
 | `py/chart/` | matplotlib 3.8 for the browser, 14 MB. Loaded only when a program imports it |
-| `tools/pack-python.py` | Makes `py/pkg/` and `py/chart/` from the official Pyodide release |
+| `py/opt/` | scipy.optimize with the solver HiGHS for the browser, 33 MB. Loaded only when a program imports it |
+| `tools/pack-python.py` | Makes `py/pkg/`, `py/chart/` and `py/opt/` from the official Pyodide release |
 | `catalog.js`, `words.js` | Names and parts of all lessons, and the text for handbook and search. Made by `tools/build-index.cjs`: run `node tools/build-index.cjs` after every change to a lesson |
 | `tools/pack-retail.py` | Makes `sql/export.json` and `store-s3.js` from the public data sets |
 | `lib/` | KaTeX and its fonts |

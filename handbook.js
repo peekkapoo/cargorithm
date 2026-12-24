@@ -262,6 +262,13 @@ const R_ = String.raw, Formulas = [
     ['Inverse of a 2 × 2 matrix', R_`\frac{1}{ad - bc}\begin{pmatrix} d & -b \\ -c & a \end{pmatrix}`, 'Two unknowns, two totals', R_`$ad - bc$ must not be 0`, R_`$20x + 10y = 50$, $10x + 20y = 40$: $x = 2$, $y = 1$`, 't13-small'],
     ['Total need with several levels', R_`x = (I - B)^{-1} d`, 'Bill of materials, or industries that use each other', '$B$: direct use per piece. $d$: sold to customers', R_`One industry uses 25% itself, customers want 300: $300/0.75 = 400$`, 't13-levels'],
     ['Error of a solution', R_`\frac{\lVert \Delta x \rVert}{\lVert x \rVert} \le \kappa \cdot \frac{\lVert \Delta b \rVert}{\lVert b \rVert}`, 'How much can you trust the solution of a system?', R_`$\kappa$: condition number, <code>np.linalg.cond(A)</code>`, R_`$\kappa = 50$, data wrong by 0.2%: up to 10%`, 't13-measure']]],
+  ['Plan the year', [
+    ['Build early or overtime?', R_`k < \frac{\text{extra price of overtime}}{\text{storage per month}}`, 'How many months before the peak may you build?', '$k$: months between building and selling', R_`Overtime 40 more, storage 12: up to $3.3$ months`, 's10-early'],
+    ['Level production without shortage', R_`x \ge \max_t \frac{C_t - S_0}{t}`, 'The smallest constant production', '$C_t$: demand until month $t$, $S_0$: stock at the beginning', R_`Demand 100, 300, 200, no stock: 200`, 's10-level'],
+    ['The price of changing production', R_`\sum P_t^2 = n\bar P^2 + n\,\operatorname{Var}(P)`, 'Why calm is cheap, if the cost bends upwards', '$P_t$: production of month $t$', '60 and 140: 3,200 more than twice 100', 's10-square'],
+    ['Look some months ahead', R_`P = \frac{F_1 + \dots + F_k + S^* - S_0}{k}`, 'Production of this month, between chase and level', '$F$: forecasts, $S^*$: target for the stock', R_`$k = 1$ is chase, $k = 12$ is nearly level`, 's10-horizon'],
+    ['Balance', R_`S_{t-1} + \text{in} - \text{out} = S_t`, 'Connects the periods of every planning model', 'For goods, people, money, vehicles', '900 + 4,200 − 4,300 = 800', 'r1-balance'],
+    ['Smallest maximum', R_`\min M \;\text{ with }\; M \ge x_i \text{ for all } i`, 'Make the worst case as good as possible, with straight lines', 'Works only for the smallest maximum or the largest minimum', 'The lowest peak of the stock', 'r1-worst']]],
   ['Dashboards', [
     ['Percentage of several groups', R_`\frac{\sum r_i\,g_i}{\sum g_i}`, 'Add first, then divide', R_`$r_i$: share of group i, $g_i$: its size`, '5% of 200 and 10% of 800: 9%', 'd7-sums'],
     ['Limits of a control chart', R_`\bar{x} \pm 2.66 \cdot \overline{MR}`, 'Is this week news or noise?', R_`$\overline{MR}$: average distance between neighbors`, R_`$50 \pm 2.66 \cdot 5$: 36.7 to 63.3`, 'd7-band'],
