@@ -253,6 +253,15 @@ const R_ = String.raw, Formulas = [
     ['Ratio with shared sales data', R_`1 + \frac{2kL}{p} + \frac{2k^2L^2}{p^2}`, 'Company k of the chain', '', '4 companies, 2 and 5 days: 9.3 in place of 37.6', 's9-kl'],
     ['Close a part of the gap', R_`\frac{\text{Var}(q)}{\sigma^2} = \frac{\beta}{2 - \beta}`, 'Orders calmer than the demand', R_`$\beta$: part of the gap that is closed`, R_`$\beta = 0.3$: 18%`, 's9-damp'],
     ['Its price in stock', R_`\sigma^2\Big(L + 1 + \frac{(1 - \beta)^2}{\beta(2 - \beta)}\Big)`, 'Variance of the stock with this rule', '', R_`$L = 2$, $\beta = 0.3$: safety stock +15%`, 's9-trade']]],
+  ['Vectors and matrices', [
+    ['Dot product', R_`p^T x = p_1x_1 + p_2x_2 + \dots + p_nx_n`, 'Value, weight, expected value: anything that is "amount times something, added up"', 'Both vectors have the same length and the same order', R_`$(4, 10, 2)$ and $(5, 3, 20)$: 90`, 't12-dot'],
+    ['Length of a vector', R_`\lVert x \rVert = \sqrt{x_1^2 + \dots + x_n^2}`, 'Distance, size of an error', R_`Divided by $\sqrt{n}$ it is the RMSE`, R_`$(2, -3, 6)$: 7`, 't12-length'],
+    ['Cosine of an angle', R_`\cos\theta = \frac{a^T b}{\lVert a \rVert \lVert b \rVert}`, 'Compare the rhythm of two products, not their size', 'Between −1 and 1. Without the means it is the correlation', R_`$(3, 4)$ and $(4, 3)$: $24/25 = 0.96$`, 't12-angle'],
+    ['Matrix times vector', R_`b_i = \sum_j A_{ij}\,x_j`, 'Parts for an order, cost of a plan', '$A$: need of row item per column item', R_`Boards $(2, 4, 5)$, order $(30, 20, 10)$: 190`, 't12-table'],
+    ['Matrix times matrix', R_`(BA)_{ij} = \sum_k B_{ik}\,A_{kj}`, 'Two steps in one table', 'Columns of $B$ = rows of $A$. The order matters', 'Along each way multiply, over all ways add', 't12-chain'],
+    ['Inverse of a 2 × 2 matrix', R_`\frac{1}{ad - bc}\begin{pmatrix} d & -b \\ -c & a \end{pmatrix}`, 'Two unknowns, two totals', R_`$ad - bc$ must not be 0`, R_`$20x + 10y = 50$, $10x + 20y = 40$: $x = 2$, $y = 1$`, 't13-small'],
+    ['Total need with several levels', R_`x = (I - B)^{-1} d`, 'Bill of materials, or industries that use each other', '$B$: direct use per piece. $d$: sold to customers', R_`One industry uses 25% itself, customers want 300: $300/0.75 = 400$`, 't13-levels'],
+    ['Error of a solution', R_`\frac{\lVert \Delta x \rVert}{\lVert x \rVert} \le \kappa \cdot \frac{\lVert \Delta b \rVert}{\lVert b \rVert}`, 'How much can you trust the solution of a system?', R_`$\kappa$: condition number, <code>np.linalg.cond(A)</code>`, R_`$\kappa = 50$, data wrong by 0.2%: up to 10%`, 't13-measure']]],
   ['Dashboards', [
     ['Percentage of several groups', R_`\frac{\sum r_i\,g_i}{\sum g_i}`, 'Add first, then divide', R_`$r_i$: share of group i, $g_i$: its size`, '5% of 200 and 10% of 800: 9%', 'd7-sums'],
     ['Limits of a control chart', R_`\bar{x} \pm 2.66 \cdot \overline{MR}`, 'Is this week news or noise?', R_`$\overline{MR}$: average distance between neighbors`, R_`$50 \pm 2.66 \cdot 5$: 36.7 to 63.3`, 'd7-band'],
