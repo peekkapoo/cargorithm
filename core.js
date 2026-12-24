@@ -16,7 +16,7 @@ const Save = (() => { let d = {}, doc = null, shared = null, timer = 0; try { d 
   (async () => { try { const [db, user] = await Promise.all([claude.use('db'), claude.use('user')]), id = db && user && await user.id(); if (!id) return; const ref = db.collection('data/users/' + id).doc('progress'), snap = await ref.get();
     if (snap.exists) { const o = JSON.parse(snap.data().d || '{}'); for (const k in o) if (!d[k] || o[k][1] > d[k][1]) d[k] = o[k]; mend(); local(); } else if (snap.metadata?.fromCache) return;
     doc = ref; shared = db.collection('feedback'); push(); document.dispatchEvent(new Event('saved-loaded')); } catch {} })();
-  const STUDY = /^(day|read|quiz|ask|drill|run|code|pass|rev|entry|report)\b/;
+  const STUDY = /^(day|read|quiz|ask|drill|run|code|pass|rev|entry|report|essay)\b/;
   return { get: (k, v = null) => d[k] ? d[k][0] : v, set(k, v) { d[k] = [v, Date.now()]; if (STUDY.test(k)) d['log.' + ymd(new Date())] = [1, Date.now()]; local(); push(); },
     /* Days with study: the log, and for older progress the time at which each entry was saved. */
     dates: () => new Set(Object.keys(d).flatMap(k => k.startsWith('log.') ? [k.slice(4)] : STUDY.test(k) && d[k][1] > 1e12 ? [ymd(new Date(d[k][1]))] : [])), keys: p => Object.keys(d).filter(k => k.startsWith(p)),
@@ -70,6 +70,13 @@ const question = (box, q, key) => { box.className = 'ask'; let tries = 0; const 
   box.innerHTML = `<p>${text(q.q)}</p><div class="opts">${order.map(i => `<button type="button" data-i="${i}"><span>${text(q.opts[i][0])}</span></button>`).join('')}</div>`;
   const pick = (i, live) => { const b = $(`[data-i="${i}"]`, box), ok = i === 0; b.classList.add(ok ? 'yes' : 'no'); if (ok) $$('.opts button', box).forEach(x => x.disabled = true); else { b.disabled = true; if (live) shake(b); } back(ok, q.opts[i][1], live); };
   $('.opts', box).onclick = e => { const b = e.target.closest('button'); if (!b) return; first(key, b.dataset.i === '0'); pick(+b.dataset.i, true); if (b.dataset.i === '0') Save.set(key, 1); }; if (saved) pick(0); };
+
+/* ---------- Written answers. Write first, then compare with a strong answer and tick what you really had. x = { q, min, points: [..], answer } ---------- */
+const essay = (box, x, key) => { box.className = 'ask essay'; const min = x.min || 40, saved = Save.get(key, {}); box.innerHTML = `<div class="q">${text(x.q)}</div><textarea rows="6" aria-label="Your answer" placeholder="Write in full sentences."></textarea><div class="row"><button type="button" class="go" data-a="compare">Compare with a strong answer</button><button type="button" data-a="send">Send to Claude for feedback</button><span class="soft" role="status"></span></div><div class="model" hidden></div>`;
+  const t = $('textarea', box), say = $('[role=status]', box), m = $('.model', box), words = () => t.value.trim().split(/\s+/).filter(Boolean).length, count = () => { say.textContent = words() < min ? `${words()} words. Write at least ${min} before you compare.` : `${words()} words`; }; let v = { t: saved.t || '', open: saved.open || 0, ticks: saved.ticks || [] }; const keep = () => Save.set(key, v);
+  const show = () => { m.hidden = false; m.innerHTML = `<h4>A strong answer</h4><div>${text(x.answer)}</div><h4>What did yours have?</h4>${x.points.map((p, i) => `<label><input type="checkbox" data-i="${i}" ${v.ticks[i] ? 'checked' : ''}><span>${text(p)}</span></label>`).join('')}`; };
+  t.value = v.t; count(); if (v.open) show(); t.oninput = () => { v.t = t.value; keep(); count(); }; m.onchange = e => { v.ticks[e.target.dataset.i] = e.target.checked ? 1 : 0; keep(); document.dispatchEvent(new Event('answered')); };
+  box.onclick = async e => { const a = e.target.closest('[data-a]')?.dataset.a; if (a === 'compare') { if (words() < min) { count(); shake(say); return t.focus(); } v.open = 1; keep(); grow(m, show); } if (a === 'send') { if (!words()) return t.focus(); const ok = await Save.feedback(key.replace(/\./g, '-'), { k: 'essay', note: t.value }); say.textContent = ok ? 'Saved. Ask Claude in the chat to read it.' : 'Saved in this browser only. Copy it into the chat to get feedback.'; } }; };
 
 /* ---------- Code with gaps. ___ marks a gap; gaps: [[accepted answers, hint, width in characters]] ---------- */
 const codeBox = (box, c, key) => { box.className = 'code'; let k = 0, shown = 0; const saved = Save.get(key, []);

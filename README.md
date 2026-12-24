@@ -34,8 +34,8 @@ Then open <http://localhost:8000>.
 | `core.js` | Saving, formulas, charts, questions, drills, code editor |
 | `motion.js` | Sliding charts, step-by-step players, the parcel, keyboard answers |
 | `pages.js` | Home, sources, entry test, review, routing |
-| `study.js` | Practice (63 kinds of problems, free Python) and progress |
-| `handbook.js` | Terms taken from the lessons, 28 formulas with examples, and the search |
+| `study.js` | Practice (75 kinds of problems, free Python) and progress |
+| `handbook.js` | Terms taken from the lessons, 32 formulas with examples, and the search |
 | `lesson.js` | The lesson page: one study day at a time, contents list, progress, feedback |
 | `lesson-*.js` | One lesson per file |
 | `entry.js` | The 25 questions of the entry test |
@@ -43,6 +43,10 @@ Then open <http://localhost:8000>.
 | `sources.js` | Every source, with what was really read |
 | `py/` | Python 3.12 in the browser. `run.js` is ours, the rest is Pyodide |
 | `lib/` | KaTeX and its fonts |
+
+## Two layers
+
+From lesson S2 on, a lesson has a core and deep dives. A deep dive is an entry of `days` with `'deep'` as its fifth part. It comes after the core days and may be left for later. Each deep dive derives its main result from stated assumptions, shows what happens when one of them fails, uses real or faulty data, and ends with a decision and a written answer. Written answers are entries of `essays` and appear at `data-essay`. The earlier lessons will follow.
 
 ## Links inside a lesson
 
@@ -63,7 +67,7 @@ A movement must explain a change, answer an action, or show where the reader is.
 - Mathematics and Python come from textbooks and official documentation. Supply chain, data science and operations research come from peer-reviewed articles.
 - `sources.js` says whether an article was read in full or only as an abstract.
 - CPIM 9.0 is used as an outline of topics. Questions are written for this course and are not exam questions.
-- All data are invented and say so.
+- The store and the warehouse are invented and say so. Company figures come from annual reports and are cited.
 
 ## Third-party software
 
