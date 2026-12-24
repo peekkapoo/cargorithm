@@ -65,7 +65,7 @@ $$P(X = k) = \binom{n}{k}\, p^k (1 - p)^{n - k}$$
 <p>Look at what we needed. There is a <b>fixed number</b> of tries. Each one ends with yes or no. The chance is <b>the same</b> for all. And the tries are <b>independent</b>. If one of the four is missing, the formula is not for you.</p>
 <div data-ask="1"></div><div data-ask="2"></div>` },
   { id: 'bmean', lens: 'math', title: 'Average and spread, without a long sum', html: R`
-<p>What is the average of $X$? You could add up all $k \cdot P(X = k)$. There is a better way. Give each truck its own number: $I_1 = 1$ if the first truck comes, and 0 if not. Such a number is called an [[indicator::A random variable that is 1 if something happens and 0 if not. A count is a sum of indicators]]. The count is the sum:</p>
+<p>What is the average of $X$? You could add up all $k \cdot P(X = k)$. There is a better way. Give each truck its own number: $I_1 = 1$ if the first truck comes, and 0 if not. You know such a number from T5, it is an [[indicator::A random variable that is 1 if something happens and 0 if not. A count is a sum of indicators]]. The count is the sum:</p>
 $$X = I_1 + I_2 + \dots + I_n$$
 <p>One indicator is easy. $E(I) = 1 \cdot p + 0 \cdot (1 - p) = p$. And because $1^2 = 1$ and $0^2 = 0$, also $E(I^2) = p$. With the short formula from T5:</p>
 $$\mathrm{Var}(I) = E(I^2) - \big(E(I)\big)^2 = p - p^2 = p\,(1 - p)$$
@@ -82,7 +82,7 @@ ${tab(['Bookings', 'Trucks on average', 'More than 20 come', 'Average cost per m
 <p>So accept one more as long as</p>
 $$${TURN} \cdot P(X \ge 20) < ${IDLE} \cdot \big(1 - P(X \ge 20)\big) \quad\Longleftrightarrow\quad P(X \ge 20) < \frac{${IDLE}}{${IDLE} + ${TURN}} = ${pc(IDLE / (IDLE + TURN), 0).replace('%', '\\%')}$$
 <p>With 20 bookings, $P(X \ge 20) = 0.9^{20} = ${pc(full(20), 0).replace('%', '\\%')}$: accept the 21st. With 21, it is ${pc(full(21), 0)}: stop.</p>
-<div class="key"><p>The answer depends on the relation of the two costs, not on their size. Airlines, hotels and doctors solve the same problem. You will meet the fraction "cost of one mistake, divided by both" again in Part 8.</p></div>
+<div class="key"><p>The answer depends on the relation of the two costs, not on their size. Airlines, hotels and doctors solve the same problem. And you know the fraction "cost of one mistake, divided by both": it told you how much milk to order in T3, and when to act on an alarm in T4. It comes back in Part 8.</p></div>
 <div data-ask="4"></div>
 <div data-run="0"></div>` },
   { id: 'convoy', lens: 'sc', title: 'When the trucks are not independent', html: R`
@@ -270,7 +270,7 @@ ${tab(['Promise', 'Should go wrong', 'Same weeks', 'New weeks'], [.9, .95, .99].
 <p>This is a rule for your whole life with data: <b>never judge a method with the numbers from which it has learned</b>. In K2 it will get a name and a fixed procedure.</p>
 <div data-ask="26"></div>` },
   { id: 'learn', lens: 'data', title: 'Learn from your own mistakes', html: R`
-<p>If the $z$ from the bell does not work, take a $z$ from experience. The idea is simple:</p>
+<p>If the $z$ from the bell does not work, take a $z$ from experience. T5 gave you the hint: safety stock must come from the errors of the forecast, not from the demand. So collect your own errors:</p>
 <ol><li>Pretend that it is week 12. Calculate $\mu$ and $\sigma$ for each product from weeks 1 to 12.</li><li>Look at weeks 13 to 24. For each of these ${fmt(ERR.length)} weeks, write down how many standard deviations the demand was above the average.</li><li>Take the 95% quantile of this list. This is your real $z$.</li></ol>
 <p>The bell says ${fmt(1.645, 2)}. Experience says <b>${fmt(LZ[.95], 2)}</b>. For 99%, the bell says ${fmt(2.33, 2)}, experience <b>${fmt(LZ[.99], 1)}</b>. Now use these numbers for weeks 25 to 36, which nobody has seen yet, with $\mu$ and $\sigma$ from weeks 13 to 24:</p>
 ${tab(['Promise', 'Goes wrong with the z of the bell', 'Goes wrong with the learned z'], [.9, .95, .99].map(q => [pc(q), pc(missZ(zq(q)), 1), pc(missZ(LZ[q]), 1)]))}
@@ -328,7 +328,7 @@ $$P(N \le S) < \frac{b}{b + h} = \frac{${WAITC}}{${WAITC + HOLD}} = ${pc(RATIO, 
 <div class="key"><p>The best $S$ is the smallest one with $P(N \le S) \ge \dfrac{b}{b + h}$. The fraction is called the [[critical ratio::The cost of having too little, divided by the cost of too little plus the cost of too much. The best stock is the quantile at this level]].</p></div>
 ${tab(['S', ...[0, 1, 2, 3, 4, 5, 6].map(String)], [['P(N ≤ S)', ...[0, 1, 2, 3, 4, 5, 6].map(k => k === BEST(2, RATIO) ? `<b>${pc(pC(2, k), 1)}</b>` : pc(pC(2, k), 1))]])}
 <p>The first value that reaches ${pc(RATIO, 1)} is <b>$S = ${BEST(2, RATIO)}$</b>. Two and a half times the average, although a pump costs 4,000 euros. The standing line is so expensive.</p>
-<p>The service level is not chosen here. It <b>follows</b> from the two costs. You have now met the same thought three times: the fruit boxes in T5, the trucks in Part 1, and the pumps. It is the most important idea of inventory theory, and S8 is only about it.</p>
+<p>The service level is not chosen here. It <b>follows</b> from the two costs. Here you see one thought that runs through the whole stage: the milk in T3, the alarm in T4, the fruit boxes in T5, the trucks in Part 1, and now the pumps. Always two mistakes with different prices, and always the same fraction. It is one of the most important ideas of inventory theory, and S8 is only about it.</p>
 <div data-ask="33"></div>
 <div data-run="6"></div>` },
   { id: 'dice', lens: 'tech', title: 'How does a computer roll the dice?', html: R`

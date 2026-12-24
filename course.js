@@ -7,7 +7,7 @@ S1|The supply chain in one view|Flows, strategy, push and pull, MTS to ETO|
 D1|Python from zero|Variables, lists, loops, functions|T1
 D2|Tables: from Excel to pandas|Filter, group, join, new columns|D1
 S2|Measuring a supply chain|Service, turns, days of supply, Little's law|T1 S1`],
-  ['Describe and doubt', 'What do the data say, and how sure can you be?', 'Demand profile of 500 products', 69, `
+  ['Describe and doubt', 'What do the data say, and how sure can you be?', 'Demand profile of 500 products', 72, `
 T3|Descriptive statistics|Mean, median, variance, quantiles|T1 D2
 T4|Basic probability|Counting, conditional probability, Bayes|T1 D1
 S3|Demand management|Hidden demand, segments, promotions, priorities|S1 S2 D2 T3 T4

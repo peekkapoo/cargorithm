@@ -164,7 +164,7 @@ $$\frac{1}{3} \le \frac{p}{${PY}} \le 1 \qquad\Longleftrightarrow\qquad 200 \le 
 <p>You do not need a new optimization. Ask what its hours are worth in the present plan:</p>
 $$2 \cdot ${DU} + 1 \cdot ${DV} = 350$$
 <p>To make one belt bag, you must take 2 hours and 1 hour away from the other bags. This costs 350. The belt bag brings only 330. So it would lower the result by 20 per piece. Say no, although 330 is a lot of money and nobody would lose a single dong on it.</p>
-<p>From 350 on, it is welcome. This is opportunity cost again (T1), but now it has an exact number. The shadow prices are like a price list for your own hours. Every new idea can be tested with it in one line. Companies call it "make or not make", and for hundreds of ideas a week they do exactly this multiplication.</p>
+<p>From 350 on, it is welcome. This is opportunity cost again (T1), but now it has an exact number. The shadow prices are like a price list for your own hours. Every new idea can be tested with it in one line. If there are a hundred ideas on the table, this one line sorts out the bad ones before anybody has to build a new model.</p>
 <div data-ask="17"></div>` },
   { id: 'single', lens: 'math', title: 'When the simple rule is right', html: R`
 <p>In Part 1, the rule "money per hour" failed. But there is one case in which it is perfect: when only <b>one</b> machine is the bottleneck. Here is the proof. Let product $i$ need $a_i$ hours of this machine and bring $p_i$. If $h_i = a_i x_i$ are the hours that it gets, then</p>
