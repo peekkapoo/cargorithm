@@ -1,4 +1,4 @@
-/* The whole course: 62 lessons in learning order. code|title|what it covers|lessons needed first */
+/* The whole course: 67 lessons in learning order. code|title|what it covers|lessons needed first */
 const STAGES = [
   ['Warm-up', 'What is a supply chain, and how do you measure one?', 'A decision for the store', 52, `
 T1|Algebra and how to read notation|Rearranging, equations, inequalities, sums with Σ|
@@ -7,9 +7,9 @@ S1|The supply chain in one view|Flows, strategy, push and pull, MTS to ETO|
 D1|Python from zero|Variables, lists, loops, functions|T1
 D2|Tables: from Excel to pandas|Filter, group, join, new columns|D1
 S2|Measuring a supply chain|Service, turns, days of supply, Little's law|T1 S1`],
-  ['Describe and doubt', 'What do the data say, and how sure can you be?', 'Demand profile of 500 products', 35, `
+  ['Describe and doubt', 'What do the data say, and how sure can you be?', 'Demand profile of 500 products', 69, `
 T3|Descriptive statistics|Mean, median, variance, quantiles|T1 D2
-T4|Basic probability|Counting, conditional probability, Bayes|T1
+T4|Basic probability|Counting, conditional probability, Bayes|T1 D1
 S3|Demand management|Segments, dependent demand, promotions|S1
 D3|SQL, part 1|SELECT, JOIN, GROUP BY on order tables|D2
 T5|Random variables|Expected value, variance, sums, correlation|T3 T4
@@ -17,19 +17,20 @@ D4|Cleaning and charting|Missing values, outliers, choosing a chart|D2 T3
 S4|Why inventory exists and what it costs|Types of stock, ABC, cycle counting, valuation|S2 D2
 T6|The distributions you will use|Binomial, Poisson, exponential, normal|T5 T2
 R0|First optimization|Two products, two limits, the best mix|T2 D1`],
-  ['First decisions', 'How much to forecast, order, and when?', 'Inventory policy for 50 products', 43, `
+  ['First decisions', 'How much to forecast, order, and when?', 'Inventory policy for 50 products', 90, `
 T7|Derivatives|Limits, rates of change, rules|T2
 T8|Finding the best point|Maxima, minima, convex functions|T7
 S5|EOQ and lot sizes|The formula, its sensitivity, discounts|T8 S4
 S6|Forecasting and forecast error|Baselines, smoothing, bias, MASE|T3 S3 D4
 T9|Integrals|Area under a curve, continuous probability|T7 T6
 T10|From a sample to a conclusion|Central limit theorem, confidence intervals|T6
+S17|Variability and waiting|Utilization, irregular flows, buffers of time, stock and capacity|S2 T6
 S7|Reorder point and safety stock|Service levels, uncertain lead times|T6 S5 S6
 S8|One order for one period|Underage, overage, critical ratio|T9 T6 S6
 T11|Hypothesis tests|p-values, two kinds of error, sample size|T10
 S9|The bullwhip effect|Four causes, shared data, coordination|T5 S6 S7
 D7|Dashboards and the story behind the numbers|Few numbers, clear charts, one message for a manager|D4 S2`],
-  ['Plan the plant', 'What to make, when, and with which capacity?', 'A 12-week production plan', 47, `
+  ['Plan the plant', 'What to make, when, and with which capacity?', 'A 12-week production plan', 90, `
 T12|Vectors and matrices|Matrix product, dot product, NumPy|T1 D1
 T13|Systems of linear equations|Elimination, rank, inverse|T12
 S10|Sales and operations planning|Chase, level, matching finance|S2 S6
@@ -42,18 +43,22 @@ K2|Judging a model|Overfitting, time-based validation|K1 S6
 D5|SQL, part 2, and pipelines|Window functions, daily data flows|D3 D4
 D6|Reproducible work|Git, notebooks, environments|D1 D5
 S14|Quality, improvement, technology|SPC, Lean, Six Sigma, ERP, APS|T10 T11`],
-  ['The core of operations research', 'Which of a million plans is best?', 'Warehouse network and routes', 44, `
+  ['The core of operations research', 'Which of a million plans is best?', 'Warehouse network and routes', 104, `
 R1|Building an optimization model|Decisions, objective, constraints|R0 S10 T12
 R2|Linear programming|Feasible region, simplex, solvers|R1 T13
 R3|Duality and sensitivity|Shadow prices, the value of one more hour|R2
 S15|External supply|Supplier choice, total cost, risk|S4 S7
 R4|Integer programming|Fixed costs, yes-or-no choices, branch and bound|R2 S11
-S16|Distribution and logistics|DRP, transport modes, returns|S12 S7
+S16|Distribution and returns|Network roles, DRP, returns|S12 S7
+S20|The economics of transport|Rates, weight and volume, consolidation, choice of mode|S16 S5
+S19|Warehousing and material handling|Layout, picking, space, automation|S16 S17 D4
 R5|Network problems|Transport, shortest path, minimum-cost flow|R2 S16
 R6|Where to put warehouses|Facility location, cost against service|R4 R5
 R7|Vehicle routing|TSP, VRP, time windows, heuristics|R4 R5
-T15|Constrained optimization|Convex sets, Lagrange, KKT conditions|T14 R3`],
-  ['Machine learning for demand', 'What will happen, for thousands of products?', 'A forecast of 1,000 products, tested against simple rules', 30, `
+T15|Constrained optimization|Convex sets, Lagrange, KKT conditions|T14 R3
+S18|Stock for many products and places|One budget for many items, pooling, central and local stock|S7 S8 T15
+R13|Solving large problems|Relaxation, column generation, decomposition, metaheuristics|R4 R7 T15`],
+  ['Machine learning for demand', 'What will happen, for thousands of products?', 'A forecast of 1,000 products, tested against simple rules', 55, `
 K3|Classification|Logistic regression, cost of errors, late deliveries|K2 T14
 K4|Trees and boosting|Random forests, gradient boosting, explanations|K2
 K5|Advanced forecasting|Holt-Winters, ARIMA, slow movers|S6 K2
@@ -61,14 +66,14 @@ K6|Forecasting thousands of items|Cross-learning, hierarchies, lessons from M5|K
 T16|Eigenvalues and SVD|Main directions, matrix factors|T13
 K7|Clustering and PCA|Grouping products and customers|T16 D4
 K8|Causal inference|Did the promotion work?|T11 K1`],
-  ['Deciding under uncertainty', 'How do you decide well when the future is unclear?', 'From forecast to decision, tested by simulation', 25, `
-R8|Queues|Why 95% utilization breaks a warehouse|T6 S13
+  ['Deciding under uncertainty', 'How do you decide well when the future is unclear?', 'From forecast to decision, tested by simulation', 48, `
+R8|Queues|Several servers, networks of queues, how much capacity|T6 S13 S17
 R9|Simulation|Monte Carlo, discrete events, digital twins|D1 T10 R8
 T17|Markov chains|States, transitions, steady state|T4 T12
 R10|Dynamic programming|Many periods, Bellman's equation|T17 S7
 R11|Optimization under uncertainty|Stochastic and robust models|R2 S8 T15
 R12|From forecast to decision|Quantile regression, predict then optimize|K4 S8 R11`],
-  ['Practice and research', 'How do you run a model, and prove it works?', 'Replicate the result of a published paper', 32, `
+  ['Practice and research', 'How do you run a model, and prove it works?', 'Replicate the result of a published paper', 40, `
 K9|Models in daily operation|Drift, people in the loop, AI agents|K6 D6 R12`]
 ].map(([name, q, project, hours, list], i) => ({ i, name, q, project, hours, list: list.trim().split('\n').map(l => { const [code, title, about, pre] = l.split('|'); return { code, title, about, pre: pre ? pre.split(' ') : [], stage: i }; }) }));
 const COURSE = STAGES.flatMap(s => s.list), BY = Object.fromEntries(COURSE.map(c => [c.code, c]));
@@ -77,4 +82,6 @@ const TRACKS = { T: ['Mathematics', '#8fe3e6'], S: ['Supply chain', '#9fd0f5'], 
 /* CPIM 9.0 is used as an outline of topics. Module names are those published by ASCM. */
 const CPIM = { 1: 'Align the supply chain to support the business strategy', 2: 'Conduct S&OP to support strategy', 3: 'Plan and manage demand', 4: 'Plan and manage internal supply sources', 5: 'Plan and manage external supply sources', 6: 'Plan and manage inventory', 7: 'Plan, manage, and execute detailed schedules', 8: 'Plan and manage distribution', 9: 'Manage quality, continuous improvement, and technology' };
 /* Lessons that exist, by code. The three marked as samples were written before this plan and will be rewritten in stage 2. */
-const READY = { T1: 't1', T2: 't2', S1: 's1', D1: 'd1', D2: 'd2', S2: 's2', S6: 'forecast', S8: 'order', S9: 'wave' }, SAMPLE = ['forecast', 'order', 'wave'], STAGE0 = ['t1', 't2', 's1', 'd1', 'd2', 's2', 'p0'];
+const READY = { T1: 't1', T2: 't2', S1: 's1', D1: 'd1', D2: 'd2', S2: 's2', T3: 't3', T4: 't4', S6: 'forecast', S8: 'order', S9: 'wave' }, SAMPLE = ['forecast', 'order', 'wave'], 
+  /* Lessons to study now, in this order. New lessons are added at the end. */
+  OPEN = ['t1', 't2', 's1', 'd1', 'd2', 's2', 'p0', 't3', 't4'];

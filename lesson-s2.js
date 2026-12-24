@@ -252,7 +252,7 @@ $$W = \frac{L}{\lambda} = \frac{${fmt(eggStock, 1)}}{${fmt(E.sold / 28, 1)}} = $
 <p>These are the days of supply from Part 4. Days of supply, turns, the DIO, DSO and DPO of a report: they are all Little's law in another costume.</p>
 <p>It becomes powerful when one of the three is hard to see:</p>
 <ul><li><b>Time you cannot measure.</b> A supplier has 600 orders open and finishes 40 a day. A new order takes about $600/40 = 15$ days, whatever the salesperson promises.</li><li><b>Space you have to plan.</b> 200 containers arrive per week and stay 1.5 weeks. The yard needs room for 300 on average, and more on bad days.</li><li><b>Speed without machines.</b> If output stays the same and you cut the work in process by half, each order needs half the time. This is the core of lean production.</li></ul>
-<div class="key"><p><b>Watch the last one.</b> "If output stays the same" is a condition, not a promise. With too little work in process, a machine sometimes has nothing to do, and output falls. How far you can go is the subject of lesson R8.</p></div>` },
+<div class="key"><p><b>Watch the last one.</b> "If output stays the same" is a condition, not a promise. With too little work in process, a machine sometimes has nothing to do, and output falls. How far you can go is the subject of lesson S17.</p></div>` },
   { id: 'drill3', lens: 'math', title: 'Practice: Little\'s law', html: R`<div data-drills="13-17"></div>` },
   /* ================= Part 8: Why queues grow ================= */
   { id: 'dock', lens: 'sc', title: 'A dock that is free, and a queue in front of it', html: R`

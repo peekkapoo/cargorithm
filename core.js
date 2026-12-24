@@ -9,12 +9,10 @@ const ymd = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')
 
 /* ---------- Saving: this browser at once, the claude.ai account when it is there. Each entry is [value, time]; the newer one wins. ---------- */
 const Save = (() => { let d = {}, doc = null, shared = null, timer = 0; try { d = JSON.parse(localStorage.getItem('upstream-v1')) || {}; } catch {}
-  // On 24 December 2026 day 3 of S2 was split into days 3 and 4. Whoever had finished the old day has finished both.
-  const mend = () => { const a = d['day.s2.2']; if (a?.[0] && a[1] < Date.UTC(2026, 11, 24, 9, 55) && !d['day.s2.3']) d['day.s2.3'] = [1, a[1]]; }; mend();
   const local = () => { try { localStorage.setItem('upstream-v1', JSON.stringify(d)); } catch {} };
   const push = () => { clearTimeout(timer); if (doc) timer = setTimeout(() => doc.set({ d: JSON.stringify(d) }).catch(() => {}), 1200); };
   (async () => { try { const [db, user] = await Promise.all([claude.use('db'), claude.use('user')]), id = db && user && await user.id(); if (!id) return; const ref = db.collection('data/users/' + id).doc('progress'), snap = await ref.get();
-    if (snap.exists) { const o = JSON.parse(snap.data().d || '{}'); for (const k in o) if (!d[k] || o[k][1] > d[k][1]) d[k] = o[k]; mend(); local(); } else if (snap.metadata?.fromCache) return;
+    if (snap.exists) { const o = JSON.parse(snap.data().d || '{}'); for (const k in o) if (!d[k] || o[k][1] > d[k][1]) d[k] = o[k]; local(); } else if (snap.metadata?.fromCache) return;
     doc = ref; shared = db.collection('feedback'); push(); document.dispatchEvent(new Event('saved-loaded')); } catch {} })();
   const STUDY = /^(day|read|quiz|ask|drill|run|code|pass|rev|entry|report|essay)\b/;
   return { get: (k, v = null) => d[k] ? d[k][0] : v, set(k, v) { d[k] = [v, Date.now()]; if (STUDY.test(k)) d['log.' + ymd(new Date())] = [1, Date.now()]; local(); push(); },
@@ -117,4 +115,4 @@ const runBox = (box, x, key) => { box.className = 'code run'; const saved = Save
 
 /* ---------- Check and review ---------- */
 const DAY = 864e5, GAPS = [2, 7, 21];
-const due = () => STAGE0.concat(SAMPLE).filter(k => { const p = Save.get('pass.' + k), n = Save.get('rev.' + k, 0); return p && n < 3 && Date.now() > p + GAPS[n] * DAY; });
+const due = () => OPEN.concat(SAMPLE).filter(k => { const p = Save.get('pass.' + k), n = Save.get('rev.' + k, 0); return p && n < 3 && Date.now() > p + GAPS[n] * DAY; });

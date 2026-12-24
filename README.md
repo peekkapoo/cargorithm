@@ -4,7 +4,7 @@
 
 Cargo + algorithm. The logo is a box drawn as a network, with one route picked out.
 
-An interactive self-study course that leads from basic algebra to operations research and data science for supply chains. It is planned as 62 lessons in eight stages, each stage with a project.
+An interactive self-study course that leads from basic algebra to operations research and data science for supply chains. It is planned as 67 lessons in eight stages, each stage with a project.
 
 ## Status
 
@@ -30,16 +30,16 @@ Then open <http://localhost:8000>.
 | File | Purpose |
 |---|---|
 | `index.html`, `style.css`, `logo.svg` | Page shell, design and logo |
-| `course.js` | The 62 lessons and what each one needs |
+| `course.js` | The 67 lessons and what each one needs |
 | `core.js` | Saving, formulas, charts, questions, drills, code editor |
 | `motion.js` | Sliding charts, step-by-step players, the parcel, keyboard answers |
 | `pages.js` | Home, sources, entry test, review, routing |
-| `study.js` | Practice (119 kinds of problems, free Python) and progress |
-| `handbook.js` | Terms taken from the lessons, 48 formulas with examples, and the search |
+| `study.js` | Practice (168 kinds of problems, free Python) and progress |
+| `handbook.js` | Terms taken from the lessons, 67 formulas with examples, and the search |
 | `lesson.js` | The lesson page: one part at a time, contents list, progress, feedback |
 | `lesson-*.js` | One lesson per file |
 | `entry.js` | The 25 questions of the entry test |
-| `store.js`, `store-d2.js`, `model.js` | Invented data from fixed seeds, one small table of real flights, and the maths behind the figures |
+| `store.js`, `store-d2.js`, `store-t3.js`, `model.js` | Invented data from fixed seeds, two tables of real flights, and the maths behind the figures |
 | `sources.js` | Every source, with what was really read |
 | `py/` | Python 3.12 in the browser. `run.js` is ours, the rest is Pyodide |
 | `py/pkg/` | numpy 2.0 and pandas 2.2 for the browser, 36 MB. Loaded only when a program imports them |
