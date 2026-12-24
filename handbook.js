@@ -228,7 +228,9 @@ const R_ = String.raw, Formulas = [
     ['Level for fixed order days', R_`M = \mu(L + T) + z\,\sigma\sqrt{L + T}`, 'You order every T weeks', '$T$: time between two looks', R_`$3{,}600 + 441 = 4{,}041$`, 's7-monday'],
     ['Reorder point, checked every T', R_`R = \mu L + \frac{\mu T}{2} + z\sqrt{L\sigma^2 + \frac{(\mu T)^2}{12}}`, 'Fixed order size, but the stock is checked only sometimes', 'Without it the service falls far below the promise', '3,762 in place of 3,275', 's7-under'],
     ['Accepted chance of a shortage', R_`p = \frac{h\,Q}{b\,D}`, 'Which service level per cycle is right?', '$b$: cost of one missing piece', R_`$\frac{100 \cdot 3795}{200 \cdot 36000} = 5.3\%$`, 's7-level'],
-    ['One warehouse for n regions', R_`\frac{S_{\text{one}}}{S_{\text{all}}} = \frac{1}{\sqrt{n}}`, 'Independent regions with the same spread', '', '4 regions: half', 's7-pool']]],
+    ['One warehouse for n regions', R_`\frac{S_{\text{one}}}{S_{\text{all}}} = \frac{1}{\sqrt{n}}`, 'Independent regions with the same spread', '', '4 regions: half', 's7-pool'],
+    ['Share a budget for safety stock', R_`1 - \Phi(z_i) = \lambda\,\frac{Q_i}{F_i}`, 'Many products, one amount of money. Choose $\\lambda$ so that the money is exactly used', '$F_i$: forecast per week. If the result is above 0.5, take 0.5', R_`$\lambda = 0.05$, a lot for 2 weeks: 10%`, 'p2-oneprice'],
+    ['Hidden price of a budget', R_`\frac{b}{v} = \frac{i}{52\,\lambda}`, 'What does a budget say about the cost of a missing piece?', '$b$: cost of a missing piece, $v$: its price, $i$: yearly cost of money', R_`$\frac{0.25}{52 \cdot 0.0539} = 9\%$ of the price`, 'p2-implied']]],
   ['One order for one period', [
     ['Critical ratio', R_`F(q^*) = \frac{C_u}{C_u + C_o}`, 'One order for one selling period', '$C_u$: loss for each missing piece. $C_o$: loss for each piece left over', R_`$\frac{600}{900} = 0.67$: enough in two of three winters`, 's8-step'],
     ['Best order, normal demand', R_`q^* = \mu + z\,\sigma, \quad \Phi(z) = \frac{C_u}{C_u + C_o}`, 'Average and spread are known', '', R_`$500 + 0.431 \cdot 150 = 565$`, 's8-step'],
@@ -277,7 +279,7 @@ const handbook = view => { const [tab, ...rest] = (view || 'terms').split('-'), 
 
 /* ---------- Search: lessons, sections, terms, formulas and pages. Everything stays in the page. ---------- */
 const finder = (() => { let index, dlg; const build = () => [
-    ...COURSE.map(c => READY[c.code] ? { kind: 'Lesson', name: `${c.code} ${c.title}`, body: c.about, go: READY[c.code], w: 3 } : { kind: `Planned, stage ${c.stage}`, name: `${c.code} ${c.title}`, body: c.about, go: 'home-' + c.code, w: 0 }), { kind: 'Project', name: Lessons.p0.title, body: Lessons.p0.lead, go: 'p0', w: 3 },
+    ...COURSE.map(c => READY[c.code] ? { kind: 'Lesson', name: `${c.code} ${c.title}`, body: c.about, go: READY[c.code], w: 3 } : { kind: `Planned, stage ${c.stage}`, name: `${c.code} ${c.title}`, body: c.about, go: 'home-' + c.code, w: 0 }), ...Object.values(PROJECT).map(k => ({ kind: 'Project', name: Lessons[k].title, body: Lessons[k].lead, go: k, w: 3 })),
     ...Object.keys(Lessons).flatMap(k => Lessons[k].sections.map(s => ({ kind: `Section in ${codeOf(k)}`, name: s.title, body: typeof Words === 'undefined' ? '' : Words.body[`${k}-${s.id}`] || '', go: `${k}-${s.id}`, w: 1 }))),
     ...Terms().map(t => ({ kind: 'Term', name: t.name, body: plain(t.def), go: 'handbook-terms-' + t.k, w: 4, all: true })),
     ...Formulas.flatMap(g => g[1].map(f => ({ kind: 'Formula', name: f[0], body: plain(f[2]), go: 'handbook-formulas-' + slug(f[0]), w: 3, all: true, f: f[1] }))),

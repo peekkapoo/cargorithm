@@ -164,7 +164,7 @@ ${tab(['Extra cost of a coat in the second order', 'Best first order', 'Profit, 
 <p>Look at the coat from the view of the factory. It makes a coat for 700 and sells it to the shop for 900. The shop orders 565. How many coats would be best for <b>both together</b>? Together, a missing coat loses $1{,}500 - 700 = 800$, and a coat that is left loses only $700 - 600 = 100$. So the ratio is 0.89, and the best amount for the chain is 683 coats.</p>
 <p>The shop orders less because it pays 900 and carries the whole risk alone. It sees only its own part of the margin. So the chain earns less than it could, although everybody decides correctly. This is one of the oldest problems of supply chains.</p>
 <p>The repair is to share the risk. In a [[buyback contract::The supplier takes back unsold goods for an agreed price, so that the buyer orders more]] the factory takes back what is left, for example for 750. Then $C_o$ falls from 300 to 150, the ratio rises from 0.67 to 0.8, and the shop orders 626 coats. That is why newspapers are taken back everywhere, and books in many countries.</p>
-<p>Such contracts are a whole topic of their own, in stage 6. Take one thing with you today: before you blame a shop for its empty shelves, look at its contract.</p>
+<p>Such contracts are a whole topic of their own, and S15 comes back to them. Take one thing with you today: before you blame a shop for its empty shelves, look at its contract.</p>
 <div data-ask="16"></div>` },
   { id: 'drill6', lens: 'math', title: 'Practice: later and together', html: R`<div data-drills="22-26"></div>` },
   /* ================= Part 7 ================= */
@@ -180,7 +180,7 @@ ${tab(['If $C_u$ is', 'Ratio', 'Best order', 'Lost by ordering 565'], [300, 600,
 <p>Next year, the program takes the quantile of these numbers. The high values are missing, so the order becomes smaller. With a smaller order, it is sold out more often, and the next history is cut off even lower.</p>
 <div data-fig="spiral"></div>
 <p>The real demand never changes in this picture. But the order sinks, on average over 400 simulated shops from 551 to 461 coats in 40 winters. Each single step is calculated correctly, and the planner even has a good feeling: less and less is left over!</p>
-<p>Three ways out. Mark every period that was sold out, and never read it as demand. Write down <b>when</b> it was sold out: 565 coats by 10 January means that about 700 would have been sold by the end of February. And order more on purpose from time to time, to see how high the demand really is. In R4 you will learn how much such an experiment may cost.</p>
+<p>Three ways out. Mark every period that was sold out, and never read it as demand. Write down <b>when</b> it was sold out: 565 coats by 10 January means that about 700 would have been sold by the end of February. And order more on purpose from time to time, to see how high the demand really is. How much may such an experiment cost? Compare it with the value of information from Part 3.</p>
 <div data-ask="18"></div>` },
   { id: 'when', lens: 'sc', title: 'S7 or S8?', html: R`
 <p>Two lessons, two rules. Which one do you take?</p>

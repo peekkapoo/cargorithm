@@ -12,9 +12,8 @@ An interactive self-study course that leads from basic algebra to operations res
 |---|---|---|
 | 0. Warm-up | T1 algebra, T2 functions, S1 supply chain overview, D1 Python, D2 tables, S2 measuring a chain, project | Ready |
 | 1. Describe and doubt | T3 statistics, T4 probability, S3 demand management, D3 SQL, T5 random variables, D4 cleaning and charts, S4 inventory, T6 distributions, R0 first optimization, and the project with 500 products | Ready |
-| 2 to 7 | 52 more lessons | Planned in `course.js` |
-
-Three early samples also open: S6 forecasting, S8 newsvendor, S9 bullwhip. They will be rewritten in stage 2.
+| 2. First decisions | T7 derivatives, T8 finding the best point, S5 order quantities, S6 forecasting, T9 integrals, T10 confidence intervals, S17 queues, S7 safety stock, S8 newsvendor, T11 tests, S9 bullwhip, D7 dashboards, and the project with 50 products and a budget | Ready |
+| 3 to 7 | 40 more lessons and 5 projects | Planned in `course.js` |
 
 ## Run it
 
@@ -35,13 +34,14 @@ Then open <http://localhost:8000>.
 | `core.js` | Saving, formulas, charts, questions, drills, code editor |
 | `motion.js` | Sliding charts, step-by-step players, the parcel, keyboard answers |
 | `pages.js` | Home, sources, entry test, review, routing |
-| `study.js` | Practice (362 kinds of problems, free Python and SQL) and progress |
+| `study.js` | Practice (736 kinds of problems, free Python and SQL) and progress |
 | `exam.js` | The exam of each stage (new numbers each time) and the portfolio with its export |
-| `handbook.js` | Terms taken from the lessons, 129 formulas with examples, and the search |
+| `handbook.js` | Terms taken from the lessons, 234 formulas with examples, and the search |
 | `lesson.js` | The lesson page: one part at a time, contents list, progress, feedback |
 | `lesson-*.js` | One lesson per file |
 | `entry.js` | The 25 questions of the entry test |
-| `store.js`, `store-d2.js`, `store-t3.js`, `store-s3.js`, `store-d4.js`, `store-t6.js`, `model.js` | Invented data from fixed seeds, real flights, real demand, customers and promotions, and the maths behind the figures |
+| `store.js`, `store-d2.js`, `store-t3.js`, `store-s3.js`, `store-d4.js`, `store-t6.js`, `store-s8.js`, `store-d7.js`, `model.js` | Invented data from fixed seeds, real flights, real demand per day and week, customers and promotions, and the maths behind the figures |
+| `store-p2.js` | The Python module `planner.py` of project 2, and the product names. Needs `store-s3.js` |
 | `sources.js` | Every source, with what was really read |
 | `py/` | Python 3.12 in the browser. `run.js` is ours, the rest is Pyodide |
 | `py/pkg/` | numpy 2.0 and pandas 2.2 for the browser, 36 MB. Loaded only when a program imports them |
@@ -79,7 +79,7 @@ A movement must explain a change, answer an action, or show where the reader is.
 
 ## Data
 
-- Online Retail: Chen, D. (2015), UCI Machine Learning Repository, [10.24432/C5BW33](https://doi.org/10.24432/C5BW33), CC BY 4.0. Changed: selected rows, split into tables, cancelled orders removed in `store-s3.js`. `store-d4.js` holds one week, 17 to 23 January 2011, unchanged. `store-t6.js` holds the order times of 56 working days, made by `tools/pack-arrivals.py`. The zones and freight prices in `sql/run.js` are invented.
+- Online Retail: Chen, D. (2015), UCI Machine Learning Repository, [10.24432/C5BW33](https://doi.org/10.24432/C5BW33), CC BY 4.0. Changed: selected rows, split into tables, cancelled orders removed in `store-s3.js`. `store-d4.js` holds one week, 17 to 23 January 2011, unchanged. `store-t6.js` holds the order times of 56 working days, made by `tools/pack-arrivals.py`. `store-s8.js` (284 days, `tools/pack-daily.py`) and `store-d7.js` (51 weeks, `tools/pack-weekly.cjs`) are totals of the same data. The freight in `store-d7.js` is invented. The zones and freight prices in `sql/run.js` are invented.
 - Orange juice at Dominick's: Montgomery (1997), from the R package bayesm. Weekly totals of 58 stores.
 
 ## Third-party software

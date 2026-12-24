@@ -5,12 +5,12 @@
 const fs = require('fs'), vm = require('vm'), path = require('path'), ROOT = path.join(__dirname, '..') + '/', read = f => fs.readFileSync(ROOT + f, 'utf8');
 const load = () => { Object.assign(global, { window: global, katex: require(ROOT + 'lib/katex.min.js'), matchMedia: () => ({ matches: true }), localStorage: { getItem: () => null, setItem() {} }, addEventListener() {},
     document: { querySelector: () => null, querySelectorAll: () => [], createElement: () => ({}), documentElement: {}, addEventListener() {}, dispatchEvent() {} } });
-  const core = read('core.js').replace(/\{ const pop = [\s\S]*?\n(?=\n\/\* -+ Charts)/, ''), all = fs.readdirSync(ROOT), stores = ['store.js', 'store-d2.js', ...all.filter(f => /^store-.*\.js$/.test(f) && f !== 'store-d2.js')];
+  const core = read('core.js').replace(/\{ const pop = [\s\S]*?\n(?=\n\/\* -+ Charts)/, ''), all = fs.readdirSync(ROOT), stores = ['store.js', 'store-d2.js', ...all.filter(f => /^store-.*\.js$/.test(f) && f !== 'store-d2.js' && f !== 'store-p2.js'), 'store-p2.js'];
   const src = ['model.js', ...stores, 'course.js'].map(read).join('\n') + '\n' + core + '\n' + ['sources.js', 'wave.js', ...all.filter(f => /^lesson-.*\.js$/.test(f)), 'entry.js'].map(read).join('\n') + '\n' + read('handbook.js').split('/* Formulas:')[0].replace(/const Terms = [\s\S]*/, '') +
-    '\nglobal.X = { Lessons, Sources, Store, Model, Stat, Orders, Chicago, Real, Week, Arrive, Daily, Weeks, COURSE, BY, READY, OPEN, SAMPLE, STAGES, FILES, DATA, compareTables, sameCell, text, dice, readNum, EntryTest, plain, slug };';
+    '\nglobal.X = { Lessons, Sources, Store, Model, Stat, Orders, Chicago, Real, Week, Arrive, Daily, Weeks, COURSE, BY, READY, OPEN, STAGES, FILES, DATA, compareTables, sameCell, text, dice, readNum, EntryTest, plain, slug };';
   vm.runInThisContext(src, { filename: 'all.js' }); return global.X; };
 module.exports = load;
-if (require.main === module) { const { Lessons, Sources, OPEN, SAMPLE, READY, plain, slug } = load(), order = [...OPEN, ...SAMPLE], codeOf = k => Object.keys(READY).find(c => READY[c] === k) || Lessons[k].code;
+if (require.main === module) { const { Lessons, Sources, OPEN, READY, plain, slug } = load(), order = OPEN, codeOf = k => Object.keys(READY).find(c => READY[c] === k) || Lessons[k].code;
   const j = JSON.stringify, stub = k => { const L = Lessons[k], fill = (a, f) => a && a.map(f); return { stub: 1, code: L.code, title: L.title, cpim: L.cpim, lead: L.lead, days: L.days, sections: L.sections.map(({ id, lens, title }) => ({ id, lens, title })), drills: fill(L.drills, d => ({ s: d.s })), runs: fill(L.runs, r => r.check || r.want || r.tests ? { check: 1 } : {}), essays: fill(L.essays, () => 0), quiz: fill(L.quiz, () => 0), codes: fill(L.codes, () => 0) }; };
   fs.writeFileSync(ROOT + 'catalog.js', '/* Made by tools/build-index.cjs. Do not edit. */\nObject.assign(Lessons, {\n' + order.map(k => `${k}: ${j(stub(k))}`).join(',\n') + '\n});\n');
   const m = new Map(), add = (name, def, at) => { const k = slug(name); if (!m.has(k)) m.set(k, { k, name: name[0].toUpperCase() + name.slice(1), def, at }); };

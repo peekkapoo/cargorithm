@@ -53,7 +53,7 @@ ${tab(['Who', 'What was counted', 'Answer'], [['IT', 'Rows in the table <code>or
 <div data-run="0"></div>` },
   { id: 'sheet', lens: 'tech', title: 'The definition sheet', html: R`
 <p>Write one short sheet for each number. Seven lines are enough:</p>
-${tab(['Line', 'Example: freight share'], [['Name', 'Freight, percent of goods'], ['Question', 'How much of our sales do we pay for transport?'], ['Formula', 'Freight of all orders of the week, divided by the value of their goods'], ['Counted', 'Orders with at least one line of goods with a positive quantity'], ['Not counted', 'Postage lines, credits, countries without a zone'], ['Time', 'Monday to Sunday, by the day of the invoice'], ['Owner', 'Export office. Changes are written here with their date']])}
+${tab(['Line', 'Example: freight share'], [['Name', 'Freight, percent of goods'], ['Question', 'How much of our sales do we pay for transport?'], ['Formula', 'Freight of all orders of the week, divided by the value of their goods'], ['Counted', 'Orders with at least one line of goods with a positive quantity'], ['Not counted', 'Postage lines and credits. The freight is missing for countries without a zone, 1% of the orders'], ['Time', 'Monday to Sunday, by the day of the invoice'], ['Owner', 'Export office. Changes are written here with their date']])}
 <p>The line "not counted" is the most important one. Everybody agrees on the formula in one minute. The fight is always about the borders: What about cancelled orders? Orders that were paid but not sent? Samples for free?</p>
 <p>Then program each definition <b>once</b>, in one place, for example as a view in the database (D3). All reports read from there. If the warehouse needs another border, it gets another <b>name</b>: "documents" and not "orders".</p>
 <div data-ask="4"></div>` },
@@ -106,7 +106,7 @@ ${tab(['', 'Spring', 'Autumn', 'Factor', 'Share of the growth'], [['Customers', 
 <p>The message: the growth is almost completely <b>more customers</b>. They buy a little more often, and each order is a bit smaller. So praise the people who win new customers, and not the price list.</p>
 <div data-ask="9"></div>` },
   { id: 'mix', lens: 'data', title: 'Everything rises, and the average falls', html: R`
-<p>The value per order fell from £${fmt(VA)} to £${fmt(VB)}. "Our customers buy smaller orders," writes the report. Look at the four freight zones, from near (1) to far (4):</p>
+<p>The value per order fell from £${fmt(VA)} to £${fmt(VB)}. "Our customers buy smaller orders," writes the report. Look at the four freight zones, from near (1) to far (4). (A few countries have no zone and are left out here, so the averages differ a little from the tree above.)</p>
 <div data-fig="mix"></div>
 ${tab(['Zone', 'Value per order, spring', 'Autumn', 'Share of orders, spring', 'Autumn'], ZA.map((v, i) => [i + 1, '£' + fmt(v), '£' + fmt(ZB[i]), pc(SA[i], 1), pc(SB[i], 1)]))}
 <p>In the zones 1, 2 and 3, with 95% of all orders, the value per order went <b>up</b>. Only zone 4 fell. And there are fewer orders from zone 4, where the large ones are. How much does each reason explain? Let $s_i$ be the share of zone $i$ and $v_i$ its value per order. The average is $\sum s_i v_i$. For each zone, the change of a product can be split without a rest:</p>

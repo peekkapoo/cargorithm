@@ -162,4 +162,4 @@ const sqlBox = (box, x, key) => { box.className = 'code run sql'; const saved = 
 
 /* ---------- Check and review ---------- */
 const DAY = 864e5, GAPS = [2, 7, 21];
-const due = () => OPEN.concat(SAMPLE).filter(k => { const p = Save.get('pass.' + k), n = Save.get('rev.' + k, 0); return p && n < 3 && Date.now() > p + GAPS[n] * DAY; });
+const due = () => OPEN.filter(k => { const p = Save.get('pass.' + k), n = Save.get('rev.' + k, 0); return p && n < 3 && Date.now() > p + GAPS[n] * DAY; });
