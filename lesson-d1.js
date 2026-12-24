@@ -1,10 +1,10 @@
 /* D1: Python from zero, with a real interpreter in the page. Data: milk sold in 28 days (store.js). */
 { const R = String.raw, M = Store.milk, W1 = M.slice(0, 7);
 Lessons.d1 = { code: 'D1', title: 'Python from zero', lead: 'You will write real programs from the first day, on this page. Nothing to install. By day four, 28 days of sales become a short report at the press of a button.', strands: {},
-  days: [['Values and names', ['why', 'values', 'names', 'printing', 'errors'], 65, 'You will store numbers under names, calculate with them, and read an error message without fear.'],
-    ['Lists and loops', ['lists', 'index', 'loop', 'collect'], 75, 'You will process 28 values with three lines of code. This is Σ from lesson T1.'],
-    ['Decisions and functions', ['if', 'function', 'dict'], 75, 'You will write your own functions, and look things up by name.'],
-    ['Put it together', ['float', 'clinic', 'report', 'limits'], 80, 'You will repair five broken programs and write a small sales report.']],
+  days: [['Values and names', ['why', 'values', 'names', 'printing', 'errors'], 55, 'You will store numbers under names, calculate with them, and read an error message without fear.'],
+    ['Lists and loops', ['lists', 'index', 'loop', 'collect'], 60, 'You will process 28 values with three lines of code. This is Σ from lesson T1.'],
+    ['Decisions and functions', ['if', 'function', 'dict', 'drill1'], 65, 'You will write your own functions, and look things up by name.'],
+    ['Put it together', ['float', 'clinic', 'report', 'limits'], 60, 'You will repair five broken programs and write a small sales report.']],
   sections: [
   { id: 'why', lens: 'data', title: 'What a program is good for', html: R`
 <p>Here are the cartons of milk sold in 28 days:</p>
@@ -90,6 +90,7 @@ price["W01"] = 11     # adds a new pair</pre>
 <p>This is the right tool for totals per product. For each sale, look up the total so far and add to it. <code>totals.get(sku, 0)</code> means: the value for this key, or 0 if the key is not there yet.</p>
 <div data-run="11"></div>
 <p>Remember this program. In lesson D2 one word, <code>groupby</code>, does the same thing for a million rows. You will know what happens inside.</p>` },
+  { id: 'drill1', lens: 'tech', title: 'Practice: read the code', html: R`<p>Reading comes before writing. Follow each program with a pencil. Do not run it.</p><div data-drills="0-4"></div>` },
   { id: 'float', lens: 'tech', title: 'Why 0.1 + 0.2 is not 0.3', html: R`
 <p>Run it. This is not a bug in Python.</p>
 <div data-run="12"></div>

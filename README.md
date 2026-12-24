@@ -34,19 +34,21 @@ Then open <http://localhost:8000>.
 | `core.js` | Saving, formulas, charts, questions, drills, code editor |
 | `motion.js` | Sliding charts, step-by-step players, the parcel, keyboard answers |
 | `pages.js` | Home, sources, entry test, review, routing |
-| `study.js` | Practice (86 kinds of problems, free Python) and progress |
-| `handbook.js` | Terms taken from the lessons, 36 formulas with examples, and the search |
+| `study.js` | Practice (100 kinds of problems, free Python) and progress |
+| `handbook.js` | Terms taken from the lessons, 39 formulas with examples, and the search |
 | `lesson.js` | The lesson page: one study day at a time, contents list, progress, feedback |
 | `lesson-*.js` | One lesson per file |
 | `entry.js` | The 25 questions of the entry test |
-| `store.js`, `model.js` | Invented data from fixed seeds, and the maths behind the figures |
+| `store.js`, `store-d2.js`, `model.js` | Invented data from fixed seeds, one small table of real flights, and the maths behind the figures |
 | `sources.js` | Every source, with what was really read |
 | `py/` | Python 3.12 in the browser. `run.js` is ours, the rest is Pyodide |
+| `py/pkg/` | numpy 2.0 and pandas 2.2 for the browser, 36 MB. Loaded only when a program imports them |
+| `tools/pack-pandas.py` | Makes `py/pkg/` from the official Pyodide release |
 | `lib/` | KaTeX and its fonts |
 
 ## Two layers
 
-S1 and S2 have a core and deep dives. A deep dive is an entry of `days` with `'deep'` as its fifth part. It comes after the core days and may be left for later. Each deep dive derives its main result from stated assumptions, shows what happens when one of them fails, uses real or faulty data, and ends with a decision and a written answer. Written answers are entries of `essays` and appear at `data-essay`. The other lessons will follow.
+S1, D1, D2 and S2 have a core and deep dives. A deep dive is an entry of `days` with `'deep'` as its fifth part. It comes after the core days and may be left for later. Each deep dive derives its main result from stated assumptions, shows what happens when one of them fails, uses real or faulty data, and ends with a decision and a written answer. Written answers are entries of `essays` and appear at `data-essay`. The other lessons will follow.
 
 ## Links inside a lesson
 
@@ -73,4 +75,5 @@ A movement must explain a change, answer an action, or show where the reader is.
 
 - [Pyodide](https://pyodide.org) 0.27.7, MPL 2.0
 - [Python](https://www.python.org) 3.12 standard library, PSF License. `py/stdlib.json` holds its source files as text, without modules that the course does not need
+- [NumPy](https://numpy.org) 2.0.2 and [pandas](https://pandas.pydata.org) 2.2.3, BSD licenses, with python-dateutil, pytz and six. See `py/pkg/LICENSES.txt`
 - [KaTeX](https://katex.org), MIT License

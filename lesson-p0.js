@@ -50,7 +50,7 @@ Lessons.p0 = { code: 'P0', title: 'Project: a decision for the store', lead: 'Th
 <p>The owner writes: "Customers complain and there is never any cash. My nephew says we should simply order more. Please tell me how we are doing, and what I should change first. One page."</p>
 <p><code>products.csv</code> has 8 rows: sku, name, category, cost, price. The clerk typed the daily numbers by hand into <code>daily_raw.csv</code>: date, sku, opening, received, asked, sold, closing. Money is in thousand VND. The data are invented, the kinds of mistakes are not.</p>
 <p>The project is different from a lesson. The tasks tell you <b>what</b> to find, not how. Look back into the lessons as often as you like. Do not open a solution before you have a result of your own. A wrong result of your own teaches more than a correct one that you copied.</p>
-<p>You may work in this page, in Google Colab with pandas, or in Excel.</p>
+<p>You may work in this page, with plain Python or with <code>import pandas as pd</code>, in Google Colab, or in Excel.</p>
 <div class="row"><button type="button" data-copy="daily_raw.csv">Copy daily_raw.csv</button><button type="button" data-copy="products.csv">Copy products.csv</button><span class="soft" id="copied" role="status"></span></div>
 <div data-fig="copy"></div>` },
   { id: 'dirty', lens: 'data', title: '1. What is wrong with the file?', html: R`
@@ -84,7 +84,7 @@ $$\text{opening} + \text{received} - \text{sold} = \text{closing} \qquad\qquad \
 <div class="scroll"><table><thead><tr><th>28 days, without trips</th><th>Today</th><th>A. Best level</th><th>B. Reliable</th><th>C. Third delivery</th></tr></thead><tbody>${[['Eggs', E], ['Milk', K]].map(([n, x]) => `<tr><td>${n}</td><td>${fmt(x.now)}</td><td>${fmt(x.high)}</td><td>${fmt(x.rely)}</td><td>${fmt(x.more)}</td></tr>`).join('')}</tbody></table></div>
 <div data-ask="2"></div>
 <div data-fig="plans"></div>
-<p>This is a general pattern. A fixed cost makes a plan look bad for one product and good for a group. If you optimize product by product, you never find it. Lessons S5 and S10 return to shared costs.</p>` },
+<p>This is a general pattern. A fixed cost makes a plan look bad for one product and good for a group. If you optimize product by product, you never find it. Lessons S5 and R4 return to shared costs.</p>` },
   { id: 'sure', lens: 'data', title: '9. How much of this is luck?', html: R`
 <p>Raising the egg level from 62 to 87 would have saved ${sum(gain)} in lost profit and cost ${fmt(hold)} in spoiled eggs. The saving comes from only 7 cycles: ${gain.join(', ')}. What if the next four weeks bring other cycles?</p>
 <p>We cannot see the future, but we can ask how much the result depends on this particular set of 7. Write the cycles on 7 cards. Draw a card, note it, <b>put it back</b>, and draw again until you have 7. This is one possible month. Repeat it a thousand times. The method is called the [[bootstrap::Draw new samples from your own sample, with replacement, to see how much a result varies]].</p>

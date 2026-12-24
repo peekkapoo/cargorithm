@@ -45,7 +45,7 @@ $$0.45 \times (0.25 - 0.08) + (0.10 - 0.04) = 0.0765 + 0.06 = 13.65\% > 6\%$$
 <ul><li><b>Small numbers jump.</b> The store sells about ${fmt(avg(dayOf('S01')), 1)} bottles a day. One customer more or less already changes the day by ${fmt(100 / avg(dayOf('S01')))}%. For noodles one customer hardly matters.</li><li><b>Time smooths.</b> A good day and a bad day cancel inside one week. This is why every product looks calmer by week.</li></ul>
 <p>So never compare two products by a miss that was measured at different volumes. And measure over the time that the decision covers. If an order must last for a week, the weekly miss is the right one.</p>
 <div data-ask="5"></div>
-<p>One warning for the weekly numbers: they rest on four weeks. Four numbers are very few to say anything about the next forty. Lesson T8 will tell you how few.</p>` },
+<p>One warning for the weekly numbers: they rest on four weeks. Four numbers are very few to say anything about the next forty. Lesson T10 will tell you how few.</p>` },
   { id: 'soup', lens: 'data', title: 'Check a famous number', html: R`
 <p>Campbell Soup sells the most functional product of all. In 1991 it began to replenish some retailers every day, based on their sales. The stock of four participating retailers fell from about four weeks to two, and their service improved. {{fis}} Fisher estimates what the two weeks are worth: holding stock costs a retailer at least 25% of its value per year, so the saving is nearly 1% of sales. A grocery retailer earns only about 2% of sales, so its profit could rise by half. {{fis}}</p>
 <p>It is one of the most quoted calculations in the field. Do it yourself.</p>
@@ -114,7 +114,7 @@ $$\text{loss} = m\,(u - a)\,(\text{TTR} - \text{TTS})^+ \qquad \text{where } (x)
 <div class="scroll"><table><thead><tr><th></th><th>Model A</th><th>Model B</th></tr></thead><tbody><tr><td>Sensors for each car</td><td>1</td><td>2</td></tr><tr><td>Margin of each car</td><td>2,000</td><td>3,000</td></tr><tr><td>Orders until recovery</td><td>2,000</td><td>1,200</td></tr></tbody></table></div>
 <div data-ask="11"></div>
 <p>The rule is: divide the margin by the use of the <b>scarce</b> resource, and start with the highest result. A gives 2,000 per sensor and B gives 1,500.</p>
-<p><b>Why is this the best plan?</b> Take any other plan that leaves at least two orders for A open and still builds B. Take one car B away. It frees 2 sensors and costs 3,000. Build two cars A with them. They bring 4,000. The plan has improved by 1,000, so it was not the best. You can repeat this until no order for A is open. This way of proving is called an exchange argument, and you will meet it again in lesson R8.</p>
+<p><b>Why is this the best plan?</b> Take any other plan that leaves at least two orders for A open and still builds B. Take one car B away. It frees 2 sensors and costs 3,000. Build two cars A with them. They bring 4,000. The plan has improved by 1,000, so it was not the best. You can repeat this until no order for A is open. This way of proving is called an exchange argument, and you will meet it again in lesson S13.</p>
 <div data-fig="alloc"></div>
 <h3>One more limit, and the rule breaks</h3>
 <p>Every car also needs a test: 3 hours for A, 1 hour for B, and only 4,500 hours are available. Switch on the second limit in the figure. The rule fills all hours with 1,500 cars of model A and earns 3.0 million. A mixture of 1,200 A and 900 B earns 5.1 million. With two scarce resources, "margin per unit" has two different answers, and no simple ranking works.</p>

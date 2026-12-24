@@ -1,7 +1,9 @@
-/* D2: tables. Data: store.js. The pandas outputs were produced by running the finished code in pandas 3.0; see OUT. */
+/* D2: tables. Data: store.js. All programs run in the page with pandas 2.2 (py/pkg). */
 { const R = String.raw, D = Store.daily, NAME = Object.fromEntries(Store.products.map(p => [p.sku, p.name]));
-const OUT = /*OUT*/["(224, 7)\n         date  sku  opening  received  asked  sold  closing\n0  2027-03-01  R01       40         0      4     4       36\n1  2027-03-01  N01      300         0     43    43      257\n2  2027-03-01  C01      190         0     31    31      159\ndate          str\nsku           str\nopening     int64\nreceived    int64\nasked       int64\nsold        int64\nclosing     int64\ndtype: object\ndate        0\nsku         0\nopening     0\nreceived    0\nasked       0\nsold        0\nclosing     0\ndtype: int64", "21 of 224 rows\n           date  sku  asked  sold\n106  2027-03-14  C01     59     0\n130  2027-03-17  C01     48     0\n122  2027-03-16  C01     46     0\n98   2027-03-13  C01     42    40\n163  2027-03-21  W01     42    28", "367\n0.09375", "     asked  sold  fill_rate\nsku                        \nE01    518   412      0.795\nC01   1066   883      0.828\nM01    360   314      0.872\nW01    901   869      0.964\nN01   1571  1571      1.000\nR01    168   168      1.000\nS01     66    66      1.000\nT01    115   115      1.000", "224 224\nname\nCanned coffee          915\nEggs, box of 10        848\nFresh milk 1 L         414\nBottled water 1.5 L    128\nName: lost_profit, dtype: int64"]/*END*/;
-const PRE = () => `import io\nimport pandas as pd\n\ndaily = pd.read_csv(io.StringIO("""${Store.files['daily.csv']}"""))\nproducts = pd.read_csv(io.StringIO("""${Store.files['products.csv']}"""))\n\n`;
+const DAILY = R`import pandas as pd
+
+daily = pd.read_csv("daily.csv")
+`;
 const tab = (cols, rows, cls = '') => `<table class="grid ${cls}"><thead><tr>${cols.map(c => `<th${/sku|date|name|category/.test(c) ? '' : ' class="n"'}>${c}</th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr${r._c ? ` class="${r._c}"` : ''}>${cols.map(c => `<td${/sku|date|name|category/.test(c) ? '' : ' class="n"'}>${r[c] ?? ''}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
 /* Small random tables for the drills. */
 const add = (a, b) => a + b, CODES = ['M01', 'E01', 'C01', 'R01', 'N01', 'W01', 'S01', 'T01'], SKU = (r, n) => { const a = [...CODES]; return Array.from({ length: n }, () => a.splice(r.int(0, a.length - 1), 1)[0]); };
@@ -11,9 +13,9 @@ const pair = (L, P) => `<div class="mini-p">${small(['sku', 'sold'], L)}${small(
 // Three known products, one of them perhaps entered twice, and one sale without a product.
 const tables = r => { const K = SKU(r, 4), dup = r.int(0, 1), P = [...K.slice(0, 3), ...(dup ? [K[r.int(0, 1)]] : [])].map(k => [k, 5 * (2 + CODES.indexOf(k))]), L = [K[0], K[1], K[3], ...Array.from({ length: r.int(1, 3) }, () => K[r.int(0, 3)])].map(k => [k, r.int(2, 30)]); return { K, L, P, n: k => P.filter(x => x[0] === k).length }; };
 Lessons.d2 = { code: 'D2', title: 'Tables: from Excel to pandas', lead: 'Almost all business data are tables. Four moves answer most questions about them: filter, add a column, group, and join. You will see each move, build it by hand, and then write it in one line.', strands: {},
-  days: [['A good table', ['ask', 'tidy', 'load', 'filter'], 65, 'You will recognize a table that a computer can use, and pull out the rows you need.'],
-    ['New columns and groups', ['column', 'group', 'inside', 'agg', 'drill2'], 85, 'You will turn 224 rows into 8 answers, and know what happens inside.'],
-    ['Joining two tables', ['join', 'merge', 'byhand', 'excel', 'limits', 'drill3'], 85, 'You will combine sales with prices, and catch the mistake that doubles revenue.']],
+  days: [['A good table', ['ask', 'tidy', 'load', 'filter'], 55, 'You will recognize a table that a computer can use, and pull out the rows you need.'],
+    ['New columns and groups', ['column', 'group', 'inside', 'agg', 'drill2'], 65, 'You will turn 224 rows into 8 answers, and know what happens inside.'],
+    ['Joining two tables', ['join', 'merge', 'byhand', 'excel', 'limits', 'drill3'], 70, 'You will combine sales with prices, and catch the mistake that doubles revenue.']],
   sections: [
   { id: 'ask', lens: 'sc', title: 'Which product costs us the most sales?', html: R`
 <p>Our store has 8 products and kept records for 28 days. That makes $8 \times 28 = 224$ rows. Each evening the clerk wrote down six things, including how many units customers <b>asked for</b>, even if the shelf was empty. Here are the first rows:</p>
@@ -27,19 +29,19 @@ Lessons.d2 = { code: 'D2', title: 'Tables: from Excel to pandas', lead: 'Almost 
 <div data-fig="messy"></div>
 <div class="key"><p><b>Keep the raw file untouched.</b> Make changes in a copy, or better in code. Then you can always start again, and everybody can see what you did.</p></div>` },
   { id: 'load', lens: 'tech', title: 'Load a file and look at it first', html: R`
-<p>[[pandas::The Python library for tables. A table in pandas is called a DataFrame]] is the Python library for tables. A table is called a [[DataFrame::A table in pandas: named columns, and rows with an index]]. pandas does not run inside this page, so these exercises work in two steps. Fill the gaps here and check them. Then press "Copy code with the data" and paste it into a notebook on <a href="https://colab.research.google.com/" target="_blank" rel="noopener">Google Colab</a>, which is free and needs only a Google account. The outputs shown here come from a real run.</p>
-<div data-code="0"></div>
+<p>[[pandas::The Python library for tables. A table in pandas is called a DataFrame]] is the Python library for tables. A table is called a [[DataFrame::A table in pandas: named columns, and rows with an index]]. It runs inside this page. The first program with pandas loads 36 MB, once. After that it is quick. You can copy every program into a notebook on <a href="https://colab.research.google.com/" target="_blank" rel="noopener">Google Colab</a>, where it works in the same way.</p>
+<div data-run="2"></div>
 <p>Do these four checks with every new file: how many rows, which columns, which types, what is missing. If a number column has a text type, a cell contains something like "12 pcs". If you expected 224 rows and see 220, find the four missing rows before you calculate anything.</p>` },
   { id: 'filter', lens: 'data', title: 'Filter: keep the rows you need', html: R`
 <p>A filter is a question to every row. <code>daily["closing"] == 0</code> gives a column of True and False, one per row. Put it into square brackets, and only the True rows stay.</p>
-<div data-code="1"></div>
+<div data-run="3"></div>
 <p>Two rules for more than one condition. Put each condition in its own brackets. Join them with <code>&amp;</code> for "and" or <code>|</code> for "or".</p>
 <div data-ask="1"></div>` },
   { id: 'column', lens: 'data', title: 'A new column, without a loop', html: R`
 <p>In lesson D1 you wrote a loop to calculate one result per value. In pandas you write the formula once for whole columns:</p>
 <pre class="show">daily["lost"] = daily["asked"] - daily["sold"]</pre>
 <p>Row by row, <code>lost</code> becomes asked minus sold. In mathematical notation this is $l_i = a_i - s_i$ for every $i$. It is shorter than a loop and much faster on large tables.</p>
-<div data-code="2"></div>` },
+<div data-run="4"></div>` },
   { id: 'group', lens: 'data', title: 'Group: split, calculate, combine', html: R`
 <p>"Per product", "per day", "per category". Whenever a question contains the word <b>per</b>, you need a group. The table is split into small tables, something is calculated in each, and the results are put together. Try it on 12 rows.</p>
 <div data-fig="lab"></div>
@@ -49,7 +51,7 @@ Lessons.d2 = { code: 'D2', title: 'Tables: from Excel to pandas', lead: 'Almost 
 <div data-run="0"></div>` },
   { id: 'agg', lens: 'data', title: 'The same in one line', html: R`
 <p><code>groupby</code> names the column that splits the table. <code>agg</code> says what to calculate, one new column per line.</p>
-<div data-code="3"></div>
+<div data-run="5"></div>
 <p>The last column is the [[fill rate::Units delivered from stock divided by units asked for]]: units sold divided by units asked for. Look at the order of the steps. First both sums, then one division. The other way, one fill rate per day and then their average, would give a quiet day the same weight as a busy one. You met this mistake in T1 as "averaging averages".</p>
 <div data-ask="2"></div>` },
   { id: 'drill2', lens: 'data', title: 'Practice for day 2', html: R`<p>Small tables, new numbers each time. Do them by hand. Later, when a program gives a strange total, this is how you check it.</p><div data-drills="0-4"></div>` },
@@ -60,7 +62,7 @@ Lessons.d2 = { code: 'D2', title: 'Tables: from Excel to pandas', lead: 'Almost 
 <ul><li><b>Left join:</b> keep every row of the left table. If there is no match, the new cells are empty.</li><li><b>Inner join:</b> keep only rows with a match. Rows disappear without a warning.</li></ul>
 <p>Switch on the duplicate and look at the revenue. If the key appears twice in the right table, every matching row is copied. Revenue doubles, and no error appears. This is one of the most expensive mistakes in data work, and one line prevents it.</p>` },
   { id: 'merge', lens: 'tech', title: 'Join in pandas, with a guard', html: R`
-<div data-code="4"></div>
+<div data-run="6"></div>
 <p><code>validate="many_to_one"</code> is the guard. It means: many sales rows may share one product, but each product may appear only once on the right. If that is not true, pandas stops with an error, and that is what you want.</p>
 <p>So the answer to the owner's question is <b>${NAME.C01}</b>, with ${fmt(Store.by.C01.lost)} thousand VND of lost profit, closely followed by eggs with ${fmt(Store.by.E01.lost)}. Eggs have the worse fill rate, ${fmt(Store.by.E01.fill * 100, 1)}% against ${fmt(Store.by.C01.fill * 100, 1)}%, but fewer units and money are involved. "What is worst?" depends on what you measure. This is the subject of the next lesson.</p>` },
   { id: 'byhand', lens: 'tech', title: 'The whole question in plain Python', html: R`
@@ -78,38 +80,6 @@ Lessons.d2 = { code: 'D2', title: 'Tables: from Excel to pandas', lead: 'Almost 
     { q: 'Before any calculation: what do you need to answer the owner\'s question?', opts: [['Units not served, and the profit per unit', 'Lost money = lost units × profit per unit. The first is in this table, the second is not. So we will need another table.'], ['Only the number of days with an empty shelf', 'A shelf that is empty at closing time may have lost 1 customer or 30.'], ['Only the units sold', 'What was sold was not lost. We need what customers asked for and did not get.']] },
     { q: 'Which line keeps the rows for milk with an empty shelf?', opts: [['<code>daily[(daily["sku"] == "M01") & (daily["closing"] == 0)]</code>', 'Two conditions, each in brackets, joined by &.'], ['<code>daily[daily["sku"] == "M01" and daily["closing"] == 0]</code>', '<code>and</code> works for one True or False. Here there are 224 of them. pandas needs &.'], ['<code>daily[(daily["sku"] = "M01") & (daily["closing"] = 0)]</code>', 'One equals sign gives a name. A question needs two.']] },
     { q: 'You group the 224 rows by <code>date</code>. How many rows does the result have?', num: 28, tol: .01, hint: 'One row per group. How many different dates are there?', why: 'There are 28 dates. Each group had 8 rows, one per product.' }],
-  codes: [
-    { pre: PRE, task: 'Fill the gaps. The file has 224 rows and 7 columns.', src: R`
-print(daily.___)              # number of rows and columns
-print(daily.___(3))           # the first three rows
-print(daily.dtypes)           # the type of each column
-print(daily.isna().___())     # empty cells per column`, gaps: [[['shape'], 'The word for the size of a table. No brackets after it.', 8], [['head'], 'The top of the table.', 7], [['sum'], '<code>isna()</code> gives True and False. What turns many of them into a count?', 6]], out: OUT[0], done: 'No cell is empty, and the numbers are whole numbers. Good.' },
-    { pre: PRE, task: 'Find the rows where the shelf was empty in the evening, then sort them so that the largest demand is on top.', src: R`
-empty = daily[daily["closing"] ___ 0]
-print(len(empty), "of", len(daily), "rows")
-
-top = empty.sort_values("asked", ascending=___)
-print(top[["date", "sku", "asked", "sold"]].head(5))`, gaps: [[['=='], 'A question, not a name.', 4], [['False'], 'From large to small is the opposite of ascending. Capital letter.', 7]], out: OUT[1], done: '' },
-    { pre: PRE, task: 'Add two columns: the units that customers did not get, and whether the shelf was empty.', src: R`
-daily["lost"] = daily["___"] - daily["sold"]
-daily["empty"] = daily["closing"] == 0
-
-print(daily["lost"].___())          # all lost units
-print(daily["empty"].mean())        # share of rows with an empty shelf`, gaps: [[['asked'], 'What customers wanted.', 8], [['sum'], 'Add them all. Σ.', 6]], out: OUT[2], done: 'The average of True and False is the share of True. This small trick is used everywhere in data work.' },
-    { pre: PRE, task: 'One row per product, worst fill rate first.', src: R`
-by_sku = daily.___("sku").agg(
-    asked=("asked", "sum"),
-    sold=("sold", "___"),
-)
-by_sku["fill_rate"] = by_sku["sold"] / by_sku["___"]
-print(by_sku.sort_values("fill_rate").round(3))`, gaps: [[['groupby'], 'The word "per" in one method.', 10], [['sum'], 'The same calculation as in the line above.', 6], [['asked'], 'Fill rate is sold divided by what?', 8]], out: OUT[3], done: '' },
-    { pre: PRE, task: 'Join the prices, calculate the lost profit, and rank the products.', src: R`
-full = daily.merge(products, on="___", how="left", validate="many_to_one")
-print(len(daily), len(full))        # the row count must not change
-
-full["lost_profit"] = (full["asked"] - full["sold"]) * (full["price"] - full["___"])
-answer = full.groupby("name")["lost_profit"].sum().sort_values(ascending=False)
-print(answer.head(4))`, gaps: [[['sku'], 'Which column do both tables have?', 6], [['cost'], 'Profit per unit is price minus what?', 7]], out: OUT[4], done: '' }],
   runs: [
     { files: 1, task: 'Calculate <code>sold</code>, a dictionary with the total units sold per product, from the file <code>daily.csv</code>.', start: R`
 import csv
@@ -161,7 +131,88 @@ for row in csv.DictReader(open("daily.csv")):
     lost[sku] = lost.get(sku, 0) + units * unit_profit[sku]
 
 for sku in sorted(lost, key=lost.get, reverse=True):
-    print(sku, lost[sku])`, done: 'You wrote a join and a group without any library. Everything else is convenience.' }],
+    print(sku, lost[sku])`, done: 'You wrote a join and a group without any library. Everything else is convenience.' },
+    { files: 1, task: 'Replace each <code>___</code>. You want the size of the table, the first three rows, the types, and the number of empty cells in each column. Then set <code>rows</code> to the number of rows.', start: DAILY + R`
+print(daily.___)              # number of rows and columns, no brackets
+print(daily.___(3))           # the first three rows
+print(daily.dtypes)           # the type of each column
+print(daily.isna().___())     # empty cells per column
+rows = `, check: R`
+assert "(224, 7)" in out, "The size of a table is daily.shape, without brackets after it."
+assert "opening" in out and "2027-03-01" in out, "daily.head(3) shows the first three rows."
+assert rows == 224, "rows should be 224. len(daily) and daily.shape[0] both give it."`, hint: 'The three words are <code>shape</code>, <code>head</code> and <code>sum</code>. <code>isna()</code> gives True and False, and a sum counts the True.', answer: DAILY + R`
+print(daily.shape)            # number of rows and columns, no brackets
+print(daily.head(3))          # the first three rows
+print(daily.dtypes)           # the type of each column
+print(daily.isna().sum())     # empty cells per column
+rows = len(daily)`, done: 'No cell is empty, and the numbers are whole numbers. Good. This was real pandas, not an imitation.' },
+    { files: 1, task: 'Set <code>empty</code> to the rows where the shelf was empty in the evening. Then set <code>top</code> to the same rows, sorted so that the largest demand is on top.', start: DAILY + R`
+empty = 
+print(len(empty), "of", len(daily), "rows")
+
+top = 
+print(top[["date", "sku", "asked", "sold"]].head(5))`, check: R`
+assert len(empty) == ${Store.daily.filter(x => x.closing === 0).length} and (empty["closing"] == 0).all(), "Keep the rows where closing is 0: daily[daily['closing'] == 0]."
+assert len(top) == len(empty), "top has the same rows as empty, only in another order."
+assert top["asked"].is_monotonic_decreasing, "Sort by asked, from large to small: ascending=False."`, hint: '<code>daily[daily["closing"] == 0]</code> and <code>empty.sort_values("asked", ascending=False)</code>.', answer: DAILY + R`
+empty = daily[daily["closing"] == 0]
+print(len(empty), "of", len(daily), "rows")
+
+top = empty.sort_values("asked", ascending=False)
+print(top[["date", "sku", "asked", "sold"]].head(5))` },
+    { files: 1, task: 'Add two columns to <code>daily</code>: <code>lost</code>, the units that customers did not get, and <code>empty</code>, True if the shelf was empty in the evening. Then set <code>total_lost</code> and <code>share_empty</code>.', start: DAILY + R`
+daily["lost"] = 
+daily["empty"] = 
+
+total_lost = 
+share_empty =                 # share of all rows with an empty shelf
+print(total_lost, share_empty)`, check: R`
+assert "lost" in daily and daily["lost"].sum() == ${Store.total.asked - Store.total.sold}, "lost is asked minus sold."
+assert daily["empty"].dtype == bool, "empty should be True or False: daily['closing'] == 0."
+assert total_lost == ${Store.total.asked - Store.total.sold}, "Add the column lost with .sum()."
+assert abs(share_empty - ${Store.daily.filter(x => x.closing === 0).length / 224}) < 1e-9, "The share is the number of True divided by 224. There is a shorter way: the mean of True and False."`, hint: 'The average of True and False is the share of True: <code>daily["empty"].mean()</code>.', answer: DAILY + R`
+daily["lost"] = daily["asked"] - daily["sold"]
+daily["empty"] = daily["closing"] == 0
+
+total_lost = daily["lost"].sum()
+share_empty = daily["empty"].mean()                 # share of all rows with an empty shelf
+print(total_lost, share_empty)`, done: 'The mean of True and False is the share of True. This small trick is used everywhere in data work.' },
+    { files: 1, task: 'Build <code>by_sku</code>: one row per product with <code>asked</code>, <code>sold</code> and <code>fill_rate</code>, the worst fill rate first.', start: DAILY + R`
+by_sku = daily.groupby("sku").agg(
+    asked=("asked", "sum"),
+
+)
+by_sku["fill_rate"] = 
+by_sku = 
+print(by_sku.round(3))`, check: R`
+assert len(by_sku) == 8 and {"asked", "sold", "fill_rate"} <= set(by_sku.columns), "by_sku needs 8 rows and the columns asked, sold and fill_rate."
+assert abs(by_sku.loc["E01", "fill_rate"] - ${Store.by.E01.fill}) < 1e-9, "Eggs should be 0.795. Divide the two sums."
+assert by_sku.index[0] == "E01", "Sort by fill_rate, the smallest first, and store the sorted table in by_sku."`, hint: 'The second line in <code>agg</code> looks like the first one. Then <code>by_sku["sold"] / by_sku["asked"]</code>, and <code>sort_values("fill_rate")</code>.', answer: DAILY + R`
+by_sku = daily.groupby("sku").agg(
+    asked=("asked", "sum"),
+    sold=("sold", "sum"),
+)
+by_sku["fill_rate"] = by_sku["sold"] / by_sku["asked"]
+by_sku = by_sku.sort_values("fill_rate")
+print(by_sku.round(3))` },
+    { files: 1, task: 'Join the prices, calculate the column <code>lost_profit</code>, and set <code>answer</code> to the lost profit per product name, the largest first.', start: DAILY + R`products = pd.read_csv("products.csv")
+
+full = daily.merge(products, on="sku", how="left", validate="many_to_one")
+print(len(daily), len(full))        # the row count must not change
+
+full["lost_profit"] = 
+answer = 
+print(answer.head(4))`, check: R`
+assert len(full) == 224, "The join must keep 224 rows."
+assert full["lost_profit"].sum() == ${Store.total.lost}, "(asked - sold) times (price - cost), for whole columns."
+assert answer.index[0] == "Canned coffee" and answer.iloc[0] == ${Store.by.C01.lost}, "Group by name, take the sum of lost_profit, and sort with ascending=False."`, hint: '<code>full.groupby("name")["lost_profit"].sum().sort_values(ascending=False)</code>', answer: DAILY + R`products = pd.read_csv("products.csv")
+
+full = daily.merge(products, on="sku", how="left", validate="many_to_one")
+print(len(daily), len(full))        # the row count must not change
+
+full["lost_profit"] = (full["asked"] - full["sold"]) * (full["price"] - full["cost"])
+answer = full.groupby("name")["lost_profit"].sum().sort_values(ascending=False)
+print(answer.head(4))`, done: 'Write a second entry for M01 into <code>products</code> and run it again. <code>validate</code> stops the program. Remove <code>validate</code>, and nobody warns you.' }],
   drills: [
     { s: 'Total of one group', make: r => { const K = SKU(r, 3), rows = mixed(r, K, 7), k = r.pick(K), v = rows.filter(x => x[0] === k).map(x => x[1]); return { q: `${small(['sku', 'sold'], rows)}<code>df.groupby("sku")["sold"].sum()</code> gives one number per product. What is the number for ${k}?`, num: v.reduce(add), hint: `Mark the rows with ${k} first. Ignore all others.`, steps: [`Rows with ${k}: ${v.join(', ')}`, `$${v.join(' + ')} = ${v.reduce(add)}$`] }; } },
     { s: 'Average of one group', make: r => { const K = SKU(r, 3), rows = mixed(r, K, 7), k = r.pick(K), v = rows.filter(x => x[0] === k).map(x => x[1]), m = v.reduce(add) / v.length; return { q: `${small(['sku', 'sold'], rows)}What does <code>df.groupby("sku")["sold"].mean()</code> give for ${k}? One decimal.`, num: m, tol: .06, hint: 'Divide by the number of rows in this group, not by all rows.', steps: [`Rows with ${k}: ${v.join(', ')}. That is ${v.length}.`, `$${v.reduce(add)}/${v.length} = ${fmt(m, 1)}$`] }; } },
