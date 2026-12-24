@@ -36,7 +36,7 @@ Then open <http://localhost:8000>.
 | `pages.js` | Home, sources, entry test, review, routing |
 | `study.js` | Practice (119 kinds of problems, free Python) and progress |
 | `handbook.js` | Terms taken from the lessons, 48 formulas with examples, and the search |
-| `lesson.js` | The lesson page: one study day at a time, contents list, progress, feedback |
+| `lesson.js` | The lesson page: one part at a time, contents list, progress, feedback |
 | `lesson-*.js` | One lesson per file |
 | `entry.js` | The 25 questions of the entry test |
 | `store.js`, `store-d2.js`, `model.js` | Invented data from fixed seeds, one small table of real flights, and the maths behind the figures |
@@ -46,13 +46,13 @@ Then open <http://localhost:8000>.
 | `tools/pack-pandas.py` | Makes `py/pkg/` from the official Pyodide release |
 | `lib/` | KaTeX and its fonts |
 
-## Two layers
+## One path
 
-T2 has `parts: true`: one path of parts, from the idea to the proof, the limits and the decision, and the check comes last. All lessons will move to this form. Until then, T1, S1, D1, D2 and S2 have a core and deep dives. A deep dive is an entry of `days` with `'deep'` as its fifth part. It comes after the core days and may be left for later. Each deep dive derives its main result from stated assumptions, shows what happens when one of them fails, uses real or faulty data, and ends with a decision and a written answer. Written answers are entries of `essays` and appear at `data-essay`. The other lessons will follow.
+Each lesson is one path of parts. A part is an entry of `days`: name, sections, minutes, result. It fits one sitting of 45 to 75 minutes and goes from a real question to the idea, the proof, the point where it stops being true, practice, and often a decision with a written answer. Main results are derived from stated assumptions. The check comes after the last part and asks about all of them. Written answers are entries of `essays` and appear at `data-essay`.
 
 ## Links inside a lesson
 
-`#t1` opens the first day that is not done. `#t1-day2` opens a day, `#t1-sigma` a section, `#t1-check` the questions, and `#t1-all` the whole lesson on one page.
+`#t1` opens the first part that is not done. `#t1-part2` opens a part, `#t1-sigma` a section, `#t1-check` the questions, and `#t1-all` the whole lesson on one page.
 
 ## Saving
 

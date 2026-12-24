@@ -3,7 +3,7 @@
 const axes = (w, h, l, X, Y, xt, yt, xl, yl) => `${yt.map(v => `<path d="M${l} ${Y(v)}H${w - 8}" stroke="var(--line)"/><text x="${l - 8}" y="${Y(v) + 4}" text-anchor="end">${fmt(v)}</text>`).join('')}${xt.map(v => `<text x="${X(v)}" y="${h - 22}" text-anchor="middle">${fmt(v)}</text>`).join('')}<text x="${w - 8}" y="${h - 4}" text-anchor="end">${xl}</text><text x="0" y="12">${yl}</text>`;
 const curve = (f, a, b, X, Y, n = 120) => line(Array.from({ length: n + 1 }, (_, i) => { const x = a + (b - a) * i / n; return [X(x), Y(f(x))]; }));
 Lessons.t2 = { code: 'T2', title: 'Functions and their graphs', lead: 'A formula tells you one value at a time. A graph shows all of them at once. After this lesson you can look at a cost curve and say what it means, where it is lowest, and what happens if you move.', strands: {},
-  parts: true, days: [['Lines', ['price', 'function', 'line', 'perbox', 'drill1'], 60, 'You will read a function as a table, a formula and a picture, and find a line from two points.'],
+  days: [['Lines', ['price', 'function', 'line', 'perbox', 'drill1'], 60, 'You will read a function as a table, a formula and a picture, and find a line from two points.'],
     ['The best price', ['parabola', 'square', 'wrong', 'code', 'drill2'], 60, 'You will find the best price without trying them all, and see what a wrong price costs.'],
     ['How customers react', ['percent', 'top', 'markup', 'drill4'], 50, 'You will measure how strongly customers react to a price, and derive the most useful rule of pricing.'],
     ['The best order size', ['costs', 'lowest', 'flat', 'baddata', 'limit', 'drill5'], 70, 'You will derive the most famous formula of inventory management, and prove that it forgives bad data.'],

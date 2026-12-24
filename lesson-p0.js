@@ -75,7 +75,7 @@ $$\text{opening} + \text{received} - \text{sold} = \text{closing} \qquad\qquad \
   { id: 'options', lens: 'math', title: '7. Three plans for the eggs', html: R`
 <p>The nephew's plan is not the only one. For each plan, calculate what the last 28 days would have cost: lost profit, plus 2% of the evening stock at cost for old and broken eggs, plus extra trips.</p>
 <div class="scroll"><table><thead><tr><th>Plan</th><th>What changes</th><th>Who must act</th></tr></thead><tbody>
-<tr><td>A. Higher shelf</td><td>Level 87 instead of 62. Deep dive 1 of S2 found it as the cheapest level</td><td>The owner, tomorrow</td></tr>
+<tr><td>A. Higher shelf</td><td>Level 87 instead of 62. Part 2 of S2 found it as the cheapest level</td><td>The owner, tomorrow</td></tr>
 <tr><td>B. Reliable supplier</td><td>Level 62, and all planned deliveries come</td><td>The supplier</td></tr>
 <tr><td>C. Third delivery</td><td>Level 62, and one more delivery every Saturday, 6, 13, 20 and 27 March. Each trip costs ${TRIP}</td><td>The owner, by contract</td></tr></tbody></table></div>
 <div data-run="6"></div>` },

@@ -1,4 +1,4 @@
-/* Data for the deep dives of D2. An invented distributor sells to 40 small shops in April 2027. Money in thousand VND.
+/* Data for the parts 4 to 7 of D2. An invented distributor sells to 40 small shops in April 2027. Money in thousand VND.
    orders.csv is the file as it leaves three offices, with its faults. orders_clean.csv is the truth. flights.csv is real, see the source `fly`. */
 const Orders = (() => { const r = Model.rng(77), int = (a, b) => a + Math.floor(r() * (b - a + 1)), pick = a => a[Math.floor(r() * a.length)];
   const items = [['R01', 'Jasmine rice 5 kg', 95, 4], ['N01', 'Instant noodles', 3, 30], ['C01', 'Canned coffee', 10, 24], ['W01', 'Bottled water 1.5 L', 7, 12], ['M01', 'Fresh milk 1 L', 28, 12], ['E01', 'Eggs, box of 10', 25, 20], ['S01', 'Shampoo 650 ml', 80, 12], ['T01', 'Toothpaste', 26, 24]].map(([sku, name, price, per_case]) => ({ sku, name, price, per_case }));
