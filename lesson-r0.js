@@ -180,7 +180,7 @@ ${tab(['', 'Money per box', 'Minutes per box', 'Money per hour', 'Can be sold'],
 <p>With <b>small</b> numbers, rounding can go badly wrong. A van has 10 m³. Machine A needs 6 m³ and brings 13. Machine B needs 5 m³ and brings 10.</p>
 ${tab(['Way', 'Load', 'Brings'], [['Money per m³: A 2.17, B 2.00. So take A', '1.67 of A (impossible)', '21.7'], ['Rounded down', '1 of A, 4 m³ empty', '13'], ['The best real load', '2 of B, the van is full', '<b>20</b>']])}
 <p>The best load uses only the machine that is worse in both rankings, per piece and per m³. Linhares showed that this is not a strange exception: as soon as you may only make whole products, the best mix can contain the products that every rule puts last, even with a single bottleneck. {{lin}}</p>
-<p>So whole numbers change the game. The proof about corners used mixed plans, and half of a plan is not allowed any more. Such problems are much harder for a computer too. They are the subject of R6 and of the whole of stage 4.</p>
+<p>So whole numbers change the game. The proof about corners used mixed plans, and half of a plan is not allowed any more. Such problems are much harder for a computer too. They are the subject of R4 and of much of stage 4.</p>
 <div data-ask="19"></div>
 <div data-essay="0"></div>` },
   { id: 'drill5', lens: 'math', title: 'Practice: prices, new products, bottlenecks', html: R`<div data-drills="17-22"></div>` },
