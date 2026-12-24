@@ -262,6 +262,18 @@ const R_ = String.raw, Formulas = [
     ['Inverse of a 2 × 2 matrix', R_`\frac{1}{ad - bc}\begin{pmatrix} d & -b \\ -c & a \end{pmatrix}`, 'Two unknowns, two totals', R_`$ad - bc$ must not be 0`, R_`$20x + 10y = 50$, $10x + 20y = 40$: $x = 2$, $y = 1$`, 't13-small'],
     ['Total need with several levels', R_`x = (I - B)^{-1} d`, 'Bill of materials, or industries that use each other', '$B$: direct use per piece. $d$: sold to customers', R_`One industry uses 25% itself, customers want 300: $300/0.75 = 400$`, 't13-levels'],
     ['Error of a solution', R_`\frac{\lVert \Delta x \rVert}{\lVert x \rVert} \le \kappa \cdot \frac{\lVert \Delta b \rVert}{\lVert b \rVert}`, 'How much can you trust the solution of a system?', R_`$\kappa$: condition number, <code>np.linalg.cond(A)</code>`, R_`$\kappa = 50$, data wrong by 0.2%: up to 10%`, 't13-measure']]],
+  ['Many variables', [
+    ['Prediction with two slopes', R_`f(p + s) \approx f(p) + \nabla f \cdot s`, 'What happens if several knobs turn a little?', R_`$\nabla f$: all partial derivatives, $s$: the step`, R_`$675 + 70 \cdot 1 + 20 \cdot 1 = 765$ (true: 756)`, 't14-arrow'],
+    ['With the bend', R_`f(p + s) \approx f(p) + \nabla f \cdot s + \tfrac12 s^T H s`, 'Taylor in many variables', '$H$: the matrix of all second derivatives', '765 − 9 = 756', 't14-bend'],
+    ['Bowl, hill, saddle', R_`ac - b^2 \text{ and the sign of } a`, 'Test a flat point with two variables', R_`$H = \begin{pmatrix} a & b \\ b & c \end{pmatrix}$. Negative: saddle. Positive: bowl if $a > 0$, hill if $a < 0$`, '$200 - 36 > 0$, $-20 < 0$: hill', 't14-proof'],
+    ['Gradient descent', R_`p_{\text{new}} = p - \alpha \nabla f(p), \quad \alpha < \frac{2}{L}`, 'Walk to the lowest point without solving equations', '$L$: the largest bend', 'Bend 25: below 0.08', 't14-stride']]],
+  ['Regression', [
+    ['Best line', R_`b = \frac{\sum (x_i - \bar x)(y_i - \bar y)}{\sum (x_i - \bar x)^2}, \quad a = \bar y - b \bar x`, 'One column', 'Covariance divided by variance', R_`$-9/5 = -1.8$`, 'k1-solve'],
+    ['Normal equations', R_`X^T X \beta = X^T y`, 'Any number of columns', 'The residuals are at a right angle to every column', 'In Python: np.linalg.lstsq', 'k1-normal'],
+    ['Forgotten variable', R_`b_{\text{short}} = \beta + \gamma \delta`, 'What does the slope show if a variable is missing?', R_`$\gamma$: its effect, $\delta$: its slope on your column`, R_`$-1.57 + 1.36 \cdot (-2.82) = -5.40$`, 'k1-left'],
+    ['Standard error of the slope', R_`SE(b) = \frac{s}{\sqrt{\sum (x_i - \bar x)^2}}, \quad s^2 = \frac{\sum e_i^2}{n - 2}`, 'How sure is the slope?', 'Spread out the values of $x$', R_`$12/\sqrt{36} = 2$`, 'k1-sure'],
+    ['Explained share', R_`R^2 = 1 - \frac{\sum e_i^2}{\sum (y_i - \bar y)^2}`, 'Compare models with the same target and rows', 'Never falls when a column is added', R_`$1 - 100/400 = 0.75$`, 'k1-share'],
+    ['Twins', R_`\frac{1}{1 - r^2}`, 'How much does the variance of a slope grow?', '$r$: correlation of the two columns', '0.90: 5.3 times', 'k1-twins']]],
   ['Linear programming', [
     ['Slack', R_`a^T x + s = b, \quad s \ge 0`, 'Turn a limit into an equation', '$s$: what is left', R_`$x + 3y \le 90$ at $(20, 10)$: $s = 40$`, 'r2-left'],
     ['Number of corners, at most', R_`\binom{n + m}{m}`, 'Why testing all corners is hopeless', '$n$ decisions, $m$ limits', '2 and 2: 6', 'r2-zeros'],

@@ -204,3 +204,4 @@ input[type=file]::file-selector-button{font:inherit;font-weight:600;font-size:15
 @media (max-width: 560px) { .fig table.tight input[type=number] { width: 62px; padding: 6px 7px; } .fig table.tight th { font-size: 12.5px; } }
 .fig label.filter { min-width: 0; max-width: 100%; } .fig select { max-width: 100%; }
 @media (max-width: 560px) { .fig table.tight { font-size: 14px; } .fig table.tight td, .fig table.tight th { padding-left: 3px; padding-right: 3px; } }
+article>pre,section>pre,.body pre{overflow-x:auto;max-width:100%}
