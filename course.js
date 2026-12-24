@@ -1,6 +1,6 @@
 /* The whole course: 62 lessons in learning order. code|title|what it covers|lessons needed first */
 const STAGES = [
-  ['Warm-up', 'What is a supply chain, and how do you measure one?', 'A decision for the store', 45, `
+  ['Warm-up', 'What is a supply chain, and how do you measure one?', 'A decision for the store', 50, `
 T1|Algebra and how to read notation|Rearranging, equations, inequalities, sums with Σ|
 T2|Functions and their graphs|Lines, parabolas, growth, logarithms, cost curves|T1
 S1|The supply chain in one view|Flows, strategy, push and pull, MTS to ETO|

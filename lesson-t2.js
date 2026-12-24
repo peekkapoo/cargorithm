@@ -3,9 +3,9 @@
 const axes = (w, h, l, X, Y, xt, yt, xl, yl) => `${yt.map(v => `<path d="M${l} ${Y(v)}H${w - 8}" stroke="var(--line)"/><text x="${l - 8}" y="${Y(v) + 4}" text-anchor="end">${fmt(v)}</text>`).join('')}${xt.map(v => `<text x="${X(v)}" y="${h - 22}" text-anchor="middle">${fmt(v)}</text>`).join('')}<text x="${w - 8}" y="${h - 4}" text-anchor="end">${xl}</text><text x="0" y="12">${yl}</text>`;
 const curve = (f, a, b, X, Y, n = 120) => line(Array.from({ length: n + 1 }, (_, i) => { const x = a + (b - a) * i / n; return [X(x), Y(f(x))]; }));
 Lessons.t2 = { code: 'T2', title: 'Functions and their graphs', lead: 'A formula tells you one value at a time. A graph shows all of them at once. After this lesson you can look at a cost curve and say what it means, where it is lowest, and what happens if you move.', strands: {},
-  days: [['Lines', ['price', 'function', 'line', 'drill1'], 65, 'You will read a function as a table, a formula and a picture, and find a line from two points.'],
-    ['Hills and valleys', ['parabola', 'square', 'costs', 'drill2'], 75, 'You will find the best price without trying them all, and see why some cost curves have a lowest point.'],
-    ['Growth and logarithms', ['growth', 'logs', 'scale', 'which', 'code', 'limits', 'drill3'], 85, 'You will handle percentage growth, solve for time, and choose the right shape for real data.']],
+  days: [['Lines', ['price', 'function', 'line', 'drill1'], 55, 'You will read a function as a table, a formula and a picture, and find a line from two points.'],
+    ['Hills and valleys', ['parabola', 'square', 'costs', 'drill2'], 65, 'You will find the best price without trying them all, and see why some cost curves have a lowest point.'],
+    ['Growth and logarithms', ['growth', 'logs', 'scale', 'which', 'code', 'limits', 'drill3', 'mixed'], 80, 'You will handle percentage growth, solve for time, and choose the right shape for real data.']],
   sections: [
   { id: 'price', lens: 'sc', title: 'Which price earns the most?', html: R`
 <p>A stall sells cups of fresh fruit. Each cup costs <b>14</b> thousand VND to make. The owner has noticed that a higher price brings fewer customers. In this example, every extra 1 in price loses 3 customers a day. At price $p$ the stall sells</p>
@@ -69,7 +69,7 @@ $$\frac{180 + 6n}{n} = \frac{180}{n} + 6$$
 <p>A store needs 1,200 boxes a year. Each order costs 50, no matter how large. Keeping one box in stock for a year costs 3. The store orders $Q$ boxes at a time. How large should $Q$ be?</p>
 <ul><li>It places $1200/Q$ orders, which cost $50 \times 1200 / Q$. Large orders make this small.</li><li>It holds about $Q/2$ boxes on average, as you proved with the staircase in T1. That costs $3 \times Q/2$. Large orders make this large.</li></ul>
 <div data-fig="eoq"></div>
-<p>The sum of a falling curve and a rising line is a valley. Here the bottom is at $Q = 200$. You can already see two things that matter in practice. The valley is flat near the bottom, so 180 or 230 is nearly as good. And it is steeper on the left than on the right, so ordering far too little is worse than ordering too much by the same amount. You will derive the formula for the bottom in lesson S5.</p>` },
+<p>The sum of a falling curve and a rising line is a valley. Here the bottom is at $Q = 200$. You can already see two things that matter in practice. The valley is flat near the bottom, so 180 or 230 is nearly as good. And it is steeper on the left than on the right, so ordering far too little is worse than ordering too much by the same amount. The second deep dive derives the formula for the bottom and shows exactly how flat it is.</p>` },
   { id: 'drill2', lens: 'math', title: 'Practice for day 2', html: R`<div data-drills="6-12"></div>` },
   { id: 'growth', lens: 'data', title: 'Growth by a percentage is not a line', html: R`
 <p>An online shop ships 200 orders a month and grows by 5% every month. How many orders are there after two years?</p>
@@ -107,7 +107,8 @@ $$\ln(xy) = \ln x + \ln y \qquad\qquad \ln(x^t) = t \ln x$$
 <li><b>Growth never lasts.</b> $200 \times 1.05^t$ passes the population of any city in the end. Real growth bends when the market is full.</li>
 <li><b>One output is not the whole truth.</b> At price 37 the stall does not sell 69 cups every day. It sells 69 on average, with days of 55 and days of 85. A function gives the centre. The spread around it is the subject of stage 1.</li></ul>
 <div class="key"><p>A good habit: next to every formula in your notes, write the range of inputs for which you trust it.</p></div>` },
-  { id: 'drill3', lens: 'math', title: 'Practice for day 3', html: R`<p>You need a calculator with $\ln$. Python can do it too: <code>import math</code>, then <code>math.log(2)</code>.</p><div data-drills="12-18"></div>` }],
+  { id: 'drill3', lens: 'math', title: 'Practice for day 3', html: R`<p>You need a calculator with $\ln$. Python can do it too: <code>import math</code>, then <code>math.log(2)</code>.</p><div data-drills="12-18"></div>` },
+  { id: 'mixed', lens: 'sc', title: 'Several steps at once', html: R`<p>These two need more than one idea of this lesson. Write the steps down before you calculate.</p><div data-drills="18-20"></div>` }],
   asks: [
     { q: 'Before you try: which price do you expect to earn the most per day?', opts: [['Somewhere between 30 and 45', 'The best price balances profit per cup and number of cups. The figure below shows where exactly.'], ['The highest price that still sells, near 60', 'At 60 almost nobody buys: $180 - 3 \\times 60 = 0$.'], ['A low price near 20, to sell many cups', 'At 20 you sell 120 cups but earn only 6 on each.']] },
     { q: 'A cost function is $2x^2 - 24x + 100$. At which $x$ is the cost lowest?', num: 6, tol: .01, hint: 'Use $h = -b/2a$ with $a = 2$ and $b = -24$.', why: '$24 / 4 = 6$. Since $a = 2$ is positive, it is a lowest point.' },

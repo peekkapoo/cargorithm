@@ -1,9 +1,9 @@
 /* T1: algebra and notation. Case: two delivery offers for a small store. Money in thousand VND. */
 { const R = String.raw, A0 = 180, A1 = 6, B0 = 60, B1 = 10;
 Lessons.t1 = { code: 'T1', title: 'Algebra and how to read notation', lead: 'Formulas in supply chain books look hard mostly because nobody explained how to read them. In three days you will read them aloud, rearrange them, and trust the result.', strands: {},
-  days: [['Letters and equations', ['offers', 'letters', 'expand', 'solve', 'drill1'], 70, 'You will turn a choice between two suppliers into one equation, and solve it.'],
-    ['Percentages, any letter, inequalities', ['percent', 'any', 'ineq', 'drill2'], 70, 'You will compute prices from margins, and find when one offer is better.'],
-    ['Sums', ['sigma', 'rules', 'stack', 'code', 'limits', 'drill3'], 80, 'You will read the sign Σ, which appears in almost every model of this course.']],
+  days: [['Letters and equations', ['offers', 'letters', 'expand', 'solve', 'drill1'], 60, 'You will turn a choice between two suppliers into one equation, and solve it.'],
+    ['Percentages, any letter, inequalities', ['percent', 'any', 'ineq', 'drill2'], 60, 'You will compute prices from margins, and find when one offer is better.'],
+    ['Sums', ['sigma', 'rules', 'stack', 'code', 'limits', 'drill3', 'mixed'], 70, 'You will read the sign Σ, which appears in almost every model of this course.']],
   sections: [
   { id: 'offers', lens: 'sc', title: 'Two couriers, one choice', html: R`
 <p>A small store sends boxes to its customers every week. Two couriers make an offer. Money is in thousand VND.</p>
@@ -110,7 +110,7 @@ $$\frac{\sum w_i x_i}{\sum w_i} = \frac{10 \cdot 26 + 30 \cdot 28}{10 + 30} = \f
 <p>Two staircases make a rectangle with $n$ rows and $n + 1$ columns. So one staircase is half of it:</p>
 $$\sum_{k=1}^{n} k = \frac{n(n+1)}{2}$$
 <p>The <b>average</b> stock is this total divided by $n$ days, which is $(n+1)/2$. If you receive 100 boxes and sell them evenly, you hold about 50 on average.</p>
-<div class="key"><p><b>Remember this result.</b> "Average stock is about half of what you order" is one of the two parts of the most famous formula in inventory management, the EOQ. You have just proved that part. The other part comes in lesson S5.</p></div>` },
+<div class="key"><p><b>Remember this result.</b> "Average stock is about half of what you order" is one of the two parts of the most famous formula in inventory management, the EOQ. You have just proved that part. The other part comes in lesson T2.</p></div>` },
   { id: 'code', lens: 'tech', title: 'The same sums in Python', html: R`
 <p>You do not need to know Python yet. Read the program first. Decide what it will print. Then press Run. Research on teaching code suggests this order: predict, run, investigate, and only then change and write. {{prm}}</p>
 <div data-run="0"></div>
@@ -124,7 +124,8 @@ $$\sum_{k=1}^{n} k = \frac{n(n+1)}{2}$$
 <tr><td>Averaging averages</td><td>A mean of 2 days and a mean of 20 days do not count the same</td><td>Go back to the sums, or use weights</td></tr></tbody></table></div>
 <h3>Check the units</h3>
 <p>Units follow the same algebra as numbers. In $C_A = ${A0} + ${A1}n$, the second term is (thousand VND per box) × (boxes per week) = thousand VND per week. The first term has the same unit, so they may be added. If the units do not match, the formula is wrong, and you know it before you put in a single number.</p>` },
-  { id: 'drill3', lens: 'math', title: 'Practice for day 3', html: R`<p>Write the long form first, at least the first two terms and the last one. Then calculate.</p><div data-drills="12-18"></div>` }],
+  { id: 'drill3', lens: 'math', title: 'Practice for day 3', html: R`<p>Write the long form first, at least the first two terms and the last one. Then calculate.</p><div data-drills="12-18"></div>` },
+  { id: 'mixed', lens: 'sc', title: 'Several steps at once', html: R`<p>Real questions do not say which rule you need. Before you calculate, write down what is known, what is asked, and which steps lie between them.</p><div data-drills="18-21"></div>` }],
   asks: [
     { q: 'The store sends about 40 boxes a week. Which courier do you expect to be cheaper?', opts: [['Courier A, with the high weekly fee', `A costs $180 + 6 \\times 40 = 420$. B costs $60 + 10 \\times 40 = 460$. With many boxes the low price per box wins.`], ['Courier B, with the low weekly fee', 'B starts lower, but each box costs 4 more. Move the slider to 40.'], ['They cost the same', 'There is a number of boxes where this is true. Look for it with the slider.']] },
     { q: 'What is $50 + 4n$ when $n = 15$?', num: 110, tol: .01, hint: 'Multiply first: $4 \\times 15$. Then add 50.', why: '$50 + 60 = 110$. If you got 810, you added before you multiplied.' },
@@ -162,8 +163,8 @@ print("cost   ", cost, "and", 27 * total)` }],
   quiz: [
     { q: 'What does the $B$ in $C_B$ do?', opts: [['It names whose cost it is', 'A subscript is a label.'], ['It multiplies $C$ by $B$', 'That would be written $CB$, on one line.'], ['It raises $C$ to the power $B$', 'A power stands above the line: $C^B$.']] },
     { q: 'Which expression equals $15 - 2(n - 4)$?', opts: [['$23 - 2n$', '$15 - 2n + 8 = 23 - 2n$.'], ['$7 - 2n$', 'Look at the sign of the second product: $-2 \\times -4$.'], ['$13n - 52$', 'Multiplication comes before subtraction, so you may not calculate $15 - 2$ first.']] },
-    { q: 'Solve $90 + 5n = 30 + 8n$.', num: 20, tol: .01, hint: 'Subtract 30 from both sides, then $5n$.', why: '$60 = 3n$, so $n = 20$. Check: $190 = 190$.' },
-    { q: 'A product costs 60 and must have a margin of 40%. What is the price?', num: 100, tol: .01, hint: 'The cost is 60% of the price. If you got 84, that was a markup.', why: '$60 / (1 - 0.4) = 100$.' },
+    { q: 'Truck A costs 90 a day plus 5 per stop. Truck B costs 30 a day plus 8 per stop. You have 26 stops. How much do you save per day with the cheaper truck?', num: 18, tol: .01, hint: 'The break-even is at 20 stops. On which side is 26? Then use the difference per stop.', why: 'Above 20 stops A is cheaper, by 3 for each further stop: $6 \\times 3 = 18$. Check: $238 - 220 = 18$.' },
+    { q: 'A supplier charges 55 per unit plus 10% duty. You want a margin of 45% of the selling price. What is the price?', num: 110, tol: .01, hint: 'First the full cost, 60.5. This is 55% of the price.', why: '$55 \\times 1.1 = 60.5$ and $60.5 / (1 - 0.45) = 110$. If you got 87.7, you used a markup.' },
     { q: 'Which step is <b>not</b> allowed without changing the direction of $&lt;$?', opts: [['Dividing both sides by $-3$', 'A negative factor mirrors the number line, so the sign must turn.'], ['Subtracting 50 from both sides', 'Adding or subtracting keeps the order.'], ['Multiplying both sides by 0.5', 'A positive factor keeps the order.']] },
     { q: 'Prices are $p = (4, 10)$ and quantities are $x = (5, 2)$. What is $\\sum p_i x_i$?', num: 40, tol: .01, hint: 'Multiply item by item first, then add.', why: '$4 \\cdot 5 + 10 \\cdot 2 = 40$. The wrong way, $14 \\times 7 = 98$, mixes prices of one product with quantities of another.' },
     { q: 'You receive 60 boxes and sell one each day. About how many do you hold on average?', opts: [['About 30', 'The average of $1, 2, \\dots, 60$ is $61/2 = 30.5$.'], ['About 60', 'That is only true on the first day.'], ['About 20', 'The stock falls evenly from 60 to 1. Think of the staircase.']] },
