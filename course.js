@@ -10,8 +10,8 @@ S2|Measuring a supply chain|Service, turns, days of supply, Little's law|T1 S1`]
   ['Describe and doubt', 'What do the data say, and how sure can you be?', 'Demand profile of 500 products', 69, `
 T3|Descriptive statistics|Mean, median, variance, quantiles|T1 D2
 T4|Basic probability|Counting, conditional probability, Bayes|T1 D1
-S3|Demand management|Segments, dependent demand, promotions|S1
-D3|SQL, part 1|SELECT, JOIN, GROUP BY on order tables|D2
+S3|Demand management|Hidden demand, segments, promotions, priorities|S1 S2 D2 T3 T4
+D3|SQL, part 1|SELECT, NULL, GROUP BY, JOIN, table design, indexes|D2
 T5|Random variables|Expected value, variance, sums, correlation|T3 T4
 D4|Cleaning and charting|Missing values, outliers, choosing a chart|D2 T3
 S4|Why inventory exists and what it costs|Types of stock, ABC, cycle counting, valuation|S2 D2
@@ -82,6 +82,6 @@ const TRACKS = { T: ['Mathematics', '#8fe3e6'], S: ['Supply chain', '#9fd0f5'], 
 /* CPIM 9.0 is used as an outline of topics. Module names are those published by ASCM. */
 const CPIM = { 1: 'Align the supply chain to support the business strategy', 2: 'Conduct S&OP to support strategy', 3: 'Plan and manage demand', 4: 'Plan and manage internal supply sources', 5: 'Plan and manage external supply sources', 6: 'Plan and manage inventory', 7: 'Plan, manage, and execute detailed schedules', 8: 'Plan and manage distribution', 9: 'Manage quality, continuous improvement, and technology' };
 /* Lessons that exist, by code. The three marked as samples were written before this plan and will be rewritten in stage 2. */
-const READY = { T1: 't1', T2: 't2', S1: 's1', D1: 'd1', D2: 'd2', S2: 's2', T3: 't3', T4: 't4', S6: 'forecast', S8: 'order', S9: 'wave' }, SAMPLE = ['forecast', 'order', 'wave'], 
+const READY = { T1: 't1', T2: 't2', S1: 's1', D1: 'd1', D2: 'd2', S2: 's2', T3: 't3', T4: 't4', S3: 's3', D3: 'd3', S6: 'forecast', S8: 'order', S9: 'wave' }, SAMPLE = ['forecast', 'order', 'wave'], 
   /* Lessons to study now, in this order. New lessons are added at the end. */
-  OPEN = ['t1', 't2', 's1', 'd1', 'd2', 's2', 'p0', 't3', 't4'];
+  OPEN = ['t1', 't2', 's1', 'd1', 'd2', 's2', 'p0', 't3', 't4', 's3', 'd3'];

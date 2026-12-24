@@ -11,7 +11,8 @@ An interactive self-study course that leads from basic algebra to operations res
 | Stage | Content | State |
 |---|---|---|
 | 0. Warm-up | T1 algebra, T2 functions, S1 supply chain overview, D1 Python, D2 tables, S2 measuring a chain, project | Ready |
-| 1 to 7 | 56 more lessons | Planned in `course.js` |
+| 1. Describe and doubt | T3 statistics, T4 probability, S3 demand management, D3 SQL. T5, D4, S4, T6 and R0 follow | 4 of 9 ready |
+| 2 to 7 | 52 more lessons | Planned in `course.js` |
 
 Three early samples also open: S6 forecasting, S8 newsvendor, S9 bullwhip. They will be rewritten in stage 2.
 
@@ -34,16 +35,18 @@ Then open <http://localhost:8000>.
 | `core.js` | Saving, formulas, charts, questions, drills, code editor |
 | `motion.js` | Sliding charts, step-by-step players, the parcel, keyboard answers |
 | `pages.js` | Home, sources, entry test, review, routing |
-| `study.js` | Practice (168 kinds of problems, free Python) and progress |
-| `handbook.js` | Terms taken from the lessons, 67 formulas with examples, and the search |
+| `study.js` | Practice (218 kinds of problems, free Python and SQL) and progress |
+| `handbook.js` | Terms taken from the lessons, 80 formulas with examples, and the search |
 | `lesson.js` | The lesson page: one part at a time, contents list, progress, feedback |
 | `lesson-*.js` | One lesson per file |
 | `entry.js` | The 25 questions of the entry test |
-| `store.js`, `store-d2.js`, `store-t3.js`, `model.js` | Invented data from fixed seeds, two tables of real flights, and the maths behind the figures |
+| `store.js`, `store-d2.js`, `store-t3.js`, `store-s3.js`, `model.js` | Invented data from fixed seeds, real flights, real demand, customers and promotions, and the maths behind the figures |
 | `sources.js` | Every source, with what was really read |
 | `py/` | Python 3.12 in the browser. `run.js` is ours, the rest is Pyodide |
 | `py/pkg/` | numpy 2.0 and pandas 2.2 for the browser, 36 MB. Loaded only when a program imports them |
+| `sql/` | SQLite in the browser. `run.js` is ours, `sql-wasm.*` is sql.js 1.17, `export.json` holds 46,431 real order lines |
 | `tools/pack-pandas.py` | Makes `py/pkg/` from the official Pyodide release |
+| `tools/pack-retail.py` | Makes `sql/export.json` and `store-s3.js` from the public data sets |
 | `lib/` | KaTeX and its fonts |
 
 ## One path
@@ -71,9 +74,15 @@ A movement must explain a change, answer an action, or show where the reader is.
 - CPIM 9.0 is used as an outline of topics. Questions are written for this course and are not exam questions.
 - The store and the warehouse are invented and say so. Company figures come from annual reports and are cited.
 
+## Data
+
+- Online Retail: Chen, D. (2015), UCI Machine Learning Repository, [10.24432/C5BW33](https://doi.org/10.24432/C5BW33), CC BY 4.0. Changed: selected rows, split into tables, cancelled orders removed in `store-s3.js`. The zones and freight prices in `sql/run.js` are invented.
+- Orange juice at Dominick's: Montgomery (1997), from the R package bayesm. Weekly totals of 58 stores.
+
 ## Third-party software
 
 - [Pyodide](https://pyodide.org) 0.27.7, MPL 2.0
 - [Python](https://www.python.org) 3.12 standard library, PSF License. `py/stdlib.json` holds its source files as text, without modules that the course does not need
 - [NumPy](https://numpy.org) 2.0.2 and [pandas](https://pandas.pydata.org) 2.2.3, BSD licenses, with python-dateutil, pytz and six. See `py/pkg/LICENSES.txt`
+- [sql.js](https://github.com/sql-js/sql.js) 1.17.0 with SQLite, MIT License. See `sql/LICENSE.txt`
 - [KaTeX](https://katex.org), MIT License

@@ -1,0 +1,20 @@
+/* Runs SQL (SQLite, sql.js 1.17) in a worker, from files of this site only. Every run starts with a fresh copy of the database, so nothing can be broken. */
+let SQL = null, bytes = null, info = null;
+const start = async (base, say) => { say(.05); importScripts(base + 'sql-wasm.js'); const [lib, data] = await Promise.all([initSqlJs({ locateFile: f => base + f }), fetch(base + 'export.json').then(r => { if (!r.ok) throw new Error('export.json did not load'); return r.json(); })]); SQL = lib; say(.6);
+  const db = new SQL.Database(); db.run(`CREATE TABLE countries (country TEXT PRIMARY KEY, zone INTEGER, freight REAL);
+CREATE TABLE products (code TEXT PRIMARY KEY, name TEXT);
+CREATE TABLE orders (invoice TEXT PRIMARY KEY, customer TEXT, day TEXT, time TEXT, country TEXT);
+CREATE TABLE lines (invoice TEXT, code TEXT, quantity INTEGER, price REAL);`);
+  const put = (sql, rows) => { const s = db.prepare(sql); for (const r of rows) s.run(r); s.free(); }, two = n => String(n).padStart(2, '0');
+  db.run('BEGIN'); put('INSERT INTO countries VALUES (?,?,?)', ZONES); put('INSERT INTO products VALUES (?,?)', data.products);
+  const t0 = Date.UTC(2010, 11, 1), O = [], L = []; for (const [inv, c, m, k, l] of data.orders) { const d = new Date(t0 + m * 6e4); O.push([inv, c || null, d.toISOString().slice(0, 10), `${two(d.getUTCHours())}:${two(d.getUTCMinutes())}`, data.countries[k]]); for (const x of l.split(' ')) { const [p, q, u] = x.split(','); L.push([inv, data.products[parseInt(p, 36)][0], +q, +u]); } }
+  put('INSERT INTO orders VALUES (?,?,?,?,?)', O); put('INSERT INTO lines VALUES (?,?,?,?)', L); db.run('COMMIT'); bytes = db.export(); db.close(); say(1); };
+/* Zones and freight per order are invented for the lesson. "Unspecified" and "European Community" are no countries, so they have no zone. */
+const ZONES = [['Belgium', 1, 8], ['Channel Islands', 1, 8], ['EIRE', 1, 8], ['France', 1, 8], ['Germany', 1, 8], ['Netherlands', 1, 8], ['Austria', 2, 14], ['Czech Republic', 2, 14], ['Denmark', 2, 14], ['Finland', 2, 14], ['Italy', 2, 14], ['Norway', 2, 14], ['Poland', 2, 14], ['Portugal', 2, 14], ['Spain', 2, 14], ['Sweden', 2, 14], ['Switzerland', 2, 14], ['Cyprus', 3, 25], ['Greece', 3, 25], ['Iceland', 3, 25], ['Israel', 3, 25], ['Lebanon', 3, 25], ['Lithuania', 3, 25], ['Malta', 3, 25], ['Australia', 4, 45], ['Bahrain', 4, 45], ['Brazil', 4, 45], ['Canada', 4, 45], ['Hong Kong', 4, 45], ['Japan', 4, 45], ['RSA', 4, 45], ['Saudi Arabia', 4, 45], ['Singapore', 4, 45], ['United Arab Emirates', 4, 45], ['USA', 4, 45], ['New Zealand', 4, 45], ['Romania', 2, 14]];
+/* Runs a script and keeps the last table that it returns. Long results are cut, but counted. */
+const LIMIT = 200000, run = (db, sql) => { let cols = null, rows = [], changed = 0, n = 0, ms = 0; for (const s of db.iterateStatements(sql)) { n++; const c = s.getColumnNames(), t = performance.now(); if (c.length) { cols = c; rows = []; while (s.step()) { if (rows.length >= LIMIT) throw new Error(`Stopped after ${LIMIT.toLocaleString('en-US')} rows. A join without ON pairs every row with every row.`); rows.push(s.get()); } ms = performance.now() - t; } else { while (s.step()); changed += db.getRowsModified(); } } return { cols, rows, changed, n, ms }; };
+onmessage = async ({ data: { id, base, sql, want, tests } }) => { const say = part => postMessage({ id, state: 'loading', part }); try { if (!bytes) await start(base, say); postMessage({ id, state: 'running' }); const db = new SQL.Database(bytes); db.run('PRAGMA foreign_keys = ON'); let r;
+    try { r = run(db, sql); } catch (e) { db.close(); return postMessage({ id, error: String(e.message || e) }); }
+    let goal = null, marks = null; if (want) { const b = new SQL.Database(bytes); goal = run(b, want); b.close(); }
+    if (tests) marks = tests.map(([q]) => { try { return { rows: run(db, q).rows }; } catch (e) { return { error: String(e.message || e) }; } });
+    db.close(); postMessage({ id, r: { ...r, total: r.rows.length }, goal, marks }); } catch (e) { postMessage({ id, fail: String(e?.message || e) }); } };
