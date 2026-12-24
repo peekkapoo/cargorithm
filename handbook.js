@@ -244,6 +244,18 @@ const R_ = String.raw, Formulas = [
     ['At least one false alarm', R_`1 - 0.95^k \qquad \text{limit per test } \frac{5\%}{k}`, 'Many tests at once', '$k$: number of tests', '20 tests: 64%, limit 0.25%', 't11-twenty'],
     ['Paired test', R_`z = \frac{\bar{d}}{s_d/\sqrt{n}}`, 'Old and new on the same day, shop or truck', '$d$: difference within a pair', '18.5 with an error of 5.4: 3.4', 't11-pairs'],
     ['Cases in groups', R_`n_{\text{eff}} = \frac{n}{1 + (m - 1)\rho}`, 'The lot decides about shops, not customers', R_`$m$: cases per group, $\rho$: correlation within a group`, '80,000 customers in 20 shops, 0.01: 1,951', 't11-unit']]],
+  ['Bullwhip effect', [
+    ['Ratio, moving average', R_`\frac{\text{Var}(q)}{\text{Var}(D)} = 1 + \frac{2L}{p} + \frac{2L^2}{p^2}`, 'Order-up-to rule, forecast from the last p days', '$L$: lead time, $p$: days in the average. Independent days', '2 and 5 days: 2.12', 's9-ratio'],
+    ['Ratio, exponential smoothing', R_`1 + 2L\alpha + \frac{2L^2\alpha^2}{2 - \alpha}`, 'The same with smoothing', '', R_`$L = 2$, $\alpha = 0.2$: 1.98`, 's9-smooth0'],
+    ['Orders in lots', R_`\text{Var}(q) = \sigma^2 + (T - 1)\,\mu^2`, 'One customer orders every T days', R_`$\mu$, $\sigma$: demand per day`, R_`$400 + 4 \cdot 10{,}000 = 40{,}400$`, 's9-lots'],
+    ['Ratio with shared sales data', R_`1 + \frac{2kL}{p} + \frac{2k^2L^2}{p^2}`, 'Company k of the chain', '', '4 companies, 2 and 5 days: 9.3 in place of 37.6', 's9-kl'],
+    ['Close a part of the gap', R_`\frac{\text{Var}(q)}{\sigma^2} = \frac{\beta}{2 - \beta}`, 'Orders calmer than the demand', R_`$\beta$: part of the gap that is closed`, R_`$\beta = 0.3$: 18%`, 's9-damp'],
+    ['Its price in stock', R_`\sigma^2\Big(L + 1 + \frac{(1 - \beta)^2}{\beta(2 - \beta)}\Big)`, 'Variance of the stock with this rule', '', R_`$L = 2$, $\beta = 0.3$: safety stock +15%`, 's9-trade']]],
+  ['Dashboards', [
+    ['Percentage of several groups', R_`\frac{\sum r_i\,g_i}{\sum g_i}`, 'Add first, then divide', R_`$r_i$: share of group i, $g_i$: its size`, '5% of 200 and 10% of 800: 9%', 'd7-sums'],
+    ['Limits of a control chart', R_`\bar{x} \pm 2.66 \cdot \overline{MR}`, 'Is this week news or noise?', R_`$\overline{MR}$: average distance between neighbors`, R_`$50 \pm 2.66 \cdot 5$: 36.7 to 63.3`, 'd7-band'],
+    ['Share of a factor in a growth', R_`\frac{\ln f_1}{\ln f_1 + \ln f_2 + \dots}`, 'Sales = customers × orders × value: who did it?', '$f$: factor from the old to the new period', '1.628 of 1.672: 95%', 'd7-tree'],
+    ['Rate and mix', R_`s'v' - sv = \tfrac{s + s'}{2}(v' - v) + \tfrac{v + v'}{2}(s' - s)`, 'Why did an average change?', '$s$: share of a group, $v$: its value', 'First part: rate, second part: mix', 'd7-mix']]],
   ['Programs and tables', [
     ['Number of pairs', R_`1 + 2 + \dots + (n-1) = \frac{n(n-1)}{2}`, 'Every item is compared with every other one. The work of two nested loops', '$n$: number of items', R_`100 orders: $\frac{100 \times 99}{2} = 4950$ comparisons`, 'd1-steps'],
     ['Rows of a join', R_`\text{inner} = \sum_k n_k m_k \qquad \text{left} = \sum_k n_k \max(1, m_k)`, 'Predict the number of rows before you join', R_`$n_k$ and $m_k$: rows with the key $k$ in the left and in the right table`, R_`A 3 and 2, B 2 and 1, C 1 and 0: left join $6 + 2 + 1 = 9$ rows`, 'd2-count'],
@@ -252,9 +264,7 @@ const R_ = String.raw, Formulas = [
     ['Is a faster chain worth it?', R_`m\,(s_\text{slow} - s_\text{fast}) + (g_\text{slow} - g_\text{fast}) > k`, 'Two chains for the same product. A missed sale is lost', R_`Shares of revenue. $m$: margin. $s$: missed demand. $g$: discounts. $k$: extra cost of the fast chain`, R_`$0.45 \times 0.17 + 0.06 = 13.65\% > 6\%$: yes`, 's1-border'],
     ['Common stock', R_`\max_t \sum_i d_{it} \;\leq\; \sum_i \max_t d_{it}`, 'One stock replaces several. True for every demand. Equal if all peaks come together', R_`$d_{it}$: demand for version $i$ in week $t$`, R_`$130 \leq 70 + 47 + 35 = 152$`, 's1-pool'],
     ['Time to survive', R_`\text{TTS} = \frac{I}{u - a} \qquad \text{loss} = m\,(u - a)\,(\text{TTR} - \text{TTS})^+`, 'One source stops, and another can deliver only a part of the need', R_`$I$: stock. $u$: use per day. $a$: other source per day. $m$: margin. TTR: days to recover`, R_`$\frac{3000}{500} = 6$ days, $2000 \times 500 \times (21 - 6) = 15$ million`, 's1-survive'],
-    ['Break-even probability', R_`p^* = \frac{C}{\Lambda}`, 'The probability is unknown. Ask only whether it is above this value', R_`$C$: cost of the protection per year. $\Lambda$: loss that it prevents`, R_`$\frac{400000}{8000000} = 5\%$ a year`, 's1-odds']]],
-  ['Bullwhip, from the early sample', [
-    ['Bullwhip ratio, one stage', R_`\frac{\text{Var}(q)}{\text{Var}(D)} = 1 + \frac{2L}{p} + \frac{2L^2}{p^2}`, 'A moving-average forecast with an order-up-to policy', '$L$: lead time in days. $p$: days in the average', R_`$L = 2,\ p = 5$: $\;1 + 0.8 + 0.32 = 2.12$`, 'wave-measure']]]];
+    ['Break-even probability', R_`p^* = \frac{C}{\Lambda}`, 'The probability is unknown. Ask only whether it is above this value', R_`$C$: cost of the protection per year. $\Lambda$: loss that it prevents`, R_`$\frac{400000}{8000000} = 5\%$ a year`, 's1-odds']]]];
 
 const stop = s => /[.?!]$/.test(s) ? s : s + '.';
 const lessonOf = at => codeOf(at.split('-')[0]);

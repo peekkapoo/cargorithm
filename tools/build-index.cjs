@@ -7,7 +7,7 @@ const load = () => { Object.assign(global, { window: global, katex: require(ROOT
     document: { querySelector: () => null, querySelectorAll: () => [], createElement: () => ({}), documentElement: {}, addEventListener() {}, dispatchEvent() {} } });
   const core = read('core.js').replace(/\{ const pop = [\s\S]*?\n(?=\n\/\* -+ Charts)/, ''), all = fs.readdirSync(ROOT), stores = ['store.js', 'store-d2.js', ...all.filter(f => /^store-.*\.js$/.test(f) && f !== 'store-d2.js')];
   const src = ['model.js', ...stores, 'course.js'].map(read).join('\n') + '\n' + core + '\n' + ['sources.js', 'wave.js', ...all.filter(f => /^lesson-.*\.js$/.test(f)), 'entry.js'].map(read).join('\n') + '\n' + read('handbook.js').split('/* Formulas:')[0].replace(/const Terms = [\s\S]*/, '') +
-    '\nglobal.X = { Lessons, Sources, Store, Model, Stat, Orders, Chicago, Real, Week, Arrive, COURSE, BY, READY, OPEN, SAMPLE, STAGES, FILES, DATA, compareTables, sameCell, text, dice, readNum, EntryTest, plain, slug };';
+    '\nglobal.X = { Lessons, Sources, Store, Model, Stat, Orders, Chicago, Real, Week, Arrive, Daily, Weeks, COURSE, BY, READY, OPEN, SAMPLE, STAGES, FILES, DATA, compareTables, sameCell, text, dice, readNum, EntryTest, plain, slug };';
   vm.runInThisContext(src, { filename: 'all.js' }); return global.X; };
 module.exports = load;
 if (require.main === module) { const { Lessons, Sources, OPEN, SAMPLE, READY, plain, slug } = load(), order = [...OPEN, ...SAMPLE], codeOf = k => Object.keys(READY).find(c => READY[c] === k) || Lessons[k].code;
