@@ -1,0 +1,60 @@
+<img src="logo.svg" width="72" alt="">
+
+# Cargorithm
+
+Cargo + algorithm. The logo is a box drawn as a network, with one route picked out.
+
+An interactive self-study course that leads from basic algebra to operations research and data science for supply chains. It is planned as 60 lessons in seven stages, each stage with a project.
+
+## Status
+
+| Stage | Content | State |
+|---|---|---|
+| 0. Warm-up | T1 algebra, T2 functions, S1 supply chain overview, D1 Python, D2 tables, S2 measuring a chain, project | Ready |
+| 1 to 6 | 54 more lessons | Planned in `course.js` |
+
+Three early samples also open: S6 forecasting, S8 newsvendor, S9 bullwhip. They will be rewritten in stage 2.
+
+## Run it
+
+There is no build step. The page loads files with `fetch` and a worker, so it needs a local server:
+
+```bash
+python3 -m http.server 8000
+```
+
+Then open <http://localhost:8000>.
+
+## Files
+
+| File | Purpose |
+|---|---|
+| `index.html`, `style.css`, `logo.svg` | Page shell, design and logo |
+| `course.js` | The 60 lessons and what each one needs |
+| `core.js` | Saving, formulas, charts, questions, drills, code editor |
+| `pages.js` | Home, library, entry test, review, lesson pages, routing |
+| `lesson-*.js` | One lesson per file |
+| `entry.js` | The 25 questions of the entry test |
+| `store.js`, `model.js` | Invented data from fixed seeds, and the maths behind the figures |
+| `sources.js` | Every source, with what was really read |
+| `py/` | Python 3.12 in the browser. `run.js` is ours, the rest is Pyodide |
+| `lib/` | KaTeX and its fonts |
+
+## Saving
+
+Progress is kept in the browser (`localStorage`). When the site runs as a claude.ai artifact, it is also kept in the account, and section feedback goes to the artifact's database. Run from this repository, both stay in the browser only.
+
+The storage keys still begin with `upstream`, the first name of the site. Changing them would lose saved progress.
+
+## Rules for content
+
+- Mathematics and Python come from textbooks and official documentation. Supply chain, data science and operations research come from peer-reviewed articles.
+- `sources.js` says whether an article was read in full or only as an abstract.
+- CPIM 9.0 is used as an outline of topics. Questions are written for this course and are not exam questions.
+- All data are invented and say so.
+
+## Third-party software
+
+- [Pyodide](https://pyodide.org) 0.27.7, MPL 2.0
+- [Python](https://www.python.org) 3.12 standard library, PSF License. `py/stdlib.json` holds its source files as text, without modules that the course does not need
+- [KaTeX](https://katex.org), MIT License
