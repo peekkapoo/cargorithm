@@ -11,7 +11,7 @@ An interactive self-study course that leads from basic algebra to operations res
 | Stage | Content | State |
 |---|---|---|
 | 0. Warm-up | T1 algebra, T2 functions, S1 supply chain overview, D1 Python, D2 tables, S2 measuring a chain, project | Ready |
-| 1. Describe and doubt | T3 statistics, T4 probability, S3 demand management, D3 SQL, T5 random variables, D4 cleaning and charts, S4 inventory, T6 distributions. R0 follows | 8 of 9 ready |
+| 1. Describe and doubt | T3 statistics, T4 probability, S3 demand management, D3 SQL, T5 random variables, D4 cleaning and charts, S4 inventory, T6 distributions, R0 first optimization, and the project with 500 products | Ready |
 | 2 to 7 | 52 more lessons | Planned in `course.js` |
 
 Three early samples also open: S6 forecasting, S8 newsvendor, S9 bullwhip. They will be rewritten in stage 2.
@@ -35,8 +35,9 @@ Then open <http://localhost:8000>.
 | `core.js` | Saving, formulas, charts, questions, drills, code editor |
 | `motion.js` | Sliding charts, step-by-step players, the parcel, keyboard answers |
 | `pages.js` | Home, sources, entry test, review, routing |
-| `study.js` | Practice (334 kinds of problems, free Python and SQL) and progress |
-| `handbook.js` | Terms taken from the lessons, 122 formulas with examples, and the search |
+| `study.js` | Practice (362 kinds of problems, free Python and SQL) and progress |
+| `exam.js` | The exam of each stage (new numbers each time) and the portfolio with its export |
+| `handbook.js` | Terms taken from the lessons, 129 formulas with examples, and the search |
 | `lesson.js` | The lesson page: one part at a time, contents list, progress, feedback |
 | `lesson-*.js` | One lesson per file |
 | `entry.js` | The 25 questions of the entry test |

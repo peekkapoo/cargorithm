@@ -3,7 +3,7 @@ const main = $('#main'), bar = $('#bar'); let stopLive = () => {};
 const codeOf = k => Object.keys(READY).find(c => READY[c] === k) || Lessons[k].code, isDone = (k, i) => !!Save.get(`day.${k}.${i}`), skipped = k => !!Save.get('skip.' + k);
 /* The next part that is not done yet. */
 const nextDay = () => { for (const k of OPEN) if (!skipped(k)) for (let i = 0; i < Lessons[k].days.length; i++) if (!isDone(k, i)) return { k, i, d: Lessons[k].days[i] }; return null; };
-const stageOf = k => BY[codeOf(k)]?.stage ?? 0, ofStage = s => OPEN.filter(k => stageOf(k) === s && !skipped(k));
+const stageOf = k => BY[codeOf(k)]?.stage ?? +Object.keys(PROJECT).find(s => PROJECT[s] === k), ofStage = s => OPEN.filter(k => stageOf(k) === s && !skipped(k));
 const status = k => { const L = Lessons[k]; if (skipped(k)) return 'Skipped after the entry test'; if (!L.days) return 'Early sample'; const n = L.days.filter((_, i) => isDone(k, i)).length; return Save.get('pass.' + k) ? 'Passed' : n ? `${n} of ${L.days.length} parts done` : `${L.days.length} parts`; };
 
 /* ---------- The knowledge network. Lessons run left to right in learning order, one lane per subject. What a lesson needs is upstream of it. ---------- */
@@ -32,8 +32,8 @@ const home = code => { const n = nextDay(), started = Save.keys('day.').length |
       <div class="row">${started && n ? `<a class="btn go" href="#${n.k}-part${n.i + 1}">${Save.keys('day.').length ? 'Continue' : 'Start'}</a>` : started ? '' : `<a class="btn go" href="#entry">Take the entry test</a><a class="btn alt" href="#t1">Start at lesson T1</a>`}${dd.length ? `<a class="btn alt" href="#review">Review ${dd.length} ${dd.length > 1 ? 'lessons' : 'lesson'}</a>` : ''}</div></div>
       <div class="pro"><p>${started ? `Stage ${st}, ${STAGES[st].name.toLowerCase()}: ${did} of ${total} parts done${st && STAGES[st].list.some(c => !READY[c.code]) ? ' in the lessons that are ready' : ''}` : 'The test has 25 questions and takes about 30 minutes. It tells you which lessons you can skip.'}</p>${started ? `<div class="days">${ks.map(k => `<div title="${esc(Lessons[k].title)}"><span>${Lessons[k].days.map((_, i) => `<i class="${isDone(k, i) ? 'on' : n && n.k === k && n.i === i ? 'now' : ''}"></i>`).join('')}</span>${codeOf(k)}</div>`).join('')}</div>` : ''}</div></div>
     <div class="net scroll" tabindex="-1"></div><p class="netsay" role="status"></p></div></section>
-  <section class="band wide"><h2>Eight stages, each with a project</h2><p>Hours are estimates. With 60 to 90 minutes on five days a week, the whole course takes about one and a half to two years. The first optimization is in stage 1. Linear programming comes in stage 3, before you are halfway. Stage 0 is ready, and stage 1 has begun.</p>
-    <div class="stages">${STAGES.map(s => `<section${s.list.some(c => OPEN.includes(READY[c.code])) ? ' class="on"' : ''}><div><h3>${s.i}. ${s.name}</h3><p>${s.q}</p><p class="soft">${s.list.length} lesson${s.list.length > 1 ? 's' : ''}, about ${s.hours} hours<br>Project: ${s.i ? s.project : `<a href="#p0">${s.project}</a>`}</p></div><ol>${s.list.map(row).join('')}</ol></section>`).join('')}</div></section>`;
+  <section class="band wide"><h2>Eight stages, each with a project</h2><p>Hours are estimates. With 60 to 90 minutes on five days a week, the whole course takes about one and a half to two years. The first optimization is in stage 1. Linear programming comes in stage 3, before you are halfway. Stages 0 and 1 are ready.</p>
+    <div class="stages">${STAGES.map(s => `<section${s.list.some(c => OPEN.includes(READY[c.code])) ? ' class="on"' : ''}><div><h3>${s.i}. ${s.name}</h3><p>${s.q}</p><p class="soft">${s.list.length} lesson${s.list.length > 1 ? 's' : ''}, about ${s.hours} hours<br>Project: ${PROJECT[s.i] ? `<a href="#${PROJECT[s.i]}">${s.project}</a>` : s.project}${examOpen(s.i) ? `<br>Exam: <a href="#exam-${s.i}">${examBadge(s.i)}</a>` : ''}</p></div><ol>${s.list.map(row).join('')}</ol></section>`).join('')}</div></section>`;
   network($('.net'), $('.netsay'))(code); };
 
 /* ---------- Sources, a part of the handbook ---------- */
@@ -55,9 +55,9 @@ const review = () => { const ks = due(), soon = nextReview(); if (!ks.length) {
   $('#end').onclick = () => { ks.forEach(k => Save.set('rev.' + k, Save.get('rev.' + k, 0) + 1)); location.hash = 'home'; }; };
 
 /* ---------- Routing ---------- */
-const PAGES = { home, entry, review, practice, progress, handbook }, TAB = { review: 'practice', entry: 'home' },
+const PAGES = { home, entry, review, practice, progress, handbook, exam, portfolio }, TAB = { review: 'practice', entry: 'home', exam: 'home', portfolio: 'progress' },
   /* What a page needs before it can be drawn. The rest comes from the catalog. */
-  wants = { handbook: needWords, review: () => need(due()), practice: v => need([Lessons[(v || '').split('-')[0]] ? v.split('-')[0] : firstSkill()]), progress: () => need(OPEN.filter(k => Save.keys(`quiz.${k}.`).concat(Save.keys(`ask.${k}.`)).some(x => x.endsWith('.f') && Save.get(x) === 0))) }; let now = '', view = 0;
+  wants = { exam: v => examOpen(+v || 0) ? need(examList(+v || 0)) : null, portfolio: () => need([...new Set(written().map(x => x.k))]), handbook: needWords, review: () => need(due()), practice: v => need([Lessons[(v || '').split('-')[0]] ? v.split('-')[0] : firstSkill()]), progress: () => need(OPEN.filter(k => Save.keys(`quiz.${k}.`).concat(Save.keys(`ask.${k}.`)).some(x => x.endsWith('.f') && Save.get(x) === 0))) }; let now = '', view = 0;
 const jump = (id, smooth) => { const s = document.getElementById(id); if (!s) return; s.scrollIntoView({ behavior: smooth && !calm.matches ? 'smooth' : 'instant' }); $('h2', s)?.focus({ preventScroll: true }); };
 const route = again => { const h = (location.hash.slice(1) || 'home').replace(/^library$/, 'handbook-sources'), [a, ...rest] = h.split('-'), sub = rest.join('-'), page = Lessons[a] || PAGES[a] ? a : 'home', v = Lessons[page] ? dayFor(page, sub, now === page ? view : 0) : sub;
   const inside = Lessons[page] && sub && sub !== 'all' && !(v !== 'all' && /^(day|part)\d+$/.test(sub)) && !(v === 'check' && sub === 'check'); // a day page opens at its top, a section link jumps
