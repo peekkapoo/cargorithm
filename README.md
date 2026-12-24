@@ -32,6 +32,7 @@ Then open <http://localhost:8000>.
 | `index.html`, `style.css`, `logo.svg` | Page shell, design and logo |
 | `course.js` | The 60 lessons and what each one needs |
 | `core.js` | Saving, formulas, charts, questions, drills, code editor |
+| `motion.js` | Sliding charts, step-by-step players, the parcel, keyboard answers |
 | `pages.js` | Home, library, entry test, review, routing |
 | `lesson.js` | The lesson page: one study day at a time, contents list, progress, feedback |
 | `lesson-*.js` | One lesson per file |
@@ -50,6 +51,10 @@ Then open <http://localhost:8000>.
 Progress is kept in the browser (`localStorage`). When the site runs as a claude.ai artifact, it is also kept in the account, and section feedback goes to the artifact's database. Run from this repository, both stay in the browser only.
 
 The storage keys still begin with `upstream`, the first name of the site. Changing them would lose saved progress.
+
+## Rules for motion
+
+A movement must explain a change, answer an action, or show where the reader is. Nothing moves for decoration. With `prefers-reduced-motion`, every picture jumps to its last state and loses no information.
 
 ## Rules for content
 
