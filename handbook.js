@@ -229,6 +229,21 @@ const R_ = String.raw, Formulas = [
     ['Reorder point, checked every T', R_`R = \mu L + \frac{\mu T}{2} + z\sqrt{L\sigma^2 + \frac{(\mu T)^2}{12}}`, 'Fixed order size, but the stock is checked only sometimes', 'Without it the service falls far below the promise', '3,762 in place of 3,275', 's7-under'],
     ['Accepted chance of a shortage', R_`p = \frac{h\,Q}{b\,D}`, 'Which service level per cycle is right?', '$b$: cost of one missing piece', R_`$\frac{100 \cdot 3795}{200 \cdot 36000} = 5.3\%$`, 's7-level'],
     ['One warehouse for n regions', R_`\frac{S_{\text{one}}}{S_{\text{all}}} = \frac{1}{\sqrt{n}}`, 'Independent regions with the same spread', '', '4 regions: half', 's7-pool']]],
+  ['One order for one period', [
+    ['Critical ratio', R_`F(q^*) = \frac{C_u}{C_u + C_o}`, 'One order for one selling period', '$C_u$: loss for each missing piece. $C_o$: loss for each piece left over', R_`$\frac{600}{900} = 0.67$: enough in two of three winters`, 's8-step'],
+    ['Best order, normal demand', R_`q^* = \mu + z\,\sigma, \quad \Phi(z) = \frac{C_u}{C_u + C_o}`, 'Average and spread are known', '', R_`$500 + 0.431 \cdot 150 = 565$`, 's8-step'],
+    ['Cost of uncertainty', R_`(C_u + C_o)\,\sigma\,\varphi(z^*)`, 'What may a better forecast cost?', 'With the best order, normal demand', R_`$900 \cdot 150 \cdot 0.364 = 49{,}086$`, 's8-earn'],
+    ['Order from data', R_`\text{number } \lceil n \cdot r \rceil \text{ in the sorted list}`, 'You have past periods and no bell', '$r$: critical ratio, $n$: periods', '50 days, 0.8: number 40', 's8-data'],
+    ['Extra cost of few data', R_`\frac{(C_u + C_o)\,r(1 - r)}{2\,n\,f(q^*)}`, 'How many past periods are enough?', '$f$: density at the best order', 'Coats: 10 winters cost 8% extra', 's8-few'],
+    ['Implied underage cost', R_`C_u = C_o \cdot \frac{r}{1 - r}`, 'Which cost does an order assume?', '$r$: share of cases that the order covers', '91% and 300: about 3,000', 's8-guess']]],
+  ['Tests', [
+    ['Test for two averages', R_`z = \frac{\bar{x}_1 - \bar{x}_2}{\sqrt{s_1^2/n_1 + s_2^2/n_2}}`, 'Is the difference larger than luck?', R_`$|z| > 1.96$: p below 5%`, '20.0 minutes with an error of 4.8: 4.2', 't11-formula'],
+    ['Test for two shares', R_`z = \frac{\hat{p}_1 - \hat{p}_2}{\sqrt{\hat{p}(1 - \hat{p})(1/n_1 + 1/n_2)}}`, 'Damages, errors, conversions', R_`$\hat{p}$: common share of both groups`, R_`$1.5/0.705 = 2.13$`, 't11-formula'],
+    ['Power', R_`1 - \Phi\Big(1.96 - \frac{\delta}{SE}\Big)`, 'How likely does the test find a real effect?', R_`$\delta$: true effect`, '2,000 parcels, 1.5 points: 57%', 't11-power'],
+    ['Cases per group', R_`n \approx \frac{16\,\sigma^2}{\delta^2}`, 'Plan a test with 5% false alarms and a power of 80%', R_`For shares $\sigma^2 = p(1 - p)$`, R_`$\sigma = 10$, $\delta = 4$: 100`, 't11-size'],
+    ['At least one false alarm', R_`1 - 0.95^k \qquad \text{limit per test } \frac{5\%}{k}`, 'Many tests at once', '$k$: number of tests', '20 tests: 64%, limit 0.25%', 't11-twenty'],
+    ['Paired test', R_`z = \frac{\bar{d}}{s_d/\sqrt{n}}`, 'Old and new on the same day, shop or truck', '$d$: difference within a pair', '18.5 with an error of 5.4: 3.4', 't11-pairs'],
+    ['Cases in groups', R_`n_{\text{eff}} = \frac{n}{1 + (m - 1)\rho}`, 'The lot decides about shops, not customers', R_`$m$: cases per group, $\rho$: correlation within a group`, '80,000 customers in 20 shops, 0.01: 1,951', 't11-unit']]],
   ['Programs and tables', [
     ['Number of pairs', R_`1 + 2 + \dots + (n-1) = \frac{n(n-1)}{2}`, 'Every item is compared with every other one. The work of two nested loops', '$n$: number of items', R_`100 orders: $\frac{100 \times 99}{2} = 4950$ comparisons`, 'd1-steps'],
     ['Rows of a join', R_`\text{inner} = \sum_k n_k m_k \qquad \text{left} = \sum_k n_k \max(1, m_k)`, 'Predict the number of rows before you join', R_`$n_k$ and $m_k$: rows with the key $k$ in the left and in the right table`, R_`A 3 and 2, B 2 and 1, C 1 and 0: left join $6 + 2 + 1 = 9$ rows`, 'd2-count'],
@@ -238,8 +253,7 @@ const R_ = String.raw, Formulas = [
     ['Common stock', R_`\max_t \sum_i d_{it} \;\leq\; \sum_i \max_t d_{it}`, 'One stock replaces several. True for every demand. Equal if all peaks come together', R_`$d_{it}$: demand for version $i$ in week $t$`, R_`$130 \leq 70 + 47 + 35 = 152$`, 's1-pool'],
     ['Time to survive', R_`\text{TTS} = \frac{I}{u - a} \qquad \text{loss} = m\,(u - a)\,(\text{TTR} - \text{TTS})^+`, 'One source stops, and another can deliver only a part of the need', R_`$I$: stock. $u$: use per day. $a$: other source per day. $m$: margin. TTR: days to recover`, R_`$\frac{3000}{500} = 6$ days, $2000 \times 500 \times (21 - 6) = 15$ million`, 's1-survive'],
     ['Break-even probability', R_`p^* = \frac{C}{\Lambda}`, 'The probability is unknown. Ask only whether it is above this value', R_`$C$: cost of the protection per year. $\Lambda$: loss that it prevents`, R_`$\frac{400000}{8000000} = 5\%$ a year`, 's1-odds']]],
-  ['Orders, from the early samples', [
-    ['Critical ratio', R_`F(q^*) = \frac{C_u}{C_u + C_o}`, 'One order for one selling period', '$C_u$: loss for each unit short. $C_o$: loss for each unit left over', R_`$\frac{26}{26 + 10} = 0.722$: enough on 72% of days`, 'order-ratio'],
+  ['Bullwhip, from the early sample', [
     ['Bullwhip ratio, one stage', R_`\frac{\text{Var}(q)}{\text{Var}(D)} = 1 + \frac{2L}{p} + \frac{2L^2}{p^2}`, 'A moving-average forecast with an order-up-to policy', '$L$: lead time in days. $p$: days in the average', R_`$L = 2,\ p = 5$: $\;1 + 0.8 + 0.32 = 2.12$`, 'wave-measure']]]];
 
 const stop = s => /[.?!]$/.test(s) ? s : s + '.';
