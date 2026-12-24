@@ -34,8 +34,8 @@ Then open <http://localhost:8000>.
 | `core.js` | Saving, formulas, charts, questions, drills, code editor |
 | `motion.js` | Sliding charts, step-by-step players, the parcel, keyboard answers |
 | `pages.js` | Home, sources, entry test, review, routing |
-| `study.js` | Practice (75 kinds of problems, free Python) and progress |
-| `handbook.js` | Terms taken from the lessons, 32 formulas with examples, and the search |
+| `study.js` | Practice (86 kinds of problems, free Python) and progress |
+| `handbook.js` | Terms taken from the lessons, 36 formulas with examples, and the search |
 | `lesson.js` | The lesson page: one study day at a time, contents list, progress, feedback |
 | `lesson-*.js` | One lesson per file |
 | `entry.js` | The 25 questions of the entry test |
@@ -46,7 +46,7 @@ Then open <http://localhost:8000>.
 
 ## Two layers
 
-From lesson S2 on, a lesson has a core and deep dives. A deep dive is an entry of `days` with `'deep'` as its fifth part. It comes after the core days and may be left for later. Each deep dive derives its main result from stated assumptions, shows what happens when one of them fails, uses real or faulty data, and ends with a decision and a written answer. Written answers are entries of `essays` and appear at `data-essay`. The earlier lessons will follow.
+S1 and S2 have a core and deep dives. A deep dive is an entry of `days` with `'deep'` as its fifth part. It comes after the core days and may be left for later. Each deep dive derives its main result from stated assumptions, shows what happens when one of them fails, uses real or faulty data, and ends with a decision and a written answer. Written answers are entries of `essays` and appear at `data-essay`. The other lessons will follow.
 
 ## Links inside a lesson
 
