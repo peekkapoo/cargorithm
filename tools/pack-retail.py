@@ -73,5 +73,6 @@ js = ["/* Real data for S3, made by tools/pack-retail.py. See the sources `ret` 
       "Store.files['weekly.csv'] = 'code,week,units\\n' + Real.products.flatMap(p => p.weeks.map((v, i) => v ? `${p.code},${i + 1},${v}` : '').filter(Boolean)).join('\\n') + '\\n';",
       "Store.files['shop_customers.csv'] = 'value,orders,lines\\n' + Real.customers.map(c => `${c.value},${c.orders},${c.lines}`).join('\\n') + '\\n';",
       "Store.files['juice.csv'] = 'week,brand,cartons,price,sales,profit,ad\\n' + Real.juice.map(x => `${x.week},${x.brand},${x.cartons},${x.price},${x.sales},${x.profit},${x.ad}`).join('\\n') + '\\n';",
+      "Store.files['prices.csv'] = 'code,price\\n' + Real.products.map(p => `${p.code},${p.price}`).join('\\n') + '\\n';",
       ""]
 (OUT / "store-s3.js").write_text("\n".join(js), encoding="utf-8")

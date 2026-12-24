@@ -14,11 +14,20 @@ const Save = (() => { let d = {}, doc = null, shared = null, timer = 0; try { d 
   (async () => { try { const [db, user] = await Promise.all([claude.use('db'), claude.use('user')]), id = db && user && await user.id(); if (!id) return; const ref = db.collection('data/users/' + id).doc('progress'), snap = await ref.get();
     if (snap.exists) { const o = JSON.parse(snap.data().d || '{}'); for (const k in o) if (!d[k] || o[k][1] > d[k][1]) d[k] = o[k]; local(); } else if (snap.metadata?.fromCache) return;
     doc = ref; shared = db.collection('feedback'); push(); document.dispatchEvent(new Event('saved-loaded')); } catch {} })();
-  const STUDY = /^(day|read|quiz|ask|drill|run|code|pass|rev|entry|report|essay)\b/;
+  const STUDY = /^(day|read|quiz|ask|drill|run|code|pass|rev|entry|report|essay|exam)\b/;
   return { get: (k, v = null) => d[k] ? d[k][0] : v, set(k, v) { d[k] = [v, Date.now()]; if (STUDY.test(k)) d['log.' + ymd(new Date())] = [1, Date.now()]; local(); push(); },
     /* Days with study: the log, and for older progress the time at which each entry was saved. */
     dates: () => new Set(Object.keys(d).flatMap(k => k.startsWith('log.') ? [k.slice(4)] : STUDY.test(k) && d[k][1] > 1e12 ? [ymd(new Date(d[k][1]))] : [])), keys: p => Object.keys(d).filter(k => k.startsWith(p)),
+    /* The whole progress as text, and back again. As between two devices, the newer entry wins, so loading an old file loses nothing. */
+    file: () => JSON.stringify({ app: 'cargorithm', made: new Date().toISOString(), entries: d }),
+    load(t) { let o; try { o = JSON.parse(t); } catch { return null; } if (o?.app !== 'cargorithm' || typeof o.entries !== 'object' || !o.entries) return null; let n = 0; for (const [k, v] of Object.entries(o.entries)) if (/^[a-z]+(\.[\w-]+)*$/.test(k) && Array.isArray(v) && v.length === 2 && Number.isFinite(v[1]) && v[1] < Date.now() + 864e5 && (!d[k] || v[1] > d[k][1])) { d[k] = v; n++; } if (n) { local(); push(); } return n; },
     async feedback(where, v) { this.set('fb.' + where, v); if (!shared) return false; try { await shared.doc(where).set({ where, ...v, at: new Date().toISOString() }); return true; } catch { return false; } } }; })();
+
+/* ---------- Give the reader a file. On claude.ai the page asks the app, elsewhere the browser saves it. False if neither works. ---------- */
+const giveFile = async (filename, data) => { if (window.claude?.use) { try { const d = await claude.use('downloads'); if (!d) return false; await d.save({ filename, data }); return true; } catch { return false; } }
+  try { const a = document.createElement('a'), u = URL.createObjectURL(new Blob([data])); a.href = u; a.download = filename; a.click(); setTimeout(() => URL.revokeObjectURL(u), 5000); return true; } catch { return false; } };
+/* A button that gives a file. If that is not possible, the text appears in a box, ready to copy. */
+const fileButton = (name, filename, make) => { const d = el(`<div class="give"><button type="button" class="btn alt">${name}</button><span class="soft" role="status"></span><textarea rows="5" readonly hidden aria-label="${esc(name)}"></textarea></div>`), b = $('button', d), say = $('span', d), t = $('textarea', d); b.onclick = async () => { b.disabled = true; const x = make(), ok = await giveFile(filename(), x); b.disabled = false; t.hidden = ok; say.textContent = ok ? 'Done.' : 'No file was saved. Copy this text and keep it in a file of your own.'; if (!ok) { t.value = x; t.focus(); t.select(); } }; return d; };
 
 /* ---------- Loading on demand. catalog.js gives every lesson a stub: names, parts, and how much there is to do. The lesson itself and its data come when a page needs them. ---------- */
 const got = new Map(), script = f => { if (!got.has(f)) got.set(f, new Promise((ok, no) => { const s = document.createElement('script'); s.src = f; s.onload = ok; s.onerror = () => { got.delete(f); s.remove(); no(new Error(f)); }; document.body.append(s); })); return got.get(f); };

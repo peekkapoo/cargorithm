@@ -82,9 +82,9 @@ const TRACKS = { T: ['Mathematics', '#8fe3e6'], S: ['Supply chain', '#9fd0f5'], 
 /* CPIM 9.0 is used as an outline of topics. Module names are those published by ASCM. */
 const CPIM = { 1: 'Align the supply chain to support the business strategy', 2: 'Conduct S&OP to support strategy', 3: 'Plan and manage demand', 4: 'Plan and manage internal supply sources', 5: 'Plan and manage external supply sources', 6: 'Plan and manage inventory', 7: 'Plan, manage, and execute detailed schedules', 8: 'Plan and manage distribution', 9: 'Manage quality, continuous improvement, and technology' };
 /* Lessons that exist, by code. The three marked as samples were written before this plan and will be rewritten in stage 2. */
-const READY = { T1: 't1', T2: 't2', S1: 's1', D1: 'd1', D2: 'd2', S2: 's2', T3: 't3', T4: 't4', S3: 's3', D3: 'd3', T5: 't5', D4: 'd4', S6: 'forecast', S8: 'order', S9: 'wave' }, SAMPLE = ['forecast', 'order', 'wave'], 
+const READY = { T1: 't1', T2: 't2', S1: 's1', D1: 'd1', D2: 'd2', S2: 's2', T3: 't3', T4: 't4', S3: 's3', D3: 'd3', T5: 't5', D4: 'd4', S4: 's4', T6: 't6', S6: 'forecast', S8: 'order', S9: 'wave' }, SAMPLE = ['forecast', 'order', 'wave'], 
   /* Lessons to study now, in this order. New lessons are added at the end. */
-  OPEN = ['t1', 't2', 's1', 'd1', 'd2', 's2', 'p0', 't3', 't4', 's3', 'd3', 't5', 'd4'];
+  OPEN = ['t1', 't2', 's1', 'd1', 'd2', 's2', 'p0', 't3', 't4', 's3', 'd3', 't5', 'd4', 's4', 't6'];
 /* Data files that a lesson loads before its own file, and the file that brings each data set for Python. */
-const FILES = { t3: ['store-t3.js'], t4: ['store-t3.js'], s3: ['store-t3.js', 'store-s3.js'], d4: ['store-d4.js'], t5: ['store-s3.js'] },
-  DATA = { 'chicago.csv': 'store-t3.js', 'weekly.csv': 'store-s3.js', 'shop_customers.csv': 'store-s3.js', 'juice.csv': 'store-s3.js', 'week.csv': 'store-d4.js' };
+const FILES = { t3: ['store-t3.js'], t4: ['store-t3.js'], s3: ['store-t3.js', 'store-s3.js'], d4: ['store-d4.js'], t5: ['store-s3.js'], s4: ['store-s3.js'], t6: ['store-s3.js', 'store-t6.js'] },
+  DATA = { 'chicago.csv': 'store-t3.js', 'weekly.csv': 'store-s3.js', 'shop_customers.csv': 'store-s3.js', 'juice.csv': 'store-s3.js', 'prices.csv': 'store-s3.js', 'week.csv': 'store-d4.js', 'arrivals.csv': 'store-t6.js' };
