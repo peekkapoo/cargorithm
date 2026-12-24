@@ -2,10 +2,8 @@
 const slug = s => s.toLowerCase().replace(/<[^>]+>/g, '').replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '');
 const plain = h => h.replace(/\[\[(.+?)::.*?\]\]/g, '$1').replace(/\{\{.*?\}\}/g, '').replace(/\$+([^$]*)\$+/g, (_, m) => m.replace(/\\[dt]?frac\{([^{}]*)\}\{([^{}]*)\}/g, '$1 / $2').replace(/\\(text|frac|sum|bar|times|cdot|quad|qquad)\b/g, ' ').replace(/[\\{}]/g, '')).replace(/<[^>]+>/g, ' ').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
 
-/* Terms come from the lessons themselves: the dotted words, and the tables "Terms to know". The first lesson that explains a term owns it. */
-const Terms = (() => { let list; return () => list ??= (() => { const m = new Map(), order = [...OPEN, ...SAMPLE], add = (name, def, at) => { const k = slug(name); if (!m.has(k)) m.set(k, { k, name: name[0].toUpperCase() + name.slice(1), def, at }); };
-  for (const l of order) for (const s of Lessons[l].sections) { for (const x of s.html.matchAll(/\[\[(.+?)::(.+?)\]\]/g)) add(x[1], x[2], `${l}-${s.id}`); if (s.html.includes('class="terms"')) for (const x of s.html.matchAll(/<tr><td>(.+?)<\/td><td>(.+?)<\/td><\/tr>/g)) add(plain(x[1]), plain(x[2]), `${l}-${s.id}`); }
-  return [...m.values()].filter(t => { const p = t.name.split(', '); return p.length < 2 || !p.every(x => m.has(slug(x))); }).sort((a, b) => a.name.localeCompare(b.name)); })(); })();
+/* Terms come from the lessons themselves: the dotted words, and the tables "Terms to know". The first lesson that explains a term owns it. tools/build-index.cjs collects them in words.js. */
+const Terms = () => typeof Words === 'undefined' ? [] : Words.terms, needWords = () => typeof Words === 'undefined' ? script('words.js') : null;
 
 /* Formulas: [name, formula, when to use it, letters and units, worked example, lesson section] */
 const R_ = String.raw, Formulas = [
@@ -112,7 +110,7 @@ const handbook = view => { const [tab, ...rest] = (view || 'terms').split('-'), 
 /* ---------- Search: lessons, sections, terms, formulas and pages. Everything stays in the page. ---------- */
 const finder = (() => { let index, dlg; const build = () => [
     ...COURSE.map(c => READY[c.code] ? { kind: 'Lesson', name: `${c.code} ${c.title}`, body: c.about, go: READY[c.code], w: 3 } : { kind: `Planned, stage ${c.stage}`, name: `${c.code} ${c.title}`, body: c.about, go: 'home-' + c.code, w: 0 }), { kind: 'Project', name: Lessons.p0.title, body: Lessons.p0.lead, go: 'p0', w: 3 },
-    ...Object.keys(Lessons).flatMap(k => Lessons[k].sections.map(s => ({ kind: `Section in ${codeOf(k)}`, name: s.title, body: plain(s.html), go: `${k}-${s.id}`, w: 1 }))),
+    ...Object.keys(Lessons).flatMap(k => Lessons[k].sections.map(s => ({ kind: `Section in ${codeOf(k)}`, name: s.title, body: typeof Words === 'undefined' ? '' : Words.body[`${k}-${s.id}`] || '', go: `${k}-${s.id}`, w: 1 }))),
     ...Terms().map(t => ({ kind: 'Term', name: t.name, body: plain(t.def), go: 'handbook-terms-' + t.k, w: 4, all: true })),
     ...Formulas.flatMap(g => g[1].map(f => ({ kind: 'Formula', name: f[0], body: plain(f[2]), go: 'handbook-formulas-' + slug(f[0]), w: 3, all: true, f: f[1] }))),
     ...Object.keys(Lessons).flatMap(k => (Lessons[k].drills || []).map((d, i) => ({ kind: `Problem in ${codeOf(k)}`, name: d.s, body: '', go: `practice-${k}-${i}`, w: 1 }))),
@@ -123,7 +121,7 @@ const finder = (() => { let index, dlg; const build = () => [
       const mark = n => { const a = $$('a', hits); if (!a.length) return; at = (n + a.length) % a.length; a.forEach((x, j) => x.setAttribute('aria-selected', j === at)); a[at].scrollIntoView({ block: 'nearest' }); i.setAttribute('aria-activedescendant', a[at].id); };
       const paint = () => { const q = i.value.trim(), r = search(q); hits.innerHTML = r.length ? r.map((x, j) => `<a href="#${x.go}" role="option" id="hit${j}" tabindex="-1"><b>${esc(x.name).replace(/&#38;(\w+);/g, '&$1;')}</b><small>${x.kind}</small>${x.f ? `<span>${tex(x.f)}</span>` : x.body ? `<span>${snip(x, q)}</span>` : ''}</a>`).join('') : `<p>${q ? 'Nothing found. Try one word, for example "margin", "loop" or "join".' : 'Try "fill rate", "slope", "groupby" or a lesson code such as S7.'}</p>`; mark(0); };
       i.oninput = paint; i.onkeydown = e => { if (e.key === 'Escape') { e.preventDefault(); dlg.close(); } if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); mark(at + (e.key === 'ArrowDown' ? 1 : -1)); } }; $('form', dlg).onsubmit = e => { e.preventDefault(); $$('a', hits)[at]?.click(); }; $('.plain', dlg).onclick = () => dlg.close(); dlg.onclick = e => { if (e.target === dlg) dlg.close(); const a = e.target.closest('a'); if (a) { dlg.close(); if (location.hash === a.hash) dispatchEvent(new HashChangeEvent('hashchange')); } }; dlg.paint = paint; }
-    if (dlg.open) return; dlg.showModal(); const i = $('input', dlg); i.select(); i.focus(); dlg.paint(); };
+    if (dlg.open) return; dlg.showModal(); needWords()?.then(() => { index = null; dlg.paint(); }, () => {}); const i = $('input', dlg); i.select(); i.focus(); dlg.paint(); };
   return { open, search }; })();
 $('#search').onclick = finder.open;
 addEventListener('keydown', e => { const typing = e.target.closest?.('input,textarea,select'); if ((e.key === '/' && !typing && !e.ctrlKey && !e.metaKey && !e.altKey) || (e.key.toLowerCase() === 'k' && (e.ctrlKey || e.metaKey) && !e.shiftKey)) { if ($('dialog[open]')) return; e.preventDefault(); finder.open(); } });

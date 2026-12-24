@@ -182,3 +182,7 @@ tr.drop td{color:var(--soft);text-decoration:line-through;text-decoration-color:
 svg.plot .pick{opacity:1;stroke:var(--ink);stroke-width:3}svg.plot .hit{cursor:pointer}
 .fig .seg+.scroll,.fig .show+.scroll{margin-top:14px}.fig .legend+div{margin-top:14px}tr.drop td:last-child{text-decoration:none;opacity:1}.hbar.navy i{background:var(--navy)}
 @media(max-width:560px){.fig .seg code{font-size:12px}.cellb{padding:2px 5px}.schema>div{padding:12px 10px}.schema button i{display:block;width:100%}}
+
+/* Loading on demand, and charts drawn by a program */
+.loading #bar::after{content:"";position:absolute;inset:auto 0 -2px;height:3px;background:var(--coral);transform-origin:0 0;animation:load 6s cubic-bezier(.1,.7,.2,1) both}@keyframes load{from{transform:scaleX(0)}to{transform:scaleX(.95)}}.loading main{opacity:.55;transition:opacity .2s .15s}
+.code .figs{display:grid;gap:12px}.code .figs img{display:block;width:100%;max-width:760px;height:auto;border-radius:12px;background:#fff;margin-top:14px}

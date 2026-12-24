@@ -30,10 +30,12 @@ S8|One order for one period|Underage, overage, critical ratio|T9 T6 S6
 T11|Hypothesis tests|p-values, two kinds of error, sample size|T10
 S9|The bullwhip effect|Four causes, shared data, coordination|T5 S6 S7
 D7|Dashboards and the story behind the numbers|Few numbers, clear charts, one message for a manager|D4 S2`],
-  ['Plan the plant', 'What to make, when, and with which capacity?', 'A 12-week production plan', 90, `
+  ['Plan the plant', 'What to make, when, and with which capacity?', 'A 12-week production plan', 104, `
 T12|Vectors and matrices|Matrix product, dot product, NumPy|T1 D1
 T13|Systems of linear equations|Elimination, rank, inverse|T12
 S10|Sales and operations planning|Chase, level, matching finance|S2 S6
+R1|Building an optimization model|Decisions, objective, constraints|R0 S10 T12
+R2|Linear programming|Feasible region, simplex, solvers|R1 T13
 S11|Master scheduling|MPS, ATP, rough-cut capacity|S10 S4
 S12|MRP and the bill of materials|Net requirements, a BOM as a matrix|S11 S5 T13
 S13|Capacity and shop-floor schedules|CRP, bottlenecks, pull and lean|S12
@@ -43,9 +45,7 @@ K2|Judging a model|Overfitting, time-based validation|K1 S6
 D5|SQL, part 2, and pipelines|Window functions, daily data flows|D3 D4
 D6|Reproducible work|Git, notebooks, environments|D1 D5
 S14|Quality, improvement, technology|SPC, Lean, Six Sigma, ERP, APS|T10 T11`],
-  ['The core of operations research', 'Which of a million plans is best?', 'Warehouse network and routes', 104, `
-R1|Building an optimization model|Decisions, objective, constraints|R0 S10 T12
-R2|Linear programming|Feasible region, simplex, solvers|R1 T13
+  ['The core of operations research', 'Which of a million plans is best?', 'Warehouse network and routes', 90, `
 R3|Duality and sensitivity|Shadow prices, the value of one more hour|R2
 S15|External supply|Supplier choice, total cost, risk|S4 S7
 R4|Integer programming|Fixed costs, yes-or-no choices, branch and bound|R2 S11
@@ -85,3 +85,6 @@ const CPIM = { 1: 'Align the supply chain to support the business strategy', 2: 
 const READY = { T1: 't1', T2: 't2', S1: 's1', D1: 'd1', D2: 'd2', S2: 's2', T3: 't3', T4: 't4', S3: 's3', D3: 'd3', S6: 'forecast', S8: 'order', S9: 'wave' }, SAMPLE = ['forecast', 'order', 'wave'], 
   /* Lessons to study now, in this order. New lessons are added at the end. */
   OPEN = ['t1', 't2', 's1', 'd1', 'd2', 's2', 'p0', 't3', 't4', 's3', 'd3'];
+/* Data files that a lesson loads before its own file, and the file that brings each data set for Python. */
+const FILES = { t3: ['store-t3.js'], t4: ['store-t3.js'], s3: ['store-t3.js', 'store-s3.js'] },
+  DATA = { 'chicago.csv': 'store-t3.js', 'weekly.csv': 'store-s3.js', 'shop_customers.csv': 'store-s3.js', 'juice.csv': 'store-s3.js' };
