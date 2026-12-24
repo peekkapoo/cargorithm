@@ -9,10 +9,12 @@ const ymd = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')
 
 /* ---------- Saving: this browser at once, the claude.ai account when it is there. Each entry is [value, time]; the newer one wins. ---------- */
 const Save = (() => { let d = {}, doc = null, shared = null, timer = 0; try { d = JSON.parse(localStorage.getItem('upstream-v1')) || {}; } catch {}
+  // On 24 December 2026 day 3 of S2 was split into days 3 and 4. Whoever had finished the old day has finished both.
+  const mend = () => { const a = d['day.s2.2']; if (a?.[0] && a[1] < Date.UTC(2026, 11, 24, 9, 55) && !d['day.s2.3']) d['day.s2.3'] = [1, a[1]]; }; mend();
   const local = () => { try { localStorage.setItem('upstream-v1', JSON.stringify(d)); } catch {} };
   const push = () => { clearTimeout(timer); if (doc) timer = setTimeout(() => doc.set({ d: JSON.stringify(d) }).catch(() => {}), 1200); };
   (async () => { try { const [db, user] = await Promise.all([claude.use('db'), claude.use('user')]), id = db && user && await user.id(); if (!id) return; const ref = db.collection('data/users/' + id).doc('progress'), snap = await ref.get();
-    if (snap.exists) { const o = JSON.parse(snap.data().d || '{}'); for (const k in o) if (!d[k] || o[k][1] > d[k][1]) d[k] = o[k]; local(); } else if (snap.metadata?.fromCache) return;
+    if (snap.exists) { const o = JSON.parse(snap.data().d || '{}'); for (const k in o) if (!d[k] || o[k][1] > d[k][1]) d[k] = o[k]; mend(); local(); } else if (snap.metadata?.fromCache) return;
     doc = ref; shared = db.collection('feedback'); push(); document.dispatchEvent(new Event('saved-loaded')); } catch {} })();
   const STUDY = /^(day|read|quiz|ask|drill|run|code|pass|rev|entry|report)\b/;
   return { get: (k, v = null) => d[k] ? d[k][0] : v, set(k, v) { d[k] = [v, Date.now()]; if (STUDY.test(k)) d['log.' + ymd(new Date())] = [1, Date.now()]; local(); push(); },
@@ -81,7 +83,7 @@ const codeBox = (box, c, key) => { box.className = 'code'; let k = 0, shown = 0;
 /* ---------- Drills: each one is a recipe that makes a new problem from a seed. Steps open one line at a time. ----------
    { s: skill, make: r => ({ q, num, tol, hint, steps: [..] }) } with r.int(a, b) and r.pick(list) */
 const dice = seed => { const f = Model.rng(seed); return { int: (a, b) => a + Math.floor(f() * (b - a + 1)), pick: a => a[Math.floor(f() * a.length)] }; };
-const drillCard = (box, d, seed, done, missed) => { const p = d.make(dice(seed)); let tries = 0, open = 0, over = false; box.innerHTML = `<p class="skill">${d.s}</p><p class="q">${text(p.q)}</p><form><input inputmode="decimal" autocomplete="off" aria-label="Your answer"><button class="go">Check</button><button type="button" data-a="hint">Hint</button><button type="button" data-a="step">Next step</button></form><p class="back" role="status" hidden></p><ol class="steps"></ol>`;
+const drillCard = (box, d, seed, done, missed) => { const p = d.make(dice(seed)); let tries = 0, open = 0, over = false; box.innerHTML = `<p class="skill">${d.s}</p><div class="q">${text(p.q)}</div><form><input inputmode="decimal" autocomplete="off" aria-label="Your answer"><button class="go">Check</button><button type="button" data-a="hint">Hint</button><button type="button" data-a="step">Next step</button></form><p class="back" role="status" hidden></p><ol class="steps"></ol>`;
   const i = $('input', box), b = $('.back', box), say = (ok, t) => { if (!ok) shake(i); grow(b, () => { b.hidden = false; b.className = 'back' + (ok ? '' : ' no'); b.innerHTML = `${ok ? tick(true) : ''}<b>${ok ? 'Yes.' : 'Not yet.'}</b> ${t}`; }); };
   const step = () => { if (open < p.steps.length) { $('.steps', box).append(el(`<li>${text(p.steps[open++])}</li>`)); $('[data-a=step]', box).disabled = open === p.steps.length; } };
   $('form', box).onsubmit = e => { e.preventDefault(); const v = readNum(i.value); if (!Number.isFinite(v)) return i.focus(); if (Math.abs(v - p.num) <= (p.tol ?? .011)) { say(true, open ? 'Now try it once more with new numbers, without opening the steps.' : 'Solved without help.'); const alone = !open; while (open < p.steps.length) step(); if (!over) { over = true; done({ alone }); } } else { if (!tries && !over) missed?.(); say(false, ++tries > 1 ? text(p.hint) + ' Open the first step if you need it.' : text(p.hint)); } };

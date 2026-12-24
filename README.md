@@ -4,14 +4,14 @@
 
 Cargo + algorithm. The logo is a box drawn as a network, with one route picked out.
 
-An interactive self-study course that leads from basic algebra to operations research and data science for supply chains. It is planned as 60 lessons in seven stages, each stage with a project.
+An interactive self-study course that leads from basic algebra to operations research and data science for supply chains. It is planned as 62 lessons in eight stages, each stage with a project.
 
 ## Status
 
 | Stage | Content | State |
 |---|---|---|
 | 0. Warm-up | T1 algebra, T2 functions, S1 supply chain overview, D1 Python, D2 tables, S2 measuring a chain, project | Ready |
-| 1 to 6 | 54 more lessons | Planned in `course.js` |
+| 1 to 7 | 56 more lessons | Planned in `course.js` |
 
 Three early samples also open: S6 forecasting, S8 newsvendor, S9 bullwhip. They will be rewritten in stage 2.
 
@@ -30,11 +30,11 @@ Then open <http://localhost:8000>.
 | File | Purpose |
 |---|---|
 | `index.html`, `style.css`, `logo.svg` | Page shell, design and logo |
-| `course.js` | The 60 lessons and what each one needs |
+| `course.js` | The 62 lessons and what each one needs |
 | `core.js` | Saving, formulas, charts, questions, drills, code editor |
 | `motion.js` | Sliding charts, step-by-step players, the parcel, keyboard answers |
 | `pages.js` | Home, sources, entry test, review, routing |
-| `study.js` | Practice (47 kinds of problems, free Python) and progress |
+| `study.js` | Practice (63 kinds of problems, free Python) and progress |
 | `handbook.js` | Terms taken from the lessons, 28 formulas with examples, and the search |
 | `lesson.js` | The lesson page: one study day at a time, contents list, progress, feedback |
 | `lesson-*.js` | One lesson per file |
