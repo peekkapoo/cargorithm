@@ -84,9 +84,9 @@ const CPIM = { 1: 'Align the supply chain to support the business strategy', 2: 
 /* Lessons that exist, by code. The three marked as samples were written before this plan and will be rewritten in stage 2. */
 /* Projects by stage. */
 const PROJECT = { 0: 'p0', 1: 'p1' };
-const READY = { T1: 't1', T2: 't2', S1: 's1', D1: 'd1', D2: 'd2', S2: 's2', T3: 't3', T4: 't4', S3: 's3', D3: 'd3', T5: 't5', D4: 'd4', S4: 's4', T6: 't6', R0: 'r0', T7: 't7', T8: 't8', S5: 's5', S6: 's6', S8: 'order', S9: 'wave' }, SAMPLE = ['order', 'wave'], 
+const READY = { T1: 't1', T2: 't2', S1: 's1', D1: 'd1', D2: 'd2', S2: 's2', T3: 't3', T4: 't4', S3: 's3', D3: 'd3', T5: 't5', D4: 'd4', S4: 's4', T6: 't6', R0: 'r0', T7: 't7', T8: 't8', S5: 's5', S6: 's6', T9: 't9', T10: 't10', S8: 'order', S9: 'wave' }, SAMPLE = ['order', 'wave'], 
   /* Lessons to study now, in this order. New lessons are added at the end. */
-  OPEN = ['t1', 't2', 's1', 'd1', 'd2', 's2', 'p0', 't3', 't4', 's3', 'd3', 't5', 'd4', 's4', 't6', 'r0', 'p1', 't7', 't8', 's5', 's6'];
+  OPEN = ['t1', 't2', 's1', 'd1', 'd2', 's2', 'p0', 't3', 't4', 's3', 'd3', 't5', 'd4', 's4', 't6', 'r0', 'p1', 't7', 't8', 's5', 's6', 't9', 't10'];
 /* Data files that a lesson loads before its own file, and the file that brings each data set for Python. */
-const FILES = { t3: ['store-t3.js'], t4: ['store-t3.js'], s3: ['store-t3.js', 'store-s3.js'], d4: ['store-d4.js'], t5: ['store-s3.js'], s4: ['store-s3.js'], t6: ['store-s3.js', 'store-t6.js'], p1: ['store-s3.js'], s5: ['store-s3.js'], s6: ['store-s3.js'] },
+const FILES = { t3: ['store-t3.js'], t4: ['store-t3.js'], s3: ['store-t3.js', 'store-s3.js'], d4: ['store-d4.js'], t5: ['store-s3.js'], s4: ['store-s3.js'], t6: ['store-s3.js', 'store-t6.js'], p1: ['store-s3.js'], s5: ['store-s3.js'], s6: ['store-s3.js'], t10: ['store-t3.js'] },
   DATA = { 'chicago.csv': 'store-t3.js', 'weekly.csv': 'store-s3.js', 'shop_customers.csv': 'store-s3.js', 'juice.csv': 'store-s3.js', 'prices.csv': 'store-s3.js', 'week.csv': 'store-d4.js', 'arrivals.csv': 'store-t6.js' };
