@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Cargorithm</title>
-<meta name="claude:search" content="Cargorithm is an interactive course that leads from basic algebra to operations research and data science for supply chains, in 60 lessons. The home page shows the next study session and a network map of all lessons and what each one needs. The first stage is open: algebra, functions, supply chain basics, Python, tables, measuring a chain, and a project. Lessons have movable figures, practice problems with new numbers, and a Python editor that runs in the page. Also known as an online textbook.">
+<meta name="claude:search" content="Cargorithm is an interactive course that leads from basic algebra to operations research and data science for supply chains, in 60 lessons. The home page shows the next study session and a network map of all lessons and what each one needs. The first stage is open: algebra, functions, supply chain basics, Python, tables, measuring a chain, and a project. Lessons have movable figures, practice problems with new numbers, and a Python editor that runs in the page. It also has a practice page with 47 kinds of problems, a progress page, and a handbook of terms and formulas. Also known as an online textbook.">
 <script>try{const t=localStorage.getItem('upstream-theme');if(t)document.documentElement.dataset.theme=t}catch{}</script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
 <link rel="icon" href="logo.svg" type="image/svg+xml">
@@ -12,7 +12,8 @@
 <a class="skip" href="#main">Skip to content</a>
 <header id="bar"><div class="wide">
   <a class="brand" href="#home" aria-label="Cargorithm, home"><svg viewBox="0 0 64 64" width="36" height="36" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="4.500" opacity=".5"><path d="M32 7L53.700 19.500V44.500L32 57L10.300 44.500V19.500ZM53.700 19.500L32 32"/></g><path fill="none" stroke="#ff8a6d" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" d="M10.300 19.500L32 32V57L53.700 44.500"/><g fill="currentColor"><circle cx="32" cy="7" r="4.500"/><circle cx="53.700" cy="19.500" r="4.500"/><circle cx="32" cy="57" r="4.500"/><circle cx="10.300" cy="44.500" r="4.500"/></g><g fill="#ff8a6d"><circle cx="32" cy="32" r="6"/><circle cx="10.300" cy="19.500" r="6"/><circle cx="53.700" cy="44.500" r="6"/></g></svg>Cargorithm</a>
-  <nav aria-label="Main"><a href="#home">Path</a><a href="#review">Review</a><a href="#library">Library</a></nav>
+  <nav aria-label="Main"><a href="#home"><svg class="lens" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18h5a3 3 0 0 0 3-3V9a3 3 0 0 1 3-3h5M4 18h.010M20 6h.010"/></svg>Path</a><a href="#practice"><svg class="lens" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4L16 5l3 3L8 19zM13 8l3 3"/></svg>Practice</a><a href="#progress"><svg class="lens" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V12M10 20V6M16 20v-5M21 20V9"/></svg>Progress</a><a href="#handbook"><svg class="lens" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3zM9 9h6M9 13h6"/></svg>Handbook</a></nav>
+  <button type="button" id="search" aria-label="Search" aria-keyshortcuts="/"><svg class="lens" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg><span>Search</span><kbd>/</kbd></button>
   <button type="button" id="mode" aria-label="Switch between light and dark"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="8.500" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3.500a8.500 8.500 0 0 1 0 17Z" fill="currentColor"/></svg></button>
 </div></header>
 <main id="main" tabindex="-1"><p class="wide" style="padding-block:80px">Loading the course…</p></main>
@@ -37,5 +38,7 @@
 <script src="lesson-wave.js"></script>
 <script src="entry.js"></script>
 <script src="lesson.js"></script>
+<script src="study.js"></script>
+<script src="handbook.js"></script>
 <script src="pages.js"></script>
 </body></html>

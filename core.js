@@ -5,6 +5,8 @@ const fmt = (x, d = 0) => (Object.is(Math.round(x * 10 ** d), -0) ? 0 : x).toLoc
 const calm = matchMedia('(prefers-reduced-motion:reduce)');
 const el = (html) => { const t = document.createElement('template'); t.innerHTML = html.trim(); return t.content.firstElementChild; };
 
+const ymd = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+
 /* ---------- Saving: this browser at once, the claude.ai account when it is there. Each entry is [value, time]; the newer one wins. ---------- */
 const Save = (() => { let d = {}, doc = null, shared = null, timer = 0; try { d = JSON.parse(localStorage.getItem('upstream-v1')) || {}; } catch {}
   const local = () => { try { localStorage.setItem('upstream-v1', JSON.stringify(d)); } catch {} };
@@ -12,7 +14,10 @@ const Save = (() => { let d = {}, doc = null, shared = null, timer = 0; try { d 
   (async () => { try { const [db, user] = await Promise.all([claude.use('db'), claude.use('user')]), id = db && user && await user.id(); if (!id) return; const ref = db.collection('data/users/' + id).doc('progress'), snap = await ref.get();
     if (snap.exists) { const o = JSON.parse(snap.data().d || '{}'); for (const k in o) if (!d[k] || o[k][1] > d[k][1]) d[k] = o[k]; local(); } else if (snap.metadata?.fromCache) return;
     doc = ref; shared = db.collection('feedback'); push(); document.dispatchEvent(new Event('saved-loaded')); } catch {} })();
-  return { get: (k, v = null) => d[k] ? d[k][0] : v, set(k, v) { d[k] = [v, Date.now()]; local(); push(); }, keys: p => Object.keys(d).filter(k => k.startsWith(p)),
+  const STUDY = /^(day|read|quiz|ask|drill|run|code|pass|rev|entry|report)\b/;
+  return { get: (k, v = null) => d[k] ? d[k][0] : v, set(k, v) { d[k] = [v, Date.now()]; if (STUDY.test(k)) d['log.' + ymd(new Date())] = [1, Date.now()]; local(); push(); },
+    /* Days with study: the log, and for older progress the time at which each entry was saved. */
+    dates: () => new Set(Object.keys(d).flatMap(k => k.startsWith('log.') ? [k.slice(4)] : STUDY.test(k) && d[k][1] > 1e12 ? [ymd(new Date(d[k][1]))] : [])), keys: p => Object.keys(d).filter(k => k.startsWith(p)),
     async feedback(where, v) { this.set('fb.' + where, v); if (!shared) return false; try { await shared.doc(where).set({ where, ...v, at: new Date().toISOString() }); return true; } catch { return false; } } }; })();
 
 /* ---------- Text: $maths$, [[term::plain meaning]], {{source,source}} ---------- */
@@ -76,14 +81,14 @@ const codeBox = (box, c, key) => { box.className = 'code'; let k = 0, shown = 0;
 /* ---------- Drills: each one is a recipe that makes a new problem from a seed. Steps open one line at a time. ----------
    { s: skill, make: r => ({ q, num, tol, hint, steps: [..] }) } with r.int(a, b) and r.pick(list) */
 const dice = seed => { const f = Model.rng(seed); return { int: (a, b) => a + Math.floor(f() * (b - a + 1)), pick: a => a[Math.floor(f() * a.length)] }; };
-const drillCard = (box, d, seed, done) => { const p = d.make(dice(seed)); let tries = 0, open = 0; box.innerHTML = `<p class="skill">${d.s}</p><p class="q">${text(p.q)}</p><form><input inputmode="decimal" autocomplete="off" aria-label="Your answer"><button class="go">Check</button><button type="button" data-a="hint">Hint</button><button type="button" data-a="step">Next step</button></form><p class="back" role="status" hidden></p><ol class="steps"></ol>`;
+const drillCard = (box, d, seed, done, missed) => { const p = d.make(dice(seed)); let tries = 0, open = 0, over = false; box.innerHTML = `<p class="skill">${d.s}</p><p class="q">${text(p.q)}</p><form><input inputmode="decimal" autocomplete="off" aria-label="Your answer"><button class="go">Check</button><button type="button" data-a="hint">Hint</button><button type="button" data-a="step">Next step</button></form><p class="back" role="status" hidden></p><ol class="steps"></ol>`;
   const i = $('input', box), b = $('.back', box), say = (ok, t) => { if (!ok) shake(i); grow(b, () => { b.hidden = false; b.className = 'back' + (ok ? '' : ' no'); b.innerHTML = `${ok ? tick(true) : ''}<b>${ok ? 'Yes.' : 'Not yet.'}</b> ${t}`; }); };
   const step = () => { if (open < p.steps.length) { $('.steps', box).append(el(`<li>${text(p.steps[open++])}</li>`)); $('[data-a=step]', box).disabled = open === p.steps.length; } };
-  $('form', box).onsubmit = e => { e.preventDefault(); const v = readNum(i.value); if (!Number.isFinite(v)) return i.focus(); if (Math.abs(v - p.num) <= (p.tol ?? .011)) { say(true, open ? 'Now try it once more with new numbers, without opening the steps.' : 'Solved without help.'); while (open < p.steps.length) step(); done(tries === 0); } else say(false, ++tries > 1 ? text(p.hint) + ' Open the first step if you need it.' : text(p.hint)); };
+  $('form', box).onsubmit = e => { e.preventDefault(); const v = readNum(i.value); if (!Number.isFinite(v)) return i.focus(); if (Math.abs(v - p.num) <= (p.tol ?? .011)) { say(true, open ? 'Now try it once more with new numbers, without opening the steps.' : 'Solved without help.'); const alone = !open; while (open < p.steps.length) step(); if (!over) { over = true; done({ alone }); } } else { if (!tries && !over) missed?.(); say(false, ++tries > 1 ? text(p.hint) + ' Open the first step if you need it.' : text(p.hint)); } };
   $('form', box).onclick = e => { const a = e.target.closest('[data-a]')?.dataset.a; if (a === 'hint') grow(b, () => { b.hidden = false; b.className = 'back'; b.innerHTML = text(p.hint); }); if (a === 'step') step(); }; };
 const drills = (box, list, key, from = 0) => { box.className = 'drills'; let at = 0; const k = i => `drill.${key}.${from + i}`, seed = {}; box.innerHTML = `<div class="dots" role="group" aria-label="Choose a problem">${list.map((d, i) => `<button type="button" data-i="${i}" aria-label="Problem ${i + 1}: ${esc(d.s)}">${i + 1}</button>`).join('')}</div><div class="card"></div><div class="row"><button type="button" data-n="new">New numbers</button><button type="button" data-n="next">Next problem</button></div>`;
   const paint = () => { $$('.dots button', box).forEach((b, i) => { b.setAttribute('aria-pressed', i === at); b.classList.toggle('done', !!Save.get(k(i))); }); };
-  const show = i => { at = i; seed[i] ??= 100 + from + i; drillCard($('.card', box), list[i], seed[i], () => { Save.set(k(i), (Save.get(k(i)) || 0) + 1); paint(); }); paint(); }; show(Math.max(0, list.findIndex((_, i) => !Save.get(k(i)))));
+  const show = i => { at = i; seed[i] ??= 100 + from + i; const n = noteDrill(key, from + i); drillCard($('.card', box), list[i], seed[i], r => { n.solved(r.alone); paint(); }, n.missed); paint(); }; show(Math.max(0, list.findIndex((_, i) => !Save.get(k(i)))));
   box.onclick = e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.i) show(+b.dataset.i); if (b.dataset.n === 'new') { seed[at] = 1 + Math.floor(Math.random() * 1e6); show(at); } if (b.dataset.n === 'next') show((at + 1) % list.length); }; };
 
 /* ---------- Python in the page: a real interpreter in a worker, started by the first Run ---------- */

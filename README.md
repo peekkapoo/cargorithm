@@ -33,7 +33,9 @@ Then open <http://localhost:8000>.
 | `course.js` | The 60 lessons and what each one needs |
 | `core.js` | Saving, formulas, charts, questions, drills, code editor |
 | `motion.js` | Sliding charts, step-by-step players, the parcel, keyboard answers |
-| `pages.js` | Home, library, entry test, review, routing |
+| `pages.js` | Home, sources, entry test, review, routing |
+| `study.js` | Practice (47 kinds of problems, free Python) and progress |
+| `handbook.js` | Terms taken from the lessons, 28 formulas with examples, and the search |
 | `lesson.js` | The lesson page: one study day at a time, contents list, progress, feedback |
 | `lesson-*.js` | One lesson per file |
 | `entry.js` | The 25 questions of the entry test |
