@@ -26,7 +26,7 @@ const R_ = String.raw, Formulas = [
     ['Slope from two points', R_`b = \frac{y_2 - y_1}{x_2 - x_1}`, 'You know two points of a line', 'Unit of $y$ per unit of $x$', R_`$\frac{3950 - 2600}{70 - 40} = 45$ per unit`, 't2-line'],
     ['Intercept', R_`a = y_1 - b x_1`, 'The fixed part of a cost, after you have the slope', 'Same unit as $y$', R_`$2600 - 45 \times 40 = 800$`, 't2-line'],
     ['Vertex of a parabola', R_`x^* = -\frac{b}{2a}`, 'The best price, or the lowest cost, of $ax^2 + bx + c$', 'Same unit as $x$', R_`For $-3p^2 + 222p - 2520$: $\;-\frac{222}{2 \cdot (-3)} = 37$`, 't2-square'],
-    ['Average cost', R_`\frac{F + vn}{n} = \frac{F}{n} + v`, 'A fixed cost is shared by more and more units', '$F$: fixed cost. $v$: cost per unit. $n$: units', R_`$\frac{180}{30} + 6 = 12$ per box`, 't2-costs'],
+    ['Average cost', R_`\frac{F + vn}{n} = \frac{F}{n} + v`, 'A fixed cost is shared by more and more units', '$F$: fixed cost. $v$: cost per unit. $n$: units', R_`$\frac{180}{30} + 6 = 12$ per box`, 't2-perbox'],
     ['Growth by a percentage', R_`f(t) = f_0\,(1 + g)^t`, 'The same percentage in every period', '$g$: growth per period as a share. $t$: number of periods', R_`$200 \times 1.05^{12} = 359$ orders after 12 months`, 't2-growth'],
     ['How long until?', R_`t = \frac{\ln(\text{target} / f_0)}{\ln(1 + g)}`, 'You know the start, the goal and the growth', 'Result in periods, for example months', R_`Doubling at 5%: $\frac{\ln 2}{\ln 1.05} = 14.2$ months`, 't2-logs'],
     ['Rules for powers', R_`b^m b^n = b^{m+n} \qquad (b^m)^n = b^{mn} \qquad b^{-n} = \frac{1}{b^n}`, 'The base is the same', 'The base $b$ is positive', R_`$2^3 \cdot 2^2 = 2^5 = 32$`, 't2-growth'],
