@@ -132,7 +132,7 @@ ${tab(['Order', 1, 2, 3, 4, 5, 6, 7, 8], [['Cutting, hours', ...TWO.map(v => v[0
 <div data-ask="9"></div>` },
   { id: 'johnson', lens: 'math', title: 'Johnson\'s rule', html: R`
 <p>How do you feed the paint line? At the beginning it is hungry. So start with orders that are cut <b>quickly</b> and need <b>long</b> painting: they build a reserve in front of the paint line. At the end, it is the other way round. The saw must finish early, and what is left to paint should be short.</p>
-<p>Johnson made an exact rule from this in 1954. {{joh}} Let $a$ be the time on the first machine and $b$ on the second one.</p>
+<p>Johnson made an exact rule from this in 1954. {{jsn}} Let $a$ be the time on the first machine and $b$ on the second one.</p>
 <ol><li>Two groups: orders with $a \le b$, and orders with $a > b$.</li>
 <li>First the first group, sorted by $a$, the smallest first.</li>
 <li>Then the second group, sorted by $b$, the <b>largest</b> first.</li></ol>
