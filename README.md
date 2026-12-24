@@ -32,13 +32,18 @@ Then open <http://localhost:8000>.
 | `index.html`, `style.css`, `logo.svg` | Page shell, design and logo |
 | `course.js` | The 60 lessons and what each one needs |
 | `core.js` | Saving, formulas, charts, questions, drills, code editor |
-| `pages.js` | Home, library, entry test, review, lesson pages, routing |
+| `pages.js` | Home, library, entry test, review, routing |
+| `lesson.js` | The lesson page: one study day at a time, contents list, progress, feedback |
 | `lesson-*.js` | One lesson per file |
 | `entry.js` | The 25 questions of the entry test |
 | `store.js`, `model.js` | Invented data from fixed seeds, and the maths behind the figures |
 | `sources.js` | Every source, with what was really read |
 | `py/` | Python 3.12 in the browser. `run.js` is ours, the rest is Pyodide |
 | `lib/` | KaTeX and its fonts |
+
+## Links inside a lesson
+
+`#t1` opens the first day that is not done. `#t1-day2` opens a day, `#t1-sigma` a section, `#t1-check` the questions, and `#t1-all` the whole lesson on one page.
 
 ## Saving
 
