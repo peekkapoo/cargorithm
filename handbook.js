@@ -445,6 +445,19 @@ const R_ = String.raw, Formulas = [
     ['Rounds of value iteration', R_`n \ge \frac{\ln(\text{factor})}{-\ln \gamma}`, 'How long until the error is small?', 'Each round shrinks the error at least by γ', 'Factor 1,000, γ = 0.99: 688', 'r10-squeeze'],
     ['When to order', R_`\text{order if } G(x) > K + \min_{y > x} G(y)`, 'Is the trip worth its money?', '$K$: fixed cost of an order. The result is an (s, S) rule', 'G = 50, bottom 41, K = 12: wait', 'r10-fixed'],
     ['Value of one more piece', R_`\Delta = V(k) - V(k-1)`, 'What do I give away if I sell one today?', 'Say yes only if the price is above it', '636 with ten, 609 with nine: 27', 'r10-worth']]],
+  ['Optimization under uncertainty', [
+    ['Now and later', R_`\min_x \; c\,x + \sum_s p_s\, Q_s(x)`, 'Which plan is best over all futures?', '$Q_s(x)$: cost of the best reaction in future s', '300 places in two halls: 3,500 euros', 'r11-stages'],
+    ['Three costs in order', R_`\text{WS} \le \text{SP} \le \text{EV}`, 'What is it worth to know, and to think?', 'SP − WS: perfect information. EV − SP: thinking in futures', '2,700, 3,500, 3,680: 800 and 180', 'r11-order'],
+    ['Promise of a sample', R_`E(\hat v_n) \le v^*`, 'Can I believe the value of the model?', 'With n random futures, it promises too much. Test the plan with new ones', '5 futures: promised 4,950, real 5,900', 'r11-sample'],
+    ['A cut', R_`Q(x) \ge Q(x_0) + g\,(x - x_0)`, 'What does the future cost at least?', '$g$: slope at $x_0$, from the shadow prices', 'Cost 500, slope −20, 3 more places: at least 440', 'r11-cuts'],
+    ['Average of the worst cases', R_`\text{CVaR}_\beta = \min_\eta \Big\{ \eta + \frac{E[(C - \eta)^+]}{1 - \beta} \Big\}`, 'How bad is a bad week?', 'The best η is the β quantile', 'Worst 4 of 40 weeks: 900, 800, 700, 600: 750', 'r11-linear'],
+    ['A budget for bad luck', R_`\sum_{i} w_i + (\Gamma \text{ largest reserves}) \le \text{limit}`, 'How much safety without probabilities?', 'Only for things that are in the plan', 'Weights 4, 5, 6, reserves 1, 2, 0.5, Γ = 1: 17', 'r11-budget']]],
+  ['From forecast to decision', [
+    ['Pinball loss', R_`L_\tau = \tau\,(y - x)^+ + (1 - \tau)\,(x - y)^+`, 'Which loss leads to a quantile?', 'Bill = (u + o) times the loss, with τ = u/(u + o)', 'Forecast 50, demand 80, τ = 0.9: 27', 'r12-pinball'],
+    ['Its slope', R_`\text{slope} = \text{share below } x - \tau`, 'Must the forecast go up or down?', 'Zero at the τ quantile', '70% below, τ = 0.8: −0.1, go up', 'r12-proof'],
+    ['Quantile regression', R_`\min \sum_i \tau\, u_i + (1 - \tau)\, v_i, \quad a + b z_i + u_i - v_i = y_i`, 'How do I fit a line with 80% below it?', 'A linear model: u is too little, v too much', '220 points, τ = 0.8: 175 below, 2 on the line', 'r12-line'],
+    ['Level with a price for money', R_`P(D \le x) = \frac{u - \lambda c}{u + o}`, 'How do I share a small budget?', '$c$: purchase price. Turn λ up until the money is enough', 'u = 40, o = 10, c = 60, λ = 0.25: 50%', 'r12-money'],
+    ['Loss of a decision', R_`\text{cost}(\text{choice made with } \hat c) - \text{cost}(\text{best choice})`, 'What did the error really cost?', 'Zero if the choice is still the best one', 'Forecast 100 and 120, truth 150 and 160: 0', 'r12-regret']]],
   ['Many variables', [
     ['Prediction with two slopes', R_`f(p + s) \approx f(p) + \nabla f \cdot s`, 'What happens if several knobs turn a little?', R_`$\nabla f$: all partial derivatives, $s$: the step`, R_`$675 + 70 \cdot 1 + 20 \cdot 1 = 765$ (true: 756)`, 't14-arrow'],
     ['With the bend', R_`f(p + s) \approx f(p) + \nabla f \cdot s + \tfrac12 s^T H s`, 'Taylor in many variables', '$H$: the matrix of all second derivatives', '765 − 9 = 756', 't14-bend'],
