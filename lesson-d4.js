@@ -50,38 +50,36 @@ Lessons.d4 = { code: 'D4', title: 'Cleaning and charting', cpim: null, lead: 'Re
   /* ================= Part 1 ================= */
   { id: 'week', lens: 'sc', title: 'How much did the shop sell?', html: R`
 <p>A British online shop for gifts wrote down every line of every order. {{ret}} Here is one real week, 17 to 23 January 2011, exactly as it came out of the system: ${fmt(ALL.length)} lines. The boss asks a simple question: <b>"How much did we sell in this week?"</b></p>
-<p>You multiply quantity and price in each line and add up. You get £${fmt(NET)}. A colleague adds up only the lines with a positive quantity. He gets £${fmt(POS)}. Both have calculated correctly.</p>
-<p>Open the file, and you find lines like these:</p>
+<p>You multiply quantity and price in each line and add up. You get £${fmt(NET)}. A colleague adds up only the lines with a positive quantity. He gets £${fmt(POS)}. Both have calculated correctly, and one result is far larger than the other. If the boss receives both numbers, he will ask which one is wrong. The honest answer is that both answer a question that he did not ask. Open the file, and you find lines like these:</p>
 ${tab(['invoice', 'code', 'name', 'quantity', 'price', 'customer'], [ALL[0], JAR, ALL.find(r => r.invoice === 'C541433'), ALL.find(r => r.code === 'DOT'), ALL.find(r => r.name === 'Given away'), ALL.find(r => !r.name)].map(r => [r.invoice, r.code, r.name || '', fmt(r.quantity), fmt(r.price, 2), r.customer]))}
-<p>A normal sale, an order over ${fmt(JAR.quantity)} jars, its cancellation, postage, goods that were given away, and a line without a name. The table was built to run a shop. It was not built to answer your question. This is normal: <b>almost every file that you will ever get was made for another purpose</b>.</p>
+<p>A normal sale, an order over ${fmt(JAR.quantity)} jars, its cancellation, postage, goods that were given away, and a line without a name. Is this a bad file? No. The table was built to run a shop, and for this purpose every line is right. It was not built to answer your question. This is normal: <b>almost every file that you will ever get was made for another purpose</b>.</p>
+<p>So cleaning data does not mean to remove dirt. It means to translate a file from the purpose for which it was made to the purpose that you have. This lesson does it in three stages. First you find out what the rows are, why some are missing and which ones are strange. Then you show what you have found, in charts that do not mislead. At the end you write everything into a program, so that another person can repeat and doubt your work.</p>
 <p>Before you touch anything, take stock. How many lines, which period, what is missing, what is negative, what is zero, which codes look different? In D2 you did this with a small file. Now do it with a real one.</p>
 <div data-run="0"></div>
 <div data-ask="0"></div>` },
   { id: 'rows', lens: 'data', title: 'What is a row?', html: R`
-<p>The most important question comes before any repair: <b>what does one row stand for?</b> Here, one table holds four different things. Sort them with rules, and let the first rule that fits decide.</p>
+<p>The most important question comes before any repair, and you know it from D2 and D3: <b>what does one row stand for?</b> Here the answer is uncomfortable. One table holds four different things. An average over all rows would be an average over sales, postage and corrections, and such a number means nothing. So sort the rows first. Use rules, and let the first rule that fits decide.</p>
 ${tab(['Rule', 'Kind', 'Lines', 'Value in £'], [['Invoice starts with C', 'Cancellation', BY_.cancel], ['Code does not start with five digits (postage, bank charges, manual entries)', 'Not a product', BY_.extra], ['Price is 0', 'Correction of the stock', BY_.stock], ['Everything else', 'Sale of goods', BY_.sale]].map(([a, b, c]) => [a, b, fmt(c.length), fmt(tot(c))]))}
-<p>The order of the rules matters. A cancelled bank charge fits rule 1 and rule 2. With another order you would count it in another place. Write the order down.</p>
+<p>The order of the rules matters. A cancelled bank charge fits rule 1 and rule 2. With another order you would count it in another place. Neither is wrong, but two people must do it in the same way, so write the order down.</p>
 <p>Where do the rules come from? <b>Not from the computer.</b> The description of the data says that a C marks a cancellation. {{ret}} The rest comes from looking: list all codes that are not five digits, and read them. In a company you would ask the person who types these lines. Ten minutes with this person are worth more than a day with the file.</p>
+<p>Now decide yourself what counts as a sale. In the figure, take the parts out one after the other, and watch how your report moves away from the first number.</p>
 <div data-fig="bridge"></div>
-<p>Now you have a bridge, as in D2. Each step has a name and an amount, and everybody can say "I disagree with step 2". Is postage a sale? For the tax office yes. For the question "how many goods must we buy again?" no. <b>There is no clean number. There is only a number that is clean for a question.</b></p>
+<p>You have built a bridge, as in D2. Each step has a name and an amount, and everybody can say "I disagree with step 2". This is much better than one number, because now a discussion has an object. Is postage a sale? For the tax office yes. For the question "how many goods must we buy again?" no. <b>There is no clean number. There is only a number that is clean for a question.</b></p>
 <div data-ask="1"></div>
 <div data-run="1"></div>` },
   { id: 'jars', lens: 'data', title: 'Seventy-four thousand jars for sixteen minutes', html: R`
-<p>On Tuesday at 10:01, customer 12346 ordered ${fmt(JAR.quantity)} ceramic jars for £${fmt(jar)}. At 10:17 the order was cancelled. Probably a typing mistake, or a test. The two lines cancel each other out in the total. So why worry?</p>
-<p>Because most questions do not use the total.</p>
+<p>One step of the bridge deserves a closer look. On Tuesday at 10:01, customer 12346 ordered ${fmt(JAR.quantity)} ceramic jars for £${fmt(jar)}. At 10:17 the order was cancelled. Probably a typing mistake, or a test. The two lines cancel each other out in the total. So why worry? Because most questions do not use the total.</p>
 ${tab(['Question', 'With the jar line', 'Without it'], [['Average quantity per line', fmt(mean(Q0), 1), fmt(mean(Q1), 1)], ['Standard deviation of the quantity', fmt(sd(Q0), 0), fmt(sd(Q1), 0)], ['Median quantity', fmt(med(Q0)), fmt(med(Q1))], ['Average value per line, £', fmt(SALE / Q0.length, 2), fmt(tot(LINES) / Q1.length, 2)]])}
-<p>One line of ${fmt(BY_.sale.length)} makes the average quantity twice as large and the standard deviation thirty times as large. If you took the week's demand for this product into a forecast, you would order jars for many years.</p>
-<p>So a cancellation should be matched with the sale that it cancels, and <b>both</b> should go. The rule: same product, same customer, same quantity with the other sign, sale before cancellation. In this week only some of the ${fmt(CG.length)} cancelled lines find their sale. The others belong to orders of earlier weeks. That is normal at the edge of every period. Such a line reduces the sales of the week in which it was <b>written</b>, not in which it was sold. For the money that is right. For the demand of a product it is not.</p>
+<p>One line of ${fmt(BY_.sale.length)} makes the average quantity twice as large and the standard deviation thirty times as large. The median does not move at all, as you would expect after T3. If you took the week's demand for this product into a forecast, you would order jars for many years. So "it cancels out" is true for a sum, and it is false for almost everything else that you will calculate from the same file.</p>
+<p>The repair follows from the meaning. A cancellation should be matched with the sale that it cancels, and <b>both</b> should go. The rule: same product, same customer, same quantity with the other sign, sale before cancellation.</p>
+<p>In this week only some of the ${fmt(CG.length)} cancelled lines find their sale. The others belong to orders of earlier weeks. That is normal at the edge of every period, and you cannot repair it with this file. But you can decide what it means. Such a line reduces the sales of the week in which it was <b>written</b>, not in which it was sold. For the money that is right. For the demand of a product it is not.</p>
 <div data-ask="2"></div>
 <div data-run="2"></div>` },
   { id: 'twice', lens: 'data', title: 'The same line twice', html: R`
-<p>${DUP.length} sale lines are an exact copy of another line: same invoice, same product, same quantity, same minute. A famous line of pandas code, <code>drop_duplicates()</code>, removes them. Should you use it?</p>
-<p>Think of the picker. The customer puts a sign into the basket, and later another one. The system may write two lines with quantity 1, and both are true. Or the network failed for a moment, and one line was sent twice. <b>From the file alone you cannot know.</b></p>
-<p>So ask three questions:</p>
-<ul><li><b>Is there a key?</b> A line number would decide it at once. This table has none. A table without a key cannot protect itself (D3).</li>
-<li><b>How much is it about?</b> All copies together are worth £${fmt(tot(DUP))}, that is ${pc(tot(DUP) / tot(LINES), 2)} of the sales. No decision depends on it.</li>
-<li><b>Is there a pattern?</b> If all copies come from one minute or from one computer, it is a technical fault. Here they are spread over many invoices.</li></ul>
-<p>The decision for this lesson: keep them, and write down that we keep them. A good note is worth more than a perfect guess.</p>
+${DUP.length} sale lines are an exact copy of another line: same invoice, same product, same quantity, same minute. A famous line of pandas code, <code>drop_duplicates()</code>, removes them. Every course teaches it. Should you use it?
+<p>Think of the shop before you think of the code. The customer puts a sign into the basket, and later another one. The system may write two lines with quantity 1, and both are true. Or the network failed for a moment, and one line was sent twice. <b>From the file alone you cannot know.</b> The command would not find mistakes. It would find copies, and only you can say whether a copy is a mistake.</p>
+<p>When you cannot know, there are three questions that help. The first one is whether there is a key. A line number would decide it at once, and this table has none. You learned in D3 that a table without a key cannot protect itself. The second one is whether there is a pattern. If all copies came from one minute or from one computer, it would be a technical fault. Here they are spread over many invoices. The third one is the most useful, and it is asked too rarely: how much is it about? All copies together are worth £${fmt(tot(DUP))}, that is ${pc(tot(DUP) / tot(LINES), 2)} of the sales. No decision depends on it.</p>
+<p>So the decision for this lesson is to keep them, and to write down that we keep them. A good note is worth more than a perfect guess.</p>
 <div class="key"><p>Before you repair a fault, calculate how much it is worth. Spend your time on the faults that can change the decision.</p></div>
 <div data-ask="3"></div>
 <div data-essay="0"></div>` },
@@ -89,36 +87,37 @@ ${tab(['Question', 'With the jar line', 'Without it'], [['Average quantity per l
   /* ================= Part 2 ================= */
   { id: 'holes', lens: 'data', title: 'Half of the customers have no number', html: R`
 <p>Now the boss asks: "What is the value of an average order?" Your program needs the customer number later, so somebody has written <code>w.dropna()</code> at the top. This removes every line with an empty cell. In this week, ${fmt(NOID)} of ${fmt(ALL.length)} lines have no customer number. After <code>dropna()</code>, half of the file is gone, without any message.</p>
-<p>Look at the orders that are left, and at those that went away:</p>
+<p>"Never mind", says a colleague, "there are thousands of lines left, that is enough for an average." Is it? Look at the orders that are left, and at those that went away:</p>
 ${tab(['', 'Orders', 'Average value, £', 'Median lines per order'], [['With a customer number', K1], ['Without', K0], ['All', ORD]].map(([a, o]) => [a, o.length, fmt(mv(o), 0), fmt(med(o.map(x => x.n)))]))}
-<p>The orders without a number are not like the others. They are ${fmt(mv(K0) / mv(K1), 1)} times as large. If you delete them, you report £${fmt(mv(K1))} in place of £${fmt(mv(ORD))}. This is ${pc(1 - mv(K1) / mv(ORD))} too low, and nobody will notice, because the file looks perfectly clean now.</p>
+<p>The orders without a number are not like the others. They are ${fmt(mv(K0) / mv(K1), 1)} times as large. If you delete them, you report £${fmt(mv(K1))} in place of £${fmt(mv(ORD))}. This is ${pc(1 - mv(K1) / mv(ORD))} too low, and nobody will notice, because the file looks perfectly clean now. The colleague asked how <b>many</b> lines are left. The right question is <b>which</b> ones.</p>
 <p>So a hole is not only a missing value. <b>The hole itself is information.</b> The first question is always: why is it missing?</p>
 <div data-ask="4"></div>` },
   { id: 'three', lens: 'math', title: 'Three reasons for a hole', html: R`
-<p>In 1976 Rubin asked when one may simply ignore the reason why data are missing. {{rub}} Three cases come from his work. Their names are confusing, so learn them with a picture. Here are 240 invented deliveries, near customers and far customers. Some delivery times are lost.</p>
+<p>In S3 you saw a first case of this. The days with an empty shelf were missing, and the reason had to do with the demand itself. Is this always so bad? In 1976 Rubin asked when one may simply ignore the reason why data are missing. {{rub}} Three cases come from his work. Their names are confusing, so learn them with a picture. Here are 240 invented deliveries, near customers and far customers. Some delivery times are lost. Switch through the three cases. Each time, compare the average that you see with the true one, first for all deliveries and then inside each group.</p>
 <div data-fig="holes"></div>
 <div class="scroll"><table class="terms"><tbody>
 <tr><td>Missing completely at random (MCAR)</td><td>The hole has nothing to do with anything. A coffee cup fell on some pages. What is left is a fair sample, only smaller</td></tr>
 <tr><td>Missing at random (MAR)</td><td>The hole depends on something that you <b>can</b> see. Drivers of far tours forget the form more often. Inside each group, what is left is fair</td></tr>
 <tr><td>Missing not at random (MNAR)</td><td>The hole depends on the missing value itself. Drivers do not write down the time when they are very late. What is left is not fair, not even inside a group</td></tr></tbody></table></div>
-<p>Switch through the three cases, and compare the average of what you see with the true average. In the second case, the average <b>inside</b> each group is still right. This will be the way to repair it, in Part 3. In the third case it is not.</p>
-<p>Now the uncomfortable truth. From the data alone you can never prove whether you are in case 2 or in case 3. {{cps}} The value that could prove it is exactly the one that is missing. You need to know how the data were made. So go and ask.</p>
+<p>In the first case, almost nothing happens. In the second case, the overall average is wrong, but the average <b>inside</b> each group is still right. The holes have changed the mix and not the values. This will be the way to repair it, in Part 3. In the third case even the groups are wrong, and nothing that you have can repair them.</p>
+<p>So everything depends on the case. How do you find out in which one you are? Now the uncomfortable truth. From the data alone you can never prove whether you are in case 2 or in case 3. {{cps}} The value that could prove it is exactly the one that is missing. No test and no larger computer will change this. You need to know how the data were made. So go and ask.</p>
 <div data-ask="5"></div>` },
   { id: 'bias', lens: 'math', title: 'How wrong is the average?', html: R`
-<p>Let $p$ be the share of missing values, $\bar{o}$ the average of the observed ones, and $\bar{m}$ the average of the missing ones, which you do not know. The average of all is the weighted mean:</p>
+<p>We can say more than "it can be wrong". We can say how wrong. Let $p$ be the share of missing values, $\bar{o}$ the average of the observed ones, and $\bar{m}$ the average of the missing ones, which you do not know. The average of all is the weighted mean, as so often:</p>
 $$\bar{a} = (1 - p)\,\bar{o} + p\,\bar{m}$$
 <p>Your mistake, if you use only the observed ones, is $\bar{o} - \bar{a}$. Put the first line in:</p>
 $$\bar{o} - \bar{a} = \bar{o} - (1 - p)\,\bar{o} - p\,\bar{m} = p\,(\bar{o} - \bar{m})$$
 <div class="key"><p>The mistake is the share of the holes, times the difference between what you see and what you do not see.</p></div>
 <p>Test it with the shop. ${K0.length} of ${ORD.length} orders have no number, so $p = ${plain(K0.length / ORD.length, 3)}$. Then the mistake is $${plain(K0.length / ORD.length, 3)} \times (${plain(mv(K1), 0)} - ${plain(mv(K0), 0)}) = ${plain(mv(K1) - mv(ORD), 0)}$ pounds. It fits.</p>
-<p>The formula has two factors, and people usually look only at the first. "Only 5% are missing" sounds safe. But if the 5% are the late trucks, the mistake can be larger than with 40% that got wet. And one thing is <b>not</b> in the formula: the number of rows. More data of the same kind make the average more stable and exactly as wrong.</p>
+<p>The formula has two factors, and people usually look only at the first. "Only 5% are missing" sounds safe. But if the 5% are the late trucks, the mistake can be larger than with 40% that got wet. The second factor is the one that you cannot see, and it is the one that you must think about.</p>
+<p>Then look at what is <b>not</b> in the formula: the number of rows. Here is the answer to the colleague with his thousands of lines. More data of the same kind make the average more stable and exactly as wrong. A large file can make you very sure of a false number.</p>
 <div data-ask="6"></div>` },
   { id: 'detective', lens: 'data', title: 'Find the reason', html: R`
-<p>Why do these orders have no customer number? You have clues in the table. Compare the lines with and without a number in every column that you have: country, hour, product, size of the order.</p>
+<p>Why do these orders have no customer number? We cannot ask the shop, so we must work like a detective and look for clues. Compare the lines with and without a number in every column that you have: country, hour, product, size of the order.</p>
 ${tab(['', 'With a number', 'Without'], [['Median quantity per line', fmt(med(LINES.filter(r => r.customer).map(r => r.quantity))), fmt(med(noL.map(r => r.quantity)))], ['Average price of a piece, £', fmt(mean(LINES.filter(r => r.customer).map(r => r.price)), 2), fmt(mean(noL.map(r => r.price)), 2)], ['Median lines per order', fmt(med(K1.map(o => o.n))), fmt(med(K0.map(o => o.n)))], ['Orders with a line "DOTCOM POSTAGE"', ORD.length && [...new Set(LINES.filter(r => r.customer && DOT.has(r.invoice)).map(r => r.invoice))].length, [...new Set(noL.filter(r => DOT.has(r.invoice)).map(r => r.invoice))].length]])}
-<p>One piece per line, higher prices, often hundreds of lines in one order, and a line with the name DOTCOM POSTAGE. This looks like the website for private customers. Probably the system writes many small website orders into one large invoice, and such an invoice belongs to no single customer. ${pc(dotL / noL.length)} of the sale lines without a number stand in such invoices.</p>
-<p>With this, three things change:</p>
-<ul><li>The hole is not a fault. It means "sold through the website".</li><li>"Average order" was the wrong question. The two channels must be reported separately, because one of these invoices is not one order.</li><li>A new column helps more than any repair: <code>channel</code>.</li></ul>
+<p>One piece per line, higher prices, often hundreds of lines in one order, and a line with the name DOTCOM POSTAGE. Before you read on, form a story that explains all four clues at once.</p>
+<p>This looks like the website for private customers. Probably the system writes many small website orders into one large invoice, and such an invoice belongs to no single customer. ${pc(dotL / noL.length)} of the sale lines without a number stand in such invoices.</p>
+<p>With this story, the whole problem changes. The hole is not a fault. It means "sold through the website". "Average order" was the wrong question, because one of these invoices is not one order, and the two channels must be reported separately. And a new column helps more than any repair: <code>channel</code>. You began with a missing value and ended with a better question. This happens often if you ask for the reason, and never if you begin with <code>dropna()</code>.</p>
 <p>Be careful with the word "probably". The data support this story, but they do not prove it. In a company, one phone call would.</p>
 <div data-ask="7"></div>
 <div data-run="3"></div>
@@ -126,102 +125,99 @@ ${tab(['', 'With a number', 'Without'], [['Median quantity per line', fmt(med(LI
   { id: 'drill2', lens: 'math', title: 'Practice: holes', html: R`<div data-drills="3-6"></div>` },
   /* ================= Part 3 ================= */
   { id: 'options', lens: 'data', title: 'Five things that you can do', html: R`
-<p>You know why something is missing. What now? There are five honest answers, and each has its place.</p>
+<p>You know why something is missing. What now? There are five honest answers. Which one is right depends on the reason that you have found, so none of them can be chosen before Part 2 is done.</p>
 <div class="scroll"><table class="terms"><tbody>
 <tr><td>Get the value</td><td>Ask, look into the paper file, weigh the pallet again. Boring, and often the cheapest way</td></tr>
 <tr><td>Leave the row out</td><td>Right if the holes are few or have nothing to do with the question. Say how many</td></tr>
 <tr><td>Mark it</td><td>Make "unknown" a group of its own. It stays visible in every report</td></tr>
 <tr><td>Fill it (imputation)</td><td>Put in an estimate, and keep a second column that says which values are estimates</td></tr>
 <tr><td>Give a range</td><td>Calculate the best and the worst case. Honest if nothing else is possible</td></tr></tbody></table></div>
-<p>And one dishonest answer: write 0. A zero is a statement. "We sold 0" is not the same as "nobody wrote it down".</p>
-<p><b>A special case: values over time.</b> A stock level that is missing on Tuesday was probably close to that of Monday. So for a <b>level</b> (stock, price, temperature) you may carry the last value forward: <code>s.ffill()</code>. For a <b>flow</b> (sales, deliveries) this is wrong. If the scanner was broken on Tuesday, the sales of Monday did not happen twice. And if the shelf was empty, the sales are truly zero, but the demand was not. You know this from S3.</p>
+<p>And there is one dishonest answer: write 0. A zero is a statement. "We sold 0" is not the same as "nobody wrote it down". You know this from the NULL in D3.</p>
+<p>Values over time need special care. A stock level that is missing on Tuesday was probably close to that of Monday. So for a <b>level</b> (stock, price, temperature) you may carry the last value forward: <code>s.ffill()</code>. For a <b>flow</b> (sales, deliveries) this is wrong. If the scanner was broken on Tuesday, the sales of Monday did not happen twice. The difference is simple if you ask what the number describes. A level is a state, and a state stays until something changes it. A flow is an event, and an event does not stay. And if the shelf was empty, the sales are truly zero, but the demand was not. You know this from S3.</p>
 <div data-ask="8"></div>` },
   { id: 'shrink', lens: 'math', title: 'Filling with the average makes the world too calm', html: R`
-<p>The most popular repair is one line: <code>s.fillna(s.mean())</code>. The average stays the same. It looks harmless. What happens to the spread?</p>
+<p>The most popular repair is one line: <code>s.fillna(s.mean())</code>. The average stays the same. It looks harmless, and for this reason it is used everywhere. But a number that is right for the average can be wrong for everything else. What happens to the spread?</p>
 <p>Say $n$ values, of which the share $p$ is missing and gets the observed average $\bar{o}$. For the variance, add up the squared distances. The filled values lie exactly on the average, so they add nothing:</p>
 $$\sigma^2_{\text{filled}} = \frac{1}{n}\Big(\sum_{\text{observed}} (x - \bar{o})^2 + \sum_{\text{filled}} 0\Big) = \frac{(1 - p)\,n\,\sigma^2_{\text{observed}}}{n} = (1 - p)\,\sigma^2_{\text{observed}}$$
+<p>The filled values are counted in $n$ and bring no distance. They claim that on all these days nothing unusual happened. In the figure, raise the share of filled weeks and watch the red points: could you believe that these are real weeks?</p>
 <div data-fig="fill"></div>
-<p>With 36% filled values, the standard deviation shrinks to $\sqrt{0.64} = 80\%$. Now remember T5: the safety stock is built from the standard deviation. You would hold a fifth too little, because of one harmless line of code. The correlation with other columns shrinks too.</p>
+<p>With 36% filled values, the standard deviation shrinks to $\sqrt{0.64} = 80\%$. Now remember T5: the safety stock is built from the standard deviation. You would hold a fifth too little, because of one harmless line of code, and nobody would look for the reason of the empty shelves there. The correlation with other columns shrinks too.</p>
 <p>So fill with the average only if you need nothing but the average. And then you did not need to fill at all, because pandas leaves out the holes when it calculates a mean.</p>
 <div data-ask="9"></div>
 <div data-run="4"></div>` },
   { id: 'weight', lens: 'math', title: 'Repair the mix, not the values', html: R`
-<p>A real use of case 2. A company has 1,000 deliveries: 600 near, 400 far. The delivery time was written down for 540 near ones and for only 120 far ones.</p>
+<p>Filling invents values. In case 2 you can do better, because there the values are right and only the mix is wrong. A company has 1,000 deliveries: 600 near, 400 far. The delivery time was written down for 540 near ones and for only 120 far ones.</p>
 ${tab(['', 'All', 'Written down', 'Average of these'], [['Near', 600, 540, '2 days'], ['Far', 400, 120, '7 days'], ['Together', '1,000', 660, '2.91 days']])}
-<p>The simple average of what you have is $(540 \cdot 2 + 120 \cdot 7) / 660 = 2.91$ days. The far ones are 40% of all deliveries but only 18% of your numbers. If the holes are fair <b>inside</b> each group, the two averages 2 and 7 are right, and only the mix is wrong. You know the true mix. So use it:</p>
+<p>The simple average of what you have is $(540 \cdot 2 + 120 \cdot 7) / 660 = 2.91$ days. The far ones are 40% of all deliveries but only 18% of your numbers. If the holes are fair <b>inside</b> each group, the two averages 2 and 7 are right. And you know the true mix, since the orders were never lost, only the times. So use it:</p>
 $$\frac{600 \cdot 2 + 400 \cdot 7}{1{,}000} = 4.0 \text{ days}$$
-<p>This is called [[weighting::Give each group the weight that it has in truth, not the weight that it has among the rows that you happen to have]]. Said in another way: each far delivery that you have stands for $400/120 = 3.3$ far deliveries. It needs no invented value, and it cannot shrink the spread.</p>
-<p>It rests on one assumption: inside "far", the lost forms are like the others. If the drivers lose the forms of the <b>worst</b> tours, 4.0 is still too good. Check what you can: call twenty customers whose form is missing.</p>
+<p>The customers wait more than a day longer than the first number said. This is called [[weighting::Give each group the weight that it has in truth, not the weight that it has among the rows that you happen to have]]. Said in another way, each far delivery that you have stands for $400/120 = 3.3$ far deliveries. It needs no invented value, and it cannot shrink the spread.</p>
+<p>Every repair rests on an assumption, and here it is this one: inside "far", the lost forms are like the others. If the drivers lose the forms of the <b>worst</b> tours, 4.0 is still too good. The calculation cannot tell you. But you can check: call twenty customers whose form is missing.</p>
 <div data-ask="10"></div>` },
   { id: 'worst', lens: 'math', title: 'An honest range', html: R`
-<p>Sometimes you can repair nothing and check nothing. Then calculate how bad it <b>could</b> be. For a share, this is easy.</p>
-<p>A carrier made 500 deliveries. 414 are marked as on time, 36 as late, and for 50 nothing was written. The carrier reports $414/450 = 92\%$. In the best case all 50 unknown ones were on time, in the worst case none:</p>
+<p>Sometimes you can repair nothing and check nothing. Many reports then hide the holes in a footnote. There is a better way: calculate how bad it <b>could</b> be. For a share, this is easy.</p>
+<p>A carrier made 500 deliveries. 414 are marked as on time, 36 as late, and for 50 nothing was written. The carrier reports $414/450 = 92\%$. He has quietly assumed that the 50 are like the others. Do not assume anything. In the best case all 50 unknown ones were on time, in the worst case none:</p>
 $$\frac{414}{500} = 82.8\% \;\le\; \text{true share} \;\le\; \frac{414 + 50}{500} = 92.8\%$$
 <p>The width of this range is always the share of the holes, here 10 points. No assumption is needed, so nobody can argue with it.</p>
-<p>Now compare it with the decision. The contract promises 90%, and there is a penalty below it. The range contains 90%, so <b>the data cannot decide</b>. How many of the 50 may be late at most, so that the promise is kept? The carrier needs 450 on time. He has 414, so 36 of the 50 must be on time. At most 14 may be late, which is 28%. Among the known ones, only 8% are late. So he is probably fine, unless the drivers stay silent when they are late. This is a sentence that you can say in a meeting.</p>
+<p>A range looks weak until you compare it with the decision. The contract promises 90%, and there is a penalty below it. The range contains 90%, so <b>the data cannot decide</b>. This is already a result. And you can go one step further and ask what would have to be true. The carrier needs 450 on time. He has 414, so 36 of the 50 must be on time. At most 14 may be late, which is 28%. Among the known ones, only 8% are late. So he is probably fine, unless the drivers stay silent when they are late. This is a sentence that you can say in a meeting. It tells everybody what the open question is, and who can answer it.</p>
 <div data-ask="11"></div>` },
   { id: 'drill3', lens: 'math', title: 'Practice: repairs and ranges', html: R`<div data-drills="6-10"></div>` },
   /* ================= Part 4 ================= */
   { id: 'threekinds', lens: 'data', title: 'Three kinds of strange', html: R`
-<p>A value far away from the others is an outlier. In T3 you learned that an outlier is a question and not a mistake. Now sort the answers. Leys and colleagues use three kinds. {{ley}}</p>
+<p>Missing values cannot be seen. Strange values are the opposite, since they attract the eye at once. In T3 you learned that an outlier is a question and not a mistake. Now sort the answers. Leys and colleagues use three kinds. {{ley}}</p>
 <div class="scroll"><table class="terms"><tbody>
 <tr><td>Error outlier</td><td>The value is wrong. A person who is 1.75 km tall, a price of 0, a delivery that arrived before it was sent. Correct it, or remove it if you cannot find the right value</td></tr>
 <tr><td>Interesting outlier</td><td>The value is true and has a reason of its own: a new type of customer, a strike, a promotion. It may be the most valuable row of the file</td></tr>
 <tr><td>Random outlier</td><td>The value is true and just rare. In 10,000 orders, some are very large. This will happen again</td></tr></tbody></table></div>
-<p>The computer can only say "far away". It cannot say which kind. Rules of the business are the better tool for errors, because they need no statistics:</p>
-<ul><li>One column: a weight is above 0 and below 30 tons.</li><li>Two columns: the arrival is after the departure. Quantity times price is the amount.</li><li>Two tables: every customer in the orders exists in the customer list.</li></ul>
-<p>Write these rules first. They find errors that lie in the <b>middle</b> of the data, where no statistical rule will ever look.</p>
+<p>The three kinds need three different actions, and they can look exactly the same. An order of 700 pieces may be a typing mistake, a new large customer, or a rare day. The computer can only say "far away". It cannot say which kind.</p>
+<p>For errors, there is a better tool than statistics, because you know something about the business that no formula knows. A weight is above 0 and below 30 tons. The arrival is after the departure. Quantity times price is the amount. Every customer in the orders exists in the customer list. The first of these rules looks at one column, the next two compare columns, and the last one compares tables. Write such rules first. They find errors that lie in the <b>middle</b> of the data, where no statistical rule will ever look. A delivery that arrived one day before it was sent does not have an extreme date. It is only impossible.</p>
 <div data-ask="12"></div>` },
   { id: 'hide', lens: 'math', title: 'An outlier can hide itself', html: R`
-<p>The usual rule says: strange is what lies more than 3 standard deviations from the average. Try it with the quantities of the week. With the jar line, the limit is ${fmt(lim(Q0))} pieces. Only the jars are above it. Take the jars away and do it again: now the limit is ${fmt(lim(Q1))}, and ${Q1.filter(q => q > lim(Q1)).length} lines are above it. The one giant made all the others look normal. This is called [[masking::A very large outlier raises the average and the standard deviation so much that other outliers, or even itself, no longer look strange]].</p>
-<p>It gets worse. <b>In a small group, a value can never be more than 3 standard deviations away, no matter how wrong it is.</b> Here is the proof. Take $n$ values. One of them has the distance $d$ from the average. All distances add up to 0, so the other $n - 1$ distances add up to $-d$. In T5 you saw that the average of squares is at least the square of the average. For the others this means</p>
-$$\sum_{\text{others}} \text{distance}^2 \;\ge\; (n - 1)\Big(\frac{-d}{n - 1}\Big)^2 = \frac{d^2}{n - 1}$$
-<p>So the sum of all squares is at least $d^2 + \frac{d^2}{n - 1} = d^2\,\frac{n}{n - 1}$, and the variance $s^2$ is at least $\frac{d^2\,n}{(n - 1)^2}$. Take the root and divide:</p>
-$$\frac{|d|}{s} \le \frac{n - 1}{\sqrt{n}}$$
+<p>For what the business rules do not catch, you need a measure of "far away". The usual rule says: strange is what lies more than 3 standard deviations from the average. Try it with the quantities of the week. With the jar line, the limit is ${fmt(lim(Q0))} pieces. Only the jars are above it. Take the jars away and do it again: now the limit is ${fmt(lim(Q1))}, and ${Q1.filter(q => q > lim(Q1)).length} lines are above it. The one giant made all the others look normal. This is called [[masking::A very large outlier raises the average and the standard deviation so much that other outliers, or even itself, no longer look strange]].</p>
+<p>The reason is a circle. The rule judges a value with the average and the standard deviation, and the value has helped to make both. It is a judge in its own case. How far can this go? Push one value away in the figure, with ten values in all, and try to reach the limit of 3.</p>
 <div data-fig="mask"></div>
-<p>For $n = 10$ this is $9/\sqrt{10} = ${plain(maxz(10), 2)}$. So with ten values, the rule "more than 3" finds nothing, ever. You need at least 11 values before it can work at all.</p>
+<p>You cannot. Whether the strange value is 200 or 100,000, the rule stops at ${plain(maxz(10), 2)}. This is not a weakness of the example, and we can prove it. Take $n$ values. One of them has the distance $d$ from the average. All distances add up to 0, so the other $n - 1$ distances add up to $-d$. In T5 you saw that the average of squares is at least the square of the average. For the others this means</p>
+$$\sum_{\text{others}} \text{distance}^2 \;\ge\; (n - 1)\Big(\frac{-d}{n - 1}\Big)^2 = \frac{d^2}{n - 1}$$
+<p>So the sum of all squares is at least $d^2 + \frac{d^2}{n - 1} = d^2\,\frac{n}{n - 1}$, and the variance $s^2$ is at least $\frac{d^2\,n}{(n - 1)^2}$. In words, a large $d$ makes a large $s$ by itself. Take the root and divide:</p>
+$$\frac{|d|}{s} \le \frac{n - 1}{\sqrt{n}}$$
+<p>For $n = 10$ this is $9/\sqrt{10} = ${plain(maxz(10), 2)}$, the wall that you met in the figure. So with ten values, the rule "more than 3" finds nothing, ever. You need at least 11 values before it can work at all. Many people use it for the last ten deliveries of a supplier, find nothing strange, and are satisfied.</p>
 <div data-ask="13"></div>` },
   { id: 'madrule', lens: 'math', title: 'Measure with the median', html: R`
-<p>The average and the standard deviation are pulled by the value that they should judge. So use two numbers that do not move. The middle is the median. For the spread, take the median again: calculate the distance of each value from the median, without the sign, and take the <b>median of these distances</b>. This is the [[MAD::Median absolute deviation: the median of the distances from the median. Multiplied by 1.4826 it can be compared with a standard deviation]].</p>
-<p>An example with seven delivery times: 4, 5, 5, 6, 7, 8, 60.</p>
-<ul><li>The median is 6. The distances are 2, 1, 1, 0, 1, 2, 54.</li><li>In order: 0, 1, 1, 1, 2, 2, 54. Their median is 1.</li><li>Multiply by 1.4826, so that the number has the size of a standard deviation if the data have a normal shape (T6): 1.48.</li><li>The limit with 3 of them: $6 + 3 \times 1.48 = 10.4$. The 60 is far outside.</li></ul>
-<p>With the usual rule, the average is ${plain(mean([4, 5, 5, 6, 7, 8, 60]), 1)}, the standard deviation ${plain(sd([4, 5, 5, 6, 7, 8, 60]), 1)}, and the limit ${plain(mean([4, 5, 5, 6, 7, 8, 60]) + 3 * sd([4, 5, 5, 6, 7, 8, 60]), 1)}. The 60 looks normal.</p>
-<p>Up to half of the values may be wrong before the median and the MAD break down. That is the reason why Leys and colleagues recommend them, with a limit of 3 or 2.5. {{lee,ley}} The number 3 is a convention. It is not a law of nature, so choose it <b>before</b> you look at the result.</p>
+<p>The proof also shows the cure. The judge must not be moved by the one whom he judges. So use two numbers that do not move. The middle is the median. For the spread, take the median again: calculate the distance of each value from the median, without the sign, and take the <b>median of these distances</b>. This is the [[MAD::Median absolute deviation: the median of the distances from the median. Multiplied by 1.4826 it can be compared with a standard deviation]].</p>
+<p>Do it once by hand, with seven delivery times: 4, 5, 5, 6, 7, 8, 60. The median is 6. The distances are 2, 1, 1, 0, 1, 2, 54. In order they are 0, 1, 1, 1, 2, 2, 54, and their median is 1. Multiply by 1.4826, so that the number has the size of a standard deviation if the data have a normal shape (T6): 1.48. The limit with 3 of them is $6 + 3 \times 1.48 = 10.4$. The 60 is far outside.</p>
+<p>Now the usual rule for the same seven values. The average is ${plain(mean([4, 5, 5, 6, 7, 8, 60]), 1)}, the standard deviation ${plain(sd([4, 5, 5, 6, 7, 8, 60]), 1)}, and the limit ${plain(mean([4, 5, 5, 6, 7, 8, 60]) + 3 * sd([4, 5, 5, 6, 7, 8, 60]), 1)}. The 60 looks normal. Replace it by 6,000, and the MAD does not change at all.</p>
+<p>Up to half of the values may be wrong before the median and the MAD break down. That is the reason why Leys and colleagues recommend them, with a limit of 3 or 2.5. {{lee,ley}} You may ask why 3 and not 4. The number is a convention. It is not a law of nature, so choose it <b>before</b> you look at the result.</p>
 <div data-ask="14"></div>` },
   { id: 'logs', lens: 'data', title: 'When the normal case is not symmetric', html: R`
-<p>Use the new rule for the ${ORD.length} orders of the week. The median order is £${fmt(med(OV))}, and the MAD rule gives a limit of £${fmt(med(OV) + 3 * mad(OV))}. It marks ${OV.filter(v => v > med(OV) + 3 * mad(OV)).length} orders, one in nine. Are they all strange? No. Order values have a long right tail (T3). The rule expects the same spread on both sides, so it calls the whole tail strange.</p>
+<p>Use the new rule for the ${ORD.length} orders of the week. The median order is £${fmt(med(OV))}, and the MAD rule gives a limit of £${fmt(med(OV) + 3 * mad(OV))}. It marks ${OV.filter(v => v > med(OV) + 3 * mad(OV)).length} orders, one in nine. Can one in nine be strange? Then the word has lost its meaning. The rule is robust, and still it does not fit. Look at the picture and find out why. Then switch to the logarithm.</p>
 <div data-fig="strip"></div>
-<p>You know the answer from T2. If values grow by factors and not by steps, look at the <b>logarithm</b>. On this scale, "twice as much" and "half as much" are equally far away. Now the orders look symmetric. Apply the rule to the logarithms and go back with a power of 10: the limits are £${fmt(LO)} and £${fmt(HI)}.</p>
-<p>Now ${OV.filter(v => v > HI).length} orders are strangely large, and ${OV.filter(v => v < LO).length} are strangely small. The large ones have ${fmt(Math.min(...OV.filter(v => v > HI)))} pounds or more. Two of them come from one customer in the Netherlands. In the file of the whole year he has 74 orders: a true large customer, "interesting" and not wrong. The small ones raise another question. Does an order of £3 pay for its own handling? You know from S3 that it does not.</p>
+<p>Order values have a long right tail, as you know from T3. The rule expects the same spread on both sides, so it calls the whole tail strange. It was made for symmetric data, and these are not symmetric.</p>
+<p>You know the answer from T2. If values grow by factors and not by steps, look at the <b>logarithm</b>. On this scale, "twice as much" and "half as much" are equally far away. Now the orders look symmetric, and the rule has the world for which it was made. Apply it to the logarithms and go back with a power of 10: the limits are £${fmt(LO)} and £${fmt(HI)}.</p>
+<p>Now ${OV.filter(v => v > HI).length} orders are strangely large, and ${OV.filter(v => v < LO).length} are strangely small. The large ones have ${fmt(Math.min(...OV.filter(v => v > HI)))} pounds or more. Two of them come from one customer in the Netherlands. In the file of the whole year he has 74 orders: a true large customer, "interesting" and not wrong. The small ones raise another question. Does an order of £3 pay for its own handling? You know from S3 that it does not. The first version of the rule could never have found them, because its lower limit was negative. So a good rule returns a short list of rows that are worth a phone call.</p>
 <div data-ask="15"></div>
 <div data-run="5"></div>` },
   { id: 'dowhat', lens: 'sc', title: 'And then?', html: R`
-<p>You have found strange values, and they are not errors. What do you do with them?</p>
-<ul><li><b>Keep them</b>, and use numbers that do not break: median, quantiles.</li>
-<li><b>Separate them.</b> A business customer who orders 700 pieces at once, once a year, is not part of the daily demand. Forecast him by phone, and the rest with a method.</li>
-<li><b>Cap them.</b> Set everything above the limit to the limit ([[winsorizing::Replace values beyond a limit by the limit itself, so that they still count as "high" but no longer decide the result]]). They still count as high, but they no longer decide everything.</li>
-<li><b>Remove them.</b> Only with a reason that has nothing to do with the result that you hope for.</li></ul>
-<p>The last point is the dangerous one. If you may remove rows until the result looks good, you can prove anything. Three habits protect you, and they protect your reader too: {{ley}}</p>
+<p>You have found strange values, and they are not errors. What do you do with them? The answer depends on what you want to calculate. You can <b>keep them</b> and use numbers that do not break, the median and the quantiles. This is best for a description. You can <b>separate them</b>. A business customer who orders 700 pieces at once, once a year, is not part of the daily demand. Forecast him by phone, and the rest with a method. This is best for planning. You can <b>cap them</b> and set everything above the limit to the limit ([[winsorizing::Replace values beyond a limit by the limit itself, so that they still count as "high" but no longer decide the result]]). Then they still count as high, but they no longer decide everything. And you can <b>remove them</b>, but only with a reason that has nothing to do with the result that you hope for.</p>
+<p>This last sentence is the most important one of the part. If you may remove rows until the result looks good, you can prove anything, and you will not even notice that you are doing it. Nobody thinks "I am cheating". One thinks "this row is a bit strange, too". Three habits protect you, and they protect your reader too: {{ley}}</p>
 <ul><li>Write the rule down before you see the result.</li><li>Use it once. Do not run it again on the data that are left. After each round, new values look strange.</li><li>Report both results, with and without. If they say the same, nobody will argue about the rule.</li></ul>
 <div data-ask="16"></div>
 <div data-essay="2"></div>` },
   { id: 'drill4', lens: 'math', title: 'Practice: strange values', html: R`<div data-drills="10-15"></div>` },
   /* ================= Part 5 ================= */
   { id: 'samenum', lens: 'data', title: 'The same numbers, another picture', html: R`
-<p>Three warehouses have the same number of orders per hour on average, the same standard deviation, and almost the same report. Here they are.</p>
+<p>You now know what is in the file. Before you report a number, look at the data once with your eyes, because all numbers of a report can be right and still hide the most important thing. Three warehouses have the same number of orders per hour on average, the same standard deviation, and almost the same report. In the figure you first get only the numbers. Guess the shape of each warehouse, and then show the picture.</p>
 <div data-fig="same"></div>
-<p>The first one has a normal day. The second one has two worlds, a quiet one and a busy one, and no hour that is "average". It needs two shifts of different size. The third one works calmly, and one single hour is terrible. It needs a plan for this hour.</p>
-<p>Matejka and Fitzmaurice built twelve such sets of points. All have the same averages, standard deviations and correlation to two decimals, and one of them is a dinosaur. {{mat}} The message is old and still true: <b>a summary throws away the shape</b>. So draw first, for yourself, quickly and without beauty. The beautiful chart for others comes last.</p>
+<p>The first one has a normal day. The second one has two worlds, a quiet one and a busy one, and no hour that is "average". It needs two shifts of different size. The third one works calmly, and one single hour is terrible. It needs a plan for this hour. So the same report should lead to three different decisions, and nobody who reads it can know.</p>
+<p>You met this idea in T3. Matejka and Fitzmaurice took it to the extreme and built twelve such sets of points. All have the same averages, standard deviations and correlation to two decimals, and one of them is a dinosaur. {{mat}} The message is old and still true: <b>a summary throws away the shape</b>. So draw first, for yourself, quickly and without beauty. The beautiful chart for others comes last.</p>
 <div data-ask="17"></div>` },
   { id: 'eye', lens: 'data', title: 'How good is your eye?', html: R`
-<p>A chart turns a number into something that the eye can measure: a position, a length, an angle, an area. Not all of them work equally well. Test yourself. You will see two marked parts, nine times. <b>How large is B, in percent of A?</b> Do not measure, just look.</p>
+<p>A picture shows what numbers hide. But a picture is also an instrument, and every instrument has an error. A chart turns a number into something that the eye can measure: a position, a length, an angle, an area. Not all of them work equally well. Test yourself. You will see two marked parts, nine times. <b>How large is B, in percent of A?</b> Do not measure, just look.</p>
 <div data-fig="eye"></div>
-<p>Cleveland and McGill made this experiment in 1984. Heer and Bostock repeated it in 2010 with people on the internet. {{heb}} Positions on a common line were read best. Lengths without a common line were worse. Circles, where you must judge an area, came last, together with other area charts.</p>
-<p>From this comes a simple order for your charts:</p>
+<p>Compare your three errors. Most people are best with the bars and worst with the circles. Cleveland and McGill made this experiment in 1984. Heer and Bostock repeated it in 2010 with people on the internet. {{heb}} Positions on a common line were read best. Lengths without a common line were worse. Circles, where you must judge an area, came last, together with other area charts.</p>
+<p>So the choice of a chart is not a question of taste. It decides how much of your careful work arrives in the head of the reader. From the experiment comes a simple order for your charts:</p>
 <ol><li>Put the most important comparison on a common axis: bars, dots or lines.</li><li>Use angles and areas (pies, bubbles) only if a rough impression is enough.</li><li>Use color to separate a few groups, not to show an amount.</li></ol>
 <div data-ask="18"></div>` },
   { id: 'choose', lens: 'data', title: 'From the question to the chart', html: R`
-<p>Do not ask "which chart looks good?". Ask "what does the reader want to compare?".</p>
+<p>The eye can compare well, but it must know what to compare. Do not ask "which chart looks good?". Ask "what does the reader want to compare?".</p>
 ${tab(['The question', 'The chart', 'Pay attention to'], [
     ['Which one is larger?', 'Bars, sorted by size', 'Start at zero. Horizontal bars if the names are long'],
     ['How does it change over time?', 'Line', 'Time from left to right, equal steps. Show gaps as gaps'],
@@ -229,11 +225,12 @@ ${tab(['The question', 'The chart', 'Pay attention to'], [
     ['Do two things move together?', 'Scatter plot', 'One point for each case. No line between the points'],
     ['Which part of the whole?', 'Sorted bars with percentages', 'A pie only for two or three parts'],
     ['What is above the limit?', 'Line or dots, with the limit as a thin line', 'Write the limit on the chart']])}
+<p>The left column is the important one. If you know the question, the chart is almost decided. If you do not know it, no table will help you.</p>
 <p>Often the same data have several questions. Take the orders of the week. "Which day was the best?" needs six bars. "At which hour must the packers be there?" needs a line over the hours. "Is a typical order large?" needs a histogram. If you put all three into one chart, you answer none.</p>
 <p><b>One chart, one question, one sentence.</b> If you cannot write the sentence, you do not need the chart.</p>
 <div data-ask="19"></div>` },
   { id: 'first', lens: 'tech', title: 'Your first chart in Python', html: R`
-<p>The library <code>matplotlib</code> draws charts. Its first start here loads 14 MB. {{mpl}} The pattern is always the same: make an empty sheet, draw on it, write the texts.</p>
+<p>Now you draw. The library <code>matplotlib</code> makes charts. Its first start here loads 14 MB. {{mpl}} The pattern is always the same: make an empty sheet, draw on it, write the texts.</p>
 <div class="show"><pre>import matplotlib.pyplot as plt
 
 fig, ax = plt.subplots(figsize=(7, 4))     # the sheet and its axes
@@ -241,86 +238,87 @@ ax.barh(names, values)                     # horizontal bars
 ax.set_title("What the reader should see")
 ax.set_xlabel("Sales in pounds")
 plt.show()</pre></div>
-<p>The most useful methods of <code>ax</code>: <code>bar</code> and <code>barh</code> for bars, <code>plot</code> for lines, <code>hist</code> for histograms, <code>scatter</code> for points, <code>boxplot</code> for boxes, <code>axhline</code> for a limit.</p>
-<p>Draw the sales by country. The United Kingdom has ${pc(LAND[0][1] / tot(LINES))} of all sales. If you leave it in, all other bars are too short to read. So show the others, and say so in the title. This is allowed, <b>because</b> you say it.</p>
+<p>The most useful methods of <code>ax</code> follow the table of the last section: <code>bar</code> and <code>barh</code> for bars, <code>plot</code> for lines, <code>hist</code> for histograms, <code>scatter</code> for points, <code>boxplot</code> for boxes, <code>axhline</code> for a limit.</p>
+<p>Draw the sales by country. A problem appears at once. The United Kingdom has ${pc(LAND[0][1] / tot(LINES))} of all sales. If you leave it in, all other bars are too short to read. If you leave it out without a word, the reader believes that the Netherlands are the largest market. So show the others, and say so in the title. This is allowed, <b>because</b> you say it.</p>
 <div data-run="6"></div>
 <div data-ask="20"></div>` },
   { id: 'drill5', lens: 'math', title: 'Practice: numbers behind charts', html: R`<div data-drills="15-18"></div>` },
   /* ================= Part 6 ================= */
   { id: 'cut', lens: 'math', title: 'The axis that tells a story', html: R`
-<p>Two suppliers: 94% and 97% of the deliveries are on time. Choose where the axis starts.</p>
+<p>"Because you say it" leads to a harder question. When does a chart lie, although every number on it is right? Two suppliers: 94% and 97% of the deliveries are on time. Choose where the axis starts, and watch the sentence below the chart.</p>
 <div data-fig="axis"></div>
 <p>A bar says its value with its length. If the axis starts at $s$, the bars have the lengths $94 - s$ and $97 - s$. The eye compares</p>
 $$\frac{97 - s}{94 - s} \qquad\text{and not}\qquad \frac{97}{94} = 1.03$$
-<p>With $s = 93$, the second bar is four times as long. Nothing on the chart is false. And still, the picture lies.</p>
-<p>Yang and colleagues tested this in five studies. 83.5% of the people judged the difference larger when the axis was cut, and a warning in advance did not fully protect them. {{yan}} So for bars there is a clear rule: <b>start at zero</b>.</p>
-<p><b>And for lines?</b> A line shows its message with its slope, not with a length. A temperature from 36 to 41 degrees on an axis from 0 to 100 looks flat, and the fever is invisible. Here a cut axis can be right. But a line is no free ticket. Correll and colleagues expected that a cut axis exaggerates less in lines than in bars. In their experiment, both exaggerated in the same way. {{cor}} So for lines the question is not "zero or not?" but "how large should this difference look, because of what it means?". In our example, look at the <b>late</b> deliveries: 6% against 3%. That is twice as many. This is an honest chart with an axis from zero, and it shows what matters.</p>
+<p>With $s = 93$, the second bar is four times as long. Nothing on the chart is false. And still, the picture lies, because the eye reads the length and not the axis. Can you protect the reader with a warning? Yang and colleagues tested this in five studies. 83.5% of the people judged the difference larger when the axis was cut, and a warning in advance did not fully protect them. {{yan}} So for bars there is a clear rule: <b>start at zero</b>.</p>
+<p>Is this also a rule for lines? A line shows its message with its slope, not with a length. A temperature from 36 to 41 degrees on an axis from 0 to 100 looks flat, and the fever is invisible. Here a cut axis can be right. But a line is no free ticket. Correll and colleagues expected that a cut axis exaggerates less in lines than in bars. In their experiment, both exaggerated in the same way. {{cor}}</p>
+<p>So for lines the question is not "zero or not?" but "how large should this difference look, because of what it means?". Ask it also for our two suppliers. From 94% to 97% looks like very little on an honest axis, and yet it matters. Switch the figure to the <b>late</b> deliveries: 6% against 3%. That is twice as many angry customers. This is an honest chart with an axis from zero, and it shows what matters. The better solution was not another axis. It was another quantity.</p>
 <div data-ask="21"></div>` },
   { id: 'scale', lens: 'math', title: 'Steps or factors', html: R`
-<p>On a normal axis, equal distances mean equal <b>steps</b>: from 10 to 20 is as far as from 100 to 110. On a logarithmic axis, equal distances mean equal <b>factors</b>: from 10 to 20 is as far as from 100 to 200.</p>
-<p>Use a logarithmic axis if the values run over several sizes (orders from £3 to £8,000), or if the question is about growth. A constant growth of 5% a month is a curve on the normal axis, and a straight line on the logarithmic one (T2). Three warnings:</p>
-<ul><li>There is no zero on it. So never use it for bars.</li><li>Many readers do not notice it. Write it on the axis.</li><li>Halfway between 10 and 1,000 lies 100, not 505.</li></ul>
-<p>Another way to compare things of different size is an [[index::Divide every value by the value of a start period and multiply by 100. Then all lines start at 100 and show only the change]]: divide each series by its first value, and multiply by 100. All lines start at 100. A product that goes from 20 to 30 stands at 150, one that goes from 2,000 to 2,200 at 110. But the reader no longer sees which of the two is more important. And if the first value was unusually low, everything after it looks like a success. So choose the start with care, and name it.</p>
+<p>The axis can also mislead in a less obvious way, by its kind. On a normal axis, equal distances mean equal <b>steps</b>: from 10 to 20 is as far as from 100 to 110. On a logarithmic axis, equal distances mean equal <b>factors</b>: from 10 to 20 is as far as from 100 to 200. You used this in Part 4 to judge the orders.</p>
+<p>Which one is right depends on what you mean by "the same change". If the question is about growth, a factor is meant. A constant growth of 5% a month is a curve on the normal axis, and a straight line on the logarithmic one (T2). The same is true if the values run over several sizes, as the orders from £3 to £8,000. But the reader pays a price. There is no zero on such an axis, so never use it for bars, whose length would then mean nothing. Many readers do not notice it, so write it on the axis. And halfway between 10 and 1,000 lies 100, not 505.</p>
+<p>Another way to compare things of different size is an [[index::Divide every value by the value of a start period and multiply by 100. Then all lines start at 100 and show only the change]]: divide each series by its first value, and multiply by 100. All lines start at 100. A product that goes from 20 to 30 stands at 150, one that goes from 2,000 to 2,200 at 110. The first line looks like the winner, although the second product has gained 200 pieces and the first only 10. And if the first value was unusually low, everything after it looks like a success. So choose the start with care, and name it.</p>
 <div data-ask="22"></div>` },
   { id: 'quiet', lens: 'data', title: 'One loud thing, the rest quiet', html: R`
-<p>Orders per hour, six days. First all lines are equally loud. Then choose a day.</p>
+<p>A chart can be honest and still not be understood. Here are the orders per hour on six days. First all lines are equally loud. Try to answer the question below the chart. Then choose a day.</p>
 <div data-fig="focus"></div>
-<p>The data are the same. In the first picture you search. In the second one you see. This is the cheapest improvement of any chart:</p>
+<p>The data are the same. In the first picture you search. In the second one you see. What has changed is only that somebody has decided what the chart is about, and has told your eye. This is the cheapest improvement of any chart, and it consists of a few decisions of the same kind:</p>
 <ul><li><b>Color only what the sentence is about.</b> Everything else is gray, thin, and still there for comparison.</li>
 <li><b>Write the message into the title.</b> Not "Orders by hour", but "On Monday the peak comes at 11".</li>
 <li><b>Write names next to the lines</b>, not into a box far away.</li>
 <li><b>Take away what says nothing:</b> frames, shadows, 3D, most of the grid.</li>
 <li><b>Say what the reader cannot see:</b> unit, period, source, what was left out.</li></ul>
-<p>About one man in twelve does not see red and green like other people. So never let color carry a difference alone. Use a label, another shape or another brightness too.</p>
+<p>Color needs one more thought. About one man in twelve does not see red and green like other people. So never let color carry a difference alone. Use a label, another shape or another brightness too.</p>
 <div data-ask="23"></div>` },
   { id: 'repair', lens: 'tech', title: 'Repair a bad chart', html: R`
-<p>A colleague wants to show his boss that the Friday was the best day. His chart starts at 9,000, the days are in the order of the alphabet, all bars have different colors, and the title is "Chart 1". Repair it. The program checks four things: the axis starts at zero, the days stand in the right order, there is a real title, and the unit is on the axis.</p>
+<p>Now use the whole part at once. A colleague wants to show his boss that the Friday was the best day. His chart starts at 9,000, the days are in the order of the alphabet, all bars have different colors, and the title is "Chart 1". Say first which of these four faults is a lie and which ones are only a burden for the reader. Then repair it. The program checks that the axis starts at zero, that the days stand in the right order, that there is a real title, and that the unit is on the axis.</p>
 <div data-run="7"></div>
 <p>Look at the result as your boss would, for three seconds. What does he say? If it is not the sentence that you wanted, change the chart, not the boss.</p>
 <div data-ask="24"></div>` },
   { id: 'drill6', lens: 'math', title: 'Practice: axes', html: R`<div data-drills="18-21"></div>` },
   /* ================= Part 7 ================= */
   { id: 'log', lens: 'tech', title: 'The logbook', html: R`
-<p>In three months somebody asks: "Why did you report £${fmt(REAL)} in January?" If you cleaned the file by hand in Excel, you cannot answer. If you have a program, you run it again. Four rules make a cleaning repeatable:</p>
+<p>In three months somebody asks: "Why did you report £${fmt(REAL)} in January?" If you cleaned the file by hand in Excel, you cannot answer. You no longer remember which rows you deleted, and nobody else can find out. If you have a program, you run it again. This is the difference between a result and an opinion. In a laboratory it is taken for granted that another person can repeat the experiment, and it should be so for data. Four rules make a cleaning repeatable:</p>
 <ol><li><b>Never change the raw file.</b> Read it, and write a new one.</li>
 <li><b>Every rule is a line of code</b>, with a comment that says why. Not "drop 39 rows", but "postage and bank charges are not goods".</li>
 <li><b>Every step writes into a log:</b> name, rows, value. The log is your bridge, and the program makes it for you.</li>
 <li><b>Mark, do not delete.</b> Add a column <code>kind</code> and keep all rows. Then another person can count in another way.</li></ol>
+<p>The last rule surprises many people. A deleted row is a decision that nobody can take back. A marked row is a decision that everybody can see.</p>
 <div data-run="8"></div>
 <div data-ask="25"></div>` },
   { id: 'tests', lens: 'tech', title: 'Let the program complain', html: R`
-<p>Next week a new file comes. Somebody has renamed a column, or the prices are in pence. Your program runs without an error and prints nonsense. So write down what you <b>expect</b>, and let the program stop if it is not true:</p>
+<p>A program that can be repeated will be repeated, and this creates a new danger. Next week a new file comes. Somebody has renamed a column, or the prices are in pence. Your program runs without an error and prints nonsense, with the same beautiful chart as always. So write down what you <b>expect</b>, and let the program stop if it is not true:</p>
 <div class="show"><pre>assert w["quantity"].notna().all(), "a quantity is missing"
 assert (w["price"] >= 0).all(), "a price is negative"
 assert w["time"].between("2011-01-17", "2011-01-24").all(), "wrong week"
 assert len(before) == len(after), "the join changed the number of rows"</pre></div>
-<p>Three kinds of checks catch most accidents:</p>
+<p>What should you expect? Three kinds of checks catch most accidents, and all three come from ideas that you know:</p>
 <ul><li><b>Sums that must agree.</b> Kept plus removed equals all, in rows and in money.</li>
 <li><b>Limits from the business.</b> No quantity above what fits into a truck.</li>
 <li><b>Comparison with last time.</b> The number of rows changed by less than a third.</li></ul>
-<p>A check that fails is not a problem. It is the best moment to find the fault: before the report, not after it.</p>
+<p>A check that fails is not a problem. It is the best moment to find the fault: before the report, not after it. The student who writes checks is not less sure of himself. He has understood that the file will change and that he will not be looking.</p>
 <div data-ask="26"></div>` },
   { id: 'matter', lens: 'sc', title: 'Does it change the decision?', html: R`
-<p>You made many choices: keep the copies, leave out the postage, count the cancellations of old orders. Somebody else would choose differently. Which of your choices matter?</p>
-<p>Do not argue. Calculate the result for each choice:</p>
+<p>You made many choices: keep the copies, leave out the postage, count the cancellations of old orders. Somebody else would choose differently. In a meeting, people can argue about such choices for an hour. Which of them matter? Do not argue. Calculate the result for each choice:</p>
 ${tab(['Choice', 'Sales of goods, £', 'Difference'], [['Our rules', REAL], ['Remove exact copies', REAL - tot(DUP)], ['Do not count cancellations of earlier weeks', SALE - jar], ['Count postage as sales', REAL + tot(BY_.extra)], ['Forget to match the jars', REAL + jar]].map(([a, v]) => [a, fmt(v), v === REAL ? '' : `${v > REAL ? '+' : '−'}${pc(Math.abs(v / REAL - 1), 1)}`]))}
-<p>Four of the five agree within five percent. One mistake would change everything. This is a [[sensitivity analysis::Change one assumption at a time and see how much the result changes. It shows which assumptions deserve attention]], the same idea as in S2. In the report you write: "Reasonable people could count between £${fmt(Math.min(REAL - tot(DUP), REAL) / 1000)},000 and £${fmt((REAL + tot(BY_.extra)) / 1000)},000. The decision does not depend on it."</p>
+<p>Four of the five agree within five percent. One mistake would change everything. This is a [[sensitivity analysis::Change one assumption at a time and see how much the result changes. It shows which assumptions deserve attention]], the same idea as in S2. It is the scientific way to end a discussion, because it does not say who is right. It says whether it matters who is right.</p>
+<p>In the report you write: "Reasonable people could count between £${fmt(Math.min(REAL - tot(DUP), REAL) / 1000)},000 and £${fmt((REAL + tot(BY_.extra)) / 1000)},000. The decision does not depend on it."</p>
 <div data-ask="27"></div>` },
   { id: 'watch', lens: 'sc', title: 'Watch the quality like a machine', html: R`
-<p>Cleaning is a repair. It is better if the fault never happens. Hazen and colleagues propose to treat data like a product that is made on a line: measure its quality every day, and look for a change. {{haz}}</p>
-<p>Take the share of lines without a customer number. Usually it is 25%. Today 400 lines came, and 120 of them have none, 30%. Is something broken? In T5 you met the indicator, a variable that is 1 with the chance $p$ and 0 otherwise. Its variance is</p>
+<p>Cleaning is a repair. It is better if the fault never happens. Hazen and colleagues propose to treat data like a product that is made on a line: measure its quality every day, and look for a change. {{haz}} But every measure changes a little every day. When is a change a reason to act?</p>
+<p>Take the share of lines without a customer number. Usually it is 25%. Today 400 lines came, and 120 of them have none, 30%. Is something broken? We need to know how far such a share moves by chance alone. In T5 you met the indicator, a variable that is 1 with the chance $p$ and 0 otherwise. Its square is the same as itself, so its variance is</p>
 $$E(X^2) - E(X)^2 = p - p^2 = p\,(1 - p)$$
 <p>A share is the average of $n$ indicators. If they are independent, its variance is $p(1 - p)/n$. So</p>
 $$\sigma_{\text{share}} = \sqrt{\frac{p\,(1 - p)}{n}} = \sqrt{\frac{0.25 \cdot 0.75}{400}} = 2.2\%$$
-<p>The usual limits of such a [[control chart::A line over time with an upper and a lower limit. Points inside the limits are normal variation. A point outside is a reason to search]] stand at three standard deviations: 18.5% to 31.5%. The 30% are still inside. Do not wake anybody up. With 4,000 lines the limits are 22.9% to 27.1%, and 30% would be an alarm. You will meet these charts again in S14, for screws and not for data.</p>
-<p>The formula needs independent lines. In our shop, whole invoices come without a number, a hundred lines at once. Then the share jumps much more, and you should count invoices and not lines.</p>
+<p>The usual limits of such a [[control chart::A line over time with an upper and a lower limit. Points inside the limits are normal variation. A point outside is a reason to search]] stand at three standard deviations: 18.5% to 31.5%. The 30% are still inside. Do not wake anybody up. With 4,000 lines the limits are 22.9% to 27.1%, and 30% would be an alarm. So the same 30% can be noise or a signal, and only the number of lines decides. You will meet these charts again in S14, for screws and not for data.</p>
+<p>Now doubt the calculation, as you learned in T5. The formula needs independent lines. In our shop, whole invoices come without a number, a hundred lines at once. Then the share jumps much more than the formula says, and there would be many false alarms. You should count invoices and not lines.</p>
 <div data-ask="28"></div>` },
   { id: 'report', lens: 'sc', title: 'The answer for the boss', html: R`
-<p>Back to the first question: "How much did we sell in this week?" You now have a number, a bridge, a list of open points, and a chart. A good answer has five parts, and it fits on half a page:</p>
+<p>Back to the first question: "How much did we sell in this week?" At the beginning you had two numbers and no reason to prefer one. Now you have a number, a bridge, a list of open points, and a chart. A good answer has five parts, and it fits on half a page:</p>
 <ol><li><b>The answer</b>, in the first sentence, with the unit and the period.</li><li><b>What is in it and what is not</b>, in the words of the reader.</li><li><b>One surprise</b> that he should know.</li><li><b>How sure you are</b>, and what could change the number.</li><li><b>What you propose</b>, for the data or for the business.</li></ol>
-<p>What does not belong into it: how hard it was, the names of the pandas functions, and a list of 12 faults that change nothing.</p>
+<p>What does not belong into it is just as important: how hard it was, the names of the pandas functions, and a list of 12 faults that change nothing. The boss wants to decide something. Everything that you have learned in this lesson serves the first sentence of the report, and he should be able to trust it without knowing how you got there. The rest is in your program, for the person who wants to check.</p>
 <div data-essay="3"></div>` },
   { id: 'drill7', lens: 'math', title: 'Practice: checks and limits', html: R`<div data-drills="21-24"></div>` }],
+  mine: [[R`Explain it`, R`A classmate says: "Half of the answers in my survey are empty, but 500 are left, so the result is reliable." Explain what the size of his mistake depends on, and why 500 or 5,000 answers do not matter for it.`], [R`Use it`, R`Take a file or a list that you use (expenses, study hours, messages). Find one missing value, one strange value and one possible double entry. Write one line of a logbook for each: what you did, why, and how much it changes.`], [R`Doubt it`, R`Find a chart in the news or on social media this week. Which question does it answer, where does its axis start, and what would you need to know that it does not say?`]],
   asks: [
     { q: 'The boss wants to know how many jars the buyer should order again. Which of the two totals, £' + fmt(NET) + ' or £' + fmt(POS) + ', do you use?', opts: [['Neither. Both add up different things, and money is the wrong unit', 'For the buyer you need pieces of this product, without the order that was cancelled.'], ['The first, because cancellations are subtracted', 'It also contains postage, bank charges and cancellations of old orders.'], ['The second, because it is larger, so there is enough stock', 'It contains an order over 74,215 jars that never existed.']] },
     { q: 'You swap the first two rules: first "code is not five digits", then "starts with C". What happens?', opts: [['Four cancelled entries move from "cancellation" to "not a product"', 'The cancelled bank charge and manual entries fit both rules. The first one that fits decides.'], ['Nothing, because rules are rules', 'If a row fits two rules, the order decides.'], ['The total of all rows changes', 'Every row still belongs to exactly one kind, so the total stays the same.']] },
