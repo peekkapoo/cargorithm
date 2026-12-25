@@ -279,6 +279,15 @@ const R_ = String.raw, Formulas = [
     ['Stack or one by one', R_`k\,b\,t \quad \text{or} \quad (k + b - 1)\,t`, 'How long does an order of $b$ pieces need?', '$k$: steps, $t$: time for one step', '250 or 54 minutes', 's14-waste'],
     ['OEE', R_`\frac{\text{good parts} \cdot \text{best time}}{\text{planned time}}`, 'How much of a shift was useful?', 'The same as availability · performance · quality', '590 · 0.5 / 450 = 65.6%', 's14-oee'],
     ['Ready to work', R_`\frac{MTBF}{MTBF + MTTR}`, 'Break less often, or repair faster?', 'Mean time between failures, mean time to repair', '96 / 100 = 96%', 's14-repair']]],
+  ['Suppliers', [
+    ['True cost of making', R_`\text{material} + \text{new wages} + t\,y`, 'Make it or buy it?', '$t$: time on the bottleneck, $y$: shadow price', '14 + 9 + 0.05 · 500 = 48', 's15-make'],
+    ['Total cost of a piece', R_`p + f + \frac{K}{Q} + \frac{h\,Q}{2D} + \frac{h\,z\,\sigma_L}{D} + hL + d\,c`, 'Which offer is really the cheapest?', '$f$: way, $d$: share of bad pieces, $c$: cost of one of them', '30.0 becomes 34.15', 's15-total'],
+    ['Demand during an uncertain lead time', R_`\sigma_L = \sqrt{L\sigma^2 + D^2 s^2}`, 'What does an honest date save?', '$s$: standard deviation of the lead time', R_`$\sqrt{4 \cdot 250^2 + 1000^2 \cdot 0.5^2} = 707$`, 's15-slow'],
+    ['Rule of three', R_`p < \frac{3}{n}`, 'Never seen in $n$ tries. How rare is it?', '95% confidence', '100 good deliveries: below 3%', 's15-few'],
+    ['Dominated', R_`a_k \le b_k \text{ for all } k`, 'Which offers can go without weights?', 'Better or equal in every point, better in one', '(30, 8) beats (32, 9)', 's15-worse'],
+    ['Discount for all pieces', R_`q^* = S\,(1 - r)`, 'From where on is the step better?', '$S$: step, $r$: discount', R_`$8{,}000 \cdot 0.95 = 7{,}600$`, 's15-tier'],
+    ['A contract in which both win', R_`p - w = \lambda(p - c), \quad p - b = \lambda(p - s)`, 'The shop orders like the chain', '$w$: price, $b$: money back, $\lambda$: share of the shop', R_`$\lambda = 0.75$: $w = 900$, $b = 825$`, 's15-back'],
+    ['Stock against stops', R_`\text{loss} \cdot \left(1 - \tfrac1m\right)^k`, 'Does stock help against this supplier?', '$m$: mean length of a stop, $k$: weeks of stock', '2,000 · 0.5³ = 250', 's15-rhythm']]],
   ['Many variables', [
     ['Prediction with two slopes', R_`f(p + s) \approx f(p) + \nabla f \cdot s`, 'What happens if several knobs turn a little?', R_`$\nabla f$: all partial derivatives, $s$: the step`, R_`$675 + 70 \cdot 1 + 20 \cdot 1 = 765$ (true: 756)`, 't14-arrow'],
     ['With the bend', R_`f(p + s) \approx f(p) + \nabla f \cdot s + \tfrac12 s^T H s`, 'Taylor in many variables', '$H$: the matrix of all second derivatives', '765 − 9 = 756', 't14-bend'],
@@ -314,6 +323,13 @@ const R_ = String.raw, Formulas = [
     ['Ratio test', R_`\min_i \frac{\text{constant}_i}{\text{fall per unit}_i}`, 'How far may a variable grow in one step?', 'Only lines in which something falls', R_`$90/3$ and $100/2$: 30`, 'r2-ratio'],
     ['Stop', R_`z = z^* - \sum u_i s_i, \quad u_i \ge 0`, 'The best plan, with a proof', '$u_i$: shadow price of limit $i$', R_`$z = 24{,}000 - 100s - 150t$`, 'r2-stop'],
     ['Steps in the worst case', R_`2^n - 1`, 'The trap of Klee and Minty', 'In practice about as many steps as limits', 'Three dimensions: 7', 'r2-cube']]],
+  ['Duality', [
+    ['The dual of a maximum', R_`\max c^Tx,\ Ax \le b,\ x \ge 0 \ \leftrightarrow\ \min b^Ty,\ A^Ty \ge c,\ y \ge 0`, 'A fair price for every hour', '$y_i$: price of limit $i$', '90 · 100 + 100 · 150 = 24,000 for hours and for bags', 'r3-turn'],
+    ['Weak duality', R_`c^Tx \le y^TAx \le b^Ty`, 'Each price list gives a limit for each plan', '$x$ and $y$ must both keep their rules', 'A plan with 20,000 and a price list with 26,000: the best plan lies between', 'r3-weak'],
+    ['Complementary slackness', R_`y_i\,(b_i - a_i^Tx) = 0`, 'Which limits have a price?', 'Hours left over: price 0', 'Cutting has free hours, so its next hour is worth 0', 'r3-slack'],
+    ['Is a new product worth it?', R_`c_j - \sum_i a_{ij}\,y_i > 0`, 'Its profit against the hours that it takes', 'Below 0: reduced cost, the missing money', 'Gym bag: 390 − (2 · 100 + 1 · 150) = 40', 'r3-new'],
+    ['Change of a limit', R_`z(b + \Delta) \le z(b) + y\,\Delta`, 'What do more hours bring?', 'Exact inside the range, too high outside', '20 more hours at 100: at most 2,000', 'r3-stairs'],
+    ['Game with two choices', R_`p = \frac{a}{a + b}`, 'How often guard road 1, if nobody may guess it?', '$a$, $b$: what you lose on road 1 or 2 if nobody is there', '8 and 4: road 1 on 2/3 of the nights', 'r3-guard']]],
   ['Plan the year', [
     ['Build early or overtime?', R_`k < \frac{\text{extra price of overtime}}{\text{storage per month}}`, 'How many months before the peak may you build?', '$k$: months between building and selling', R_`Overtime 40 more, storage 12: up to $3.3$ months`, 's10-early'],
     ['Level production without shortage', R_`x \ge \max_t \frac{C_t - S_0}{t}`, 'The smallest constant production', '$C_t$: demand until month $t$, $S_0$: stock at the beginning', R_`Demand 100, 300, 200, no stock: 200`, 's10-level'],
