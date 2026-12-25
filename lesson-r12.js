@@ -66,6 +66,7 @@ $$L_\tau(y, x) = \begin{cases} \tau\,(y - x) & \text{if } y \ge x \quad \text{(t
 <p>And it is more than similar. If a missing piece costs $u$ and a piece too many $o$, take $\tau = \frac{u}{u + o}$. Then</p>
 $$\text{bill} = (u + o) \cdot L_\tau(y, x)$$
 <p>Check it: too little costs $(u + o) \cdot \frac{u}{u + o} = u$ for each piece. âœ“ <b>The loss of the model is the bill of the shop</b>, in another currency. If the model makes its loss small, it saves pounds.</p>
+<p>And if both mistakes cost the same? Then $\tau = 0.5$, both slopes are equal, and the loss is half of the absolute error. So the old judge of S6 is not wrong. He is this loss for a shop in which an empty shelf and a full one hurt equally. Do you know such a shop?</p>
 <div data-fig="slopes"></div>
 <div data-ask="3"></div>` },
     { id: 'proof', lens: 'math', title: 'Why the best forecast is a quantile', html: R`
@@ -123,6 +124,7 @@ $$\text{too low: } -\tau \qquad\qquad \text{too high: } 1 - \tau$$
 <div data-ask="9"></div>` },
     { id: 'ladder', lens: 'sc', title: 'Which step saves how much?', html: R`
 <p>We changed two things at once: a better forecast (trees) and a better question (80%). Which one was important? Let us go step by step. The number "30% on top" or "40% on top" was chosen on the seven Mondays before the test.</p>
+<p>Before you click, bet: which of the three steps saves most, and which one least?</p>
 <div data-fig="ladder"></div>
 <p>Three findings:</p>
 <ol><li><b>The right question is worth 103,000 pounds.</b> And it costs nothing: multiply the old forecast by 1.3. One line in the program.</li>
@@ -168,6 +170,7 @@ $$u \cdot P(D > x) \;>\; o \cdot P(D \le x) + \lambda c$$
 <p>Solve it for the level:</p>
 $$\boxed{\ P(D \le x) = \frac{u - \lambda c}{u + o}\ }$$
 <p>For $\lambda = 0$ it is the old rule. If $\lambda$ rises, <b>all</b> levels fall, but not by the same step: for a product with a large $u + o$, by less. Now turn the price up until the orders fit into the purse. One number for 1,000 products.</p>
+<p>What happens if the money becomes very expensive? As soon as $\lambda c \ge u$, the level is zero or below, and this product gets nothing. Not because it is bad, but because its pound earns more somewhere else. You have seen the same in T15, when the third channel stayed dry.</p>
 <div data-fig="budget"></div>
 <p>Because we kept the curves, this takes a few milliseconds. No training, no solver with 1,000 variables.</p>
 <div data-ask="15"></div>` },
@@ -188,6 +191,7 @@ ${tab(['Rule', 'Bill, pounds a year'], [['(No limit)', '560,000'], ['One price Î
     { id: 'bridge', lens: 'sc', title: 'The bridge', html: R`
 <p>Now a decision that is not an order. Every morning, a truck chooses between two roads. The ring road always takes <b>45 minutes</b>. The harbour road crosses a bridge that opens for ships. You know in advance how many ships want to pass: from 0 to 10. And you have a list of 250 past days. (The days are invented.)</p>
 <p>The data scientist fits a line (K1): $\text{minutes} = 27.5 + 2.95 \cdot \text{ships}$. It explains 59% of the variance. The rule: take the harbour road if the line says less than 45. So up to 5 ships.</p>
+<p>Move the line down slowly. Watch two numbers at the same time: the error of the forecast, and the days on the wrong road.</p>
 <div data-fig="bridge"></div>
 <p>But look at the points. Up to <b>7</b> ships, the harbour road takes about 35 minutes. Then the bridge stays open, and it takes 61. On days with 6 or 7 ships, the line says "ring road", and this is wrong. It happens on <b>49 of 250 days</b>.</p>
 <p>Now move the line down, by only 3.5 minutes. As a forecast, it becomes <b>worse</b>: the average error rises from 6.6 to 7.2 minutes. But it now crosses the 45 minutes between 7 and 8 ships. The truck takes the wrong road on only <b>one</b> day. The average trip falls from 39.6 to 37.9 minutes.</p>
@@ -220,6 +224,7 @@ $$\text{loss}(\hat c, c) = \text{cost of the choice made with } \hat c \;-\; \te
 <p>A colleague: "Our rule 'average times 1.4' is so primitive. Give me three months, and I will replace it by a model that learns the order directly. It costs 14,000 pounds a year less. I have tested it." What do you answer?</p>
 <div data-essay="2"></div>` },
     { id: 'drill7', lens: 'sc', title: 'Practice: decisions', html: '<div data-drills="27-31"></div>' }],
+  mine: [[R`Explain it`, R`Explain with four numbers, 10, 20, 30 and 100, why the forecaster and the buyer want different answers, and why nobody is wrong.`], [R`Use it`, R`Choose something that you must estimate in advance, such as the time to the airport. What does too little cost, and what too much? Which share of the days should your plan be enough, and is it so today?`], [R`Doubt it`, R`A model says "80% reached 78%". Which groups do you count alone before you believe it, and what do you do with a group for which the promise fails?`]],
   asks: [
     { q: 'The buyer orders 100 although the average is 40. Is he a pessimist?', opts: [['No. A missing piece costs four times as much as one too many', 'His number answers the question of the prices.'], ['Yes, he should trust the forecast', 'The forecast answers another question.'], ['Yes, because 100 comes only in one of four months', 'And in this month 60 missing pieces cost 240 pounds.']] },
     { q: 'Why did the forecast of the middle win in pieces and lose in pounds?', opts: [['It has too little in one half of the cases, and too little is expensive here', 'It was made to be in the middle.'], ['Its trees are worse', 'They are the same trees.'], ['The error in pieces was calculated wrongly', 'It is right, and it measures something else.']] },

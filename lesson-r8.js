@@ -62,6 +62,7 @@ $$\boxed{\ \lambda\, p_{n-1} = \mu_n\, p_n\ } \quad\Rightarrow\quad p_n = p_{n-1
 <p>With one door, each step has the same factor $\rho = \frac{\lambda}{\mu}$. So $p_n = \rho^n p_0$. The sum of all is a geometric series (T2): $p_0 (1 + \rho + \rho^2 + \dots) = \frac{p_0}{1 - \rho} = 1$. It has a value only if $\rho &lt; 1$. Otherwise there is no rest, and the queue runs away.</p>
 $$p_n = (1 - \rho)\,\rho^n, \qquad L = \sum n\,p_n = \frac{\rho}{1 - \rho}, \qquad W = \frac{L}{\lambda} = \boxed{\frac{1}{\mu - \lambda}}$$
 <p>The last step is Little's law. Read the result aloud: the time in the system is one divided by <b>what the door could do more</b>. A ticket window serves 30 people an hour, and 24 come. Then a person stays $\frac{1}{30 - 24}$ hour, 10 minutes, although his ticket takes only 2.</p>
+<p>Test it. If nobody else comes, $\lambda \to 0$, a person stays $\frac1\mu$: only his own ticket. If $\lambda$ comes close to $\mu$, the number below the line goes to zero, and the time grows without a limit. Between these two ends, the formula never becomes gentle. It only looks gentle as long as you are far from the wall.</p>
 <p>And the whole distribution? One can show (with the sums of T6) that the time in the system is exponential, too, with the rate $\mu - \lambda$. So $P(T &gt; t) = e^{-(\mu - \lambda) t}$. At the window, $e^{-6 \cdot 0.5} = 5\%$ stay longer than half an hour. An average of 10 minutes, and one person in twenty waits for half an hour.</p>
 <div data-ask="4"></div>` },
     { id: 'see', lens: 'math', title: 'What does the driver see?', html: R`
@@ -86,6 +87,7 @@ $$B_0 = 1, \qquad B_k = \frac{a\,B_{k-1}}{k + a\,B_{k-1}}$$
 <p>This is <b>Erlang B</b>. All numbers stay between 0 and 1, so nothing can overflow. And the step from B to C is one line:</p>
 $$C = \frac{B_c}{1 - \rho\,(1 - B_c)}$$
 <p>By hand for $a = 5$: $B_1 = \frac{5}{6} = 0.833$, $B_2 = \frac{5 \cdot 0.833}{2 + 4.167} = 0.676$, then 0.530, 0.398, 0.285, and $B_6 = 0.192$. So $C = \frac{0.192}{1 - 0.833 \cdot 0.808} = 0.588$.</p>
+<p>A good check for a formula with many doors is one door. Take $c = 1$, so $a = \rho$ and $B_1 = \frac{\rho}{1 + \rho}$. Put this into the last line, and you get $C = \rho$. With one door, a truck waits exactly if the door is busy. The large formula contains the small one.</p>
 <div data-run="2"></div>
 <div data-ask="7"></div>` },
     { id: 'pool', lens: 'sc', title: 'One queue for all: the proof', html: R`
@@ -150,6 +152,7 @@ ${tab(['Station', 'Trucks per hour', 'Busy', 'Minutes per visit', 'Visits', 'Min
 <div data-ask="15"></div>` },
     { id: 'where', lens: 'sc', title: 'Where is a minute cheapest?', html: R`
 <p>Everybody in the warehouse talks about the doors. They are large, loud and expensive. Now look at the table. The work in the office takes 4 minutes, but a truck loses <b>17</b> there.</p>
+<p>Try the three improvements one after the other. Guess the order first: which one saves most, and which one saves most per euro?</p>
 <div data-fig="net"></div>
 <ul><li>An eighth door: 3.2 minutes less, for 40 euros an hour.</li>
 <li>A second clerk in the office: 12.0 minutes less, for perhaps 25 euros an hour.</li>
@@ -187,6 +190,7 @@ ${tab(['Unloading time (mean 30 minutes, 6 doors)', '$c_s^2$', 'Formula', 'Simul
 <p>A consultant has calculated for the snack bar: "1,434 customers in 13.5 hours at 60 seconds. With two people at the counter you are at 88%. Two are enough."</p>
 <div data-essay="2"></div>` },
     { id: 'drill7', lens: 'sc', title: 'Practice: careful with formulas', html: '<div data-drills="28-31"></div>' }],
+  mine: [[R`Explain it`, R`Explain to a manager why a team that is busy 83% of the time may already have a long queue, and why the last 10% are so expensive. Use a supermarket and no formula.`], [R`Use it`, R`Watch a queue for ten minutes, in a shop or at a counter. Count the people who arrive, and measure how long they stay. Does Little's law fit to the number of people that you see?`], [R`Doubt it`, R`A formula promises an average wait of 3 seconds with four people. Which two things about the arrivals do you ask before you believe it, and which simple picture shows both?`]],
   asks: [
     { q: 'Twelve trucks an hour, 20 minutes of work for each. What is the smallest number of doors with which the queue does not grow for ever?', opts: [['5', 'The load is 12 · ⅓ = 4. With exactly 4 doors there is no free minute, so you need one more.'], ['4', 'Four doors are busy all the time. Every lost minute is lost for ever.'], ['12', 'Then each truck would have a door of its own, but this is not necessary.']] },
     { q: 'In the yard are 8 trucks on average, and 4 arrive per hour. How long does a truck stay?', opts: [['2 hours', 'W = L/λ = 8/4. You do not need to know anything about doors or random numbers.'], ['Half an hour', 'You have divided the wrong way round.'], ['You need the number of doors', 'Little’s law never asks for it.']] },

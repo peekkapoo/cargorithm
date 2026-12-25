@@ -82,6 +82,7 @@ ${tab(['Weeks left', '1', '2', '3', '4', '5'], [['Do nothing: $G_n(0)$', '<b>12.
 <div data-fig="shape"></div>
 <ul><li>At $s$ or below: the bottom is more than $K$ lower. Order, up to $S$.</li>
 <li>Above $s$: the trip is not worth $K$. Wait.</li></ul>
+<p>Move the cost of an order in the figure. If the trip is nearly free, the band is thin, and $s$ climbs almost up to $S$: you order every week, and one number is enough again. If the trip is expensive, the band is high, and you wait until it really hurts. So the base-stock rule of the last section is only a special case, with $K = 0$.</p>
 <p>This is the (s, S) rule from S7 and T17. There we have only <b>assumed</b> it. Is it really the best of all rules, also of all the complicated ones? For years nobody could prove it. The difficulty: with the fixed cost, $V_n$ is no longer convex. It has a kink, and $G_{n+1}$ can have small bumps. What if there is a second valley, behind a hill?</p>
 <p>In 1960, Herbert Scarf found the right word. The curves are not convex, but [[K-convex::A curve that may have bumps, but none of them higher than the fixed cost K. It is enough to make (s, S) rules optimal]]: they may have bumps, but no bump is higher than $K$. {{igh}} And a hill lower than $K$ never makes you change the rule: to cross it, you would have to pay $K$ and win less. He showed that this property survives each step backwards, as convexity did. So (s, S) is optimal in every week. Iglehart then showed the same for the problem without an end.</p>
 <div data-ask="5"></div>` },
@@ -150,6 +151,7 @@ $$V_n(k) = \max_p \Big\{ q(p)\,\big[p + V_{n-1}(k-1)\big] + \big(1 - q(p)\big)\,
 <p>Put the equation in another order. The part $V_{n-1}(k)$ does not depend on the price. So</p>
 $$V_n(k) = V_{n-1}(k) + \max_p\, q(p)\,\Big(p - \underbrace{\big[V_{n-1}(k) - V_{n-1}(k-1)\big]}_{\Delta}\Big)$$
 <p>$\Delta$ is the value of <b>one more</b> jacket in the storeroom. If you sell one today, you lose this future. So it is a cost, although nobody writes a bill for it. Economists call it an [[opportunity cost::What you lose because you can no longer use something in another way]]. The best price today is the one that earns most <b>above</b> $\Delta$.</p>
+<p>Check it with the last day. There is no tomorrow, so $\Delta = 0$, and you take the price with the largest $q \cdot p$: 60 euros, as above. And if a jacket is worth 99 tomorrow, today's price must be 100 at least, or you give away money. The whole map of prices follows from this one number.</p>
 ${tab(['Jacket number', '1', '2', '3', '4', '5', '6', '7', '8', '9', '10'], [['$\\Delta$ with 40 days left', '99', '97', '90', '79', '66', '55', '48', '41', '34', '27']])}
 <p>The first one is worth 99 euros: it will be sold for 100 almost for sure. The tenth is worth only 27. You have seen such a number before: it is the shadow price of R3, now for a stock that shrinks from day to day. Airlines and hotels compare each request with such a number.</p>
 <div data-ask="13"></div>` },
@@ -220,6 +222,7 @@ ${tab(['Situation', 'What to use'], [['One decision, then it is over', 'Newsvend
 <p>The sales team has a rule: "No discount before the last week. It ruins the price." Ten jackets, 40 days. Explain what this rule costs, and in which sense it could still be right.</p>
 <div data-essay="2"></div>` },
     { id: 'drill7', lens: 'data', title: 'Practice: judge a rule', html: '<div data-drills="28-31"></div>' }],
+  mine: [[R`Explain it`, R`Explain why it is easier to plan four weeks from the end than from the beginning. Use a trip on which you must be at the airport at a fixed time.`], [R`Use it`, R`Choose a thing that loses its value on a certain day, such as a ticket or fresh food. What is it worth today, and what tomorrow? For which offer would you say yes now?`], [R`Doubt it`, R`A rule was 14% cheaper in the year with which it was calculated. What do you expect in the next year, and which two things would you test before you change the ordering of a whole company?`]],
   asks: [
     { q: 'In the last week, 2 pieces are already on the shelf. What do you do?', opts: [['Nothing', 'The best level is 1, and there is more than this already.'], ['Fill up to 3', 'Each additional piece makes it worse.'], ['Order one, to be safe', 'It would be worthless in a week.']] },
     { q: 'Why is it better to fill up to 2 if two weeks are left, but only to 1 in the last week?', opts: [['What is left over can still be sold next week', 'So a left-over piece is no longer lost.'], ['Because more customers come in the week before the last', 'The demand is the same in all weeks.'], ['Because the pieces are cheaper earlier', 'They always cost 4.']] },

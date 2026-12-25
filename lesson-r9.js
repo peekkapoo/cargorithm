@@ -156,6 +156,7 @@ $$\text{nothing seen in } n \text{ days} \quad\Rightarrow\quad p &lt; \frac 3n \
 <p>What went wrong? If truck 500 waits long, truck 501 waits long, too, because it stands behind it in the same queue. The correlation between neighbours is 0.98. After 100 trucks it is still 0.2. So the second truck tells you almost nothing new. 3,000 trucks in one queue know only as much as about <b>20 independent</b> ones.</p>
 <p>If each value depends on the one before with the correlation $\varphi$, and this fades like $\varphi, \varphi^2, \varphi^3, \dots$ (K5), the sum of all covariances is a geometric series, and one finds for large $n$:</p>
 $$\text{Var}(\bar X) \approx \frac{\sigma^2}{n} \cdot \frac{1 + \varphi}{1 - \varphi} \qquad\Rightarrow\qquad n_{\text{eff}} = n\,\frac{1 - \varphi}{1 + \varphi}$$
+<p>Read the factor at its ends. With $\varphi = 0$ it is 1, and we are back in T10: every truck is a new fact. The nearer $\varphi$ is to 1, the fewer facts are left, whatever the number of trucks. So "3,000 observations" says nothing, as long as you do not know how much they talk to each other.</p>
 <p>With $\varphi = 0.98$, the factor is 99. You need 99 times more trucks than you think. (In a queue, it fades even more slowly, so it is worse.)</p>
 <div data-ask="13"></div>` },
     { id: 'batches', lens: 'data', title: 'Cut the long run into pieces', html: R`
@@ -170,6 +171,7 @@ $$\text{Var}(\bar X) \approx \frac{\sigma^2}{n} \cdot \frac{1 + \varphi}{1 - \va
 <p>Now a simple idea. Play <b>the same days</b> with both plans: the same trucks, at the same time, with the same pallets. On day 11, both plans have a terrible day. Look only at the difference. The bad luck is in both, and it cancels.</p>
 $$\text{Var}(X - Y) = \text{Var}(X) + \text{Var}(Y) - 2\,\text{Cov}(X, Y)$$
 <p>With separate days, the covariance is 0. With the same days, it is large, and it is <b>subtracted</b>. This has the name [[common random numbers::Compare two plans with the same random numbers, so that luck is the same for both and cancels in the difference]]. {{gly}}</p>
+<p>First compare the plans with other days. Then use the same days, and look at the width of the band. Nothing has changed in the warehouse. Only the question has become sharper.</p>
 <div data-fig="same"></div>
 <p>For the door, the standard deviation of the difference falls from 15.1 to 1.0 minutes. The variance falls by a factor of 230. You need <b>230 times fewer days</b> for the same exactness, and it costs one line of code. (For the forklift, the factor is only 9. It changes more, so the two worlds are less alike.)</p>
 <p>It is the paired test from T11, and in real life you can almost never have it. Nobody can live the same day twice (K8). A simulation can.</p>
@@ -222,6 +224,7 @@ ${tab(['Name', 'From the warehouse to the model', 'From the model to the warehou
 <p>The director has seen your simulation and is enthusiastic: "So we know now that it will be 40.8 minutes with a sixth forklift. I will promise 41 minutes to our customers."</p>
 <div data-essay="2"></div>` },
     { id: 'drill7', lens: 'data', title: 'Practice: trust', html: '<div data-drills="28-31"></div>' }],
+  mine: [[R`Explain it`, R`Explain why three parts that each take 10 days on average are not all there after 10 days on average. Use three friends who want to leave together.`], [R`Use it`, R`Plan a morning with four steps that can take longer than expected. Give each step three possible times, throw a die for each, and play ten mornings. When do you have to get up, if you may be late only once in ten?`], [R`Doubt it`, R`Somebody shows a result of a simulation with the interval ±0.2. Which question about the random days, and which question about the input data, does this interval not answer?`]],
   asks: [
     { q: 'Five trucks leave together, as soon as the last one is loaded. Each needs 30 minutes on average. When do they leave, on average?', opts: [['After more than 30 minutes', 'They wait for the slowest of five.'], ['After 30 minutes', 'This is the time of an average truck, not of the last one.'], ['After 150 minutes', 'Only if they are loaded one after the other.']] },
     { q: 'You want one more correct digit. How many more throws do you need?', opts: [['100 times as many', 'Ten times more exact, and the root of 100 is 10.'], ['10 times as many', 'This gives only a factor of 3.2.'], ['Twice as many', 'This makes the error 30% smaller.']] },

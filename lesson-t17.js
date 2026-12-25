@@ -80,6 +80,7 @@ ${tab(['Days', '1', '5', '10', '20', '30'], [['$0.685^n$', '0.685', '0.151', '0.
 <p>So <b>the second eigenvalue is the memory of the chain</b>. 0.685 means: after one week, 7% of the beginning is left. For the pallets in T16, it was 0.6. If it is 0.99, the chain needs months. This also tells you how long the warm-up of a simulation must be, and how much neighbours have in common.</p>
 <p>With two states it is very simple. If you leave state 1 with the chance $a$, and state 2 with the chance $b$:</p>
 $$\pi = \left(\frac{b}{a + b},\ \frac{a}{a + b}\right), \qquad \lambda_2 = 1 - a - b$$
+<p>This small formula knows all kinds of memory. If $a + b = 1$, then $\lambda_2 = 0$, and everything is forgotten after one step: both rows of the table are equal, and today says nothing about tomorrow. If $a$ and $b$ are tiny, $\lambda_2$ is close to 1, and the state holds for a long time. If both are 1, then $\lambda_2 = -1$: the chain jumps to and fro, for ever. You will meet this case in the next part.</p>
 <div data-run="3"></div>
 <div data-ask="5"></div>` },
     { id: 'drill2', lens: 'math', title: 'Practice: the long run', html: '<div data-drills="5-9"></div>' },
@@ -152,6 +153,7 @@ $$\boxed{\ \bar c = \sum_x \pi_x\, c(x)\ }$$
 <div data-ask="13"></div>` },
     { id: 'best', lens: 'data', title: 'Try all rules', html: R`
 <p>One rule takes a fraction of a millisecond. So calculate all pairs $s &lt; S$ up to 20, and take the cheapest one.</p>
+<p>Try to beat the rule (1, 4) with your own hands before you read on. Change only one of the two numbers at a time. Which one is the more dangerous to get wrong?</p>
 <div data-fig="stock"></div>
 <p>With 1.5 sales a week, the best rule is <b>(1, 9)</b>: wait until one piece is left, then fill up to 9. It costs 12.84 euros a week, a quarter less than (1, 4). Large orders are good here, because an order costs as much as 20 weeks of one piece.</p>
 <p>Move the sliders, and feel the shape: S may be 8, 9 or 10, and you hardly notice it. But with s = 0 you pay for it, and with s = 4 too. It is the flat bottom of S5 again, this time with random demand.</p>
@@ -213,6 +215,7 @@ ${tab(['', 'Run until it breaks', 'Service when worn'], [['Broken', '9.0% of the
 <p>A colleague models the stock of a product with a delivery time of three weeks. He uses only the stock on the shelf as the state, and wonders why his results do not fit to reality.</p>
 <div data-essay="2"></div>` },
     { id: 'drill7', lens: 'sc', title: 'Practice: rates and plans', html: '<div data-drills="28-31"></div>' }],
+  mine: [[R`Explain it`, R`Explain why the state of a machine today does not matter in three weeks, although it matters very much tomorrow. Use the word "forget" and the three curves that come together.`], [R`Use it`, R`Describe one of your habits as a chain with three states, for example your energy from day to day. Guess the table. What is the long run, and which single arrow would you like to change?`], [R`Doubt it`, R`A table says that 84% of the buyers stay with the brand. How do you find out if the last purchase made them loyal, or if they were different people from the beginning? Name one test that needs only a shuffle.`]],
   asks: [
     { q: 'Which of these is <b>not</b> a good state for a Markov chain?', opts: [['"Sunny", if the weather of tomorrow also depends on the season', 'Then the season belongs into the state, too.'], ['"3 pieces on the shelf", if the demand of each week is independent', 'Everything that matters is in this number.'], ['"Worn", if a worn machine breaks with 20%, no matter how long it has been worn', 'The past does not help.']] },
     { q: 'What does the entry in row 2, column 1 of P³ say?', opts: [['The chance to be in state 1 in three steps, if you are in state 2 today', 'All ways over all states between are added.'], ['The chance to be in state 2 in three steps, from state 1', 'Rows are today, columns are later.'], ['The chance to go from 2 to 1 three times in a row', 'It counts all ways, not only this one.']] },

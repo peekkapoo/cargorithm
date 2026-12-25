@@ -73,6 +73,7 @@ $$\text{wanted} = m H + z \sqrt{H \sigma^2 + m^2 \sigma_L^2}, \qquad H = 5.6 + 4
   { id: 'level', lens: 'math', title: '7. 80%, says the formula', html: R`
 <p>Which level do you order? R12 has the answer: a missing piece costs 40, a piece too many waits four weeks and costs $4 \cdot 2.5 = 10$. So $\frac{40}{40 + 10} = 80\%$. The curve is honest. The prices are clear. Nothing can go wrong.</p>
 <div data-run="5"></div>
+<p>Before you look at the bars, go once through the reasons for 80% again. Is there a word in them that is not true for a shelf that lives for years?</p>
 <div data-fig="level"></div>
 <p>The best level lies near <b>50 to 60%</b>. At 80%, the bill is 249,000 pounds, 37,000 more than at 50%. The formula is wrong, although both of its inputs are right!</p>
 <div data-ask="7"></div>` },
@@ -142,6 +143,7 @@ ${tab(['When', 'What'], [['Every Monday, 7:30', 'Count check: is the shelf in th
   { id: 'grade', lens: 'sc', title: '18. Check yourself', html: R`
 <p>Read your page tomorrow morning, once, as Ms. Diaz. Then tick what is really there.</p>
 <div data-fig="rubric"></div>` }],
+  mine: [[R`Explain it`, R`Explain to Ms. Green why the correct formula gave the wrong level. Use the sentence "you can order, but you cannot un-order", and one product as an example.`], [R`Use it`, R`Where in your life do you decide early and cheaply, and where late and expensively? Find one case in which a small late correction would allow you to plan less carefully at the beginning.`], [R`Doubt it`, R`Your result has three kinds of luck, and one of them cannot be simulated. Write the sentence that you would say to the bank about the third one, without hiding it and without making your work small.`]],
   asks: [
     { q: 'Which decision can wait until you see more?', opts: [['The flight', 'It arrives after one week. You can wait until you see the hole.'], ['The ship order', 'It must be made about ten weeks before the last piece of it is sold.'], ['The travel time of the ship', 'This is no decision. It is luck.']] },
     { q: 'A ship leaves every 4 weeks and travels 6 weeks. For how many weeks must the order of today last?', opts: [['10', 'Until the next order arrives.'], ['6', 'Then the shelf is empty for the last four weeks.'], ['4', 'In four weeks, the next order only leaves.']] },

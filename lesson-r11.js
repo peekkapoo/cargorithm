@@ -71,6 +71,7 @@ $$\begin{aligned} \min\ & 10\,(x_N + x_S) + \sum_s p_s\,\big(8\,t_s + 30\,o_s\bi
 <li><b>EV</b>, the plan for the average future, in the real futures: 3,680.</li></ul>
 $$\boxed{\ \text{WS} \;\le\; \text{SP} \;\le\; \text{EV}\ }$$
 <p>This is always true. The proof needs two sentences. Let $x^*$ be the best plan. In each future $s$, a plan made only for $s$ is at least as cheap as $x^*$ there. Take the average over $s$: WS ≤ SP. And the average plan is <b>one</b> of the plans among which SP looks for the best one. So SP ≤ EV. $\blacksquare$</p>
+<p>When are all three equal? If one plan is the best one in <b>every</b> future, the future does not matter for the decision, however uncertain it is. So uncertainty alone costs nothing. It costs something only if different futures ask for different decisions. Keep this test: before you build a large model, ask whether you would do anything differently.</p>
 <p>In our example, WS is exactly the 2,700 of the slide. This happens because all costs are linear and the average plan fits its average future perfectly. Remember it: <b>a plan for the average shows you the cost of somebody who can see the future.</b> And then you have to live without this gift.</p>
 <div data-ask="4"></div>` },
     { id: 'worth', lens: 'sc', title: 'What is it worth to know?', html: R`
@@ -149,6 +150,7 @@ ${tab(['', 'Futures as a tree', 'Bellman'], [['Large decisions with many rules (
 $$\text{CVaR}_\beta = \min_{\eta} \left\{ \eta + \frac{1}{1 - \beta}\, E\big[(C - \eta)^+\big] \right\}$$
 <p>Take any limit $\eta$, and pay for everything above it. With $\beta = 90\%$, the excess counts ten times. Now look for the cheapest $\eta$.</p>
 <p>Why is this right? You know this problem. It is a <b>newsvendor</b>! $\eta$ is the order, and too little costs $\frac{1}{1-\beta}$. The slope is $1 - \frac{P(C > \eta)}{1 - \beta}$. It is zero if exactly the share $1 - \beta$ of the weeks lies above $\eta$. So the best $\eta$ is the 90% quantile. Put it in: quantile, plus the average excess over it in the worst tenth. That is the average of the worst tenth. $\blacksquare$</p>
+<p>Look at the two ends of $\beta$. With $\beta = 0$, the "worst part" is everything, and the CVaR is the plain average. With $\beta$ near 1, only the worst week of all is left. So one letter leads from the person who only counts the average to the person who only fears the catastrophe.</p>
 <p>For the solver, write a variable $u_s \ge C_s - \eta$, $u_s \ge 0$ for each week. Everything is linear, and the minimum over $\eta$ and over the plan are found together. One new variable per future, and the model can be afraid.</p>
 <div data-ask="13"></div>` },
     { id: 'dial', lens: 'sc', title: 'A dial for fear', html: R`
@@ -200,6 +202,7 @@ ${tab(['Plan, made with year 1', 'Promised', 'Year 2, pounds a week'], [['Places
 <p>A forecasting company offers: "For 2,000 pounds a week, we tell you the demand of each family one week in advance, with an error of 10%." Is it worth it? Say what you would calculate, and what you would ask.</p>
 <div data-essay="2"></div>` },
     { id: 'drill7', lens: 'sc', title: 'Practice: judge a plan', html: '<div data-drills="27-31"></div>' }],
+  mine: [[R`Explain it`, R`Explain why the plan for the average future is not the best plan on average. Use two halls, or a family that buys a car for 2.5 children.`], [R`Use it`, R`Take a decision that you must make before you know something important. What must really be decided now, and what can wait? Write down three futures, and look for a plan that is good enough in all of them.`], [R`Doubt it`, R`A model promises a saving of 25% with flexible teams. How were its futures made? Which question about the numbers inside one future do you ask, and why can the promise fall to 8%?`]],
   asks: [
     { q: 'What is the weakness of the number 135?', opts: [['It describes a year that never comes', 'In each future, a region has 100 or 200 pallets.'], ['It was calculated wrongly', 'The average is right.'], ['It is too small. You should always take 200', 'Then you pay for many empty places.']] },
     { q: 'A place in the north is needed only in futures with 35% chance together. A stranger costs 30, a place 10. Transfers do not exist. Rent it?', opts: [['Yes, just: 0.35 · 30 = 10.50', 'A little more than 10.'], ['No, it stands empty most of the time', 'It is empty for 65%, and still worth its money.'], ['Only if the chance is above 50%', 'The limit is 10/30, one third.']] },
