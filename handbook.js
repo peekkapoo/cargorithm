@@ -296,6 +296,23 @@ const R_ = String.raw, Formulas = [
     ['Returns of a week', R_`R_t = r\sum_k p_k\,S_{t-k}`, 'When does the wave come?', '$r$: share that comes back, $p_k$: share of it after $k$ weeks', '300 + 1,200 · 0.40 = 775', 's16-wave'],
     ['One coat, many orders', R_`q = (1 - rk)(\mu + z\sigma)`, 'Order for a season with returns', '$k$: returned in time and good', '0.755 · (800 + 222) = 771', 's16-less'],
     ['Crates in a circle', R_`N = \text{crates per day} \cdot \text{days}`, 'How many do you need?', 'With a loss $q$ per trip, a crate makes $1/q$ trips', '300 · 17 = 5,100', 's16-circle']]],
+  ['Transport', [
+    ['Chargeable weight', R_`\max\left(\text{kg},\ \frac{\text{length}\cdot\text{width}\cdot\text{height in cm}}{6{,}000}\right)`, 'What does an airline count?', 'One m³ counts at least 167 kg. The number 6,000 can differ', '120 · 80 · 100 cm, 90 kg: 160 kg', 's20-volume'],
+    ['Freight and weight', R_`\text{freight} = A\,w^{\beta}`, 'What does a larger shipment cost?', R_`$\beta < 1$: twice the weight costs $2^{\beta}$ times as much`, 'β = 0.61: 1.53 times', 's20-loglog'],
+    ['Join shipments', R_`1 - k^{\beta - 1}`, 'What do you save if $k$ shipments go together?', 'Part of the old freight', 'k = 4, β = 0.6: 43%', 's20-read'],
+    ['Best shipment', R_`Q^* = \left(\frac{(1 - \beta)DA}{h}\right)^{\frac{1}{2 - \beta}}`, R_`How much should go at once if freight grows with $Q^\beta$?`, '$D$: need per year, $h$: cost of holding, per piece of $Q$', 'D = 10,000, A = 50, β = 0.4, h = 2: 1,718', 's20-size'],
+    ['Cost of a mode', R_`f + hL + \text{safety stock} + v\,\ell\,L`, 'Ship or airplane?', R_`$f$: freight, $L$: weeks on the way, $\ell$: value lost per week`, 'More valuable or melting goods fly', 's20-tariff'],
+    ['Prices for both ways', R_`p_N + p_S = c`, 'What must a truck earn on the way there and on the way back?', '$c$: cost of the round trip. If one way stays half empty, its price is 0', '46 = 34 + 12', 's20-prices'],
+    ['CO₂ of a trip', R_`\text{tons} \cdot \text{km} \cdot \text{g per ton-km}`, 'What does the climate pay?', 'About 53 for a ship, 128 for a truck, 750 for an airplane', '10 t · 1,700 km · 128 g = 2.2 t', 's20-carbon']]],
+  ['Warehouse', [
+    ['Seconds per line', R_`\frac{m}{1.2} + \text{pick} + \text{other}`, 'What is a meter worth?', '$m$: meters of way per line, 1.2 m per second', '20 m: 33 s, 110 lines an hour', 's19-speed'],
+    ['Shared places', R_`\frac{n}{2} + z\sqrt{\frac{n}{12}}`, 'How many places if anybody takes any free one?', '$n$: products with one full place each, at random moments', 'n = 480: 255', 's19-share'],
+    ['Who lies in front?', R_`\frac{\text{trips per day}}{\text{places}}`, 'The largest number goes next to the desk', 'Exact for trips to one place and back', '20 / 2 beats 90 / 30', 's19-cube'],
+    ['Largest gap', R_`2\,(L - \text{gap})`, 'Way in one aisle, from both ends', '$L$: length of the aisle', '2 · (31 − 23) = 16 m', 's19-ways'],
+    ['Waiting for a full cart', R_`\frac{k - 1}{2\lambda}`, 'How long does an order wait on average?', R_`$k$ orders on the cart, $\lambda$ arrive per hour`, '3 / 40 hours = 4.5 minutes', 's19-waitfor'],
+    ['Space in the front zone', R_`v_i = V\,\frac{\sqrt{f_i}}{\sum\sqrt{f_j}}`, 'Fewest refills', R_`$f_i$: flow. Refills in all: $\left(\sum\sqrt{f_j}\right)^2 / V$`, 'Flow 9 : 1, space 3 : 1', 's19-root'],
+    ['Trip of a crane', R_`T_1 = 1 + \frac{b^2}{3}, \quad T_2 = \frac43 + \frac{b^2}{2} - \frac{b^3}{30}`, 'Drive and lift at the same time', '$b$: time for the height, if the length needs 1. $T_2$: one pallet in, one out', 'b = 1: 1.33 and 1.8', 's19-crane'],
+    ['Order without a mistake', R_`(1 - e)^n`, 'How many boxes are completely right?', '$e$: mistakes per line, $n$ lines', '(1 − 1/300)^14.8 = 95.2%', 's19-errors']]],
   ['Many variables', [
     ['Prediction with two slopes', R_`f(p + s) \approx f(p) + \nabla f \cdot s`, 'What happens if several knobs turn a little?', R_`$\nabla f$: all partial derivatives, $s$: the step`, R_`$675 + 70 \cdot 1 + 20 \cdot 1 = 765$ (true: 756)`, 't14-arrow'],
     ['With the bend', R_`f(p + s) \approx f(p) + \nabla f \cdot s + \tfrac12 s^T H s`, 'Taylor in many variables', '$H$: the matrix of all second derivatives', '765 − 9 = 756', 't14-bend'],
