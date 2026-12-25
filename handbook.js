@@ -268,6 +268,17 @@ const R_ = String.raw, Formulas = [
     ['Tests to find the bad version', R_`\lceil \log_2 n \rceil`, 'One of $n$ versions broke the program', 'Always test the middle', '1,000 versions: 10', 'd6-bisect'],
     ['Risk of a conflict', R_`1 - (1 - k/L)^k \approx 1 - e^{-k^2/L}`, 'Two people change $k$ lines each', '$L$: lines in the file', '10 of 400: 23%', 'd6-small'],
     ['Random tests', R_`1 - (1 - p)^n`, 'Will $n$ random inputs find the mistake?', '$p$: part of the inputs with the mistake', '1%, 300 inputs: 95%', 'd6-tests']]],
+  ['Quality', [
+    ['σ from ranges', R_`\hat\sigma = \bar R / d_2`, 'Small samples taken at the same moment', '$d_2$: 1.128, 1.693, 2.059, 2.326 for 2, 3, 4, 5 parts', '0.02276 / 2.326 = 0.00979', 's14-five'],
+    ['Control limits for means', R_`\bar{\bar x} \pm 3\hat\sigma/\sqrt n`, 'Has the process changed?', '$n$: parts in a sample', '74.0012 ± 0.0131', 's14-five'],
+    ['Time until the alarm', R_`ARL = 1/p`, 'How long does a change stay unseen?', '$p$: chance of a signal in each sample', 'No change: 1/0.0027 = 370', 's14-alarm'],
+    ['CUSUM', R_`C_i = \max(0,\ C_{i-1} + z_i - k)`, 'Small shifts that last', '$z$: distance in standard deviations, $k = 0.5$, alarm above 4 or 5', '1.2 + 1.8 − 0.5 = 2.5', 's14-small'],
+    ['Could it fit? Does it fit?', R_`C_p = \frac{\text{width}}{6\sigma}, \quad C_{pk} = \frac{\text{nearer wall}}{3\sigma}`, 'A stable process against its tolerance', 'Nearer wall: distance from the centre', 'Rings: 1.70 and 1.66', 's14-cpk'],
+    ['Mean loss', R_`k\,(\sigma^2 + (\mu - T)^2)`, 'What does distance from the target cost?', '$T$: target', '16 + 9 = 25', 's14-loss'],
+    ['Noise of the gauge', R_`\sigma^2_{\text{seen}} = \sigma^2_{\text{part}} + \sigma^2_{\text{gauge}}`, 'Is the measuring good enough?', 'Gauge below 10% of what you see: good', '0.0100 − 0.0036 = 0.0064', 's14-gauge'],
+    ['Stack or one by one', R_`k\,b\,t \quad \text{or} \quad (k + b - 1)\,t`, 'How long does an order of $b$ pieces need?', '$k$: steps, $t$: time for one step', '250 or 54 minutes', 's14-waste'],
+    ['OEE', R_`\frac{\text{good parts} \cdot \text{best time}}{\text{planned time}}`, 'How much of a shift was useful?', 'The same as availability · performance · quality', '590 · 0.5 / 450 = 65.6%', 's14-oee'],
+    ['Ready to work', R_`\frac{MTBF}{MTBF + MTTR}`, 'Break less often, or repair faster?', 'Mean time between failures, mean time to repair', '96 / 100 = 96%', 's14-repair']]],
   ['Many variables', [
     ['Prediction with two slopes', R_`f(p + s) \approx f(p) + \nabla f \cdot s`, 'What happens if several knobs turn a little?', R_`$\nabla f$: all partial derivatives, $s$: the step`, R_`$675 + 70 \cdot 1 + 20 \cdot 1 = 765$ (true: 756)`, 't14-arrow'],
     ['With the bend', R_`f(p + s) \approx f(p) + \nabla f \cdot s + \tfrac12 s^T H s`, 'Taylor in many variables', '$H$: the matrix of all second derivatives', '765 − 9 = 756', 't14-bend'],
