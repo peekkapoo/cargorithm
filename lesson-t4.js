@@ -42,14 +42,14 @@ Lessons.t4 = { code: 'T4', title: 'Basic probability', cpim: null, lead: 'An ala
   sections: [
   /* ================= Part 1: Counting what can happen ================= */
   { id: 'pallet', lens: 'sc', title: 'Two bad boxes in ten', html: R`
-<p>A pallet has 10 boxes. Two of them are damaged, but from the outside you cannot see it. The inspector has time to open two boxes, chosen at random. If both are fine, the pallet is accepted.</p>
-<p>What is the chance that he accepts the pallet and misses the problem? Write down a guess before you go on. Then let him do it many times.</p>
+<p>A pallet has 10 boxes. Two of them are damaged, but from the outside you cannot see it. The inspector has time to open two boxes, chosen at random. If both are fine, the pallet is accepted. What is the chance that he accepts the pallet and misses the problem?</p>
+<p>Write down a guess before you go on. Then let him do it many times in the figure, and watch how the share behaves after ten tries and after some hundreds.</p>
 <div data-fig="draws"></div>
-<p>After ten tries the share jumps around. After some hundreds it becomes calm, near 62%. So this inspection misses the damage more often than it finds it. Most people guess far too low.</p>
-<p>This is one meaning of the word [[probability::A number from 0 to 1 that says how likely an event is. In the long run, it is the share of cases in which the event happens]]: <b>the share of cases in the long run</b>. {{obs}} But you do not want to open pallets for hundreds of days. Today you will find the same number by counting, exactly and in two lines.</p>
+<p>After ten tries the share jumps around. After some hundreds it becomes calm, near 62%. So this inspection misses the damage more often than it finds it, although the inspector works correctly and a fifth of the boxes are damaged. Most people guess far too low.</p>
+<p>You have just used one meaning of the word [[probability::A number from 0 to 1 that says how likely an event is. In the long run, it is the share of cases in which the event happens]]: <b>the share of cases in the long run</b>. {{obs}} It tells you nothing certain about this pallet, but it tells you exactly how good the rule "open two" is, if you use it every day. The only trouble is that nobody wants to open pallets for hundreds of days to judge a rule. So this part looks for the same number by counting, exactly and in two lines.</p>
 <div data-ask="0"></div>` },
   { id: 'chance', lens: 'math', title: 'Outcomes and events', html: R`
-<p>Three words are enough to begin.</p>
+<p>To count, you must first say what you count. Three words are enough:</p>
 <div class="scroll"><table class="terms"><tbody>
 <tr><td>Outcome</td><td>One complete result of the experiment. Here: the two boxes that were opened, for example box 3 and box 8</td></tr>
 <tr><td>Sample space</td><td>The set of all possible outcomes. In letters: $\Omega$ (omega)</td></tr>
@@ -58,237 +58,245 @@ Lessons.t4 = { code: 'T4', title: 'Basic probability', cpim: null, lead: 'An ala
 $$P(A) = \frac{|A|}{|\Omega|}$$
 <p>Three facts follow at once. A probability is never below 0 and never above 1. The whole sample space has the probability 1. And what is not in $A$ is in the [[complement::All outcomes that do not belong to the event. Written as "not A"]] "not $A$":</p>
 $$P(\text{not } A) = 1 - P(A)$$
-<p>This last rule looks trivial, and it saves more work than any other. When you hear "at least one", think of the opposite, "none".</p>
-<p><b>Careful with "equally likely".</b> A flight is late or not late. These are two outcomes, but the chance is not 50%. Boxes chosen at random are equally likely. Business events usually are not, and then you need data.</p>
+<p>This last rule looks trivial, and it saves more work than any other. "At least one box is damaged" can happen in many ways, and "none is damaged" only in one. So when you hear "at least one", calculate the opposite.</p>
+<p>The whole method stands on the words "equally likely", and here people make their first mistake. A flight is late or not late. These are two outcomes, but the chance is not 50%. Boxes chosen at random are equally likely, because the choice makes them so. Business events have no such reason, and then you cannot count possibilities. You need data. Part 2 does this.</p>
 <div data-ask="1"></div>` },
   { id: 'count', lens: 'math', title: 'Count without a list', html: R`
-<p>How many pairs can the inspector open? Choose the first box: 10 ways. For each of them, choose the second: 9 ways. This is the [[multiplication principle::If a first choice has m ways and each of them leaves n ways for the second choice, there are m times n ways together]]. Together there are $10 \times 9 = 90$ ways.</p>
-<p>But "first 3, then 8" and "first 8, then 3" are the same two boxes. Each pair was counted twice, so there are $90/2 = 45$ pairs.</p>
-<p>In general, choose $k$ things from $n$ when the order does not matter. With the order there are $n(n-1)\cdots(n-k+1)$ ways. The same $k$ things can be arranged in $k! = k(k-1)\cdots 1$ orders ("k factorial"). So divide:</p>
+<p>How many pairs can the inspector open? A list would answer it, but we want a way that also works for 50 boxes from 1,000. Choose the first box: 10 ways. For each of them, choose the second: 9 ways. This is the [[multiplication principle::If a first choice has m ways and each of them leaves n ways for the second choice, there are m times n ways together]]. Together there are $10 \times 9 = 90$ ways. But "first 3, then 8" and "first 8, then 3" are the same two boxes. Each pair was counted twice, so there are $90/2 = 45$ pairs.</p>
+<p>The same idea works in general. Choose $k$ things from $n$ when the order does not matter. With the order there are $n(n-1)\cdots(n-k+1)$ ways. The same $k$ things can be arranged in $k! = k(k-1)\cdots 1$ orders ("k factorial"). So every choice was counted $k!$ times, and you divide:</p>
 $$\binom{n}{k} = \frac{n(n-1)\cdots(n-k+1)}{k!} \qquad\qquad \binom{10}{2} = \frac{10 \cdot 9}{2 \cdot 1} = 45$$
 <p>Say "n choose k". Now finish the pallet. There are 8 good boxes, so $\binom{8}{2} = 28$ pairs contain no damaged box:</p>
 $$P(\text{both good}) = \frac{28}{45} = 62.2\%$$
-<p>These numbers grow very fast. A driver with 10 stops can visit them in $10! = 3{,}628{,}800$ orders. With 20 stops there are more than $2 \times 10^{18}$. A computer that tests a billion orders per second needs 77 years. This is why vehicle routing (R7) needs better ideas than trying everything.</p>
+<p>This is the number that the long experiment was slowly approaching. Counting gives it at once, and without any noise.</p>
+<p>Counting also shows its own limit. These numbers grow very fast. A driver with 10 stops can visit them in $10! = 3{,}628{,}800$ orders. With 20 stops there are more than $2 \times 10^{18}$, and a computer that tests a billion orders per second needs 77 years. We can calculate how many routes there are, and we cannot look at them. This is why vehicle routing (R7) needs better ideas than trying everything.</p>
 <div data-ask="2"></div>` },
   { id: 'union', lens: 'math', title: 'This or that', html: R`
-<p>Of 200 deliveries, 30 were late, 20 were damaged, and 8 were late <b>and</b> damaged. What is the chance that a delivery had a problem, late or damaged?</p>
+<p>Many questions in business contain the small word "or". Of 200 deliveries, 30 were late, 20 were damaged, and 8 were late <b>and</b> damaged. What is the chance that a delivery had a problem, late or damaged?</p>
 <p>If you add 30 and 20, you count the 8 twice. So take them away once:</p>
 $$P(A \cup B) = P(A) + P(B) - P(A \cap B) = \frac{30 + 20 - 8}{200} = 21\%$$
-<p>$A \cup B$ is "A or B or both". $A \cap B$ is "A and B". Draw it as a table, and every question becomes a look at the right cell:</p>
+<p>$A \cup B$ is "A or B or both". $A \cap B$ is "A and B". The same mistake happens in reports, when "late" and "damaged" are two separate bars and somebody adds them. The bars do not show the overlap. A table does, and with it every question becomes a look at the right cell:</p>
 <div class="scroll"><table><thead><tr><th></th><th>Damaged</th><th>Not damaged</th><th>Sum</th></tr></thead><tbody><tr><td>Late</td><td>8</td><td>22</td><td>30</td></tr><tr><td>On time</td><td>12</td><td>158</td><td>170</td></tr><tr><td>Sum</td><td>20</td><td>180</td><td>200</td></tr></tbody></table></div>
-<p>Check with the complement: only the 158 deliveries had no problem, so $1 - 158/200 = 21\%$.</p>
-<p>If two events can never happen together, they are [[mutually exclusive::Two events that cannot both happen. Their probabilities may simply be added]]. Then the last part is zero, and you may simply add.</p>
+<p>Check the result with the complement. Only the 158 deliveries had no problem, so $1 - 158/200 = 21\%$.</p>
+<p>If two events can never happen together, they are [[mutually exclusive::Two events that cannot both happen. Their probabilities may simply be added]]. Then the overlap is zero, and you may simply add. So "or" means "add" only after you have checked that nothing is counted twice.</p>
 <div data-ask="3"></div>` },
   { id: 'drill1', lens: 'math', title: 'Practice: counting', html: R`<div data-drills="0-5"></div>` },
   /* ================= Part 2: When you know something more ================= */
   { id: 'given', lens: 'data', title: 'What if it is evening?', html: R`
-<p>A pallet with ten boxes can be counted. Most events in business cannot, so you count what has happened. Back to the ${N} flights from New York to Chicago in June 2013. {{nyc}} Call a flight <b>bad</b> if it arrived more than 60 minutes late, or never arrived. That happened to ${LA} flights, so the chance is ${LA}/${N} = ${pc(LA / N)}.</p>
-<p>Now you learn that your parcel is on a flight that leaves at 17:00 or later. Is it still ${pc(LA / N)}?</p>
+<p>A pallet with ten boxes can be counted. For most events in business there are no equally likely outcomes, so you count what has happened. Back to the ${N} flights from New York to Chicago in June 2013. {{nyc}} Call a flight <b>bad</b> if it arrived more than 60 minutes late, or never arrived. That happened to ${LA} flights, so the chance is ${LA}/${N} = ${pc(LA / N)}.</p>
+<p>Now you learn that your parcel is on a flight that leaves at 17:00 or later. Is it still ${pc(LA / N)}? You know from T3 that the evening is less predictable. In the figure, choose what you know, and watch which flights remain in the calculation.</p>
 <div data-fig="given"></div>
 <p>New information makes the world smaller. All other flights leave the table, and you count only inside the row "evening". This is a [[conditional probability::The probability of an event when you already know that another event has happened]], written with a vertical line. Say "the probability of bad, <b>given</b> evening":</p>
 $$P(\text{bad} \mid \text{evening}) = \frac{${LE}}{${EV}} = ${plain(LE / EV * 100, 0)}\%$$
 <p>Divide the top and the bottom by all ${N} flights, and you have the general definition:</p>
 $$P(A \mid B) = \frac{P(A \cap B)}{P(B)}$$
-<p>Read the line with care. $P(\text{bad} \mid \text{evening})$ asks: of the evening flights, how many are bad? $P(\text{evening} \mid \text{bad})$ asks: of the bad flights, how many leave in the evening? That is ${LE}/${LA} = ${pc(LE / LA)}. <b>The same cell on top, but another row or column below.</b></p>
+<p>The flights have not changed. What has changed is your knowledge, and with it the number that you should use. So a probability without its condition is only half of a statement, and "${pc(LA / N)} of the flights are bad" is the wrong number for the owner of an evening parcel.</p>
+<p>The order of the two events matters. $P(\text{bad} \mid \text{evening})$ asks: of the evening flights, how many are bad? $P(\text{evening} \mid \text{bad})$ asks: of the bad flights, how many leave in the evening? That is ${LE}/${LA} = ${pc(LE / LA)}. <b>The same cell stands on top, but another row or column stands below.</b> Keep this difference in mind. In Part 4 it decides whether an alarm is worth anything.</p>
 <div data-ask="4"></div>` },
   { id: 'times', lens: 'math', title: 'One after the other', html: R`
-<p>Multiply the definition by $P(B)$, and you get a rule for "both":</p>
+<p>The definition is a division. Turn it into a multiplication, and it becomes a tool for things that happen one after the other:</p>
 $$P(A \cap B) = P(B) \cdot P(A \mid B)$$
 <p>Use it for the pallet. The first box is good in 8 of 10 cases. If it was good, 9 boxes are left, and 7 of them are good:</p>
 $$P(\text{both good}) = \frac{8}{10} \cdot \frac{7}{9} = \frac{56}{90} = 62.2\%$$
-<p>The same answer as with counting, and now you can continue the chain for a third and a fourth box:</p>
+<p>This is the same answer as with counting, now on a second way. The new way is more useful, because you can continue the chain for a third and a fourth box:</p>
 $$P(\text{four good}) = \frac{8}{10} \cdot \frac{7}{9} \cdot \frac{6}{8} \cdot \frac{5}{7} = \frac{1}{3}$$
-<p>So even with four open boxes, one bad pallet in three is accepted. Part 3 goes on from here.</p>
-<p>A [[tree::A picture of steps one after the other. Along a path you multiply, over different paths you add]] shows such steps. <b>Along a path, multiply. Over different paths, add.</b></p>
+<p>So even with four open boxes, one bad pallet in three is accepted. The first two boxes brought the chance of a mistake down from 100% to 62%, and two more bring it only to 33%. An inspector who works twice as long is not twice as safe. How many boxes would be enough? Part 3 goes on from here.</p>
+<p>A [[tree::A picture of steps one after the other. Along a path you multiply, over different paths you add]] shows such steps, and it contains both rules that you have learned so far. <b>Along a path, multiply. Over different paths, add.</b></p>
 <div data-ask="5"></div>` },
   { id: 'indep', lens: 'math', title: 'When knowing it changes nothing', html: R`
-<p>Two events are [[independent::Knowing that one event happened does not change the probability of the other]] if knowing one does not change the probability of the other: $P(A \mid B) = P(A)$. Then the rule for "both" becomes very simple:</p>
+<p>Knowing the time of departure changed the chance of a bad flight. There are also facts that change nothing. Two events are [[independent::Knowing that one event happened does not change the probability of the other]] if knowing one does not change the probability of the other: $P(A \mid B) = P(A)$. Then the rule for "both" becomes very simple:</p>
 $$P(A \cap B) = P(A) \cdot P(B)$$
-<p>In S2 you used this for complete orders. If each line of an order is in stock with 98%, <b>independent of the others</b>, then ten lines are all in stock with $0.98^{10} = 82\%$.</p>
-<p>Combine it with the complement, and you get the most useful line of this part. The chance that something happens <b>at least once</b> in $n$ independent tries is</p>
+<p>In S2 you used this for complete orders. If each line of an order is in stock with 98%, <b>independent of the others</b>, then ten lines are all in stock with $0.98^{10} = 82\%$. Now you know what the bold words were for.</p>
+<p>Combine the rule with the complement, and you get the most useful line of this part. The chance that something happens <b>at least once</b> in $n$ independent tries is</p>
 $$1 - (1 - p)^n$$
-<p>A container is lost with a chance of 1 in 1,000. That sounds safe. If you ship 700 containers a year, the chance to lose at least one is $1 - 0.999^{700} = 50\%$. Rare things happen to those who try often.</p>
+<p>A container is lost with a chance of 1 in 1,000. That sounds safe. If you ship 700 containers a year, the chance to lose at least one is $1 - 0.999^{700} = 50\%$. So a small risk per trip can be a large risk per year, and whether 1 in 1,000 is "safe" depends on how often you try.</p>
+<p>Independence makes everything simple, and this is exactly why it is dangerous. People assume it because they want to multiply.</p>
 <div class="key"><p><b>Independence is an assumption, and you have to defend it.</b> For the flights it is false. If one flight is bad, the next flight of the same day is bad with 47%, and not with 18%. Part 6 shows what this does to a company with two suppliers.</p></div>
 <div data-ask="6"></div>` },
   { id: 'chain', lens: 'sc', title: 'Chains and backups', html: R`
-<p>There are only two basic ways to connect things that can fail.</p>
-<p><b>In a row.</b> A product passes a supplier, a port and a warehouse, and <b>all</b> must work. Multiply the chances that they work: $0.95 \times 0.97 \times 0.98 = 90.3\%$. A chain is always weaker than its weakest link.</p>
-<p><b>Side by side.</b> You have two suppliers, and <b>one</b> is enough. The system fails only if both fail. Multiply the chances that they fail: $0.05 \times 0.05 = 0.25\%$, so it works with 99.75%.</p>
+<p>With "all must work" and "one is enough" you can already describe most supply chains, because there are only two basic ways to connect things that can fail.</p>
+<p>The first way is <b>in a row</b>. A product passes a supplier, a port and a warehouse, and <b>all</b> must work. Multiply the chances that they work: $0.95 \times 0.97 \times 0.98 = 90.3\%$. Each factor is below 1, so a chain is always weaker than its weakest link, and every new step makes it weaker.</p>
+<p>The second way is <b>side by side</b>. You have two suppliers, and <b>one</b> is enough. The system fails only if both fail. So multiply the chances that they fail: $0.05 \times 0.05 = 0.25\%$, and it works with 99.75%. In the figure, first add three steps in a row. Then try to repair the damage by giving every step one backup.</p>
 <div data-fig="chain"></div>
-<p>Try it. Three more steps in a row hurt more than you expect. One backup helps more than you expect. But look at the small print: both formulas are true only if the parts fail <b>independently</b>.</p>
+<p>Three more steps in a row hurt more than most people expect, and one backup helps more than they expect. This is the reason why managers love a second supplier. But both formulas are true only if the parts fail <b>independently</b>. For steps in a row this is often a small error. For backups it can be a fatal one, and Part 6 will show how large it is.</p>
 <div data-ask="7"></div>` },
   { id: 'drill2', lens: 'math', title: 'Practice: two events', html: R`<div data-drills="5-12"></div>` },
   /* ================= Part 3: How many boxes must you open? ================= */
   { id: 'lot', lens: 'math', title: 'The chance to miss it', html: R`
-<p>You can now solve the problem of the inspector for every size. A delivery has $N$ boxes, and $d$ of them are damaged. You open $n$ boxes at random, and accept the delivery if all of them are good. What is the chance that you accept?</p>
-<p>There are two ways, and you know both. Count: all choices of $n$ good boxes, divided by all choices. Or multiply along the path: the first box is good, then the second, and so on.</p>
+<p>Part 2 left a question open: how many boxes would be enough? You can now solve the problem of the inspector for every size. A delivery has $N$ boxes, and $d$ of them are damaged. You open $n$ boxes at random, and accept the delivery if all of them are good. What is the chance that you accept?</p>
+<p>There are two ways, and you know both. Count all choices of $n$ good boxes, and divide by all choices. Or multiply along the path: the first box is good, then the second, and so on.</p>
 $$P(\text{accept}) = \frac{\binom{N - d}{n}}{\binom{N}{n}} = \frac{N - d}{N} \cdot \frac{N - d - 1}{N - 1} \cdots \frac{N - d - n + 1}{N - n + 1}$$
-<p>Both are equal: write out the two "n choose k", and the $n!$ cancels. The product is better for a computer, because the factorials would be gigantic.</p>
-<p><b>A simpler version.</b> If the delivery is large and you open only a few boxes, each factor is almost $1 - \frac{d}{N}$. With the share of damaged boxes $p = \frac{d}{N}$:</p>
+<p>Both are equal. Write out the two "n choose k", and the $n!$ cancels. For a computer the product is better, because the factorials would be gigantic.</p>
+<p>For your head there is a simpler version. If the delivery is large and you open only a few boxes, each factor is almost $1 - \frac{d}{N}$. With the share of damaged boxes $p = \frac{d}{N}$:</p>
 $$P(\text{accept}) \approx (1 - p)^n$$
-<p>This is the formula of independent tries from Part 2. Every real factor is a little smaller, because each good box that you take leaves fewer good ones behind. So the approximation is always a little too large, and you are on the safe side. For $N = 1000$, $d = 50$ and $n = 20$ the exact value is ${pc(acc(1000, 50, 20), 1)}, and the approximation says ${pc(.95 ** 20, 1)}.</p>
+<p>This is the formula of independent tries from Part 2. The boxes are not really independent, since each good box that you take leaves fewer good ones behind. So every real factor is a little smaller than $1 - p$, and the approximation is always a little too large. You believe that the inspection misses more than it really does, and this is the safe side for a mistake. For $N = 1000$, $d = 50$ and $n = 20$ the exact value is ${pc(acc(1000, 50, 20), 1)}, and the approximation says ${pc(.95 ** 20, 1)}.</p>
+<p>Look at what is missing in the short formula. There is $p$ and there is $n$, but no $N$. The size of the delivery has disappeared. The next section shows what this means in practice.</p>
 <div data-ask="12"></div>` },
   { id: 'curve', lens: 'sc', title: 'Why "check 10%" is a bad rule', html: R`
-<p>Many companies say: open 10% of the boxes. It sounds fair. Look at two deliveries, both with 4% damaged boxes.</p>
+<p>Many companies say: open 10% of the boxes. It sounds fair, because a large delivery gets a large inspection. Test the rule with two deliveries, both with 4% damaged boxes.</p>
 <div class="scroll"><table><thead><tr><th>Delivery</th><th>Damaged</th><th>You open 10%</th><th>Accepted by mistake</th></tr></thead><tbody><tr><td>50 boxes</td><td>2</td><td>5</td><td>${pc(acc(50, 2, 5))}</td></tr><tr><td>1,000 boxes</td><td>40</td><td>100</td><td>${pc(acc(1000, 40, 100), 1)}</td></tr></tbody></table></div>
-<p>The same rule and the same quality, but the small delivery passes almost always, and the large one almost never. Now open 50 boxes of each delivery, whatever its size is, and look at the curve.</p>
+<p>The rule is the same and the quality is the same, but the small delivery passes almost always, and the large one almost never. So the rule does not measure quality at all. It measures the size of the delivery. A supplier who understands this will send his bad boxes in small lots.</p>
+<p>Now open 50 boxes of each delivery, whatever its size is. The figure shows the chance to accept for every share of damaged boxes, with one curve for a delivery of 1,000 and one for a delivery of 200. Before you look, say how far apart you expect them to be. Then change the number of boxes that you open, and see what moves the curves more.</p>
 <div data-fig="oc"></div>
-<p>The size of the delivery hardly matters, as long as it is much larger than the sample. <b>What protects you is the number of boxes that you open, and not the percentage.</b> A cook tastes one spoon of soup, whether the pot is small or large, if the soup is well mixed.</p>
+<p>The two curves almost lie on each other, although one delivery is five times as large. The size hardly matters, as long as it is much larger than the sample. This is the missing $N$ of the short formula. <b>What protects you is the number of boxes that you open, and not the percentage.</b> A cook tastes one spoon of soup, whether the pot is small or large, if the soup is well mixed.</p>
 <h3>How many do you need?</h3>
-<p>You want to find at least one damaged box with a chance of 95%, if 5% are damaged. Solve $(1 - 0.05)^n \le 0.05$ with the logarithm from T2:</p>
+<p>So the number must come from what you want to know, and not from the size of the lot. Suppose that you want to find at least one damaged box with a chance of 95%, if 5% are damaged. Solve $(1 - 0.05)^n \le 0.05$ with the logarithm from T2:</p>
 $$n \ge \frac{\ln 0.05}{\ln 0.95} = 58.4 \quad\Rightarrow\quad 59 \text{ boxes}$$
-<p>Notice what this plan does <b>not</b> promise. If only 1% are damaged, the 59 boxes miss it with 55%. No sample can prove that a delivery is perfect. You choose which quality you want to catch, and how sure you want to be.</p>
+<p>Notice what this plan does <b>not</b> promise. If only 1% are damaged, the 59 boxes miss it with 55%. No sample can prove that a delivery is perfect. You choose which quality you want to catch, and how sure you want to be, and the formula gives you the price in boxes. If the price is too high, you must change one of the two wishes.</p>
 <div data-ask="13"></div>` },
   { id: 'layer', lens: 'tech', title: 'When the soup is not mixed', html: R`
-<p>All of this needs one thing: each box has the same chance to be chosen. In a real warehouse, the inspector opens the boxes that he can reach.</p>
-<p>Take 1,000 boxes on 20 pallets of 50. Water has damaged 50 boxes. Compare two stories: the damage is spread at random, or one whole pallet stood in the rain. And compare three ways to choose 20 boxes. Think about each case before you run the program.</p>
+<p>"If the soup is well mixed" was a small condition with a large meaning. All formulas of this part need that each box has the same chance to be chosen. In a real warehouse, the inspector opens the boxes that he can reach.</p>
+<p>How much does it matter? Take 1,000 boxes on 20 pallets of 50. Water has damaged 50 boxes. Compare two stories: the damage is spread at random, or one whole pallet stood in the rain. And compare three ways to choose 20 boxes. Think about each case before you run the program, and write down which way you would forbid.</p>
 <div data-run="2"></div>
-<ul><li><b>20 boxes at random</b> from everywhere: you miss the damage with about 36%, in both stories. Random choice does not care how the damage is spread.</li>
-<li><b>20 boxes from one pallet</b>: if the damage is on one pallet, you miss it with 95%. You have opened 20 boxes, but you have asked only one question. This is the thunderstorm from T3 again.</li>
-<li><b>One box from each pallet</b>: if one whole pallet is wet, you find it <b>always</b>. If the damage is spread, this plan is as good as the random one.</li></ul>
-<p>So the third plan is never worse, and sometimes perfect. It uses what you know about the world: boxes on the same pallet share the same fate. This is called [[stratified sampling::Divide everything into groups first, then take some from each group]].</p>
+<p>With <b>20 boxes at random</b> from everywhere, you miss the damage with about 36%, in both stories. Random choice does not care how the damage is spread, and this is its great advantage. With <b>20 boxes from one pallet</b> everything depends on the story. If the damage is on one pallet, you miss it with 95%. You have opened 20 boxes, but you have asked only one question. This is the thunderstorm from T3 again, where 25 flights of one day knew as little as one or two.</p>
+<p>The surprise is the third way, <b>one box from each pallet</b>. If one whole pallet is wet, you find it always. If the damage is spread, the plan is as good as the random one. So it is never worse, and sometimes perfect. It can be better than pure chance because it uses something that you know about the world: boxes on the same pallet share the same fate. This is called [[stratified sampling::Divide everything into groups first, then take some from each group]]. The work is the same as before, 20 boxes. Only the thinking before the work is different.</p>
 <div data-essay="0"></div>` },
   { id: 'drill4', lens: 'math', title: 'Practice: inspection', html: R`<div data-drills="12-14"></div>` },
   /* ================= Part 4: The alarm rings ================= */
   { id: 'total', lens: 'math', title: 'Add over all the ways', html: R`
-<p>So far you went from the cause to the result: so many damaged boxes, so what will the inspector find? Now go the other way, from the result back to the cause. The first step is to collect all the ways that lead to a result. A factory buys the same part from three suppliers. How many of all parts are faulty?</p>
+<p>So far you went from the cause to the result: so many damaged boxes, so what will the inspector find? In daily work it is usually the other way round. You see a result, such as a faulty part or an alarm, and you want to know the cause. The first step is to collect all the ways that lead to the result. A factory buys the same part from three suppliers. How many of all parts are faulty?</p>
 <div class="scroll"><table><thead><tr><th>Supplier</th><th>Share of the parts</th><th>Faulty</th><th>Both together</th></tr></thead><tbody><tr><td>A</td><td>50%</td><td>1%</td><td>$0.5 \times 0.01 = 0.5\%$</td></tr><tr><td>B</td><td>30%</td><td>2%</td><td>$0.3 \times 0.02 = 0.6\%$</td></tr><tr><td>C</td><td>20%</td><td>6%</td><td>$0.2 \times 0.06 = 1.2\%$</td></tr><tr><td><b>All</b></td><td>100%</td><td></td><td><b>2.3%</b></td></tr></tbody></table></div>
 <p>Each part comes from exactly one supplier. So multiply along each path and add over the paths. This is the [[law of total probability::Split an event over all possible cases, multiply along each case, and add]]:</p>
 $$P(F) = \sum_i P(S_i) \cdot P(F \mid S_i)$$
 <p>It is a weighted average of the rates, like the late flights of the two airlines in D2. The weights are the shares $P(S_i)$, and they add up to 1.</p>
-<p>Now a faulty part lies on your table. Which supplier made it? Look at the last column. Of the 2.3% faulty parts, 1.2% come from C. So the chance is $1.2/2.3 = 52\%$. Supplier C makes only a fifth of the parts, and more than half of the faulty ones. You have just used the most famous formula of probability without knowing its name.</p>
+<p>Now a faulty part lies on your table. Which supplier made it? The last column already contains the answer. Of the 2.3% faulty parts, 1.2% come from C. So the chance is $1.2/2.3 = 52\%$. Supplier C makes only a fifth of the parts, and more than half of the faulty ones. Notice how you did it. You did not ask who has the highest rate. You asked which path brings the most faulty parts, and a path depends on the rate <b>and</b> on the share. This was the most famous formula of probability, before you know its name.</p>
 <div data-ask="8"></div>` },
   { id: 'bayes', lens: 'sc', title: 'The alarm rings', html: R`
-<p>A camera checks every box on a belt. <b>1% of the boxes are damaged.</b> The camera is good: it gives an alarm for 95% of the damaged boxes. For a good box, it gives a false alarm in only 4% of the cases.</p>
-<p>The alarm rings. What is the chance that this box is really damaged? Write down your guess.</p>
+<p>Now use the same thinking for a question that almost everybody gets wrong. A camera checks every box on a belt. <b>1% of the boxes are damaged.</b> The camera is good: it gives an alarm for 95% of the damaged boxes. For a good box, it gives a false alarm in only 4% of the cases. The alarm rings. What is the chance that this box is really damaged?</p>
+<p>Write down your guess. Then look at 1,000 boxes in the figure, and count only the ones with an alarm.</p>
 <div data-fig="camera"></div>
-<p>Count 1,000 boxes. 10 are damaged, and about 9.5 of them give an alarm. 990 are good, and 4% of them, about 40, give an alarm too. So the alarm rings about 49 times, and only 9.5 of these boxes are damaged:</p>
+<p>Of 1,000 boxes, 10 are damaged, and about 9.5 of them give an alarm. 990 are good, and 4% of them, about 40, give an alarm too. So the alarm rings about 49 times, and only 9.5 of these boxes are damaged:</p>
 $$\frac{9.5}{9.5 + 39.6} = 19\%$$
-<p>Four of five alarms are false, although the camera is right in 96% of all cases. The reason is the [[base rate::How common something is before you know anything about the single case]]. Good boxes are so common that even a small share of them is a large number.</p>
-<p>If you guessed 95%, you are in good company. In a famous experiment, students solved 16% of such problems when they saw percentages, and 46% when they saw numbers of cases. {{gig}} So here is the best advice of this lesson: <b>do not calculate with percentages, count 1,000 cases.</b></p>
+<p>Four of five alarms are false, although the camera is right in 96% of all cases. The camera is not the reason. The reason is the [[base rate::How common something is before you know anything about the single case]]. Good boxes are so common that even a small share of them is a large number. Try the figure with more damaged boxes, and the same camera becomes trustworthy.</p>
+<p>If you guessed 95%, you are in good company. In a famous experiment, students solved 16% of such problems when they saw percentages, and 46% when they saw numbers of cases. {{gig}} The mathematics was the same both times. Percentages hide how many boxes stand behind them, and numbers of cases show it. So here is the best advice of this lesson: <b>do not calculate with percentages, count 1,000 cases.</b></p>
 <div data-ask="9"></div>` },
-  { id: 'formula', lens: 'math', title: "Bayes' formula", html: R`
-<p>Now in letters. Write the rule for "both" in two ways:</p>
+  { id: 'formula', lens: 'math', title: 'Bayes\' formula', html: R`
+<p>Counting is best for understanding. For a program, or for a long chain of evidence, you need the same step in letters. Write the rule for "both" in two ways:</p>
 $$P(D) \cdot P(A \mid D) = P(D \cap A) = P(A) \cdot P(D \mid A)$$
 <p>Divide by $P(A)$. This turns the condition around:</p>
 $$\boxed{\; P(D \mid A) = \frac{P(D) \cdot P(A \mid D)}{P(A)} \;}$$
-<p>and the bottom comes from the law of total probability: $P(A) = P(D)P(A \mid D) + P(\text{not } D)P(A \mid \text{not } D)$.</p>
+<p>and the bottom comes from the law of total probability: $P(A) = P(D)P(A \mid D) + P(\text{not } D)P(A \mid \text{not } D)$. It is the count of the last section. The top is the 9.5 boxes, and the bottom is all 49 alarms.</p>
+<p>Test the formula at its edges before you trust it. If the camera never gives a false alarm, the second part of the bottom is zero, the fraction is 1, and every alarm is right, as it should be. If no box is ever damaged, the top is zero, and no alarm can change that. The interesting cases lie between, and there the feeling fails, so you need the formula.</p>
+<p>Its three parts have names, and the names tell you how to think with it:</p>
 <div class="scroll"><table class="work"><tbody><tr><td>[[prior::What you believe before the new information]] $P(D)$</td><td>What you know before the alarm: 1%</td></tr><tr><td>Likelihood $P(A \mid D)$</td><td>How well the alarm fits a damaged box: 95%</td></tr><tr><td>[[posterior::What you should believe after the new information]] $P(D \mid A)$</td><td>What you should believe after the alarm: 19%</td></tr></tbody></table></div>
-<p>The alarm did not make you sure. But it moved you from 1% to 19%. The box is now 19 times more suspicious than before, and that is worth a second look. <b>Evidence does not replace what you knew. It changes it.</b></p>
+<p>The alarm did not make you sure, and it would be easy to say that it is useless. But it moved you from 1% to 19%. The box is now 19 times more suspicious than before, and that is worth a second look. <b>Evidence does not replace what you knew. It changes it.</b> Two people with different knowledge before the alarm should therefore believe different things after it, and both can be right.</p>
 <div data-ask="10"></div>` },
   { id: 'code', lens: 'tech', title: 'Two ways to check yourself', html: R`
-<p>If you are not sure about a probability, let the computer try it 100,000 times. This is called [[simulation::Let a computer play a random process many times and count what happens]], and it will be a whole lesson later (R9).</p>
+<p>Bayes' formula goes against the feeling of most people, so check it with something that has no feelings. If you are not sure about a probability, let the computer try it 100,000 times. This is called [[simulation::Let a computer play a random process many times and count what happens]], and it will be a whole lesson later (R9).</p>
 <div data-run="0"></div>
-<p>With real data, a conditional probability is a filter from lesson D2 and then a mean.</p>
+<p>With real data, a conditional probability needs no formula at all. It is a filter from lesson D2 and then a mean: the filter makes the world smaller, and the mean counts inside it.</p>
 <div data-run="1"></div>` },
   { id: 'limits', lens: 'math', title: 'Five mistakes that cost money', html: R`
+<p>Most expensive mistakes with probabilities are not mistakes of calculation. The numbers are right, and the sentence around them is wrong. Read the left column and try to say what is wrong before you look at the right one.</p>
 <div class="scroll"><table><thead><tr><th>Mistake</th><th>Why it is wrong</th></tr></thead><tbody>
 <tr><td>"95% of damaged boxes give an alarm, so 95% of alarms are damaged boxes."</td><td>$P(A \mid D)$ is not $P(D \mid A)$. The base rate stands between them</td></tr>
 <tr><td>"We had three late trucks in a row. The next one will be on time."</td><td>If they are independent, the past does not matter. If they are not, more delay is likelier</td></tr>
 <tr><td>"The two events never happen together, so they are independent."</td><td>The opposite is true. If one happens, the other is impossible. This is the strongest dependence</td></tr>
 <tr><td>"The chance is 2% per trip, so in 50 trips it is 100%."</td><td>$1 - 0.98^{50} = 64\%$. Probabilities of repeated tries do not add up</td></tr>
 <tr><td>"It did not happen, so the 90% was wrong."</td><td>One case proves nothing. Collect all cases in which you said 90%, and look whether it happened in about 9 of 10</td></tr></tbody></table></div>
+<p>The first line is the camera, and the second and the fourth are about independence. The third deserves a second look, because it sounds so natural. "They never happen together" and "they have nothing to do with each other" feel like the same thing, and they are opposites. The last line is about something that you will need as a data scientist. A single result cannot show that a probability was right or wrong. Only many forecasts together can be tested, and lesson S6 will do this with forecasts of demand.</p>
 <div data-ask="11"></div>` },
   { id: 'drill3', lens: 'math', title: 'Practice: from the alarm to the cause', html: R`<div data-drills="14-19"></div>` },
   /* ================= Part 5: When should you act? ================= */
   { id: 'odds', lens: 'math', title: 'Bayes in one multiplication', html: R`
-<p>The camera of Part 4 leaves you with 19%. What do you do now? You need two things: a fast way to add more evidence, and a rule for acting. There is a form of Bayes' formula that you can use in your head. Write it once for "damaged" and once for "good", and divide the two lines. $P(A)$ cancels:</p>
+<p>The camera of Part 4 leaves you with 19%. What do you do now? You need two things: a fast way to add more evidence, and a rule for acting. For the first one, there is a form of Bayes' formula that you can use in your head. Write it once for "damaged" and once for "good", and divide the two lines. The difficult part, $P(A)$, cancels:</p>
 $$\frac{P(D \mid A)}{P(\text{not } D \mid A)} = \frac{P(D)}{P(\text{not } D)} \times \frac{P(A \mid D)}{P(A \mid \text{not } D)}$$
 <p>A ratio such as $P(D)/P(\text{not } D)$ is called [[odds::The chance that something is true divided by the chance that it is not. Odds of 1 to 99 mean a probability of 1%]]. The last fraction is the [[likelihood ratio::How many times more often the signal appears if the thing is true than if it is not true]]. So:</p>
 $$\text{odds after} = \text{odds before} \times \text{likelihood ratio}$$
-<p>For the camera: the odds before are 1 to 99. The alarm comes 95% against 4%, so the ratio is $95/4 = ${plain(LR, 2)}$. The odds after are</p>
+<p>For the camera, the odds before are 1 to 99. The alarm comes 95% against 4%, so the ratio is $95/4 = ${plain(LR, 2)}$. The odds after are</p>
 $$\frac{1}{99} \times ${plain(LR, 2)} = ${plain(o1 * LR, 2)} \qquad\Rightarrow\qquad P = \frac{${plain(o1 * LR, 2)}}{1 + ${plain(o1 * LR, 2)}} = ${plain(od(1) * 100, 0)}\%$$
-<p>The two factors have two different owners. The odds before come from your business: how common is the damage? The ratio comes from the camera: how good is it? A supplier of cameras can promise you a ratio. <b>He cannot promise you how many alarms are right</b>, because that depends on your boxes.</p>
+<p>This is the old result, now with one multiplication. But the form also shows something that the count of 1,000 boxes did not show so clearly. The two factors have two different owners. The odds before come from your business: how common is the damage? The ratio comes from the camera: how good is it? A supplier of cameras can promise you a ratio. <b>He cannot promise you how many alarms are right</b>, because that depends on your boxes. If he shows you a test with half of the boxes damaged, his result is true and tells you little about your belt.</p>
 <div data-ask="18"></div>` },
   { id: 'again', lens: 'math', title: 'More evidence, and false friends', html: R`
-<p>A second camera of another type looks at the same box, and it gives an alarm too. Take the odds after the first alarm as the new odds before, and multiply again:</p>
+<p>Now add evidence. A second camera of another type looks at the same box, and it gives an alarm too. Take the odds after the first alarm as the new odds before, and multiply again. In the figure, add one alarm after the other, and watch when you would begin to believe them.</p>
 <div data-fig="ladder"></div>
-<p>With the same quality, the second alarm lifts the chance from ${pc(od(1))} to ${pc(od(2))}, and a third one to ${pc(od(3), 1)}. The order does not matter, because a product does not care about the order of its factors.</p>
-<p><b>Where it breaks.</b> You may multiply only if the second camera makes its mistakes independently of the first, once you know the state of the box. Suppose you simply take a second photo with the <b>same</b> camera. If the false alarm came from a printed line that looks like a crack, the line is still there. Say the second photo repeats a false alarm in 80% of the cases, and a right alarm in 99%. Then the second ratio is not ${plain(LR, 1)} but $0.99/0.80 = 1.24$, and the chance rises only from ${pc(od(1))} to ${pc(od(1, o1 * .99 / .8))}.</p>
+<p>With the same quality, the second alarm lifts the chance from ${pc(od(1))} to ${pc(od(2))}, and a third one to ${pc(od(3), 1)}. The order does not matter, because a product does not care about the order of its factors. So weak evidence can become strong, if there is enough of it and if every piece is really new.</p>
+<p>This last condition is where it breaks. You may multiply only if the second camera makes its mistakes independently of the first, once you know the state of the box. Suppose you simply take a second photo with the <b>same</b> camera. If the false alarm came from a printed line that looks like a crack, the line is still there. Say the second photo repeats a false alarm in 80% of the cases, and a right alarm in 99%. Then the second ratio is not ${plain(LR, 1)} but $0.99/0.80 = 1.24$, and the chance rises only from ${pc(od(1))} to ${pc(od(1, o1 * .99 / .8))}. The second photo looks exactly like a second witness, and it is the first one speaking again.</p>
 <div class="key"><p>Before you count a second piece of evidence, ask: <b>could it be wrong for the same reason as the first?</b> Two news sites that copy from the same agency are one source.</p></div>
 <div data-ask="19"></div>` },
   { id: 'act', lens: 'sc', title: 'From which probability on should you act?', html: R`
-<p>After one alarm, the box is damaged with ${pc(od(1))}. Should you take it off the belt and check it? "Only if it is more than 50%" is a common answer, and it is wrong. It depends on the price of the two mistakes.</p>
+<p>After one alarm, the box is damaged with ${pc(od(1))}. Should you take it off the belt and check it? "Only if it is more than 50%" is a common answer, and it is wrong. A probability alone can never tell you what to do. You also need the price of the two mistakes.</p>
 <p>Let $c$ be the cost of acting when the box is good, and $m$ the cost of doing nothing when it is damaged. With the chance $P$, acting costs $(1 - P)\,c$ on average, and doing nothing costs $P\,m$. Act if</p>
 $$(1 - P)\,c < P\,m \quad\Longleftrightarrow\quad P > \frac{c}{c + m}$$
-<p>This [[threshold::The probability from which on acting is cheaper than doing nothing: c divided by c plus m]] is the same fraction as in T3, where it told you how much milk to order. Both times two mistakes with different prices compete.</p>
+<p>This [[threshold::The probability from which on acting is cheaper than doing nothing: c divided by c plus m]] is the same fraction as in T3, where it told you how much milk to order. This is no accident. Both times two mistakes with different prices compete, and you stop where they are in balance. Check the edges: if looking into a box cost nothing, $c = 0$, the border would be 0, and you would look into every box. If a damaged box did no harm, you would never act. The famous 50% is only the case in which both cost the same.</p>
 <div class="scroll"><table><thead><tr><th>Action</th><th>c</th><th>m</th><th>Act from</th><th>After one alarm (${pc(od(1))})</th></tr></thead><tbody><tr><td>Take the box off and look inside</td><td>2</td><td>50</td><td>${pc(2 / 52, 1)}</td><td>Do it</td></tr><tr><td>Send the whole pallet back</td><td>150</td><td>50</td><td>${pc(150 / 200)}</td><td>No. After the second camera, yes</td></tr><tr><td>Stop the line</td><td>5,000</td><td>50</td><td>${pc(5000 / 5050)}</td><td>No. Not even after two alarms</td></tr></tbody></table></div>
-<p>So one and the same alarm is enough for a small action and not for a large one. It is right to open the box, even though four of five boxes turn out to be fine. The people at the belt will say "this camera is always wrong". Explain the table to them, or they will switch it off.</p>
+<p>So one and the same alarm is enough for a small action and not for a large one. It is right to open the box, even though four of five boxes turn out to be fine. Here a correct system can fail because of people. The workers at the belt will see many false alarms and say "this camera is always wrong". Explain the table to them, or they will switch it off.</p>
 <div data-run="4"></div>
 <div data-essay="2"></div>` },
   { id: 'drill6', lens: 'math', title: 'Practice: evidence and action', html: R`<div data-drills="19-21"></div>` },
   /* ================= Part 6: Two suppliers, one storm ================= */
   { id: 'multiply', lens: 'sc', title: 'A calculation that everybody believes', html: R`
-<p>In Part 2, a backup looked like a miracle: two suppliers with 95% each gave 99.75%. The small print said "if they fail independently". Now read the small print. Your factory needs one part. In a normal week the supplier fails with a chance of about 5%. Then the factory stands still, and that costs ${STOP} thousand dollars. With ${WK} weeks a year, this happens two or three times a year.</p>
+<p>In Part 2, a backup looked like a miracle: two suppliers with 95% each gave 99.75%. The condition was that they fail independently, and we promised to come back to it. Now a decision depends on it. Your factory needs one part. In a normal week the supplier fails with a chance of about 5%. Then the factory stands still, and that costs ${STOP} thousand dollars. With ${WK} weeks a year, this happens two or three times a year.</p>
 <p>You find a second supplier in the same city. He also fails in about 5% of the weeks. Now you stand still only if both fail. The presentation for the board says:</p>
 $$0.05 \times 0.05 = 0.25\% \qquad \text{"once in eight years"}$$
-<p>The multiplication is only allowed if the two fail independently. Is there a reason why both could fail in the same week? They are in the same city. The same storm floods both. They use the same port, the same power station, perhaps even the same maker of raw material.</p>
-<p>A backup with the same weakness is not a backup. Now let us calculate how much it is really worth.</p>
+<p>Everybody in the room can check the multiplication, and it is correct. What nobody checks is whether it is allowed. Is there a reason why both could fail in the same week? They are in the same city, so the same storm floods both. They use the same port, the same power station, perhaps even the same maker of raw material. Knowing that one has failed tells you a lot about the other, and this is the opposite of independence.</p>
+<p>So the backup is worth less than the slide says. But how much less? "A little" and "almost everything" would lead to different contracts, so we have to calculate it.</p>
 <div data-ask="14"></div>` },
   { id: 'common', lens: 'math', title: 'A common cause', html: R`
-<p>Build the smallest possible model. In a share $s$ of all weeks there is a storm. In a storm week, each supplier fails with the chance $a$. In a normal week, with the chance $b$. <b>Once you know the weather</b>, the two are independent.</p>
-<p>The last sentence is called [[conditional independence::Two events are independent once you know a third fact, such as the weather, although they are not independent without it]]. The law of total probability, with the two cases storm and no storm, gives</p>
+<p>Build the smallest possible model that contains the storm. In a share $s$ of all weeks there is a storm. In a storm week, each supplier fails with the chance $a$. In a normal week, with the chance $b$. <b>Once you know the weather</b>, the two are independent, because everything that they share is already in the weather.</p>
+<p>This last sentence is called [[conditional independence::Two events are independent once you know a third fact, such as the weather, although they are not independent without it]]. It is the same condition as for the two cameras. The law of total probability, with the two cases storm and no storm, gives</p>
 $$P(\text{one fails}) = s\,a + (1 - s)\,b \qquad\quad P(\text{both fail}) = s\,a^2 + (1 - s)\,b^2$$
 <p>Take a storm in 4% of the weeks, $a = 80\%$ and $b = 2\%$:</p>
 <div class="scroll"><table class="work"><tbody><tr><td>One supplier fails</td><td>$0.04 \times 0.8 + 0.96 \times 0.02 = ${plain(marg(S0) * 100, 1)}\%$</td></tr><tr><td>Both, if you multiply</td><td>$0.0512^2 = ${plain(marg(S0) ** 2 * 100, 2)}\%$</td></tr><tr><td>Both, in truth</td><td>$0.04 \times 0.64 + 0.96 \times 0.0004 = ${plain(both(S0) * 100, 2)}\%$</td></tr></tbody></table></div>
-<p>The truth is <b>${fmt(both(S0) / marg(S0) ** 2, 0)} times</b> as high as in the presentation. Not once in eight years, but more than once a year.</p>
+<p>The truth is <b>${fmt(both(S0) / marg(S0) ** 2, 0)} times</b> as high as in the presentation. Not once in eight years, but more than once a year. Each supplier alone is exactly as reliable as the slide claims, so no check of the single suppliers would ever find the error. In the figure, change how often the storm comes and how hard it hits. Look for a case in which the slide is right.</p>
 <div data-fig="storm"></div>
-<p><b>Is it always worse?</b> Yes. Compare the two formulas: $s\,a^2 + (1 - s)\,b^2$ is the mean of the squares, and $\big(s\,a + (1 - s)\,b\big)^2$ is the square of the mean. In T3 you proved that the first is never smaller. The difference is a variance: how much the risk changes from week to week. <b>Every common cause makes a backup worth less than the multiplication says.</b></p>
+<p>The two results come together only when the storm disappears or does no harm. Is the truth always worse, or could a common cause also help? Compare the two formulas: $s\,a^2 + (1 - s)\,b^2$ is the mean of the squares, and $\big(s\,a + (1 - s)\,b\big)^2$ is the square of the mean. In T3 you proved that the first is never smaller. The difference between them is a variance: how much the risk changes from week to week. So the simple equation about five numbers from T3 has become a statement about supply risk. <b>Every common cause makes a backup worth less than the multiplication says.</b></p>
 <div data-ask="15"></div>` },
   { id: 'proofdata', lens: 'data', title: 'Can you see it in data?', html: R`
-<p>Real evidence is easy to find. Take the flights to Chicago and look at two flights of the same day, one directly after the other. Is a bad flight (more than 60 minutes late, or never arrived) independent of the flight before it?</p>
+<p>A model with a storm is a story. Can you see the same thing in data? Take the flights to Chicago and look at two flights of the same day, one directly after the other. Is a bad flight (more than 60 minutes late, or never arrived) independent of the flight before it? If it were, the two rows of the result would show the same share.</p>
 <div data-run="3"></div>
-<p>If the flight before was fine, the next one is bad with ${pc(NEXT[2] / (NEXT[2] + NEXT[3]))}. If the flight before was bad, it is <b>${pc(NEXT[0] / (NEXT[0] + NEXT[1]))}</b>. Sending two parcels on two flights of the same evening is safer than one, but far less than $${plain(PB, 2)}^2$ suggests.</p>
-<p>This test costs one line, and you can do it for your suppliers: list the weeks in which A was late, and look how often B was late in the <b>same</b> weeks. Compare it with the usual rate of B.</p>
-<p><b>But small numbers lie.</b> With two suppliers and 50 weeks, you see perhaps two or three failures of each. No common failure in 50 weeks proves nothing. Then you must think, and not count: draw a map, and ask both suppliers where they buy.</p>
+<p>If the flight before was fine, the next one is bad with ${pc(NEXT[2] / (NEXT[2] + NEXT[3]))}. If the flight before was bad, it is <b>${pc(NEXT[0] / (NEXT[0] + NEXT[1]))}</b>. The flights do not cause each other's delays in most cases. They share the same weather, as the two suppliers share the same city. So sending two parcels on two flights of the same evening is safer than one, but far less than $${plain(PB, 2)}^2$ suggests.</p>
+<p>This test costs one line, and you can do it for your suppliers. List the weeks in which A was late, and look how often B was late in the <b>same</b> weeks. Compare it with the usual rate of B.</p>
+<p>But for rare failures the data will often be silent. With two suppliers and 50 weeks, you see perhaps two or three failures of each. No common failure in 50 weeks proves nothing. Then you must think where you cannot count: draw a map, and ask both suppliers where they buy. A common cause can be known before it has ever happened.</p>
 <div data-ask="16"></div>` },
   { id: 'secondsource', lens: 'sc', title: 'Which backup should you buy?', html: R`
-<p>Three options. Costs are in thousand dollars a year. The loss per year is ${WK} weeks × ${STOP} × the chance that nobody delivers.</p>
+<p>Now the decision. There are three options, and the second one appears twice, once with the calculation of the presentation and once with the right one. Costs are in thousand dollars a year. The loss per year is ${WK} weeks × ${STOP} × the chance that nobody delivers.</p>
 <div class="scroll"><table><thead><tr><th>Option</th><th>Contract</th><th>Nobody delivers</th><th>Loss per year</th><th>Together</th></tr></thead><tbody>
 <tr><td>No backup</td><td>0</td><td>${pc(marg(S0), 2)}</td><td>${fmt(loss(marg(S0)), 1)}</td><td>${fmt(loss(marg(S0)), 1)}</td></tr>
 <tr><td>Same city, as in the presentation</td><td>${NEAR}</td><td>${pc(marg(S0) ** 2, 2)}</td><td>${fmt(loss(marg(S0) ** 2), 1)}</td><td>${fmt(NEAR + loss(marg(S0) ** 2), 1)}</td></tr>
 <tr><td>Same city, in truth</td><td>${NEAR}</td><td>${pc(both(S0), 2)}</td><td>${fmt(loss(both(S0)), 1)}</td><td>${fmt(NEAR + loss(both(S0)), 1)}</td></tr>
 <tr><td>Another country, fails with ${pc(PF)}, no common cause</td><td>${FAR}</td><td>${pc(marg(S0) * PF, 2)}</td><td>${fmt(loss(marg(S0) * PF), 1)}</td><td><b>${fmt(FAR + loss(marg(S0) * PF), 1)}</b></td></tr></tbody></table></div>
-<p>With the wrong calculation, the supplier in the same city wins clearly. With the right one, the supplier in the other country wins, although he is <b>less reliable</b> and costs more than twice as much. One wrong assumption has turned the decision around.</p>
-<p>How sure is this? The result depends on numbers that nobody knows well: how often does a storm come, and how hard does it hit? Try it: with a storm in only 1% of the weeks, the near supplier is better again.</p>
+<p>With the wrong calculation, the supplier in the same city wins clearly. With the right one, the supplier in the other country wins, although he is <b>less reliable</b> and costs more than twice as much. For a backup, it matters less how often he fails than <b>when</b> he fails. One wrong assumption has turned the decision around, and every number on the slide was correct.</p>
+<p>How sure is this? The result depends on numbers that nobody knows well: how often does a storm come, and how hard does it hit? With a storm in only 1% of the weeks, the near supplier is better again. So the honest advice to the board is not "buy far away". It is "the decision depends on the storm, and here is the point where it turns". Then the discussion is about the right question.</p>
 <div data-ask="17"></div>
 <div data-essay="1"></div>` },
   { id: 'drill5', lens: 'math', title: 'Practice: common causes', html: R`<div data-drills="21-23"></div>` },
   /* ================= Part 7: Few data ================= */
   { id: 'zero', lens: 'math', title: 'No failure in twenty deliveries', html: R`
 <p>In every example so far, somebody gave you the probability. In real life you must estimate it, often from very few cases. A new supplier has delivered 20 times, and he was never late. Is his rate of late deliveries 0%?</p>
-<p>Ask the question the other way round. If the true rate were $p$, how likely would 20 good deliveries be? $(1 - p)^{20}$. For $p = 5\%$ this is 36%, which is quite normal. For $p = 20\%$ it is 1%, hard to believe. Take 5% as the border of what you still believe:</p>
+<p>Nobody would believe that. But what should you believe? Ask the question the other way round. If the true rate were $p$, how likely would 20 good deliveries be? $(1 - p)^{20}$. For $p = 5\%$ this is 36%, which is quite normal. For $p = 20\%$ it is 1%, hard to believe. So the data do not give you one rate. They tell you which rates fit and which do not. Take 5% as the border of what you still believe:</p>
 $$(1 - p)^{20} = 0.05 \quad\Longrightarrow\quad p = 1 - 0.05^{1/20} = ${plain((1 - .05 ** (1 / 20)) * 100, 1)}\%$$
-<p>So after 20 good deliveries, the rate may still be as high as 14%. There is a quick rule, known as the [[rule of three::After n tries without a failure, the true failure rate may still be as high as about 3 divided by n]]: after $n$ tries without a failure, the rate may be up to about $\frac{3}{n}$. {{hlh}} It comes from the logarithm: $\ln(1 - p) \approx -p$ for small $p$, and $\ln 0.05 = -3.0$, so $-np \approx -3$. Here it gives $3/20 = 15\%$.</p>
-<p>To believe in "less than 1% late", you need about 300 deliveries without a single failure. This is why nobody can prove a very small risk by experience alone.</p>
+<p>After 20 good deliveries, the rate may still be as high as 14%. There is a quick rule for this, known as the [[rule of three::After n tries without a failure, the true failure rate may still be as high as about 3 divided by n]]: after $n$ tries without a failure, the rate may be up to about $\frac{3}{n}$. {{hlh}} It comes from the logarithm: $\ln(1 - p) \approx -p$ for small $p$, and $\ln 0.05 = -3.0$, so $-np \approx -3$. Here it gives $3/20 = 15\%$.</p>
+<p>You may ask why the border is 5%. There is no deep reason, it is a convention. With a border of 1%, the 3 becomes 4.6, and you need more deliveries for the same trust. The convention decides the number. It does not change the thought behind it: nothing that you have not seen is excluded, it only becomes harder to believe.</p>
+<p>Read the rule backwards, and it tells you the price of trust. To believe in "less than 1% late", you need about 300 deliveries without a single failure. This is why nobody can prove a very small risk by experience alone, and why "it has never happened here" is a weak argument.</p>
 <div data-ask="20"></div>` },
   { id: 'points', lens: 'math', title: 'What will the next delivery do?', html: R`
-<p>You have seen $s$ good deliveries in $n$. What is the chance that the next one is good? The share $\frac{s}{n}$ gives 100% after a single good delivery. That is too brave. There is a better answer, with a beautiful proof.</p>
-<p><b>The assumption.</b> You know nothing about the supplier. His true rate could be any number from 0 to 1, all equally likely. So throw a point at random on a line from 0 to 1, and call it the [[marker::Here: the random point that stands for the unknown true rate]].</p>
-<p><b>A delivery</b> with this rate is another random point on the same line: it is good if it falls to the left of the marker. This has exactly the right probability, because the part on the left has the length of the rate.</p>
+<p>You now know the worst rate that you should still believe. For a plan you need something else, one number for the next delivery. You have seen $s$ good deliveries in $n$. The share $\frac{s}{n}$ gives 100% after a single good delivery, and that is too brave. There is a better answer, and its proof needs no formula, only a line and some points.</p>
+<p>Start with an honest assumption. You know nothing about the supplier, so his true rate could be any number from 0 to 1, all equally likely. Throw a point at random on a line from 0 to 1, and call it the [[marker::Here: the random point that stands for the unknown true rate]]. A delivery with this rate is another random point on the same line: it is good if it falls to the left of the marker. This has exactly the right probability, because the part on the left has the length of the rate.</p>
 <div data-fig="points"></div>
-<p><b>Now count.</b> You have thrown $n + 1$ random points, the marker and $n$ deliveries. They cut the line into $n + 2$ pieces. The next delivery is one more random point. No point is special, so it falls into each of the $n + 2$ pieces with the same chance. Which pieces mean "good"? Those on the left of the marker. There are $s$ points on the left of it, so there are $s + 1$ such pieces:</p>
+<p>A good student will object here. The supplier has one fixed rate, and nobody has thrown it at random. This is true. The random marker does not describe the supplier. It describes <b>our knowledge</b> of him, which allows every rate. This is a second meaning of the word probability, besides the share in the long run from Part 1, and both follow the same rules of calculation. Statisticians have argued for a long time about which one is better. For a decision about one supplier, who has only one rate, you need the second one.</p>
+<p>Now count. You have thrown $n + 1$ random points, the marker and $n$ deliveries. They cut the line into $n + 2$ pieces. The next delivery is one more random point. No point is special, so it falls into each of the $n + 2$ pieces with the same chance. Which pieces mean "good"? Those on the left of the marker. There are $s$ points on the left of it, so there are $s + 1$ such pieces:</p>
 $$\boxed{\; P(\text{next one is good}) = \frac{s + 1}{n + 2} \;}$$
-<p>This is Laplace's rule. After 1 of 1 it says $\frac{2}{3}$ and not 100%. After 20 of 20 it says $\frac{21}{22} = 95.5\%$. After 0 of 0 it says $\frac{1}{2}$: you know nothing. And with many data, it is almost the simple share. You can read it as "add one imaginary good and one imaginary bad delivery".</p>
-<p>The computer finds the same with Bayes' formula, for 101 possible rates at once:</p>
+<p>This is Laplace's rule. After 1 of 1 it says $\frac{2}{3}$ and not 100%. After 20 of 20 it says $\frac{21}{22} = 95.5\%$. After 0 of 0 it says $\frac{1}{2}$, because you know nothing. With many data, it is almost the simple share. You can read it as "add one imaginary good and one imaginary bad delivery", and this reading will be useful in a moment.</p>
+<p>The rule must also follow from Bayes' formula, because it is about learning from evidence. The computer checks this for 101 possible rates at once:</p>
 <div data-run="5"></div>
 <div data-ask="21"></div>` },
   { id: 'rank', lens: 'data', title: 'The best and the worst are always small', html: R`
-<p>A company sorts 40 suppliers by their share of good deliveries. The best ones get a prize, the worst ones get a letter. Here is an experiment: all 40 suppliers have <b>exactly the same</b> true rate, 90%. They differ only in the number of deliveries.</p>
+<p>What does all this have to do with work? Look at a list that every purchasing department makes. A company sorts 40 suppliers by their share of good deliveries. The best ones get a prize, the worst ones get a letter. In the experiment below, all 40 suppliers have <b>exactly the same</b> true rate, 90%. They differ only in the number of deliveries. So there is nothing to reward and nothing to punish. Look at who stands at the top and who at the bottom.</p>
 <div data-fig="rank"></div>
-<p>The top of the list and the bottom of the list are full of suppliers with few deliveries. With 4 deliveries, 100% is easy, and 50% can happen too. With 300 deliveries, everybody is near 90%. The prize goes to luck, and so does the letter.</p>
-<p>Switch to Laplace's rule. The small ones move to the middle, because we know little about them. The list becomes calm. In this experiment that is the truth: there is no difference to find.</p>
+<p>Both ends of the list are full of suppliers with few deliveries. With 4 deliveries, 100% is easy, and 50% can happen too. With 300 deliveries, everybody is near 90%. So the prize goes to luck, and so does the letter. Next year other small suppliers will stand there, and the managers will discuss why the winners have become lazy.</p>
+<p>Now switch to the second view. It uses the idea of the last section, but it adds 20 imaginary deliveries to every supplier, and the next section will explain why 20. The small ones move to the middle, because we know little about them, and the list becomes calm. In this experiment that is the truth, since there is no difference to find. Whenever you see a ranking, of shops, drivers or schools, ask for the number of cases before you ask for reasons.</p>
 <div data-ask="22"></div>` },
   { id: 'prior', lens: 'sc', title: 'You do know something', html: R`
-<p>Laplace's rule starts with "I know nothing, a rate of 10% is as likely as a rate of 95%". But you have worked with suppliers for years. Nobody delivers only 10% on time. Most are near 90%.</p>
-<p>Put this into the imaginary deliveries. Instead of 1 good and 1 bad, start with 18 good and 2 bad. That has the rate 90% and the weight of 20 deliveries:</p>
+<p>Laplace's rule has one weakness. It starts with "I know nothing, a rate of 10% is as likely as a rate of 95%". But you have worked with suppliers for years. Nobody delivers only 10% on time, and most are near 90%. To ignore this would be as wrong as to ignore the base rate of the camera.</p>
+<p>Put your experience into the imaginary deliveries. Instead of 1 good and 1 bad, start with 18 good and 2 bad. That has the rate 90% and the weight of 20 deliveries:</p>
 $$P(\text{next one is good}) = \frac{s + 18}{n + 20}$$
 <div class="scroll"><table><thead><tr><th>Supplier</th><th>Good</th><th>Simple share</th><th>Laplace</th><th>With experience</th></tr></thead><tbody>${[[9, 10], [88, 100], [2, 2], [1, 4]].map(([s, n], i) => `<tr><td>${'ABCD'[i]}</td><td>${s} of ${n}</td><td>${pc(s / n)}</td><td>${pc((s + 1) / (n + 2), 1)}</td><td>${pc((s + 18) / (n + 20), 1)}</td></tr>`).join('')}</tbody></table></div>
-<p>Is A (9 of 10) better than B (88 of 100)? The simple share says yes. Laplace says no. With experience, A is ahead by a little more than one point. An honest answer is: <b>the data cannot decide it</b>. For B you know the rate quite well. For A you know almost nothing yet.</p>
-<p><b>The weak point.</b> The number 20 is your choice. With 200 imaginary deliveries, a new supplier could never convince you of anything. So say openly which start you use, and test another one. If the decision does not change, nobody needs to argue about it.</p>
+<p>Is A (9 of 10) better than B (88 of 100)? The simple share says yes. Laplace says no. With experience, A is ahead by a little more than one point. When three reasonable methods disagree, the honest answer is: <b>the data cannot decide it</b>. For B you know the rate quite well. For A you know almost nothing yet. If you must choose, give A more small orders. They cost little, and each of them teaches you something.</p>
+<p>The weak point of this method is easy to see. The number 20 is your choice, and with 200 imaginary deliveries a new supplier could never convince you of anything. So say openly which start you use, and test another one. If the decision does not change, nobody needs to argue about it.</p>
 <p>This way of thinking has the name [[shrinkage::Pull an estimate from few data toward the general average. The fewer the data, the stronger the pull]]. You will use it in K6, where thousands of products with short histories learn from each other.</p>
 <div data-essay="3"></div>` },
   { id: 'drill7', lens: 'math', title: 'Practice: few data', html: R`<div data-drills="23-25"></div>` }],
+  mine: [[R`Explain it`, R`A test finds 99% of the cases of a rare problem and gives a false alarm in 2% of the others. The problem exists in 1 of 1,000 cases. Explain to a friend, with 100,000 people or boxes and without any formula, how much a positive result means.`], [R`Use it`, R`Find one "backup" in your own life or work (a second route, a copy of a file, a second person with a key). Write down two things that could make both fail at the same time, and one change that would remove a common cause.`], [R`Doubt it`, R`Choose one ranking that you have seen lately, for example of shops, films or drivers with stars. How many cases stand behind the first place? Which question would you ask before you believe it?`]],
   asks: [
     { q: 'Somebody opens two of the ten boxes 20 times and never finds a damaged one. Is this possible, if two boxes are damaged each time?', opts: [['Possible, but very unlikely', 'Each time the chance is 62%. Twenty times in a row: $0.622^{20}$, less than 1 in 10,000. You should doubt that the boxes are chosen at random.'], ['Impossible', 'Each single try can miss the damage. So can twenty tries.'], ['Quite normal, because 62% is more than half', 'More than half for <b>one</b> try. Twenty in a row is something else.']] },
     { q: 'Which of these has outcomes that are equally likely?', opts: [['A computer picks one of 500 customers for a call, with a random number', 'Each customer has the chance 1/500, because the method makes it so.'], ['A new product is a success or a failure', 'Two outcomes, but nobody says that they have the same chance.'], ['A truck arrives before 8, between 8 and 9, or after 9', 'Three outcomes, and one of them is far more common.']] },
