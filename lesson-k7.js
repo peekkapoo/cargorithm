@@ -65,6 +65,7 @@ ${tab(['', 'value', 'orders', 'products', 'price', 'lot', 'rest'], [['Component 
 <li>Turn the question around, $x$ from $y$, and you get <b>another</b> line. It makes the horizontal distances small.</li>
 <li><b>PCA</b> has no question. No column is the answer. It makes the distances at a <b>right angle</b> to the line small.</li></ul>
 <p>Karl Pearson described this line in 1901, with the title "On lines and planes of closest fit". {{prs}} The proof is the one of T16: the largest shadows are the smallest distances.</p>
+<p>Move the correlation to its ends. At 1, all points lie on one line, and all three methods find it. Near 0, the regression from $x$ is flat, the one from $y$ stands upright, and PCA still says 1, although there is no line to find. A method without a question always gives an answer.</p>
 <p>For two standardised columns with the correlation $r$, the slopes are $r$, $1/r$, and always exactly 1 for PCA. The eigenvalues are $1 + r$ and $1 - r$. With $r = 0.71$, the first component holds $\frac{1.71}{2} = 85\%$.</p>
 <div data-ask="3"></div>` },
     { id: 'unit', lens: 'data', title: 'The unit decides everything', html: R`
@@ -191,6 +192,7 @@ $$\underbrace{\sum_i \lVert x_i - \bar x \rVert^2}_{\text{all}} = \underbrace{\s
 <p>And a colleague is happy: "I did a PCA of our 30 supplier numbers. The first component explains 98%! So we need only one number to judge a supplier."</p>
 <div data-essay="2"></div>` },
     { id: 'drill7', lens: 'sc', title: 'Practice: groups for decisions', html: '<div data-drills="28-31"></div>' }],
+  mine: [[R`Explain it`, R`Explain why k-means always finds groups, also where there are none, and how a cloud without groups helps you to notice it. Use a stick that you cut into three parts.`], [R`Use it`, R`Divide the people or places that you know into three groups for a decision. Are there gaps between the groups, or did you cut a line? What would you do differently for each group?`], [R`Doubt it`, R`An agency shows five types of customers, "highly significant". Say in two sentences why the test proves nothing, and which data could show that the types are useful.`]],
   asks: [
     { q: 'Why logarithms before anything else?', opts: [['The values cover many sizes, and squares would only see the giants', '319,471 pounds against a typical 674.'], ['Because PCA cannot use large numbers', 'It can. It just does what the squares say.'], ['To hide the names of the customers', 'There are no names in the table.']] },
     { q: 'The six eigenvalues add up to 6. One of them is 0.2. What does this say?', opts: [['This component holds less than an average column', 'An average column has the variance 1.'], ['The component is wrong', 'Small components are as correct as large ones.'], ['20% of the variance', '0.2 of 6 is 3.3%.']] },

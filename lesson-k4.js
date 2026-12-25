@@ -89,6 +89,7 @@ ${tab(['Questions in a row', 'Leaves', 'Log loss, flights it learned from', 'Log
 <p>Ask many trees and take the mean. How much does this help? You can prove it.</p>
 <p>Let each of $B$ trees have the variance $\sigma^2$ around the right answer. If they were <b>independent</b>, the variance of the mean would be $\sigma^2/B$ (T5): with 100 trees, one hundredth. But they are not. All of them have learned from the same flights, so they make similar mistakes. Let the correlation of two trees be $\rho$. Then the covariance of two trees is $\rho\sigma^2$. Now add up (T12). In the sum of $B$ trees there are $B$ variances and $B(B-1)$ covariances:</p>
 $$\text{Var}\Big(\frac1B\sum_b T_b\Big) = \frac{1}{B^2}\Big(B\sigma^2 + B(B-1)\,\rho\sigma^2\Big) = \boxed{\ \rho\,\sigma^2 + \frac{1-\rho}{B}\,\sigma^2\ }$$
+<p>Check the formula at its two ends. With $\rho = 0$ only the second part is left, $\sigma^2/B$: independent judges, as in T5. With $\rho = 1$ the second part is zero, and $\sigma^2$ stays: a hundred copies of the same judge are one judge.</p>
 <p>Look at the two parts. The second one goes to zero with more trees. <b>The first one stays forever.</b> With $\rho = 0.5$, a million trees still have half of the variance of one. You know this formula: it is risk pooling (S18). Ten warehouses help little if it rains everywhere on the same day.</p>
 <div data-fig="crowd"></div>
 <p>So there are two ways to win. Take more trees, until the second part is gone. And make the trees <b>more different</b>, so that $\rho$ becomes small.</p>
@@ -100,6 +101,7 @@ $$\text{Var}\Big(\frac1B\sum_b T_b\Big) = \frac{1}{B^2}\Big(B\sigma^2 + B(B-1)\,
 <p>How many flights does a tree <b>not</b> see? One draw misses a certain flight with the chance $1 - \frac1n$. All $n$ draws miss it with</p>
 $$\Big(1 - \frac1n\Big)^n \to e^{-1} = 36.8\%$$
 <p>So each flight is new for more than a third of the trees. Ask only those trees about it, and you have a test for free. This is called [[out-of-bag::Test each case only with the trees that did not see it while learning]]. It is practical, but remember it well: in Part 5 you will see that this free test can lie.</p>
+<p>Add the trees one by one in the figure. How many do you need before the line stops being nervous?</p>
 <div data-fig="calm"></div>
 <div data-ask="6"></div>` },
     { id: 'forest', lens: 'data', title: 'Make them disagree', html: R`
@@ -129,6 +131,7 @@ $$-\frac{\partial\,\text{loss}_i}{\partial F_i} = y_i - p_i$$
 <p><b>Happened minus said.</b> So this is the "error" of a chance, and with squared errors the same calculation gives exactly true minus forecast. A late flight with $p = 0.2$ says: "push me up by 0.8!"</p>
 <p>Why not simply do what each flight says? Then we would only learn the flights by heart, and know nothing about tomorrow. So a small tree looks at the 18,000 wishes and finds <b>groups</b> of flights with similar wishes. In each leaf, all flights go up or down together. How far? One step of Newton (T14), slope divided by bend:</p>
 $$\boxed{\ \text{leaf} = \frac{\sum (y_i - p_i)}{\sum p_i (1 - p_i)}\ }$$
+<p>Test the formula. If the chances in a leaf are right on average, the wishes add up to zero, and the leaf does nothing. If the flights are all very uncertain, the bend is large, and the step is careful. And if the model is already very sure and still wrong, the bend is small and the step is large.</p>
 <p>An example. In a leaf are 100 flights, all with $p = 0.2$. Really late: 45. The sum of the wishes is $45 - 20 = 25$. The bend is $100 \cdot 0.16 = 16$. So the leaf wants to add $\frac{25}{16} = 1.56$ to the log-odds. With $\nu = 0.1$, we add 0.156, and the chance goes from 20% to 22.6%.</p>
 <p>That is all. Gradient descent, but each step is a tree. The whole program has twelve lines, and you complete it now. With 100 trees, it costs 42.08 dollars per flight. LightGBM, written by a team of Microsoft, costs 42.14.</p>
 <div data-run="4"></div>
@@ -230,7 +233,7 @@ ${tab(['1,000 new days', 'AUC'], [['Logistic regression with the temperature', '
 <p>There is one thing that no tree can do. A leaf says the mean of the past cases that came there. So no forecast can ever be <b>higher than the highest mean</b> that it has seen.</p>
 <p>A product grows by 10 pieces a month. We teach a tree with 36 months and ask about the next 12:</p>
 <div data-fig="roof"></div>
-<p>The tree says 567, again and again, twelve times the same. It asks "month after 33?" and all future months give the same answer. On average it is 54 pieces too low. The simple line is 8 pieces wrong. A forest and boosting have the same roof, because they are sums of leaves.</p>
+<p>The tree says 547, again and again, twelve times the same. It asks "month after 33?" and all future months give the same answer. On average it is 77 pieces wrong, nearly always too low. The simple line is 12 pieces wrong. (The program below throws its own dice and gets 567 for its roof. The roof is there every time.) A forest and boosting have the same roof, because they are sums of leaves.</p>
 <p>For a supply chain this is serious. Demand grows, prices grow, there are new customers. The medicine is simple, and all winners of forecasting competitions use it: do not ask the tree for the <b>level</b>. Ask for something that does not grow. "How much more than last month?" or "which part of the mean of the last four weeks?" Then multiply back.</p>
 <div data-run="9"></div>
 <div data-ask="21"></div>` },
@@ -248,6 +251,7 @@ ${tab(['', 'Line or logistic', 'Forest', 'Boosting'], [['Few data (below about 1
 <p>And the head of the company has read both and asks you: "So which one do we install? The simple one, his, or both? And when do we ask again?"</p>
 <div data-essay="2"></div>` },
     { id: 'drill7', lens: 'sc', title: 'Practice: the last questions', html: '<div data-drills="29-31"></div>' }],
+  mine: [[R`Explain it`, R`Explain why a hundred poor judges can be better together than one good one, and why a hundred copies of the same judge are not. Use a group of friends who guess the weight of a bag.`], [R`Use it`, R`Write down how you decide something that you do often, as a tree with at most three questions. Which question separates best, and is there one that you ask only because of habit?`], [R`Doubt it`, R`Somebody shows that boosting beats the simple model by far. Which question about the cut between learning and test can change the winner, and how would you test it?`]],
   asks: [
     { q: 'Rain only matters after three in the afternoon. Which model sees this without help?', opts: [['The tree', 'Inside the branch "after three" it can ask about rain. In the other branch it does not.'], ['The logistic model of K3', 'It gives rain the same weight at all hours, unless you build a column "rain and evening".'], ['Neither of them', 'The tree does it all the time.']] },
     { q: 'A group has 10 late and 10 punctual flights. Another one has 2 late and 18 punctual. Which one has the higher Gini?', opts: [['The first: 0.5 against 0.18', 'Half and half is the largest mix.'], ['The second, because it is not balanced', 'It is nearly pure: 2 · 0.1 · 0.9 = 0.18.'], ['They are equal, both have 20 flights', 'The size does not count, only the shares.']] },

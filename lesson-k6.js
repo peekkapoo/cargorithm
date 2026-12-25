@@ -48,6 +48,7 @@ $$\min_{w_i}\ \sum_t \big(y_{it} - x_{it}^{\mathsf T} w_i\big)^2 + \lambda\,\lVe
 <p>For the simplest case, a single mean, the solution is very readable. A product with $n$ examples and the own mean $\bar y_i$ gets</p>
 $$\hat y_i = \frac{n}{n + \lambda}\,\bar y_i + \frac{\lambda}{n + \lambda}\,\bar y_{\text{all}}$$
 <p>With few data, you believe the family. With many, you believe the product. This is called [[partial pooling::Each case gets its own estimate, but it is pulled towards the estimate for all. The fewer data it has, the stronger the pull]].</p>
+<p>Pull harder and harder with the slider. One curve comes back up at the end, and the other one does not. Before you read on, find out why: to where does each of them pull?</p>
 <div data-fig="pull"></div>
 <p>For our shop, the stronger the pull to all, the better. The best one is nearly infinite. The products have so much noise that their "own character" cannot be seen in 60 examples. In other companies, it is between.</p>
 <div data-ask="2"></div>` },
@@ -93,6 +94,7 @@ $$-\frac{\partial}{\partial F}\big(e^F - yF\big) = y - e^F = \boxed{\,y - \mu\,}
 ${tab(['Learned with', 'WAPE', 'All forecasts together'], [['Squared error', '52.1%', '1% too low'], ['Poisson', '49.9%', '5% too low'], ['Absolute error', '<b>49.1%</b>', '<b>25% too low</b>']])}
 <p>The WAPE says: take the absolute error. And if you do, your shop orders <b>a quarter too little</b>. Every month.</p>
 <p>You know why (S6, K5). The sales of a small product jump: 2, 0, 3, 1, 40, 0. The absolute error loves the median: 1.5. The mean is 7.7. If you are only judged by the absolute error, the best answer is far too low, for each product, always in the same direction. In the sum, nothing cancels.</p>
+<p>Be the forecaster yourself. First make the absolute error as small as you can. Then read how many pieces you have ordered, and how many the customers want.</p>
 <div data-fig="judge"></div>
 <p class="key">Never choose between forecasts with the WAPE alone. Look at the bias next to it. A low WAPE with a large bias is a trick, and not a forecast.</p>
 <div data-run="2"></div>
@@ -118,6 +120,7 @@ ${tab(['Single products', 'WAPE', 'Bias'], [['The last four weeks again', '55.2%
 <p>For single products, the trees are 4% better. For the whole shop, their error is <b>less than half</b>. How can this be? It is the same forecast!</p>
 <p>Write the error of product $i$ as $e_i = b + n_i$. $n_i$ is its own noise, $b$ is a mistake that all products share: "autumn is coming, and I do not know it". For one product, $n_i$ is huge and hides $b$. Now add up $N$ products (T5):</p>
 $$\text{Var}\Big(\sum_i n_i\Big) = N\sigma^2 \ \text{ grows like } N, \text{ but } \Big(\sum_i b\Big)^2 = N^2 b^2 \ \text{ grows like } N^2$$
+<p>Take small numbers. Each product has its own noise of 20 and a common mistake of only 2. For one product you see nothing but noise. For 100 products, the noise of the sum is $20 \cdot \sqrt{100} = 200$, and the common mistake is $2 \cdot 100 = 200$: equally large. For 1,000 products it is 632 against 2,000. A mistake that nobody could see in a single product now rules the whole shop.</p>
 <p>In the sum, the own noise cancels, and the <b>common</b> mistake remains alone. The trees have hardly less noise, because nobody can forecast noise. They have a smaller common mistake. This is only visible from above.</p>
 <p>And who feels it? The people who plan trucks, workers, warehouse space and money. They do not care about one silk fan. They care about 60,000 pieces that nobody expected.</p>
 <div data-ask="10"></div>` },
@@ -155,6 +158,7 @@ $$\min\ \frac{(T - 100)^2}{16} + \frac{(A - 45)^2}{4} + \frac{(B - 65)^2}{20} \q
 <p>A rule with an equals sign: use a price $\mu$ (T15). The derivatives give $\frac{2(A-45)}{4} = -\mu$, $\frac{2(B-65)}{20} = -\mu$ and $\frac{2(T-100)}{16} = +\mu$. So <b>each number moves in proportion to its variance</b>. Together they must move by the 10. The sum of all variances is 40:</p>
 $$\boxed{\ \text{each one moves by} \quad \text{gap} \cdot \frac{\text{its variance}}{\text{sum of all variances}}\ }$$
 ${tab(['', 'Before', 'Variance', 'Moves by', 'After'], [['Total', 100, 16, '+4', '<b>104</b>'], ['Lights', 45, 4, '−1', '<b>44</b>'], ['Paper', 65, 20, '−5', '<b>60</b>']])}
+<p>And if finance were never wrong? Then its variance is 0, it does not move at all, and the parts carry the whole 10. If nobody knows who is good, take equal variances, and each one moves by a third. So the usual order "fit your numbers to finance" is a special case of this formula. It is right only if finance makes no mistakes.</p>
 <p>And $44 + 60 = 104$. The manager of lights was good in the past, so he hardly moves. This is called [[reconciliation::Change separate forecasts as little as possible, so that they add up. Good forecasts are changed less]].</p>
 <div data-fig="agree"></div>
 <div data-ask="15"></div>` },
@@ -221,6 +225,7 @@ ${tab(['Product', 'Smoothing', 'Trees', 'Really sold'], [['Vintage blue kitchen 
 <p>Finance forecasts 100,000 pieces for next month, your products add up to 115,000. The boss says: "Make your numbers fit to finance until noon."</p>
 <div data-essay="2"></div>` },
     { id: 'drill7', lens: 'sc', title: 'Practice: a Monday', html: '<div data-drills="28-31"></div>' }],
+  mine: [[R`Explain it`, R`Explain why one common model for 1,000 different products can be better than 1,000 own ones, although it is not exactly right for any of them. Use the words "accidents" and "rule".`], [R`Use it`, R`Think of two people who give you different numbers for the same thing, such as the time that a trip takes. How good was each of them in the past? Divide the difference between them by the rule of this lesson.`], [R`Doubt it`, R`A new forecast is 4% better for single products. Before you say "not worth it", at which height and in which unit do you look, and what could you find there?`]],
   asks: [
     { q: 'Why does a regression for one single product fail here?', opts: [['9 numbers from about 60 noisy examples: it learns accidents', 'High variance. Smoothing has almost nothing to learn, and is safer.'], ['Regression cannot forecast', 'The same regression works well for all products together.'], ['The product has no season', 'It has, but this is not the reason.']] },
     { q: 'A global model has the same 9 numbers for all. Do all products get the same forecast?', opts: [['No. The same rule, but each product puts in its own past', 'Like one cooking recipe with different vegetables.'], ['Yes, the mean of all', 'Then it would be useless.'], ['Yes, but only within a family', 'The family is just another column.']] },

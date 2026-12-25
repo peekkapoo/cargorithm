@@ -40,6 +40,7 @@ ${tab(['Week', 0, 1, 2, 3, 4, 5, 10, 20], [['Hanoi', 100, 90, '84', '80.4', '78.
 <p>In T12 you saw that a matrix moves every arrow of the plane. Most of them change their length <b>and</b> their direction. But nearly every matrix has a few special arrows that keep their direction. They only become longer or shorter:</p>
 $$\boxed{\ A v = \lambda v, \quad v \neq 0\ }$$
 <p>Such an arrow is called an [[eigenvector::An arrow that a matrix does not turn, but only makes longer or shorter]] (German "eigen": own, typical). The number $\lambda$ (lambda) is its [[eigenvalue::The number by which the matrix stretches its eigenvector. 1: unchanged. Below 1: it shrinks]]. Turn the arrow and look for the moments when both lie on one line:</p>
+<p>In the figure, the pallets have two such directions between 0° and 180°. Find both, and read the length for each. Then choose the rotation, and see why the search never ends there.</p>
 <div data-fig="turn"></div>
 <p>If $v$ is an eigenvector, then $2v$ is one, too, and also $-v$. Only the <b>direction</b> counts. That is why we usually take the one with length 1.</p>
 <p>Why are these arrows so precious? Because for them, a whole table of numbers behaves like <b>one</b> number. $A$ is complicated. $\lambda$ is not.</p>
@@ -73,6 +74,7 @@ repeat:
 <p>The proof is the line above. If $x = c_1 v_1 + c_2 v_2 + \dots$, then</p>
 $$A^n x = \lambda_1^n \Big( c_1 v_1 + c_2 \big(\tfrac{\lambda_2}{\lambda_1}\big)^{\!n} v_2 + \dots \Big)$$
 <p>and the fraction is smaller than 1. The error shrinks by $\left|\frac{\lambda_2}{\lambda_1}\right|$ in each round. And the length by which $x$ grows in a round becomes $\lambda_1$.</p>
+<p>How many rounds does it take? Choose a ratio of 0.3, then 0.95. Before you move the slider, estimate with the formula how often you must multiply until a tenth of the error is left.</p>
 <div data-fig="iterate"></div>
 <p>Notice what it needs: only products of a table with a vector. For a sparse table with a million rows (T12), this is nothing.</p>
 <div data-run="1"></div>
@@ -149,6 +151,7 @@ $$\boxed{\ X = \sigma_1 u_1 v_1^{\mathsf T} + \sigma_2 u_2 v_2^{\mathsf T} + \si
 $$\min_{\text{rank } B \,\le\, k}\ \sum_{ij}(X_{ij} - B_{ij})^2 = \sigma_{k+1}^2 + \sigma_{k+2}^2 + \dots$$
 <p class="key">Cut the stack after the first k layers. Nothing with k rhythms is closer to the truth, and the error is exactly what you threw away.</p>
 <p>And you know the size of the loss before you start. If the squares of the first $k$ singular values are 80% of all squares, the short version explains 80%.</p>
+<p>Check the two ends. With no layer at all, the error is the sum of all squares: you have said "nothing happens". With all layers, the error is zero, and you have saved no space. Every choice between them is a trade, and now you know the exact price of each step.</p>
 <div data-ask="12"></div>` },
     { id: 'proof', lens: 'math', title: 'Why nothing is better', html: R`
 <p>For one layer you can prove it with what you have. Look for a rhythm $v$ of length 1 so that all rows of $X$ are as near as possible to multiples of it. For each row $x_i$ (a product), the nearest multiple is its <b>shadow</b> on $v$ (K1), with the length $x_i^{\mathsf T} v$. Pythagoras:</p>
@@ -220,6 +223,7 @@ ${tab(['Direction', 'σ', 'Filter σ²/(σ² + 1)', 'What it means'], [['strong'
 <p>And the head of the depots asks about the blue pallets: "After three months, 25 of 100 pallets always stand in Hue, and I need 40 there. Shall I send 15 more?"</p>
 <div data-essay="2"></div>` },
     { id: 'drill7', lens: 'math', title: 'Practice: careful division', html: '<div data-drills="28-31"></div>' }],
+  mine: [[R`Explain it`, R`Explain with the pallets why it does not matter after some weeks where they all started. Which of the two numbers, 1 or 0.6, tells you the end, and which one the speed?`], [R`Use it`, R`Think of a table that you know, such as friends and films or shops and weeks. Which one or two rhythms would explain most of it? Who would follow the first one strongly, and who not at all?`], [R`Doubt it`, R`A report says "8 components explain 80%". Which two questions about units and size do you ask, and how would you find out how many of the eight are more than luck?`]],
   asks: [
     { q: 'You start with 40 pallets in Hanoi and 60 in Hue. Where do they come to rest?', opts: [['75 and 25 again', 'The rest depends on the matrix, not on the start.'], ['40 and 60', 'They move every week.'], ['50 and 50', 'More of them stay in Hanoi than in Hue.']] },
     { q: 'An arrow v has λ = −1. What happens to it?', opts: [['It is turned to the other side, with the same length', 'It still lies on the same line. So it is an eigenvector.'], ['It disappears', 'This would be λ = 0.'], ['It is not an eigenvector, because it turns', 'Eigenvectors stay on their line. Backwards is allowed.']] },

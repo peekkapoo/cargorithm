@@ -65,6 +65,7 @@ ${tab(['Chance p', '1%', '10%', '25%', '50%', '75%', '90%', '99%'], [['Odds', '1
 <p>We say that the log-odds are a line, $\ln \frac{p}{1 - p} = z$ with $z = b + wx$. Solve this for $p$:</p>
 $$\frac{p}{1-p} = e^z \ \Rightarrow\ p = e^z - p\,e^z \ \Rightarrow\ p\,(1 + e^z) = e^z \ \Rightarrow\ \boxed{\,p = \frac{1}{1 + e^{-z}} = \sigma(z)\,}$$
 <p>This is the [[logistic function::The S curve 1/(1 + e^(−z)). It turns any number into a chance between 0 and 1]], often called the sigmoid. You can put any number in, and you always get a chance. For the hour, the best curve is $z = -3.16 + 0.125 \cdot \text{hour}$ (you will find it yourself in Part 3).</p>
+<p>Try to lay the curve on the points by hand. First find the slope with $w$, then move the whole curve with $b$. You will see that the two sliders disturb each other. Keep your best pair, and compare it with the numbers above.</p>
 <div data-fig="squash"></div>
 <p>How steep is the curve? Its derivative (T7) is one of the nicest in mathematics:</p>
 $$\sigma'(z) = \sigma(z)\,(1 - \sigma(z)) = p(1 - p)$$
@@ -160,6 +161,7 @@ $$\text{AUC} = P\big(\text{chance of a late flight} > \text{chance of an on-time
 <ul><li>With plan B you pay 60 dollars, whatever happens.</li><li>Without it, you pay 400 dollars with the chance $p$. On average $400\,p$.</li></ul>
 <p>Plan B is better if $60 < 400\,p$, so if $p > 0.15$. In general, with the cost $A$ of acting and the damage $D$ that it prevents:</p>
 $$\boxed{\ \text{act if } \ p > \frac{A}{D}\ }$$
+<p>Read the rule at its ends. If acting costs nothing, $A = 0$, you always act. If acting costs as much as the damage, $A = D$, you act only when you are certain. If it costs more, you never act, and you do not need a model at all. So the money alone tells you whether a project like this can be worth anything, before anybody has collected data.</p>
 <p>You know this calculation. It is the newsvendor of S8, for a single yes or no. And more general, if a false alarm costs $C_{FP}$ and a missed one $C_{FN}$, both compared with the right decision, the cut is $\frac{C_{FP}}{C_{FP} + C_{FN}}$. (Here: a false alarm costs 60, a missed late flight $400 - 60 = 340$. And $\frac{60}{60 + 340} = 0.15$.) Charles Elkan collected these rules in 2001. {{elk}}</p>
 <p>Most programs cut at <b>50%</b> if you do not say anything. This is right only if both mistakes cost the same. How often is this true in your life?</p>
 <div data-ask="15"></div>` },
@@ -167,6 +169,7 @@ $$\boxed{\ \text{act if } \ p > \frac{A}{D}\ }$$
 <p>For each cut there are four kinds of flights. The table is called the [[confusion matrix::A table with four numbers: caught, false alarm, missed, rightly quiet]]:</p>
 ${tab(['Cut at 15%', 'Was late', 'Was on time'], [['Plan B', '<b>626</b> caught', '1,906 false alarms'], ['No plan B', '260 missed', '3,218 rightly quiet']])}
 <p>Two shares have names. Of the late flights, we catch $\frac{626}{886} = 71\%$. This is the [[recall::Of all cases that really happened, which share did the model catch]]. Of our alarms, $\frac{626}{2532} = 25\%$ are right. This is the [[precision::Of all alarms, which share was right]]. Three of four plans B were not needed. Is this bad? Do not feel. Calculate:</p>
+<p>Look for the cheapest cut with the slider. Then change what a late part costs, and see how far the bottom of the curve moves.</p>
 <div data-fig="money"></div>
 ${tab(['', 'Right answers', 'Dollars per flight'], [['Always "on time": never a plan B', '85.3%', '58.97'], ['Always plan B', '14.7%', '60.00'], ['Model, cut at 50%', '85.1%', '53.54'], ['Model, cut at 15%', '<b>64.0%</b>', '<b>42.58</b>']])}
 <p>Read the last line twice. The best decision is <b>wrong in 36% of the cases</b>, and it saves 16.40 dollars per flight, 28% of all costs. The most "accurate" rule in the table is the one that does nothing. If a colleague shows you accuracy, ask him for dollars.</p>
@@ -216,6 +219,7 @@ $$95\% \text{ of the results lie between } \mathbf{7.90} \text{ and } \mathbf{25
 <p>The manager of the airline EV has seen the list of coefficients and is angry.</p>
 <div data-essay="2"></div>` },
     { id: 'drill7', lens: 'data', title: 'Practice: trust', html: '<div data-drills="28-31"></div>' }],
+  mine: [[R`Explain it`, R`Explain to a friend why a model with 64% right answers can be worth more than one with 85%. Use the words "false alarm" and "missed", and a price for each.`], [R`Use it`, R`Take a yes-or-no decision that you make often, such as taking an umbrella. What does acting cost, and what damage does it prevent? From which chance on should you act, and what do you do in fact?`], [R`Doubt it`, R`A colleague shows a model with an AUC of 0.95. Name two questions about its columns, and one about its test, that you ask before you say anything nice.`]],
   asks: [
     { q: 'Plan B costs 60 dollars and a late part costs 400. A flight is late with the chance 10%. What do you do?', opts: [['No plan B: on average I pay 40', '10% of 400 is less than 60.'], ['Plan B, to be safe', 'Safe, and 20 dollars too expensive on average. With 66 flights a day, this is 1,320 dollars.'], ['It depends on the weather', 'The weather is already in the 10%.']] },
     { q: 'A factory makes 1,000 lamps, and 3 are broken. A test says "good" for every lamp. How large is its accuracy?', opts: [['99.7%', 'And it has never found anything. Accuracy is blind for rare things.'], ['0%', 'It is right about 997 lamps.'], ['0.3%', 'This is the share of broken lamps.']] },

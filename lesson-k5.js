@@ -44,6 +44,7 @@ Lessons.k5 = { code: 'K5', title: 'Advanced forecasting', cpim: 3,
 <p>Do the same with a distance of 2, 3, 4 … months. The numbers are called the [[autocorrelation::The correlation of a series with itself, moved by k steps]] at lag $k$:</p>
 $$r_k = \frac{\sum_{t=k+1}^{n} (y_t - \bar y)(y_{t-k} - \bar y)}{\sum_{t=1}^{n} (y_t - \bar y)^2}$$
 <p>A small example. Five weeks: 4, 6, 8, 6, 6. The mean is 6, the distances are −2, 0, 2, 0, 0. Below: $4 + 0 + 4 + 0 + 0 = 8$. Above, for lag 1: $0 \cdot (-2) + 2 \cdot 0 + 0 \cdot 2 + 0 \cdot 0 = 0$. For lag 2: $2 \cdot (-2) + 0 + 0 = -4$, so $r_2 = -0.5$.</p>
+<p>Look at the figure for the sales first. Then switch to the changes and to the noise, and say what each picture would tell you if you did not know the series.</p>
 <div data-fig="echo"></div>
 <p>The picture of our plastics tells the whole story. At lag 6 the bar is negative: half a year after a high month comes a low one. At lag 12 it is high again (0.68). Here is a season. No other test shows it so clearly.</p>
 <div data-run="0"></div>
@@ -108,6 +109,7 @@ $$\hat y_{t+h} = 40 + \varphi^h\,(y_t - 40)$$
 <p>With $\varphi = 0.8$: 56, 52.8, 50.2 … and after three weeks nearly 40. <b>The forecast returns to the mean.</b> And the autocorrelation follows the same law: $r_k = \varphi^k$. (Multiply the machine by $y_{t-k} - 40$ and take the mean. The surprise is new, so its mean with the past is zero. What remains is $r_k = \varphi \cdot r_{k-1}$.)</p>
 <p>And how much does the number of devices swing? The machine is in balance if the variance today is the same as yesterday. Call it $V$. The surprise is independent of yesterday, so variances add (T5):</p>
 $$V = \varphi^2 V + \sigma^2 \ \Rightarrow\ \boxed{\,V = \frac{\sigma^2}{1 - \varphi^2}\,}$$
+<p>The formula knows its limits. With $\varphi = 0$ there is no memory, and $V = \sigma^2$: the swing is only the surprise of the day. The nearer $\varphi$ comes to 1, the smaller the number below the line, and the larger the swing.</p>
 <p>With $\varphi = 0.8$, this is $\frac{\sigma^2}{0.36}$: the swing (standard deviation) is 1.67 times as large as the daily surprise. With 0.95 it is 3.2 times. A shop that forgets slowly has long good times and long bad times, without any reason. People then look for reasons, and always find some.</p>
 <div data-run="3"></div>
 <div data-ask="7"></div>` },
@@ -144,6 +146,7 @@ $$\hat y_{t+1} = y_t - \theta\,e_t = y_t - \theta\,(y_t - \hat y_t) = (1-\theta)
 <p>Now write $\alpha = 1 - \theta$:</p>
 $$\boxed{\ \hat y_{t+1} = \alpha\,y_t + (1-\alpha)\,\hat y_t\ } \quad\blacksquare$$
 <p><b>This is exponential smoothing.</b> Letter by letter. John Muth showed in 1960 for which kind of process it is the best possible forecast: a level that walks at random, seen through noise. {{mth}} The recipe had a theory all the time.</p>
+<p>The two ends are old friends. With $\theta = 0$ we get $\alpha = 1$: the last value is the forecast, and the series is a random walk. With $\theta$ near 1, $\alpha$ is near 0: the level hardly moves, and the forecast is nearly the mean of everything. So the best $\alpha$ is not a matter of taste. It measures how much of a jump stays.</p>
 <p>And there is a present. The proof tells us how the <b>changes</b> of such a series must look. They are an MA(1). So $r_1 = \frac{-(1-\alpha)}{1 + (1-\alpha)^2}$, and all other bars are zero.</p>
 <div data-ask="11"></div>` },
     { id: 'proof', lens: 'data', title: 'Is it true out there?', html: R`
@@ -213,6 +216,7 @@ $$\hat z \leftarrow \hat z + \alpha\,(y - \hat z), \qquad \hat p \leftarrow \hat
 <p>$\hat p$ is right on average: 4. Then $\frac{10}{\hat p}$ is right on average, too: 2.5. Is it not? <b>No.</b> Suppose that $\hat p$ is 3 half of the time and 5 half of the time. The mean of $\frac{10}{3} = 3.33$ and $\frac{10}{5} = 2$ is 2.67, and not 2.5. The curve $\frac1p$ bends upwards (T8), so a swing to the left brings more than a swing to the right takes away. This is Jensen's inequality.</p>
 <p>How large is it? Take the curve near $p$, up to the second derivative (T8): $\frac1{\hat p} \approx \frac1p - \frac{\hat p - p}{p^2} + \frac{(\hat p - p)^2}{p^3}$. In the mean, the middle part disappears, and the last one becomes $\frac{\text{Var}(\hat p)}{p^3}$. The distance between two orders has the variance $p(p-1)$ if each week has the same chance, and smoothing leaves the part $\frac{\alpha}{2-\alpha}$ of a variance. Together:</p>
 $$\text{too high by} \approx \frac{\alpha}{2-\alpha}\cdot\frac{z\,(p-1)}{p^2}$$
+<p>The formula also says when there is no mistake. If something is ordered every week, $p = 1$, and the part $(p - 1)$ is zero. Then Croston is ordinary smoothing. The longer the pauses and the larger $\alpha$, the more the swings of $\hat p$ count.</p>
 <p>For the pump with $\alpha = 0.2$: $\frac{0.2}{1.8} \cdot \frac{10 \cdot 3}{16} = 0.21$. So Croston says 2.71. (In a simulation of 4,000 pumps: 2.706.) Syntetos and Boylan repair it with a simple factor: multiply by $1 - \frac{\alpha}{2}$. Now it is 2.44, a little too low, but closer. {{sya}}</p>
 <div data-run="7"></div>
 <div data-ask="19"></div>` },
@@ -243,6 +247,7 @@ ${tab(['252 slow products', 'WAPE', 'Bias'], [['Always zero', '<b>100%</b>', '�
 <p>What do you bet?</p>
 <div data-ask="22"></div>` },
     { id: 'result', lens: 'data', title: 'The result', html: R`
+<p>Look at year 1, then at year 2 and year 3. Which method is never the best and never bad?</p>
 <div data-fig="race"></div>
 <p>The old story again. The two <b>simplest</b> serious methods win: season and smoothing, and theta. Holt-Winters and ARIMA are more clever, and 4 to 8% worse. With 60 or 72 numbers for each series, they learn too much noise. And the difference is real: over 531 series, smoothing is 0.038 better than Holt-Winters, with a standard error of 0.012.</p>
 <p>In the M3 competition with 3,003 series, the organizers came to the same conclusion in the year 2000: methods that are statistically more complex are not necessarily more accurate. {{m3c}}</p>
@@ -265,6 +270,7 @@ ${tab(['Group', 'What to do'], [['Smooth', 'Season and smoothing, or the mean of
 <p>The manager of spare parts asks: "Our system offers 'Croston' in a list. Everybody says it is made for slow parts. Shall I switch it on for all 8,000 of them?"</p>
 <div data-essay="2"></div>` },
     { id: 'drill7', lens: 'data', title: 'Practice: the race', html: '<div data-drills="29-31"></div>' }],
+  mine: [[R`Explain it`, R`Explain why a good forecast is not one with small errors, but one whose errors have no echo. Use the coins and one planner who always reacts too late.`], [R`Use it`, R`Take a number about yourself that you can write down for some weeks, such as sleep or steps. Does a high day follow a high day? Would you forecast tomorrow with the last value, with the mean, or with something between?`], [R`Doubt it`, R`A program offers a forecast with a range of 95%. How can you check this promise with the data of last year, and what do you do if only 85% were inside?`]],
   asks: [
     { q: 'You shuffle the 60 months of a sales series. What stays the same?', opts: [['Mean and standard deviation', 'They do not know the order.'], ['The trend', 'It is gone. A trend is an order.'], ['The forecast for next month', 'Smoothing gives other weights to other months now.']] },
     { q: 'A series has a strong season of 12 months. What do you expect at lag 6?', opts: [['A negative bar', 'Half a year after the peak comes the valley.'], ['A bar near 1', 'This would be lag 12.'], ['Zero', 'Only if there were no season.']] },

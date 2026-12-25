@@ -36,6 +36,7 @@ ${tab(['', ''], [['Products', '1,000, with weekly sales for two years: December 
 <div data-fig="shelf"></div>
 <p>A missing piece costs four times as much as a piece too many. So it is right to have too much more often than too little. You know the rule from S8: the shelf should be enough with the probability</p>
 $$\frac{\text{cost of too few}}{\text{cost of too few} + \text{cost of too many}} = \frac{0.4}{0.4 + 0.1} = 80\%$$
+<p>Test the rule at its ends. If a leftover piece costs nothing, the ratio is 1, and the shelf may never be empty. If a missing piece costs nothing, the ratio is 0, and you order nothing. With equal costs it is 50%, the middle. Only in this one case may you order the middle forecast.</p>
 <div data-run="1"></div>
 <p class="key">A forecast says what will probably happen. An order says what you should have on the shelf. Here, the order must be higher.</p>
 <div data-ask="2"></div>` },
@@ -128,6 +129,7 @@ ${tab(['Pounds a year', 'Bill', 'Saves on top'], [['Today', '509,600', ''], ['Sm
   { id: 'grade', lens: 'sc', title: '17. Check yourself', html: R`
 <p>Read your page tomorrow morning, once, as Mr. Hall. Then tick what is really there.</p>
 <div data-fig="rubric"></div>` }],
+  mine: [[R`Explain it`, R`Explain to Mr. Hall in three sentences, without the word "model", where the money comes from: the rule, the memory of last autumn, and the telephone.`], [R`Use it`, R`Think of something that you try to guess regularly. Does somebody already know the answer? How could you make it easy for this person to tell you?`], [R`Doubt it`, R`Your page promises about 95,000 pounds a year, and you have seen one autumn. Which event would make this number wrong, and what would you measure in the first two months to notice it early?`]],
   asks: [
     { q: 'A product shows 0 sales in three weeks, and before that 40 each week. What do you ask first?', opts: [['Was the shelf empty?', 'A zero can mean "nobody wanted it" or "nobody could buy it".'], ['Has it gone out of fashion?', 'Possible, but not in one day.'], ['Is the model wrong?', 'You have no model yet.']] },
     { q: 'You have one hour of Ms. Green each month. On which products do you spend it?', opts: [['On the ones with the most money at risk', 'About 30 of the largest ones, and strange cases.'], ['On all 1,000, four seconds for each', 'Nobody can think in four seconds.'], ['On those with the largest error in percent', 'They sell one piece a month.']] },

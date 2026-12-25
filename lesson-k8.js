@@ -35,6 +35,7 @@ ${tab(['Weeks', 'Number', 'Typical cartons', 'Mean price'], [['without an ad', 1
     { id: 'worlds', lens: 'math', title: 'The world that you do not see', html: R`
 <p>What is an effect? Take one customer, Mrs. Miller. We send her an e-mail, and she buys for 40 dollars. What did the mail do? To know it, you need a second world, in which everything is the same, but there is <b>no</b> mail. Perhaps she buys for 40 dollars there, too.</p>
 <p>So give each customer two numbers: $Y_1$, what she buys with a mail, and $Y_0$, what she buys without one. These are the [[potential outcomes::The two results of one person or store: one with the action, one without it. Only one of them can ever be seen]]. The effect for her is $Y_1 - Y_0$. The problem: you see only <b>one</b> of the two numbers. Always. The other world is gone, for ever.</p>
+<p>Look at the eight customers. First you see only half of the table, as in real life. Write down your estimate of the effect. Then open both worlds.</p>
 <div data-fig="worlds"></div>
 <p>Donald Rubin made this simple picture the basis of a whole science in 1974. {{rbn}} It is a table in which half of the cells are missing, and no computer can fill them for a single person.</p>
 <p>But we can ask for less: the <b>mean</b> effect of many people, $\tau = E[Y_1 - Y_0]$. This is called the [[average treatment effect::The mean of all single effects: how much would change if everybody got the action, compared with nobody]]. For a mean, it may be enough to compare <b>different</b> people. If they are the right ones.</p>
@@ -43,6 +44,7 @@ ${tab(['Weeks', 'Number', 'Typical cartons', 'Mean price'], [['without an ad', 1
 <p>We compare people with a mail ($T = 1$) and people without one ($T = 0$). What we see is $E[Y_1 \mid T=1] - E[Y_0 \mid T=0]$. Now a trick with zero: subtract and add the same thing, $E[Y_0 \mid T = 1]$. This is what the people with a mail would have bought <b>without</b> it:</p>
 $$\underbrace{E[Y_1 \mid T{=}1] - E[Y_0 \mid T{=}0]}_{\text{what you see}} = \underbrace{E[Y_1 - Y_0 \mid T{=}1]}_{\text{effect}} + \underbrace{E[Y_0 \mid T{=}1] - E[Y_0 \mid T{=}0]}_{\text{selection}}$$
 <p>The second part is the [[selection bias::The difference between the two groups that would be there even without the action]]. It asks: were these people different <b>anyway</b>?</p>
+<p>Put numbers in. Customers with a mail bought for 50 dollars, the others for 20. You see 30. Suppose that somebody could look into the other world, and there the first group would have bought for 42 without any mail. Then the effect is $50 - 42 = 8$, and the selection is $42 - 20 = 22$. Together 30, as it must be. Nearly three quarters of what you saw was there before the first mail was written.</p>
 <p>If the manager writes to his best customers, the selection is large and positive. If a shop gives discounts only to customers who are about to leave, it is negative, and a good discount looks harmful. More data do not help! With a million customers, you know the sum of both parts very exactly. And it is still the wrong number.</p>
 <p class="key">Seen = effect + selection. No formula can separate the two. You need to know how the groups were made.</p>
 <div data-run="0"></div>
@@ -126,6 +128,7 @@ $$\text{weight} = \frac{1}{p} \ \text{ with a mail}, \qquad \frac{1}{1-p} \ \tex
 <div data-fig="arrows"></div>
 <p>Choose the pattern in the picture, and look what "controlling" does. In a line of numbers: if the cause $Z$ moves $X$ with the strength $a$ and $Y$ with $b$ (all noise with variance 1), then the naive slope is not $c$, but</p>
 $$c + \frac{ab}{a^2 + 1}$$
+<p>Ask the formula when a third thing is harmless. If $a = 0$, it does not move the action, and nothing is added. If $b = 0$, it does not move the result, and again nothing is added. It must do <b>both</b> to deceive you. This is a quick test for each column: does it have an arrow to the action and one to the result?</p>
 <p>It is the formula of K1, "Where did the rest go?". With $a = b = 1$, half a point is added from nothing.</p>
 <div data-ask="12"></div>` },
     { id: 'between', lens: 'math', title: 'The step in between', html: R`
@@ -173,6 +176,7 @@ $$\text{effect} = \underbrace{(84.9 - 130.1)}_{-45.2} - \underbrace{(146.6 - 134
     { id: 'juice', lens: 'data', title: 'What did the ad do?', html: R`
 <p>Now you have the tools. Back to the bill of the agency. First the picture. The manager chooses a week. Then he does <b>two</b> things: he pays for an ad, and he lowers the price. Both move the sales. So the price is a common companion of the ad. We compare weeks of the same brand at the same price:</p>
 <div data-fig="ladder"></div>
+<p>Go down the ladder step by step. Which step takes away most, and what did it make equal?</p>
 <p>From 4.1 times to <b>1.8 times</b>. More than half of the wonder (in logarithms, 60%) was the lower price and the choice of the brand.</p>
 <p>Is 1.8 the truth? Be honest. There was no coin. If the manager chooses warm weeks for his ads, the effect is still too large. And many ads say "now only &#36;1.99". Then the ad and the price are not two things, but one. "The ad at the same price" is a question that this company has almost never asked, so the data can hardly answer it.</p>
 <div data-ask="19"></div>` },
@@ -191,6 +195,7 @@ $$\text{effect} = \underbrace{(84.9 - 130.1)}_{-45.2} - \underbrace{(146.6 - 134
 <p>And the boss is impatient: "Why do 5% of our customers get no letter? This costs us money! Send it to everybody."</p>
 <div data-essay="2"></div>` },
     { id: 'drill7', lens: 'sc', title: 'Practice: effects with money', html: '<div data-drills="28-31"></div>' }],
+  mine: [[R`Explain it`, R`Explain to a friend why a coin can do something that the best expert cannot. Use the words "without knowing it" and one example with two groups of people.`], [R`Use it`, R`Something in your life became better after you changed one thing. What else changed at the same time? Describe the world that you did not see, and a small experiment that would show it to you.`], [R`Doubt it`, R`Drivers who took a voluntary course have 30% fewer accidents. Draw the arrows. Which common cause could explain it, and how would you give the next course so that you know its effect?`]],
   asks: [
     { q: 'Which of these questions is about an effect?', opts: [['Would we sell more with a second delivery each day?', 'You want to change something.'], ['How much will we sell next week?', 'A forecast. The thermometer is allowed to help.'], ['Which customers buy most?', 'A description.']] },
     { q: 'Mr. Smith got a mail and bought nothing. What was the effect of the mail on him?', opts: [['Nobody can know', 'Without the mail he may have bought something, or nothing.'], ['Zero', 'Perhaps the mail annoyed him, and he would have bought.'], ['Negative', 'Possible, but not known.']] },
