@@ -288,6 +288,14 @@ const R_ = String.raw, Formulas = [
     ['Discount for all pieces', R_`q^* = S\,(1 - r)`, 'From where on is the step better?', '$S$: step, $r$: discount', R_`$8{,}000 \cdot 0.95 = 7{,}600$`, 's15-tier'],
     ['A contract in which both win', R_`p - w = \lambda(p - c), \quad p - b = \lambda(p - s)`, 'The shop orders like the chain', '$w$: price, $b$: money back, $\lambda$: share of the shop', R_`$\lambda = 0.75$: $w = 900$, $b = 825$`, 's15-back'],
     ['Stock against stops', R_`\text{loss} \cdot \left(1 - \tfrac1m\right)^k`, 'Does stock help against this supplier?', '$m$: mean length of a stop, $k$: weeks of stock', '2,000 · 0.5³ = 250', 's15-rhythm']]],
+  ['Distribution and returns', [
+    ['Lines on the map', R_`n \cdot m \ \text{ or } \ n + m`, 'Is a stop in the middle worth it?', '$n$ suppliers, $m$ shops', '10 and 30: 300 or 40', 's16-lines'],
+    ['Leave in time', R_`\text{leave} = \text{arrive} - \text{weeks on the road}`, 'The demand of the center, from the plans of the regions', 'Add up all regions, week by week', 'Hanoi, 60 lamps in week 3: leave in week 1', 's16-table'],
+    ['Fair share', R_`z = \frac{\text{all pieces} - \sum\mu_i}{\sum\sigma_i}, \quad x_i = \mu_i + z\sigma_i - s_i`, 'Too little for everybody. Who gets how much?', '$s_i$: what region $i$ has. All run out with the same chance', '(3,360 − 2,880) / 630 = 0.76', 's16-chance'],
+    ['Help from the neighbor', R_`(P_B - P_A)\,c > t`, 'Move a piece from A to B?', '$P$: chance to run out, $c$: lost sale, $t$: trip', '0.85 · 400 = 340 > 60', 's16-side'],
+    ['Returns of a week', R_`R_t = r\sum_k p_k\,S_{t-k}`, 'When does the wave come?', '$r$: share that comes back, $p_k$: share of it after $k$ weeks', '300 + 1,200 · 0.40 = 775', 's16-wave'],
+    ['One coat, many orders', R_`q = (1 - rk)(\mu + z\sigma)`, 'Order for a season with returns', '$k$: returned in time and good', '0.755 · (800 + 222) = 771', 's16-less'],
+    ['Crates in a circle', R_`N = \text{crates per day} \cdot \text{days}`, 'How many do you need?', 'With a loss $q$ per trip, a crate makes $1/q$ trips', '300 · 17 = 5,100', 's16-circle']]],
   ['Many variables', [
     ['Prediction with two slopes', R_`f(p + s) \approx f(p) + \nabla f \cdot s`, 'What happens if several knobs turn a little?', R_`$\nabla f$: all partial derivatives, $s$: the step`, R_`$675 + 70 \cdot 1 + 20 \cdot 1 = 765$ (true: 756)`, 't14-arrow'],
     ['With the bend', R_`f(p + s) \approx f(p) + \nabla f \cdot s + \tfrac12 s^T H s`, 'Taylor in many variables', '$H$: the matrix of all second derivatives', '765 − 9 = 756', 't14-bend'],
@@ -330,6 +338,14 @@ const R_ = String.raw, Formulas = [
     ['Is a new product worth it?', R_`c_j - \sum_i a_{ij}\,y_i > 0`, 'Its profit against the hours that it takes', 'Below 0: reduced cost, the missing money', 'Gym bag: 390 − (2 · 100 + 1 · 150) = 40', 'r3-new'],
     ['Change of a limit', R_`z(b + \Delta) \le z(b) + y\,\Delta`, 'What do more hours bring?', 'Exact inside the range, too high outside', '20 more hours at 100: at most 2,000', 'r3-stairs'],
     ['Game with two choices', R_`p = \frac{a}{a + b}`, 'How often guard road 1, if nobody may guess it?', '$a$, $b$: what you lose on road 1 or 2 if nobody is there', '8 and 4: road 1 on 2/3 of the nights', 'r3-guard']]],
+  ['Yes or no', [
+    ['Relaxation', R_`z_{\text{whole}} \le z_{\text{with parts}} \quad (\max)`, 'A bound for a problem with whole numbers', 'Forget the rule "whole" and solve', 'Robots and cabins: 33 against 36.5', 'r4-round'],
+    ['Gap', R_`\frac{|\text{bound} - \text{plan}|}{\text{plan}}`, 'How much can be missing at most?', '0: the plan is proved to be the best', '(2,368 − 2,345) / 2,345 = 1.0%', 'r4-gap'],
+    ['Only if', R_`y_1 \le y_2`, 'Project 1 only together with 2', '$y$: 1 for yes, 0 for no', R_`$1 \le 0$ is false: 1 without 2 is forbidden`, 'r4-words'],
+    ['If both, then also', R_`y_1 + y_2 - 1 \le y_3`, 'Projects 1 and 2 need 3', 'Test all eight cases', R_`$1 + 1 - 1 \le y_3$, so $y_3 = 1$`, 'r4-words'],
+    ['Either, or', R_`a \le b + M(1 - y), \quad c \le d + My`, 'Only one of two rows must hold', '$M$: the smallest number that is always enough', 'Job 1 first or job 2 first', 'r4-logic'],
+    ['The smallest switch', R_`x_t \le \min\Big(\text{capacity},\ \sum_{s \ge t} d_s\Big)\,y_t`, 'Pay a fixed cost only if something is made', '$d$: demand that is still to come', 'Month 4: 30 + 5 + 55 = 90', 'r4-loose'],
+    ['Cut by rounding', R_`u^TAx \le \lfloor u^Tb \rfloor`, 'A new row that no whole plan breaks', '$u \\ge 0$: weights of the rows. The left side is rounded down, too', R_`$2x + 4y \le 13$: $x + 2y \le 6$`, 'r4-cut']]],
   ['Plan the year', [
     ['Build early or overtime?', R_`k < \frac{\text{extra price of overtime}}{\text{storage per month}}`, 'How many months before the peak may you build?', '$k$: months between building and selling', R_`Overtime 40 more, storage 12: up to $3.3$ months`, 's10-early'],
     ['Level production without shortage', R_`x \ge \max_t \frac{C_t - S_0}{t}`, 'The smallest constant production', '$C_t$: demand until month $t$, $S_0$: stock at the beginning', R_`Demand 100, 300, 200, no stock: 200`, 's10-level'],

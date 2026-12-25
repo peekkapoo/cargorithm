@@ -144,11 +144,12 @@ class Model:
         s = np.array([rule.sign for rule in self.rules])
         return c, A, np.where(s == "<=", -np.inf, b), np.where(s == ">=", np.inf, b)
 
-    def solve(self, gap=None, seconds=None):
-        """gap=0.01: stop when the plan is at most 1% away from the best. seconds: stop after this time. m.bound is what no plan can beat"""
+    def solve(self, gap=None, seconds=None, relax=False):
+        """gap=0.01: stop when the plan is at most 1% away from the best. seconds: stop after this time. m.bound is what no plan can beat.
+        relax=True: forget that numbers must be whole. m.nodes: how many cases the solver had to look at"""
         c, A, low, high = self.matrix()
         lb, ub = np.array([v.low for v in self.vars_], float), np.array([v.high for v in self.vars_], float)
-        whole = np.array([v.whole for v in self.vars_])
+        whole = np.array([v.whole and not relax for v in self.vars_])
         self._price = {}
         if whole.any():
             r = milp(self.sense * c, constraints=LinearConstraint(A, low, high) if self.rules else None,
@@ -161,14 +162,14 @@ class Model:
                         A_eq=A[eq] if eq.any() else None, b_eq=low[eq] if eq.any() else None,
                         bounds=np.c_[lb, ub], method="highs")
         self.status = {0: "optimal", 1: "stopped early", 2: "infeasible", 3: "unbounded"}.get(r.status, "infeasible or unbounded")
-        self.bound = None
+        self.bound, self.nodes = None, int(getattr(r, "mip_node_count", None) or 0)
         if r.x is None or self.status not in ("optimal", "stopped early"):
             self.value = None
             for v in self.vars_:
                 v._x = None
             return self.status
         for v, x in zip(self.vars_, r.x):
-            v._x = float(round(x)) if v.whole or abs(x - round(x)) < 1e-9 else float(x)
+            v._x = float(round(x)) if (v.whole and not relax) or abs(x - round(x)) < 1e-9 else float(x)
         self.value = float(c @ r.x + self.goal.const)
         bound = getattr(r, "mip_dual_bound", None) if whole.any() else None
         self.bound = self.value if bound is None else float(self.sense * bound + self.goal.const)
