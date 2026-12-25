@@ -41,9 +41,11 @@ Lessons.r6 = { code: 'R6', title: 'Where to put warehouses', cpim: null,
 <p>Must the warehouse stand in a city? Perhaps the best place is a village somewhere on the road between Vinh and Dong Hoi. There are infinitely many points on the roads. Do we have to test them all?</p>
 <p><b>Proof that we do not.</b> Take a road from A to B with length $L$, and put the warehouse $t$ km behind A. A customer $c$ can be reached in two directions: back over A, or on over B. You take the shorter one:</p>
 $$d_c(t) = \min\big(t + d(A, c),\ (L - t) + d(B, c)\big)$$
+<p>Move the warehouse along the road. Watch the thin lines one by one: each goes up, goes down, or does both, but none has a valley in the middle.</p>
 <p>The first number grows with $t$, the second one falls. The smaller of the two first goes up and then goes down, like a roof. A roof has its lowest points at its two ends. Now add up all roofs, each with the weight of its customer. The sum of roofs bends down everywhere, so it also has its lowest point at one of its ends. So for each point on a road, A or B is at least as good. $\blacksquare$</p>
 <div data-fig="road"></div>
 <p>Louis Hakimi showed this in 1964, for telephone exchanges. {{hkl}} It turns infinitely many places into 25. And it stays true for two, three or ten warehouses: move one of them to the better end of its road, while the others stand still.</p>
+<p>The proof has one hidden wish: that the cost grows evenly with the way. If the freight has steps, or if a customer is lost beyond 200 km, the lines are no longer roofs, and a point between two cities can win. You will meet this case in Part 5.</p>
 <div data-ask="1"></div>` },
     { id: 'people', lens: 'data', title: 'Where do people live?', html: R`
 <p>The weights are people. The census of 1 April 2019 counted 96,208,984 persons in 63 provinces. {{gso}} (Since 2025 there are fewer and larger provinces. For our question the old ones are better, because they are more exact.) We give each province to the nearest of our 25 cities. So "HCMC" now means the city and seven provinces around it, together 21.4 million people. "Hanoi" has 16.8 million.</p>
@@ -60,6 +62,7 @@ $$f(S) = \sum_{c} w_c \cdot \min_{s \in S} d(s, c)$$
 <p>That sounds good, until somebody asks: what if you had known from the beginning that there will be two? Then the best pair is <b>Hanoi and HCMC</b>, with 16,880. Less than half!</p>
 <p>The rule "always add the best next one" is called greedy (S13). It failed because the best place for one is a compromise, and with two warehouses nobody needs a compromise any more. Da Nang is a good answer to a question that you no longer ask.</p>
 <p>This happens in real companies all the time. They grow step by step, each step is reasonable, and after ten years the network is one that nobody would build.</p>
+<p>Do it with your own hands. Begin with Da Nang and add the best next one. Then use the second button, and see which warehouse has to move.</p>
 <div data-fig="pick"></div>
 <p>How bad can greedy be? Cornuéjols, Fisher and Nemhauser proved in 1977 that it always reaches at least 63% of the possible <b>gain</b>. {{cfn}} It is a famous result, but "63% of the gain" can still mean twice the cost, as you see here.</p>
 <div data-ask="3"></div>` },
@@ -97,6 +100,7 @@ ${tab(['Warehouses', 1, 2, 3, 4, 5, 6, 8], [['Freight', ...[0, 1, 2, 3, 4, 5, 7]
 <p><b>Stock.</b> In S16 you learned that goods in many places need more safety stock than goods in one place. If $n$ warehouses are about equally large, the safety stock grows with $\sqrt n$ (T5):</p>
 $$\text{stock}(n) = \text{stock}(1) \cdot \sqrt n$$
 <p>If the safety stock of one central warehouse costs 7 billion a month, four of them need 14. Put this into the table: three warehouses now cost ${fmt(35.2 + 18 + 7 * Math.sqrt(3), 1)}, four cost ${fmt(28.8 + 24 + 14, 1)}. The best number falls from four to three.</p>
+<p>Is $\sqrt n$ always right? It assumes that the demand of the regions is independent. If all regions rise and fall together, there was no risk to share in the first place, and splitting the stock costs nothing (S7). It also counts only the <b>safety</b> stock. So use the root as a first estimate, and calculate with your own data before you close a warehouse because of it.</p>
 <p><b>The way in.</b> Goods do not grow in warehouses. If everything comes from a factory in HCMC, a warehouse in Hanoi first needs its goods from there: 1,630 km. Large trucks are cheap, say 0.6 thousand per ton-km against 3 for the small ones that deliver. A ton to Vinh costs:</p>
 ${tab(['Way', 'Cost per ton, thousand VND'], [['With small trucks directly from HCMC', '3 · 1,335 = 4,005'], ['Large truck to Ninh Binh, small truck to Vinh', '0.6 · 1,535 + 3 · 200 = 1,521']])}
 <p>In a network with a factory, a warehouse is a place where you change from a cheap large truck to an expensive small one. The later you change, the better. So warehouses move <b>away</b> from the factory, towards the customers.</p>
@@ -104,6 +108,7 @@ ${tab(['Way', 'Cost per ton, thousand VND'], [['With small trucks directly from 
 <div data-ask="8"></div>` },
     { id: 'drill3', lens: 'sc', title: 'Practice: how many', html: '<div data-drills="10-13"></div>' },
     { id: 'tight', lens: 'math', title: 'Two ways to say the same thing', html: R`
+<p>Four warehouses, says the curve. But which four, if a hall near a large city costs nearly twice as much as one in the country? From here on, trying by hand is no longer enough.</p>
 <p>Now rents are different. A hall near HCMC costs 9 billion a month, near Hanoi 8, in Hai Phong, Da Nang and Can Tho 6, and in the other cities 5. The rule "exactly $p$" disappears, and the rent goes into the costs:</p>
 $$\min \sum_s r_s\, y_s + \sum_{s,c} k_{sc}\, x_{sc}$$
 <p>The books call this the [[uncapacitated facility location problem::Open warehouses with fixed costs and serve all customers, so that rent and freight together are as low as possible. No warehouse is ever full]]. The best plan: <b>Ninh Binh, Quang Ngai, HCMC and Can Tho</b> for 56.33 billion a month. Not Hanoi, but its cheaper neighbor, 95 km away. Not Da Nang, but Quang Ngai.</p>
@@ -121,7 +126,9 @@ ${tab(['', 'Rent', 'Customer 1', 'Customer 2', 'Customer 3', 'Customer 4'], Obje
 <p>Every customer writes a number on a card: "I pay so much in all, for freight and for my part of the rent." Say 7, 5, 6 and 7. Now each place looks at the cards. Customer 1 offers 7 and his way from A costs 2, so 5 remain for the rent of A. Customer 2 offers 5, the way costs 4, so 1 remains. Customers 3 and 4 are too far away. Together $5 + 1 = 6$: exactly the rent of A.</p>
 ${tab(['', 'What remains for the rent', 'Rent'], [['A', '5 + 1 = 6', 6], ['B', '2 + 3 = 5', 5], ['C', '2 + 5 = 7', 7]])}
 <p><b>No place gets more than its rent.</b> So nobody can open a place and make a profit with these offers. This means that every plan costs at least as much as all offers together. And the offers are $7 + 5 + 6 + 7 = 25$. Our plan costs 25. Finished. $\blacksquare$</p>
+<p>Try to find these cards yourself. All four begin with 4. Raise one after the other, and stop as soon as a place would collect more than its rent.</p>
 <div data-fig="offers"></div>
+<p>Why must every plan cost at least as much as the offers? Take any plan, and add up what its open places collect. Each customer goes to one open place and pays there his way and the rest. No place receives more than its rent. So the plan pays all rents and all ways, and the customers together have offered at most this much. It is the weak duality of R3, told with cards.</p>
 <p>To find good offers, let them grow slowly, all at the same time. As soon as a place has its rent together, it opens, and its customers stop. This simple idea gives very good limits, also for large networks, and in R13 it comes back with a name.</p>
 <div data-ask="10"></div>` },
     { id: 'land', lens: 'tech', title: 'The cards of a whole country', html: R`
@@ -169,6 +176,7 @@ ${tab(['Closed', 'More freight in this month, billion VND'], GOOD.map(s => [s, f
 <p>Lawrence Snyder and Mark Daskin put this into the model in 2005. {{sny}} If each warehouse is closed with probability $q$, the expected cost is about</p>
 $$\text{cost of the plan} + q \sum_s \text{(additional cost if } s \text{ is closed)}$$
 <p>(For small $q$. Two closed at the same time are rare, and we leave them out.) With $q = 5\%$ the cheapest plan costs $56.3 + 0.05 \cdot 130.2 = 62.8$. A plan with <b>Hanoi and Thanh Hoa</b> costs 57.3 on normal days, only 1.6% more. But with closures it is 59.7.</p>
+<p>At which $q$ do both plans cost the same? Search for it with the slider. Then ask yourself if your warehouses are safer than that.</p>
 <div data-fig="close"></div>
 <div data-ask="16"></div>` },
     { id: 'backup', lens: 'sc', title: 'The second nearest', html: R`
@@ -202,6 +210,7 @@ ${tab(['Plan', ...FUTURE.map(f => f[0]), 'Worst'], [['Three: Ninh Binh, Quang Ng
 <p>The head of sales wants 98% of the people within 300 km, and not 91%.</p>
 <div data-essay="2"></div>` },
     { id: 'drill7', lens: 'data', title: 'Practice: comparing plans', html: '<div data-drills="28-31"></div>' }],
+  mine: [[R`Explain it`, R`Explain why Da Nang is the best place for one warehouse in Vietnam and a bad place for the first of two. Use the word "compromise", and an example from your own life.`], [R`Use it`, R`Choose three shops, schools or sports places that you visit. If you could open one more, where would it stand if you count the average way, and where if you count the person who lives farthest away?`], [R`Doubt it`, R`A consultant shows one plan with four warehouses and the sentence "this is the optimum, 56.33 billion". Which three questions show how much this sentence is worth?`]],
   asks: [
     { q: 'Why is the place of a warehouse harder to change than an order?', opts: [['Its cost comes at the beginning, and it decides all ways for many years', 'So it is worth testing many futures before you sign.'], ['It needs a larger computer', 'The model is small. The decision is large.'], ['The law forbids it', 'You may move. It is only expensive.']] },
     { q: 'You want the best place for a fire station: the LARGEST distance to a house should be small. Is it still enough to test only the crossings?', opts: [['No: the best point can lie in the middle of a road', 'Two villages, one road: the middle is better than both ends. The proof needs a sum of roofs, not a maximum.'], ['Yes, the proof is the same', 'The maximum of two roofs can have its lowest point where they cross.'], ['Yes, because houses stand at crossings', 'Think of one road with a village at each end.']] },

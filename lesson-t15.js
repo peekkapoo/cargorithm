@@ -27,6 +27,7 @@ Lessons.t15 = { code: 'T15', title: 'Constrained optimization', cpim: null,
     ['Mixtures', ['variance', 'carbon', 'report', 'drill7'], 60, 'You will mix three suppliers so that together they are better than the best one, and set a price for CO₂.']],
   sections: [
     { id: 'budget', lens: 'sc', title: '25 million for two channels', html: R`
+<p>T14 taught you to climb a hill until no direction goes up. In real life you rarely reach the top, because a fence stands in the way: a budget, a room, a number of hours. This lesson is about the best point at the fence.</p>
 <p>You have 25 million VND a month for advertising, and two channels: a video platform and a search engine. From old data you know what the money brings (in million, too):</p>
 $$f(x, y) = 40\sqrt{x} + 30\sqrt{y} \qquad\text{with}\qquad x + y = 25$$
 <p>The roots say that each additional million brings less than the one before (T8). What would your colleagues do? One says: "Video is better, so everything into video." That brings $40 \cdot 5 = 200$. Another one says: "Half and half." That brings 247.5.</p>
@@ -35,6 +36,7 @@ $$f(x, y) = 40\sqrt{x} + 30\sqrt{y} \qquad\text{with}\qquad x + y = 25$$
 <div data-ask="0"></div>` },
     { id: 'touch', lens: 'math', title: 'Where two lines touch', html: R`
 <p>Draw the contour lines of the profit, as in T14, and the budget as a fence. Walk along the fence.</p>
+<p>Move the money for video, and watch the two arrows. What happens to them when the profit is highest?</p>
 <div data-fig="fence"></div>
 <p>As long as you <b>cross</b> contour lines, you go up or down. If you go up, continue. If you go down, turn around. You are at the best point only when you do neither: when the fence runs <b>along</b> a contour line. The two lines touch and do not cross.</p>
 <p>Now remember that the gradient is always perpendicular to the contour line (T14). And for the rule $g(x, y) = x + y$, the gradient $\nabla g = (1, 1)$ is perpendicular to the fence. If the two lines have the same direction, their perpendicular arrows have the same direction, too. One arrow is a multiple of the other:</p>
@@ -45,6 +47,7 @@ $$\boxed{\,\nabla f = \lambda\,\nabla g\,}$$
 <p>Write it down for the two channels. The partial derivatives of $f$ are $\frac{20}{\sqrt{x}}$ and $\frac{15}{\sqrt{y}}$, and those of $g$ are 1 and 1:</p>
 $$\frac{20}{\sqrt{x}} = \lambda \qquad \frac{15}{\sqrt{y}} = \lambda \qquad x + y = 25$$
 <p>Three unknowns, three equations. From the first two: $\sqrt{x} = \frac{20}{\lambda}$ and $\sqrt{y} = \frac{15}{\lambda}$. Put them into the third one: $\frac{400 + 225}{\lambda^2} = 25$, so $\lambda = 5$. Then <b>$x = 16$ and $y = 9$</b>, with a profit of $160 + 90 = 250$.</p>
+<p>Test the answer by hand. Move one million from video to search: $40\sqrt{15} + 30\sqrt{10} = 249.8$. Move it the other way: $40\sqrt{17} + 30\sqrt{8} = 249.8$. Both are worse, but only by 0.2, although a whole million has changed its place. This is what "flat" means at the best point, and you will need it in Part 2.</p>
 <p>Read the first two equations again, without letters: <i>the last million brings the same in both channels</i>. If video brought 6 and search 4, you would move money from search to video. You know this argument from S16, S19 and R3. It was always the same theorem, and now it has its name.</p>
 <p>One often packs everything into one function, the [[Lagrangian::The goal minus the price times the broken part of the rule. Its flat point is the best point under the rule]]:</p>
 $$\mathcal{L}(x, y, \lambda) = f(x, y) - \lambda\,\big(g(x, y) - b\big)$$
@@ -57,6 +60,7 @@ $$\mathcal{L}(x, y, \lambda) = f(x, y) - \lambda\,\big(g(x, y) - b\big)$$
 <p>This is no accident. The multiplier tells you what one more unit of the rule is worth. It is the shadow price of R3, but now for curves.</p>
 <p>For our example you can see it completely. With a budget $b$, the best profit is</p>
 $$V(b) = 50\sqrt{b} \qquad\Rightarrow\qquad V'(b) = \frac{25}{\sqrt{b}} \qquad\Rightarrow\qquad V'(25) = 5 = \lambda$$
+<p>The straight line in the figure is the promise "price times change". For which changes is it honest, and does it promise too much or too little?</p>
 <div data-fig="value"></div>
 <p>So lambda answers a question that nobody asked the model. If the bank wants 3 million for one more million, take it. At a budget of 69.4 million, lambda is 3, and you should stop. One calculation, and the boss gets a rule for the whole year.</p>
 <div data-ask="3"></div>` },
@@ -86,6 +90,7 @@ ${tab(['', 'A year', 'Holding cost per piece', 'Space per piece', 'Best lot alon
 <p>Lagrange has a better idea. Give the space a price. Then a piece does not only cost its holding cost $h$, but also rent for its place:</p>
 $$\min \sum_i \Big(\frac{K d_i}{q_i} + \frac{h_i q_i}{2}\Big) + \lambda\Big(\sum_i v_i q_i - V\Big) \quad\Rightarrow\quad \boxed{\,q_i = \sqrt{\frac{2 K d_i}{h_i + 2\lambda v_i}}\,}$$
 <p>It is the old formula of S5, only with a more expensive $h$. Turn the dial until the room is full: $\lambda = ${fmt(roomPrice(120), 2)}$.</p>
+<p>Read the formula at its ends. If space is free, $\lambda = 0$, and you have the EOQ again. If space becomes extremely expensive, $h$ no longer counts, and the lot depends only on demand and size. So the price moves you smoothly from "count the money in stock" to "count the space".</p>
 <div data-fig="room"></div>
 <p>The pillows shrink to half, the lamps a little, and the cameras not at all. This costs <b>${fmt(bill(lots(roomPrice(120))))}</b> and not ${fmt(bill(squeeze(120)))}. Who takes the space should pay for it.</p>
 <div data-run="1"></div>
@@ -104,6 +109,7 @@ ${tab(['Condition', 'In symbols', 'In words'], [['Balance', R`$\nabla f = \sum_j
 <p>Balance says: $\frac{60}{1 + x_1} = \frac{40}{1 + x_2} = \frac{15}{1 + x_3} = \lambda$. If you solve it with all three, you get $x_3 = -0.09$. Not allowed! So the rule $x_3 \ge 0$ is tight. The third channel gets nothing, and the other two share the 4: $\lambda = 16.7$, $x = (2.6,\ 1.4,\ 0)$.</p>
 <p>Check the third one: its <b>first</b> million would bring 15. But money costs 16.7 everywhere else. So it stays at zero, and that is right. The condition for a channel at zero is not $=$ but $\le$:</p>
 $$\text{gets something: } f_i'(x_i) = \lambda \qquad\qquad \text{gets nothing: } f_i'(0) \le \lambda$$
+<p>Pour slowly. At which budget does the third channel get its first drop, and how high is the surface at that moment?</p>
 <div data-fig="water"></div>
 <p>It is like water in a vessel with steps on its floor. A little water fills only the deepest step. More water reaches the next one. The surface is the same everywhere, and it is the price.</p>
 <p>So do not ask "how much does each one get?" before you have asked "<b>who</b> gets something at all?" In R3 you saw the same with products that are not made.</p>
@@ -114,6 +120,7 @@ $$\text{gets something: } f_i'(x_i) = \lambda \qquad\qquad \text{gets nothing: }
 <p>All conditions until now say: "if a plan is the best one, then …". But you want the other direction: "if the conditions hold, then I am done." Is that true? Not always. A flat point can be a small valley high in the mountains (T14).</p>
 <p>There is one property that makes everything good. Take any two points on a curve and connect them with a straight line. If the line never runs <b>below</b> the curve, the function is [[convex::A function whose straight connections never lie below it. It looks like a bowl. The negative of a convex function is called concave]]:</p>
 $$f\big(t\,a + (1 - t)\,b\big) \ \le\ t\,f(a) + (1 - t)\,f(b) \qquad 0 \le t \le 1$$
+<p>Three curves are waiting. For each one, try to find two points whose connection runs below the curve. If you find a single pair, the curve is no bowl.</p>
 <div data-fig="bowl"></div>
 <p>How do you see it quickly?</p>
 <ul><li>One variable: the second derivative is never negative. $x^2$, $e^x$, $\frac{1}{x}$ for $x > 0$, and all straight lines.</li>
@@ -164,6 +171,7 @@ ${tab(['Price', 'Who says yes', 'Money used', 'Bound'], [['1.7', 'A, B, C', 16, 
 <p>Is a price useless for whole things? No! In 1963 Hugh Everett wrote a paper with a simple and surprising observation. {{evt}} (He is the same Everett who invented the "many worlds" of quantum physics. Then he left physics and did operations research.)</p>
 <p><b>Everett's theorem.</b> Take any price $\lambda \ge 0$, let everybody choose his best answer, and look at how much they use: $U$. Then this plan is the <b>best possible plan for a budget of exactly $U$</b>.</p>
 <p><b>Proof.</b> Any other plan that uses at most $U$ pays at most as much for its use. If it had more value, then its value minus price would be larger, too. But ours was the largest. $\blacksquare$</p>
+<p>Check it with the three projects. At a price of 2.0 only A says yes and uses 6. Is A the best plan for a budget of 6? Yes: 13, against 10 or 9. At 1.9, A and B use 11 and bring 23. No other plan with at most 11 brings more. At 1.7 all three use 16. So the dial finds the best plans for 6, 11 and 16. The budget of 10 is one that it cannot hit.</p>
 <p>No bowls, no derivatives, no conditions. It works for projects, trucks and warehouses. You only cannot choose $U$ freely. You turn the dial and see which budgets come out. With three projects there are big jumps, and you may miss your 10. But with 500 products each one changes only a little, the jumps are tiny, and you land almost exactly on your budget.</p>
 <p>How large can the gap become? About as large as <b>one</b> item. With 3 items this is much, with 500 it is nothing. This is why S18 may ignore whole numbers, and why the largest problems in practice are often easier than the small ones.</p>
 <div data-run="6"></div>
@@ -199,6 +207,7 @@ $$\min \sum_i w_i^2 \sigma_i^2 \qquad\text{with}\qquad \sum_i w_i = 1$$
 <p>"All to the best one" gives 1.00 day. Now Lagrange: $2 w_i \sigma_i^2 = \lambda$, so</p>
 $$\boxed{\,w_i = \frac{1/\sigma_i^2}{\sum_j 1/\sigma_j^2}\,}$$
 <p>That is 73%, 18% and 8%, with a standard deviation of <b>0.86</b>. The bad suppliers make the mixture <b>better</b>, although each of them is worse than the first one alone. Their mistakes are independent, so they cancel each other a little (T5).</p>
+<p>Two tests. If all three suppliers are equally good, each gets a third, and the standard deviation is $\sigma / \sqrt{3}$, the rule of T5. If one of them is perfect, $\sigma = 0$, he gets everything. Between these two ends, the formula says how much trust a noisy source deserves: never none, but the less, the more it varies.</p>
 <div data-fig="mix"></div>
 <p>You have just derived three famous results at once:</p>
 <ul><li><b>Combined forecasts.</b> In S6 you had several methods. Mix them with these weights, and the mixture is usually better than the best single one.</li>
@@ -223,6 +232,7 @@ $$\boxed{\,w_i = \frac{1/\sigma_i^2}{\sum_j 1/\sigma_j^2}\,}$$
 <p>A colleague used a solver for a problem with quantity discounts. It says "optimal". He wants to order today.</p>
 <div data-essay="2"></div>` },
     { id: 'drill7', lens: 'data', title: 'Practice: mixtures and prices', html: '<div data-drills="28-31"></div>' }],
+  mine: [[R`Explain it`, R`Explain with a walk along a fence why the best allowed point is where the path no longer crosses a contour line. Then say in one sentence what the number λ tells the boss.`], [R`Use it`, R`You divide a limited thing between several uses, for example ten free hours in a week. What would one more hour bring in each? Move one hour, and stop when the last hour brings the same everywhere. Who gets nothing, and is that right?`], [R`Doubt it`, R`A solver reports "optimal" for a cost with quantity discounts. Say which property is missing, what the word then means, and what you do before you order.`]],
   asks: [
     { q: 'In video, the last million brings 6. In search, it brings 4. The budget is used up. What do you do?', opts: [['Move some money from search to video', 'You lose 4 and win 6. Go on until both are equal.'], ['Nothing, the budget is used up', 'You can still move money between the two.'], ['Put everything into video', 'After some millions, video brings less than search.']] },
     { q: 'You walk along the fence and cross a contour line to a higher one. Are you at the best point?', opts: [['No, continue in this direction', 'At the best point the fence only touches the contour line.'], ['Yes, because the profit grows', 'It grows, so there is something better in front of you.'], ['You cannot know', 'Crossing always means: up on one side, down on the other.']] },

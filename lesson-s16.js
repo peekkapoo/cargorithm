@@ -51,9 +51,11 @@ $$0.95^5 = 77\%$$
 ${tab(['Job', 'What happens', 'What you win'], [['<b>Break</b>', 'A full container comes in, small trucks go out', 'The long way is driven with full loads'], ['<b>Mix</b>', 'Goods from ten suppliers become one delivery', 'The shop unloads one truck and not ten'], ['<b>Wait</b>', 'Goods stay until it is clear who needs them', 'One stock for all: risk pooling (S1, S7)'], ['<b>Finish</b>', 'Label, plug or manual are added at the last moment', 'One neutral product for many countries']])}
 <p>The last job has a name, [[postponement::Do the step that makes products different as late as possible, near the customer]]. You met the idea in S1 and S7: decide later.</p>
 <p>And there is a warehouse without shelves. In a [[cross-dock::A hall where goods are moved from arriving trucks to leaving trucks within hours, without going into storage]], trucks come in on one side and leave on the other. It does the first two jobs, and it refuses the third. So it only works if you know on arrival where each box goes.</p>
+<p>So the table is also a test. Take a warehouse that you know, and ask which of the four jobs it does. If nobody can name one, the warehouse is there only because it has always been there. Then the best improvement is to close it (R6 will calculate this).</p>
 <div data-ask="1"></div>` },
   { id: 'lines', lens: 'math', title: 'Count the lines', html: R`
 <p>Ten suppliers and 30 shops. If each supplier drives to each shop, there are $10 \cdot 30 = 300$ lines on the map. With one stop in the middle there are $10 + 30 = 40$. The same goods now use 40 lines, so each truck is seven times as full.</p>
+<p>In the figure, begin with 300 kg for each pair of supplier and shop. Read how full the trucks are. Then raise the amount, and find the point at which the middle no longer helps.</p>
 <div data-fig="lines"></div>
 <p>The rule is simple. With $n$ suppliers and $m$ shops:</p>
 $$\text{direct: } n \cdot m \qquad\qquad \text{through the middle: } n + m$$
@@ -64,6 +66,7 @@ $$\text{direct: } n \cdot m \qquad\qquad \text{through the middle: } n + m$$
   { id: 'drill1', lens: 'math', title: 'Practice: stops and lines', html: '<div data-drills="0-3"></div>' },
   /* ================= Part 2 ================= */
   { id: 'alone', lens: 'sc', title: 'Five good regions, one bad surprise', html: R`
+<p>Now you know why goods stop. The next question is who decides when they move.</p>
 <p>Each region could work as you learned in S7: a reorder point, and then an order for four weeks. Demand is quiet, 720 lamps a week. What does the center see?</p>
 ${tab(['Week', '1', '2', '3', '4', '5', '6', '7', '8'], [['Customers buy', ...Array(8).fill('720')], ['Regions order from the center', '1,080', '1,400', '400', '0', '1,080', '1,400', '400', '0']])}
 <p>The customers buy the same every week. The center sees chaos: 1,400 in one week, nothing in another. If it calculates a safety stock from this row, it needs a very large one. But there is nothing random here at all. The regions <b>know</b> when they will order. They only do not tell anybody.</p>
@@ -81,6 +84,7 @@ ${(() => { const [n, d, s, r, ss, L] = REG[1], t = drp(d, s, r, ss, L); return t
 <div data-fig="plan"></div>
 <p>The center has 1,400 lamps, a ship with 2,400 arrives in week 3, and new lamps need 4 weeks on the sea, in containers of 1,200. Without a promotion, the next container must be ordered in week 2. There is time.</p>
 <p>Now Hanoi plans a promotion for week 6, with 200 more lamps. Move the slider. The promotion is in week 6. The lamps for it leave the center in week 4. The center would fall below its minimum in week 5. The ship needs 4 weeks. So the container must be ordered <b>this week</b>. With reorder points, the center would learn of the promotion in week 4, when Hanoi sends a large order. Three weeks too late.</p>
+<p>A good student asks: why not simply give the center more safety stock? It would also survive the promotion. Yes, but it would pay for these 200 lamps all year, and it would still not know <b>why</b> it needs them. Stock is the price of not knowing. If somebody already knows, a message is cheaper than a pile (S9).</p>
 <p class="key">DRP does not make the forecast better. It makes sure that everybody uses the same one, and that they see it early.</p>
 <div data-ask="4"></div>
 <p>It has the weaknesses of MRP, too. It believes each number in the system. If a forecast jumps, all levels jump with it (S12). It does not see if a truck or a hall is full. And it has no answer to the question of Part 3: what if the center does not have enough?</p>` },
@@ -90,6 +94,7 @@ ${(() => { const [n, d, s, r, ss, L] = REG[1], t = drp(d, s, r, ss, L); return t
 <p>The ship is in, with 2,300 lamps. The next one comes in four weeks. All five regions call, and together they want more than there is. Who gets how much?</p>
 ${tab(['Region', 'Need for four weeks', 'Error of the forecast', 'In stock now'], FAIR.map(([n, m, s, k]) => [n, fmt(m), '± ' + s, k]))}
 <p>Three rules are common. <b>First come, first served</b>: HCMC calls at 7:30 and gets all that it wants, then Hanoi, then Da Nang. <b>By size</b>: HCMC sells 36% of all lamps, so it gets 36%. <b>Equal chance</b>: everybody gets so much that the chance of running out is the same everywhere.</p>
+<p>Before you change the rule, guess which region will suffer most in each of the three.</p>
 <div data-fig="fair"></div>
 <p>With "first come, first served", ${fmt(lost(share(2300, 'first')))} lamps will be missing on average, while HCMC has a cushion. "By size" sounds fair, but it forgets what is already there. Can Tho has 310 lamps and gets 319 more, and Hanoi will be empty: ${fmt(lost(share(2300, 'size')))} missing. With equal chances only ${fmt(lost(share(2300, 'chance')))} are missing. The same lamps, the same trucks, the same day.</p>
 <div data-ask="5"></div>` },
@@ -100,6 +105,7 @@ ${tab(['Region', 'Need for four weeks', 'Error of the forecast', 'In stock now']
 <p>And how do you calculate it? For a bell-shaped error, the same chance means the same $z$. Region $i$ needs the level $\mu_i + z\sigma_i$. Add all levels, and the sum must be what is there:</p>
 $$z = \frac{\text{all lamps} - \sum \mu_i}{\sum \sigma_i} = \frac{2{,}300 + 1{,}060 - 2{,}880}{630} = 0.76$$
 <p>This one number does everything. Hanoi gets the level $800 + 0.76 \cdot 240 = 983$, has 60, so 923 go on the truck. The chance of running out is 22% everywhere.</p>
+<p>Test the formula at its ends. If the ship brings exactly the average need, the top of the fraction is zero, so $z = 0$ and each region runs out with 50%. If it brings less, $z$ is negative: the lack is shared as well, and nobody is saved at the cost of another. And if one forecast has no error, $\sigma_i = 0$, this region gets exactly its need and no lamp more.</p>
 <p>Notice who gets a cushion: not the largest region, but the one with the largest <b>error</b>. And if somebody has more than his level, he gets nothing. Take him out of the sums and calculate again.</p>
 <div data-ask="6"></div>
 <div data-run="1"></div>
@@ -115,8 +121,10 @@ $$z = \frac{\text{all lamps} - \sum \mu_i}{\sum \sigma_i} = \frac{2{,}300 + 1{,}
 <p>There is one more idea. The ship comes every four weeks. Why should all lamps leave on the first day? You could keep a part in the center and send it later, when you see where it is needed. Then you decide later, with better information. This is risk pooling in time.</p>
 <p>But a lamp in the center cannot be sold. A customer in Da Nang does not wait a week for a truck. So how much should stay?</p>
 <p>We asked a computer. Each week every region is filled up to a level: "enough for $b$ weeks" (with the week on the road). What is then left stays in the center. If there is not enough, all get the same number of weeks. We simulated 24,000 weeks for each $b$, always with the same total stock:</p>
+<p>What do you expect? Think of the two ends first: everything leaves on day one, or nearly nothing does. Then move the slider.</p>
 <div data-fig="hold"></div>
 <p>If you send very little, the regions are empty although the center is full. If you send everything on the first day, 1.21% of the demand is lost. In between, with 2.5 weeks, it is 0.58%, <b>less than half</b>. The same lamps, only sent later. To get the same result with "send everything", you would need about 200 lamps more, all year.</p>
+<p>Why is the best point not in the middle? Because the two mistakes are not equally bad. A lamp that was sent too early is probably sold later in the same region. A lamp that was sent too late has lost a customer. So you hold back only a little, just enough to repair the bad luck of the first weeks.</p>
 <div data-ask="8"></div>
 <div data-run="2"></div>` },
   { id: 'empty', lens: 'sc', title: 'A good center is empty', html: R`
@@ -131,6 +139,7 @@ $$z = \frac{\text{all lamps} - \sum \mu_i}{\sum \sigma_i} = \frac{2{,}300 + 1{,}
 <p>When does it pay? Compare two numbers. The lamp in the full region is needed there with the chance $P_A$ before the next ship, in the empty one with the chance $P_B$. If a lost sale costs $c$ and the trip costs $t$ per lamp:</p>
 $$\text{send if } (P_B - P_A)\,c > t$$
 <p>For the lamps, a lost sale costs 400 thousand VND and the trip 60. With $P_B = 90\%$ and $P_A = 5\%$ you win $0.85 \cdot 400 = 340$. Go. With 30% and 20% you win 40. Stay.</p>
+<p>The formula needs $P_A$ and $P_B$, and both change during the cycle. On the day before the ship arrives, $P_A$ is nearly zero, because the neighbor will hardly need his lamps any more. Then nearly every trip pays that saves a sale. In the first week it is the other way round. So the same request can be right on Friday and wrong on Monday.</p>
 <p>So a few places that help each other act like one large place, and they need less stock. S18 will calculate how much. But if there are many such trips every week, something else is wrong: the shares, the forecast, or the number of places.</p>
 <div data-ask="10"></div>` },
   { id: 'drill4', lens: 'data', title: 'Practice: center and region', html: '<div data-drills="13-16"></div>' },
@@ -141,6 +150,7 @@ $$\text{send if } (P_B - P_A)\,c > t$$
 <p>Really? Let us look. You know the British online shop from S3. {{ret}} Its data also contain cancelled lines. For customers outside Britain we matched each of them with the purchase before it. You get 1,204 returns: day of the sale, days until it came back, pieces, value. Of 42,352 lines that were sold, 1,162 came back, 2.7%. That is little, because most customers are small shops and not people who try on shoes.</p>
 <p>(A cancelled line is not always a parcel. Sometimes a customer only changed an order: 11% were cancelled within a day. The data do not say which.)</p>` },
   { id: 'when', lens: 'data', title: 'When do they come?', html: R`
+<p>If you want to know when goods come back, do not ask the hall. Ask the data. Move the line, and find the day on which half of all returns are back.</p>
 <div data-fig="lag"></div>
 <p>There is a clear pattern. ${pc(BACK[0])} of the returned lines are back within a week, ${pc(BACK[1])} in the second week, ${pc(BACK[2])} in the third. After 30 days, ${pc(early(30))} are there. The rest comes over months, and the last one after 362 days.</p>
 <p>Such a list of shares by age is called a [[lag distribution::For each age, the share of the returns that come back at this age. It tells how a sale today is spread over the returns of the next weeks]]. For your company it will have other numbers: fashion comes back faster, broken machines slower. But every company has one, and it is nearly free to calculate. Few do it.</p>
@@ -151,12 +161,14 @@ ${(() => { const bk = (a, b) => { const seen = new Set(); Returned.forEach(r => 
 <p>Before you celebrate: when do the data end? In week 53. A lamp that was sold in week 53 had no time to come back. The youngest sales look best, and they always will, in every company and in every report.</p>
 <p>In T4 you learned to ask how the data were made. Here the end of the data hides something that will still happen. Statisticians call this [[censoring::The data end before the event could happen. So you know only that it did not happen until now]]. It is everywhere: how long machines live, how long customers stay, how late an order is that has not arrived yet.</p>
 <p>Two honest ways out. <b>Compare the same age</b>: which share came back within 14 days, only for sales that are at least 14 days old? Or <b>correct with the lag distribution</b>: of the returns of sales that are one week old, about ${pc(BACK[0])} are visible. So divide by ${fmt(BACK[0], 2)}.</p>
+<p>A small case shows how strong the correction is. In the last week you sold 100 lines, and one has come back. That looks like 1%. But at this age only about ${fmt(BACK[0], 2)} of the returns are visible. So the honest estimate is $1 / ${fmt(BACK[0], 2)}$, about 2.5 returns. And because it rests on one single parcel, it is also very uncertain (T10). For very young sales, "we do not know yet" is the better answer.</p>
 <div data-ask="11"></div>` },
   { id: 'wave', lens: 'math', title: 'Returns are a shadow of sales', html: R`
 <p>Now you can do what nobody in the hall believes: forecast the returns. Let $S_t$ be the sales of week $t$, $r$ the share that comes back, and $p_k$ the share of the returns with an age of $k$ weeks. The returns of week $t$ come from the sales of all weeks before:</p>
 $$R_t = r \sum_{k \ge 0} p_k\, S_{t-k}$$
 <p>Each week of sales throws a shadow, and you add up all shadows. (Mathematicians call such a sum a convolution.)</p>
 <p>A shoe shop sells 1,000 pairs a week, and 30% come back. In week 4 there is a sale, and it sells 5,000:</p>
+<p>Where will the highest bar stand, and how many weeks will the hall be busy? Decide first, then look.</p>
 <div data-fig="wave"></div>
 <p>The normal 300 returns become ${fmt(300 + 1200 * BACK[0])} in the week of the sale, and they stay high for two more weeks. So the hall needs its additional people <b>after</b> the sale, not only during it. And the 1,200 pairs that come back are the first stock for the next week. If you do not count them, you order too much.</p>
 <div data-ask="12"></div>
@@ -168,6 +180,7 @@ $$R_t = r \sum_{k \ge 0} p_k\, S_{t-k}$$
 <p>In one of their examples, of 1,000 dollars of returned goods more than 45% of the value disappeared. Only a fifth of the goods went back to the shelf as new. Here is a calculation of this kind, with their shares:</p>
 ${tab(['What happens to it', 'Share', 'Saves of the value'], WAY.map(([n, s, f]) => [n, pc(s), pc(f)]))}
 <p>Two enemies eat the value: the <b>work</b> (repair, parts, scrap) and the <b>time</b>. The work is hard to avoid. The time is only waiting.</p>
+<p>Take the decision after 14 weeks, as in the company above, with a loss of 1% a week. Then set the loss to the level of a computer or of fashion, and change to "at the door".</p>
 <div data-fig="melt"></div>
 <p>So a return is like ice cream. Most companies organize it for the lowest cost: collect, wait until the truck is full, send to one center far away, wait in line. This is right for drills. For computers and fashion, each week costs more than the truck.</p>
 <div data-ask="13"></div>` },
@@ -188,6 +201,7 @@ $$1 + rk + (rk)^2 + \dots = \frac{1}{1 - rk} = 1.32 \text{ orders}$$
 $$V = \frac{0.65 \cdot 1{,}500 + 0.105 \cdot 600 - 0.35 \cdot 60}{1 - 0.245} = 1{,}347$$
 <p>So one coat too few costs $1{,}347 - 700 = 647$, one too many costs $700 - 600 = 100$. The ratio is 0.866, $z = 1.11$, and</p>
 $$q = (1 - rk)\,(800 + 1.11 \cdot 200) = 771$$
+<p>Check the formula with a case that you can solve without it. If nobody sends anything back, $r = 0$, then $V$ is simply the price 1,500, and the factor $(1 - rk)$ is 1. You are back in S8. A new formula must always contain the old one. If it does not, one of them is wrong.</p>
 <p>Mostard and Teunter found this form of the newsvendor and tested it with data of a large mail order company. {{mos}} A simulation of 20,000 winters gives a profit of 367,325 with 771 coats, 361,488 with 679, and 347,630 with 1,044.</p>
 <div data-ask="15"></div>
 <div data-run="5"></div>` },
@@ -197,6 +211,7 @@ $$q = (1 - rk)\,(800 + 1.11 \cdot 200) = 771$$
 <p>Some things are made to come back: crates for bottles, pallets, gas bottles, containers. They travel in a circle, and companies always have too few of them. "We bought 1,000 new crates in spring. Where are they?"</p>
 <p>The answer is Little's law (S2). A drinks company fills 300 crates a day. A crate waits 2 days in the factory, 3 on the road, 9 in the shop, 2 on the way back, and 1 day in the washing machine. This is a circle of 17 days. So it needs</p>
 $$300 \cdot 17 = 5{,}100 \text{ crates}$$
+<p>Move the two sliders separately. One changes the size of the ring, the other the price of a trip. They are different problems with different cures.</p>
 <div data-fig="crate"></div>
 <p>More than half of them stand in shops. If the shops give them back three days earlier, 900 crates are free. No factory could make them so cheaply. Before you buy crates, look for the longest stop.</p>
 <p>The second enemy is loss. Suppose that 4% do not come back from a trip. Then a crate makes $\frac{1}{0.04} = 25$ trips on average (T6), and you must buy $300 \cdot 0.04 = 12$ new ones every day, for ever. If a crate costs 90, that is 3.6 per trip. A cardboard box costs 5 and needs no way back. With the way back and the washing for 2 per trip, crates cost 5.6. The box wins! With 2% loss, the crate costs 3.8 and wins.</p>
@@ -218,6 +233,7 @@ ${tab(['Cost per crate', 'to HCMC', 'to Can Tho'], [['from Hanoi', 22, 30], ['fr
 <p>The <b>owner</b> has read that returns are the future. "We should do something," he says. Tell him what to do first with the laptops that come back.</p>
 <div data-essay="2"></div>` },
   { id: 'drill7', lens: 'math', title: 'Practice: circles', html: '<div data-drills="27-31"></div>' }],
+  mine: [[R`Explain it`, R`Explain to a friend why a central warehouse that is empty at the end of the month can be a sign of good work. Use a kitchen with one large fridge and three rooms with small ones.`], [R`Use it`, R`Choose something that you share out: time, money or food. Is it now "first call", "by size", or "equal chance"? Move one unit in your head from the person who needs it least to the one who needs it most. What changes?`], [R`Doubt it`, R`A report shows that returns have fallen every week for the last four weeks. Say what else could cause this picture, and which table you would ask for.`]],
   asks: [
     { q: 'The country has stock for five weeks, and one region is empty. What is the right first question?', opts: [['Where are the lamps, and how did they get there?', 'The amount is fine. The places are wrong.'], ['Should we order more lamps?', 'Then you have six weeks, and probably still one empty region.'], ['Is the service level of 95% too low?', 'With 99% in each of five regions, still 5% of the cycles have an empty one.']] },
     { q: 'Fish from ten boats must reach 40 restaurants on the same day. Which building helps?', opts: [['A cross-dock', 'It mixes the fish of ten boats for each restaurant, and nothing waits.'], ['A central warehouse with stock for two weeks', 'Think of the smell.'], ['None, each boat should deliver directly', 'These would be 400 trips with a few kilos.']] },

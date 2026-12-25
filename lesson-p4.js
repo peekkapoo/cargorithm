@@ -26,6 +26,7 @@ Lessons.p4 = { code: 'P4', title: 'Project: warehouses and trucks for a whole co
 <p>You ask for numbers and write down:</p>
 ${tab(['', ''], [['Large truck', '22 pallets, from the factory to a warehouse. 22,000 VND per kilometer. It finds another load for the way back'], ['Small truck', '8 pallets, from a warehouse to the shops. 12,000 VND per kilometer. It comes back empty'], ['A warehouse', 'Rent and people: 90 million VND a week in most cities, 108 in Hai Phong, Da Nang and Can Tho, 144 in Hanoi, 162 in HCMC'], ['A pallet', 'Goods for 40 million VND. Holding it for a year costs 20%'], ['The shops', 'Get goods twice a week. What they want most: order today, delivery tomorrow morning']])}
 <p>The cities, their people and the roads are real. {{gso}} The company, its orders and all prices are invented. We calculate everything in <b>million VND per week</b>. Unloading at the shops costs the same in every plan, so it stays off the bill.</p>
+<p>Read the letter once more, slowly. Ms. Thu asks "how many warehouses". But what does she really have to decide, and until when? Write your answer down now. You will compare it with your page at the end, and you may be surprised.</p>
 <div data-ask="0"></div>` },
   { id: 'count', lens: 'data', title: '1. Where do the pallets go?', html: R`
 <p>The file <code>pallets.csv</code> has the orders of 52 weeks for each city. Before you draw a single line on a map, look at them.</p>
@@ -87,6 +88,7 @@ ${tab(['Network', 'Million a week'], [['Ninh Binh, Quang Ngai, HCMC', '1,452.6']
 <div data-run="7"></div>
 ${tab(['', ...Object.keys(PL).map(k => NM[k])], [['Real / model', ...Object.keys(PL).map(k => `<b>${fmt(Net.factor[k], 2)}</b>`)], ['Six other weeks', '1.16', '1.16', '1.18', '1.24']])}
 <p>The mistake is not the same for all. <b>The more warehouses, the worse the trucks are used.</b> With five warehouses, each of them has only a few pallets left over for the small cities, and fewer possibilities to combine them. The model did not only make a mistake. It made a mistake <b>in favor of the consultant</b>.</p>
+<p>Why does this matter more than the size of the mistake? If a model is 17% too low for <b>every</b> plan, the best plan stays the best, and only the money is wrong. If the mistake is larger for some plans than for others, it can change the winner. So when you test a model, do not only ask how wrong it is. Ask if it is equally wrong for everybody.</p>
 <p>And one more check. We found the factors with four weeks. Six other weeks give almost the same ones, a little higher, in the same order. So they are more than an accident. (Compare K2: learn on some weeks, test on others.)</p>
 <div data-ask="9"></div>` },
   { id: 'again', lens: 'data', title: '10. The decision again', html: R`
@@ -154,6 +156,7 @@ ${tab(['Closed road', 'More per week: today', 'Two', 'Three'], [['Vinh – Dong 
 <p>Wait one day if you can. Then read the page twice: once as Ms. Thu, who has two minutes before the board meets, and once as the consultant, who looks for a mistake. Tick only what is really there.</p>
 <div data-fig="rubric"></div>
 <p>The page is now in your <a href="#portfolio">portfolio</a>. Geoffrion and Graves planned such a network in 1974 with a computer that filled a room. {{gfg}} You did it in a browser. But their most important work was yours, too: to ask, to check, and to explain. Stage 4 also has an exam: <a href="#exam-4">36 questions in 120 minutes, with new numbers each time</a>.</p>` }],
+  mine: [[R`Explain it`, R`Explain in three sentences, without a number of kilometers, why the answer to "how many warehouses?" was a ship. What did you look at that the others did not?`], [R`Use it`, R`Take a question that somebody has asked you, at work or at university. Write down the whole bill behind it. Which line is the largest, and is the question about this line?`], [R`Doubt it`, R`Your page rests on invented prices. Which two of them would change your advice if they were wrong by 30%, and how could the company check them within a week?`]],
   asks: [
     { q: 'Why does unloading at the shops stay off the bill?', opts: [['It is the same in every plan', 'A bill for a decision contains only what the decision can change.'], ['It is too small', 'It can be large. But it does not depend on the network.'], ['The shops pay it', 'Perhaps, but this is not the reason.']] },
     { q: 'Dien Bien gets 6 pallets a week, in two deliveries. How full is a small truck that goes only there?', opts: [['Less than half', '3 of 8 pallets. So it should visit somebody else, too.'], ['Three quarters', 'That would be one delivery a week.'], ['Full', 'A small truck carries 8.']] },

@@ -53,8 +53,9 @@ ${tab(['Step', 'What happens', 'The question'], [['<b>Receive</b>', 'Unload, cou
   { id: 'speed', lens: 'data', title: 'From meters to orders', html: R`
 <p>What is a meter worth? A person with a cart walks 1.2 m per second. To take a product from the shelf, he needs about 12 seconds, and 4 more for reading and scanning. With $m$ meters of way per line:</p>
 $$\text{seconds per line} = \frac{m}{1.2} + 12 + 4$$
+<p>Pull the way down to its smallest value, and watch which color is left.</p>
 <div data-fig="speed"></div>
-<p>With 20 m per line, he makes 110 lines an hour. Halve the way, and it is 148, <b>34% more</b> without any hurry. If you ask him to work faster at the shelf instead, 10% faster hands bring 4%, and more mistakes.</p>
+<p>With 20 m per line, he makes 110 lines an hour. Halve the way, and it is 148, <b>34% more</b> without any hurry. If you ask him to work faster at the shelf instead, 10% faster hands bring 4%, and more mistakes. But there is a floor: with no way at all, 16 seconds remain, and nobody can make more than 225 lines an hour. The first meters that you save bring little, the last ones a lot. After that, only the hands are left.</p>
 <p>From now on, this lesson has one aim: fewer meters per line. There are four levers, and you will pull one after the other: the place, the way, the group, and the machine.</p>
 <div data-ask="1"></div>` },
   { id: 'drill1', lens: 'data', title: 'Practice: meters and minutes', html: '<div data-drills="0-3"></div>' },
@@ -65,6 +66,7 @@ $$\text{seconds per line} = \frac{m}{1.2} + 12 + 4$$
 <p>The other rule: whoever comes takes <b>any</b> free place, and the computer remembers where. Then the full weeks of one product meet the empty weeks of another. How much space do you need? If each product has a lot of 1 (a full place) and stands at a random moment of its saw, its stock has the mean $\frac12$ and the variance $\frac{1}{12}$ (T9). For all 480 together (T5):</p>
 $$\text{mean } 240, \qquad \text{standard deviation } \sqrt{480/12} = 6.3$$
 <p>With 99% safety that is $240 + 2.33 \cdot 6.3 = 255$ places and not 480. This is risk pooling again, now for shelves. It is called [[shared storage::Any product can go to any free place. The computer remembers where. It needs much less space than fixed places]].</p>
+<p>What does this rest on? On the word "random". If all 480 deliveries arrive on the same Monday, all places are full on the same day, the variances do not cancel, and you need 480 places again. So shared storage and evenly spread deliveries belong together. The purchasing department decides how much space the hall saves.</p>
 <p>So why does anybody use fixed places? Because a product that is picked 100 times a day should always lie near the desk. Good halls mix both: a small zone with fixed places in front (Part 5), and shared storage behind it.</p>
 <div data-ask="2"></div>` },
   { id: 'cube', lens: 'math', title: 'Who sits in the first row?', html: R`
@@ -78,6 +80,7 @@ ${tab(['Product', 'Trips a day', 'Places', 'Trips per place'], [['Water', 90, 30
 <div data-run="0"></div>` },
   { id: 'real', lens: 'data', title: 'Real orders, invented shelves', html: R`
 <p>Time for reality. You know the British shop. {{ret}} Take the 480 products that its customers abroad ordered most often, and all orders that contain them: 1,802 orders with 26,663 lines, 14.8 per order. We build a hall with 8 aisles. Each has 30 places on the left and 30 on the right, so there are exactly 480. The desk is at the front left.</p>
+<p>Switch between the three plans. Do not look only at the number of meters. Look at how many aisles have dark places.</p>
 <div data-fig="hall"></div>
 <p>If the products lie anywhere, an order needs ${fmt(meanWay('chance', 's'))} m with the usual way of walking (Part 3 explains it). With the popular products near the desk, it is ${fmt(meanWay('near', 's'))} m. If you fill the hall aisle by aisle, so that the first aisle has the 60 most popular products, it is ${fmt(meanWay('aisle', 's'))} m, ${pc(1 - meanWay('aisle', 's') / meanWay('chance', 's'))} less.</p>
 <p>That is good, but it is less than you hoped. Why? The rule of the last section was proved for trips to <b>one</b> place and back. A real order has 15 lines, and a tour through seven aisles is long wherever the bestsellers lie. For orders with many lines, it counts how many <b>aisles</b> you must enter. That is why "aisle by aisle" beats "near the desk".</p>
@@ -87,6 +90,7 @@ ${tab(['Product', 'Trips a day', 'Places', 'Trips per place'], [['Water', 90, 30
   /* ================= Part 3 ================= */
   { id: 'ways', lens: 'sc', title: 'Four ways through the hall', html: R`
 <p>The list of an order shows twelve products in five aisles. Which way do you walk? Look at four ways for real orders:</p>
+<p>Choose one order, and draw the shortest way with your finger before you click on it.</p>
 <div data-fig="route"></div>
 <ul><li><b>In and back.</b> Go into each aisle from the front, take what you need, and come back. Easy, and long.</li><li><b>S-shape.</b> Walk through each aisle that has something, one up, the next down. Most warehouses do it. Nobody must think, and nobody meets anybody.</li><li><b>Largest gap.</b> Walk around the outside. Enter each middle aisle from both ends, only as far as you need, and leave out the largest empty piece.</li><li><b>The shortest way.</b> The computer calculates it.</li></ul>
 <div data-ask="5"></div>` },
@@ -108,6 +112,7 @@ ${tab(['', 'In and back', 'S-shape', 'Largest gap', 'Shortest'], [['Anywhere', '
   { id: 'drill3', lens: 'data', title: 'Practice: ways', html: '<div data-drills="9-13"></div>' },
   /* ================= Part 4 ================= */
   { id: 'tour', lens: 'data', title: 'Take four lists with you', html: R`
+<p>Better places and better ways have limits. One tour still ends at the desk with one order. Here comes the third lever.</p>
 <p>Two orders need the same candle holder. Why walk twice? Give the picker a cart with several boxes and several lists. This is called [[batching::Pick several orders in one tour]]. How many orders should be on the cart?</p>
 <div data-fig="batch"></div>
 <p>With four orders at once, the way per order falls from 162 to 69 m. (These are the last 400 orders, with the best places and the shortest way.) And if you choose the orders cleverly, it falls to 58.</p>
@@ -140,6 +145,7 @@ $$\min \sum_i \frac{f_i}{v_i} \qquad\text{with}\qquad \sum_i v_i = V$$
 <p>What does a bit more space for product $i$ save? The derivative (T7) says $\frac{f_i}{v_i^2}$. Now use the argument of S16: if this number is larger for product 1 than for product 2, move some space from 2 to 1, and you win. So in the best plan it is the same for all:</p>
 $$\frac{f_i}{v_i^2} = \text{the same for all} \quad\Rightarrow\quad \boxed{\,v_i = V\,\frac{\sqrt{f_i}}{\sum_j \sqrt{f_j}}\,}$$
 <p>The space grows with the <b>square root</b> of the flow. A product that sells 100 times as much gets 10 times the space. Hackman and Rosenblatt found this rule in 1990. {{hkm}}</p>
+<p>Why the root, and not something simpler? Space for a fast product saves many refills, but each additional m³ saves less than the one before: from 1 to 2 m³ the refills fall by half, from 10 to 11 only by a tenth. The root is the point at which these two forces are in balance. You saw the same in the EOQ (S5), where a cost that falls like $1/Q$ also met a limit.</p>
 <div data-fig="root"></div>
 <p>And here is a surprise. "The same for all" and "one week for each" need exactly the same number of refills! With $F = \sum f_i$ and $n$ products: the same space $V/n$ for all gives $\sum \frac{f_i}{V/n} = \frac{nF}{V}$. And the same time for all, $v_i = V f_i / F$, gives $\frac{F}{V}$ for each product, together $\frac{nF}{V}$. Two people can fight for years about which rule is better. Both are equally bad.</p>
 <div data-ask="12"></div>
@@ -153,6 +159,7 @@ $$\frac{f_i}{v_i^2} = \text{the same for all} \quad\Rightarrow\quad \boxed{\,v_i
 $$E = \int_0^1 (1 - P(t))\,dt = 1 - \frac{b^2}{3} - \frac{1 - b^2}{2} = \frac12 + \frac{b^2}{6}$$
 <p>There and back:</p>
 $$\boxed{\,T_1 = 1 + \frac{b^2}{3}\,}$$
+<p>Test both ends. With $b = 0$ the lifting takes no time, and the crane drives half the length on average, there and back: 1. Correct. With $b = 1$, both movements are equally slow, and the trip needs $\frac43$. A third more, although each movement alone still has the mean $\frac12$: the slower one of the two always decides (S17).</p>
 <div data-fig="crane"></div>
 <p>If the crane brings a pallet in and takes another one out on the same trip, the way is longer, but it does two jobs. Bozer and White derived in 1984: $T_2 = \frac43 + \frac{b^2}{2} - \frac{b^3}{30}$. {{baw}} For $b = 1$ this is 1.8, and two single trips need 2.67. So 33% are saved, only by the order of the jobs. It is the empty way back of S20, now inside a building.</p>
 <div data-ask="13"></div>
@@ -177,6 +184,7 @@ ${tab(['', 'Vietnam', 'Germany'], [['An hour of work', '60 thousand VND', '24 eu
 <p>A picker takes the wrong thing once in 300 lines. That sounds excellent. An order has 14.8 lines. The chance that it is completely right:</p>
 $$\left(1 - \frac{1}{300}\right)^{14.8} = 95.2\%$$
 <p>One customer in 21 opens a box with a mistake. (It is the rule of S2 and S12: many good parts make a mediocre whole.) And a mistake is expensive: a call, a return (S16), a second parcel, a customer who does not come back. If this costs 15 euros, each <b>line</b> carries 5 cents for mistakes. In Germany that is about a third of what the picking itself costs.</p>
+<p>Why not check every order a second time? You can. But a second look costs time for <b>all</b> 300 lines and finds one mistake. Compare: if checking a line takes 3 seconds, it costs 15 minutes of work for each mistake found. In Germany that is 6 euros, less than the 15 euros of a mistake, so it pays. In Vietnam it costs 15 thousand VND, and the answer depends on what a disappointed customer costs you there.</p>
 <p>What helps, from cheap to expensive:</p>
 <ul><li>Do not put similar products side by side. Black pens, 0.5 mm, next to black pens, 0.7 mm: this is a trap that you have built yourself.</li><li>Print large numbers for places. Let people read the last two digits of the place aloud, or scan it.</li><li>Weigh the finished box. The computer knows what it should weigh.</li><li>Count the mistakes per place and not per person. You will find ten places that make half of the mistakes.</li></ul>
 <div data-ask="16"></div>` },
@@ -193,6 +201,7 @@ $$\left(1 - \frac{1}{300}\right)^{14.8} = 95.2\%$$
 <p>One of the oldest workers does not want the new places. "For 12 years I have known where everything is. Now I must search again."</p>
 <div data-essay="2"></div>` },
   { id: 'drill7', lens: 'sc', title: 'Practice: mistakes and plans', html: '<div data-drills="26-31"></div>' }],
+  mine: [[R`Explain it`, R`Explain to somebody at home why the bestseller does not automatically belong next to the door. Use a kitchen cupboard, and the words "trips per place".`], [R`Use it`, R`Look at your desk or your kitchen. Which three things do you take most often, how much space do they need, and are they in the first row? Move one, and count your steps for a day.`], [R`Doubt it`, R`A salesman shows that a robot system paid for itself in four years at a customer in Germany. Which two numbers must you change before the calculation is true for you, and which improvement would you make first?`]],
   asks: [
     { q: 'A picker needs 40 s per line: 20 s walking, 12 s picking, 8 s other work. What do you improve first?', opts: [['The walking', 'It is the largest part, and nobody pays for it.'], ['The picking, because it is his real job', 'This is the only part that the customer needs.'], ['All three by 10%', 'It costs three projects and brings 10%.']] },
     { q: 'The way per line falls from 12 m to 6 m. The time per line was 26 s. How long is it now?', opts: [['21 s', '6 m less are 5 s less.'], ['13 s', 'Only the walking is halved, and not the picking.'], ['20 s', 'Meters are not seconds: 1.2 m per second.']] },

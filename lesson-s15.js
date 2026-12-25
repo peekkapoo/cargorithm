@@ -51,6 +51,7 @@ ${tab(['', 'Easy to replace', 'Hard to replace'], [['<b>Much money</b>', '<b>Boa
   { id: 'drill1', lens: 'math', title: 'Practice: make or buy', html: R`<div data-drills="0-3"></div>` },
   /* ================= Part 2 ================= */
   { id: 'terms', lens: 'sc', title: 'Until where does the price go?', html: R`
+<p>The slides are worth a careful look. So take the five offers and compare. This is harder than it sounds, because the offers do not talk about the same thing.</p>
 <p>"26,500" is not yet a price. The question is: 26,500 <b>where</b>? In the factory of the seller, on the ship, or in your warehouse? International trade has short names for this, the [[Incoterms::Three-letter rules of international trade. They say who pays for which part of the way, and at which point the risk goes to the buyer]]. Three of them show the idea:</p>
 ${tab(['', 'The seller pays until', 'If the goods are lost on the ship'], [['EXW, "ex works"', 'his own door', 'your problem'], ['CIP, "carriage and insurance paid"', 'the agreed place. He also pays an insurance', 'your risk, but insured'], ['DDP, "delivered duty paid"', 'your door, with customs and duty', 'his problem']])}
 <p>In the real orders that you will see in Part 3, all three are used, and "ex works" most of all. So a table with prices from five sellers is worth nothing as long as nobody has written the three letters behind each number. Bring all of them to the same point first: <b>your own warehouse, unpacked and checked</b>.</p>
@@ -62,6 +63,7 @@ ${tab(['Part', 'Formula', 'From'], [['Price', '$p$', 'the offer'], ['Way and dut
 <p>$D = 1{,}000$ pairs a week, $\sigma = 250$, and $h$ is 25% of the value per year. Here are the five offers:</p>
 ${tab(['Seller', 'Price', 'Way', 'Weeks', '± weeks', 'Bad', 'Lot', 'Cost of an order'], NAMES.map(n => { const s = SELL[n]; return [n, fmt(s[0], 1), fmt(s[1], 1), s[2], fmt(s[3], 1), pc(s[4], 1), fmt(s[5]), fmt(s[6])]; }))}
 <div data-run="0"></div>
+<p>Before you look at the bars, put the five sellers into an order. Then move the cost of a bad pair to 0, and see who becomes interesting again.</p>
 <div data-fig="tco"></div>
 <p>The seller with the lowest price, Far, is the <b>most expensive</b> of all: ${fmt(COST.Far, 2)}. The bad pairs alone cost 4.20, more than the ship. The best one is Island with ${fmt(COST.Island, 2)}, although two others ask a lower price. And between the best and the worst there are ${pc(COST.Far / COST.Island - 1, 0)}, not 22%.</p>
 <p>So the answer to the e-mail is no. In the factory, everybody had a feeling that it would be so. Now there is a number, and the head of purchasing can check each line of it.</p>
@@ -100,7 +102,7 @@ ${tab(['Late deliveries', ...MAK], [[2006, 2009], [2010, 2011], [2012, 2013], [2
 <p>A new supplier delivers ten times, always on time. Is he reliable? Suppose that in truth 20% of his deliveries are late. Then ten good ones in a row have the chance $0.8^{10} = 11\%$. This is not so rare. You cannot exclude it.</p>
 <p>What can you exclude? Ask for the late share $p$ at which $n$ perfect deliveries would be a surprise of only 5%:</p>
 $$(1 - p)^n = 0.05 \quad\Rightarrow\quad p = 1 - 0.05^{1/n} \approx \frac{3}{n}$$
-<p>The last step uses $\ln 0.05 = -3.0$ and $\ln(1 - p) \approx -p$ (T7). This is called the [[rule of three::If something has never happened in n tries, its chance is probably below 3/n]]. After ten good deliveries you only know: probably fewer than 26 to 30% are late. After 100, fewer than 3%.</p>
+<p>Test it with $n = 100$: $0.97^{100} = 4.8\%$, so 3% is just the border. The last step uses $\ln 0.05 = -3.0$ and $\ln(1 - p) \approx -p$ (T7). This is called the [[rule of three::If something has never happened in n tries, its chance is probably below 3/n]]. After ten good deliveries you only know: probably fewer than 26 to 30% are late. After 100, fewer than 3%.</p>
 <p>So do not punish a small supplier for one bad delivery, and do not marry him after ten good ones. For a pair of slides you order once in six weeks. A judgment with 100 deliveries would need twelve years. Until then, other information must help: a visit to the factory, the experience of other customers, and a contract that says what happens if he is late.</p>
 <div data-ask="8"></div>` },
   { id: 'zero', lens: 'data', title: 'Too good to be true, again', html: R`
@@ -116,6 +118,7 @@ ${tab(['', ...MAK], [['Exactly on the day', ...MAK.map(m => pc(onday(m)))]])}
   { id: 'drill3', lens: 'data', title: 'Practice: judge with few data', html: R`<div data-drills="10-14"></div>` },
   /* ================= Part 4 ================= */
   { id: 'score', lens: 'sc', title: 'The table that everybody uses', html: R`
+<p>You can put a price on late ships and bad pairs. But purchasing also asks for things that nobody can put into thousand dong so easily: experience, language, trust.</p>
 <p>Not everything has a price in thousand dong. In 1966 Gary Dickson asked purchasing managers how they choose. He got a list of 23 points. Quality was first, delivery second, and the price was only on place 6. {{dic}} Later reviews with 74 articles found the same names again and again. {{wbr}}</p>
 <p>So companies make a table. Each supplier gets points for each criterion, each criterion gets a weight, and the sum decides:</p>
 ${tab(['', 'Weight', 'Near', 'Island', 'Far'], [['Price', '40%', '4', '7', '10'], ['Quality', '30%', '9', '9', '4'], ['Delivery', '30%', '10', '6', '2'], ['<b>Sum</b>', '', '<b>7.3</b>', '<b>7.3</b>', '<b>5.8</b>']])}
@@ -165,11 +168,12 @@ $$\min \sum_i \big(c_i x_i + 15{,}000\, y_i\big) \qquad \sum_i x_i = 52{,}000 \q
   { id: 'drill5', lens: 'math', title: 'Practice: share it out', html: R`<div data-drills="19-22"></div>` },
   /* ================= Part 6 ================= */
   { id: 'margins', lens: 'math', title: 'Two careful companies earn less than one', html: R`
+<p>So far the seller was somebody whom we compare and choose. In this part he is somebody with whom we share a business, and we ask a new question. Is the contract itself good?</p>
 <p>A factory makes a lamp for 20. A shop sells it. If the price in the shop is $p$, customers buy $100 - p$ lamps a week. Who sets which price?</p>
 <p>First imagine that factory and shop belong together. They earn $(p - 20)(100 - p)$ a week. By T8, the top lies in the middle between 20 and 100: $p = 60$, 40 lamps, a profit of <b>1,600</b>.</p>
 <p>Now they are two companies. The factory asks a price $w$. The shop has the cost $w$, and it takes the middle between $w$ and 100. So it orders $q = \frac{100 - w}{2}$ lamps. The factory knows this. It earns</p>
 $$(w - 20) \cdot \frac{100 - w}{2}$$
-<p>and again it takes the middle: $w = 60$. The shop then asks 80 and sells 20 lamps. The factory earns 800, the shop 400. Together <b>1,200</b>. A quarter of the profit is gone, and the customers pay 80 and not 60.</p>
+<p>This is a hill in $w$ with zeros at 20 and 100, so again it takes the middle: $w = 60$. The shop then asks 80 and sells 20 lamps. The factory earns 800, the shop 400. Together <b>1,200</b>. A quarter of the profit is gone, and the customers pay 80 and not 60.</p>
 <div data-fig="margins"></div>
 <p>Nobody made a mistake. Everybody added a fair margin to his cost. But the second margin was added to a price that already contained the first one. Economists have known this since 1950. It is called [[double marginalization::Two companies in a chain each add their margin. The price becomes higher and the profit of the whole chain smaller than if they decided together]]. In S12 you saw the same with two departments: two perfect plans, and a bad factory.</p>
 <div data-ask="16"></div>` },
@@ -177,7 +181,7 @@ $$(w - 20) \cdot \frac{100 - w}{2}$$
 <p>Back to the coat of S8. The factory makes it for 700 and sells it to the shop for 900. The shop sells it for 1,500, or for 600 at the end of the season. The shop orders ${fmt(D0.q)} coats. For both together ${fmt(D2.q)} would be best. In S8 the factory took back unsold coats for 750, and the shop ordered ${fmt(D1.q)}. Better, but not yet the best. Can we hit it exactly?</p>
 <p>The shop orders by its ratio (S8), and so does the chain:</p>
 $$\frac{C_u}{C_u + C_o}: \qquad \text{shop } \frac{p - w}{p - b} \qquad \text{chain } \frac{p - c}{p - s}$$
-<p>$b$ is the price for a coat that comes back. The shop decides like the chain if both are equal. Now a beautiful trick. Choose a number $\lambda$ between 0 and 1, and set</p>
+<p>$b$ is the price for a coat that comes back. The shop decides like the chain if both are equal. Now a beautiful trick. Choose a number $\lambda$ between 0 and 1, and set (Do not look for the reason yet. You will see in three lines why it works.)</p>
 $$p - w = \lambda\,(p - c) \qquad\text{and}\qquad p - b = \lambda\,(p - s)$$
 <p>Then $\lambda$ cancels, and the ratios are equal. But much more is true. For each sold coat the shop earns $p - w$, and for each coat left it loses $w - b = \lambda(c - s)$. So <b>whatever happens in winter</b>, the profit of the shop is exactly $\lambda$ times the profit of the chain. $\blacksquare$</p>
 <p>Read this again. The shop wants to make its own profit large. Its profit is a fixed share of the common profit. So it does what is best for both, without any control, any promise and any love. This is the difference between a contract and a wish. Pasternack found it in 1985. {{pas}}</p>
@@ -227,6 +231,7 @@ ${tab(['Cost a week', 'Hope', 'Stock', 'Safe', 'Two'], [['Nervous: 2 weeks', sto
 <p>One more word before you write. This lesson was full of numbers, because numbers protect you from a nice seller. But a supplier is not a line in a table. The people who built valves for Toyota on a Sunday did not calculate. They had worked together for thirty years, had been paid on time and had been treated fairly in bad years. This, too, is a part of the total cost, and no formula in this course can show it.</p>
 <div data-essay="2"></div>` },
   { id: 'drill7', lens: 'math', title: 'Practice: when it stops', html: R`<div data-drills="28-31"></div>` }],
+  mine: [[R`Explain it`, R`Explain to your family why the cheapest offer on the internet can be the most expensive one. Use one thing that you bought, and name at least three parts of its real price.`], [R`Use it`, R`You depend on something every day, such as one bus line or one laptop. Is its risk of failure nervous or unlucky? Which medicine fits: a reserve, a second source, or hope?`], [R`Doubt it`, R`A table shows that supplier X was on time in 97% of all cases. Write the three questions that you would ask about this number before you compare X with anybody.`]],
   asks: [
     { q: 'Which question should you ask first when you see a price of 26,500?', opts: [['What do we pay until the slides are in our warehouse, checked and ready?', 'Only then can you compare two offers at all.'], ['Can you make it 25,000?', 'A good question for the end. First you must know what the offer contains.'], ['Which other customers do you have?', 'Useful later, when you judge how reliable the seller is.']] },
     { q: 'The press has free hours, and the workers are paid in any case. The steel for one part costs 14, the accountant says 35 in total. Buying costs 20. What is right?', opts: [['Make it: only the 14 are really new costs', 'The other 21 are paid with or without this part.'], ['Buy it: 20 is less than 35', 'You would pay 20 more and save only 14.'], ['It does not matter', 'The difference is 6 for each part.']] },

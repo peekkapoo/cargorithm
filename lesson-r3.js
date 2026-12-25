@@ -25,6 +25,7 @@ Lessons.r3 = { code: 'R3', title: 'Duality and sensitivity', cpim: null, lead: '
   sections: [
   /* ================= Part 1 ================= */
   { id: 'neighbor', lens: 'sc', title: 'An offer from next door', html: R`
+<p>You have met the same numbers three times: in R0 as the value of one more hour, in R1 as a price in the report of the solver, in R2 as a gift in the last line. Each time they were right, and nobody has said why. In this lesson you find out where they come from. It needs a small change of view. You stop asking what you can make, and you ask what your hours are worth.</p>
 <p>You know the workshop with the two bags. 90 hours of cutting, 100 hours of sewing. A daypack brings 400, a travel bag 600 (thousand VND). In R0 and R2 you found the best plan: 30 daypacks and 20 travel bags, 24,000.</p>
 <p>On Monday the neighbor comes in. He has a large order and not enough machines. "I do not want your bags," he says. "I want your hours. Rent me the whole workshop for this week. What do you want for one hour of cutting, and for one hour of sewing?"</p>
 <p>Do not think about your costs. Think about what you <b>lose</b> if you say yes. One daypack needs 1 hour of cutting and 2 hours of sewing, and it brings 400. So these three hours together must bring at least 400, or you would rather make the daypack. Call the prices $a$ and $b$:</p>
@@ -85,6 +86,7 @@ ${tab(['Pill', 'Needed per day', 'Price per unit, cents', 'A year, dollars'], PI
   { id: 'drill2', lens: 'math', title: 'Practice: write the dual', html: R`<div data-drills="4-8"></div>` },
   /* ================= Part 3 ================= */
   { id: 'weak', lens: 'math', title: 'Why the bill can never be smaller', html: R`
+<p>You have now seen three pairs of problems with the same value: bags, furniture and food. Three examples are no proof. Perhaps the fourth one is different.</p>
 <p>Take any plan $x$ that keeps your limits, and any offer $y$ that is fair. Compare the money of the plan with the bill, and put the used hours in between:</p>
 $$\underbrace{c^\top x}_{\text{your money}} \;\le\; \underbrace{(A^\top y)^\top x}_{\text{ingredients of the plan at his prices}} \;=\; \underbrace{y^\top (A x)}_{\text{used hours at his prices}} \;\le\; \underbrace{y^\top b}_{\text{his bill}}$$
 <ul><li>The first step: each product is worth at most its ingredients, because the offer is fair, and $x \ge 0$.</li><li>The middle: it is the same sum, added first by product and then by hour (T12).</li><li>The last step: you use at most the hours that are there, and prices are not negative. $\blacksquare$</li></ul>
@@ -117,6 +119,7 @@ $$x + 2y \le 10 \qquad 3x + y \le 12 \qquad x + y \ge 8$$
 <p>Now von Neumann's guess. A customs officer has two roads and one team. Every night a smuggler takes one of them. By the harbor road he can carry goods for 8, by the mountain road for 4 (thousand dollars). If the team stands there, he loses everything and earns 0.</p>
 ${tab(['The smuggler earns', 'Team at the harbor', 'Team in the mountains'], [['He takes the harbor road', '0', '8'], ['He takes the mountain road', '4', '0']])}
 <p>If the team always stands at the harbor, he will take the mountains. If it changes every second night, he will notice. The officer must <b>throw dice</b>. With which probability $p$ should the team be at the harbor?</p>
+<p>Before you calculate, move the slider and look for the point at which it does not matter any more which road he takes.</p>
 <div data-fig="guard"></div>
 <p>The smuggler sees your habit and chooses the better road. So you choose $p$ so that the better road is as bad as possible: $8(1-p) = 4p$, so $p = \frac23$. He earns $\frac83$ on average, on both roads.</p>
 <p>And now his side. He also throws dice, and takes the harbor with probability $q$. He earns at least the smaller of $4(1 - q)$ and $8q$. He wants it to be large: $q = \frac13$, and he is sure of $\frac83$. <b>The same number.</b> The officer can hold him down to it, and he can be sure of it. Neither can do better.</p>
@@ -155,6 +158,7 @@ $$b + 2c = 6 \qquad 2a + 2b = 16 \qquad a + b + c = 10$$
   { id: 'drill4', lens: 'math', title: 'Practice: free or tight?', html: R`<div data-drills="14-17"></div>` },
   /* ================= Part 5 ================= */
   { id: 'stairs', lens: 'math', title: 'How long is the price valid?', html: R`
+<p>All prices so far were prices for the <b>next</b> hour. A manager never buys one hour.</p>
 <p>One more hour of cutting brings 100. Then 1,000 more hours bring 100,000? Of course not. At some point you have more cutting than you can sew. Change the hours of cutting and watch both pictures:</p>
 <div data-fig="stairs"></div>
 <p>The first picture shows the best money for each number of hours. It is made of straight pieces, and it bends only downwards. The second one shows the price of the next hour. It is a staircase that goes down: 400, then 100, then 0.</p>
@@ -187,6 +191,7 @@ ${tab(['Hours of cutting', 'Best money', 'Step'], [['89', '23,840', ''], ['90', 
   { id: 'drill5', lens: 'math', title: 'Practice: up the stairs', html: R`<div data-drills="18-22"></div>` },
   /* ================= Part 6 ================= */
   { id: 'new', lens: 'sc', title: 'A new product in one minute', html: R`
+<p>You understand the prices now. What are they good for on a Tuesday? For small questions that come every day, and for which nobody wants to solve a large model.</p>
 <p>The designer has five ideas. For each she knows the hours and the money. Must you solve the model five times? No. You have prices for the ingredients:</p>
 ${tab(['Idea', 'Cutting', 'Sewing', 'Brings', 'Ingredients at 100 and 150', ''], [['Laptop sleeve', '1', '1', '230', '250', 'no'], ['Gym bag', '2', '1', '390', '350', '<b>+40</b>'], ['Rolltop', '2', '3', '640', '650', 'no'], ['Tote bag', '0.5', '0.5', '140', '125', '<b>+15</b>'], ['Duffel', '4', '3', '820', '850', 'no']])}
 <p>The laptop sleeve brings 230. That is money. But its two hours are worth 250 in the bags that you would have to give up. The rolltop has the second largest price of all ideas, and it is a loss. Only the gym bag and the tote bag can improve the plan.</p>
@@ -198,6 +203,7 @@ ${tab(['Idea', 'Cutting', 'Sewing', 'Brings', 'Ingredients at 100 and 150', ''],
 <p>A company has one press with 100 hours. Two departments want it. Each of them knows its own business and does not like to talk about it.</p>
 ${tab(['', 'First hours', 'Then', 'After that'], [['Department A', '40 hours, 25 per hour', '30 hours, 14 per hour', '0'], ['Department B', '50 hours, 20 per hour', '40 hours, 10 per hour', '0']])}
 <p>Together they want 160. The head office could collect all numbers and build one large model. Or it can do something elegant: set a <b>price</b> for an hour, and let everybody decide alone. Is the machine too full? Raise the price. Is it empty? Lower it.</p>
+<p>Play the head office. You see only the two bars and no reason for them. Find a price at which the machine is just full.</p>
 <div data-fig="tug"></div>
 <p>At a price between 10 and 14 they want 120 hours. Above 14, only 90. At exactly 14, department A does not care about its last 30 hours, and with 10 of them the machine is full. So 14 is the shadow price of the press in the large model. The head office has found it without knowing a single secret of the departments.</p>
 <p>This is the idea of Dantzig and Wolfe from 1960: a large problem falls into small ones, and a few prices hold them together. {{dwo}} Economists see a market in it.</p>
@@ -232,6 +238,7 @@ ${tab(['In the report', 'In the meeting'], [['Price of sewing: 150, valid up to 
 <ol><li><b>Which unit?</b> Per hour, per piece, per month? And in a model with a minimum, is a positive price good or bad?</li><li><b>How far is it valid?</b> One hour, or a thousand?</li><li><b>Is the corner degenerate?</b> Solve twice more, a little up and a little down.</li><li><b>What is not in the model?</b> The hour of sewing is worth 150 only if the bag is really sold.</li></ol>
 <div data-essay="2"></div>` },
   { id: 'drill7', lens: 'math', title: 'Practice: read the report', html: R`<div data-drills="28-31"></div>` }],
+  mine: [[R`Explain it`, R`Explain to a friend why something that is left over has the price zero, with an example from a kitchen or a wardrobe. Then explain the other sentence: what is made earns exactly the value of its ingredients.`], [R`Use it`, R`Your free hours this week are limited. What is the best thing that you could do with one more hour, and what is it worth to you? Use this price to judge the next request that somebody makes.`], [R`Doubt it`, R`A report says that one more hour of a machine is worth 150. The boss multiplies by 1,000 and wants to buy a second machine. Which two calculations do you make first, and what can you say for sure without any of them?`]],
   asks: [
     { q: 'The neighbor offers 120 for an hour of cutting and 130 for an hour of sewing. What do you do?', opts: [['You say no: the three hours of a daypack would bring only 380', '$120 + 2 \\cdot 130 = 380 < 400$. The travel bag would be fine: 620.'], ['You say yes: the travel bag is paid well', 'It is, but you would rather keep some hours for daypacks.'], ['You need to know your costs first', 'The 400 and the 600 already are the money after the material.']] },
     { q: 'He offers 100 and 150, exactly the best prices. What is true for you?', opts: [['You get the same money, whether you work or rent out', 'This is the meaning of a shadow price.'], ['Renting out is better, because you do not have to work', 'Perhaps for you as a person. The model does not count this.'], ['You lose the value of the 24,000', 'You receive exactly these 24,000 from him.']] },

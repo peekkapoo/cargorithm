@@ -36,6 +36,7 @@ Lessons.s18 = { code: 'S18', title: 'Stock for many products and places', cpim: 
     ['One page for the board', ['board', 'rules', 'report', 'drill7'], 55, 'You will turn 500 decisions into one curve and one number that a board can choose.']],
   sections: [
     { id: 'promise', lens: 'sc', title: 'The same promise for a candle and a chair', html: R`
+<p>In S7 you protected one product at one place. A real company has hundreds of products in several places, and only one purse. Everything that you gave to one of them, another one does not get.</p>
 <p>Most planning systems have a field with the name "service level". Somebody types 95%, for all products, and nobody touches it again. It sounds fair. Let us look at what it does.</p>
 <p>Three products, ordered once a week. Their demand during the waiting time varies by $\sigma$:</p>
 ${tab(['', 'Cost of a piece', 'σ', 'Safety stock at 95%', 'Money on the shelf', 'Pieces missing per week'], [['Candle', 1, 100, '165', '165', '2.09'], ['Lamp', 8, 40, '66', '526', '0.84'], ['Chair', 40, 10, '16', '658', '0.21'], ['<b>Together</b>', '', '', '', '<b>1,349</b>', '<b>3.13</b>']])}
@@ -48,9 +49,11 @@ $$\min \sum_i \sigma_i L(z_i) \qquad\text{with}\qquad \sum_i c_i \sigma_i z_i = 
 <p>The derivative of the loss function is simple: $L'(z) = -(1 - \Phi(z))$. (In S8 you saw why: one more piece helps exactly when it is needed.) So the balance condition is</p>
 $$\sigma_i\,(1 - \Phi(z_i)) = \lambda\,c_i\,\sigma_i \quad\Rightarrow\quad \boxed{\,P(\text{shortage of } i) = \lambda \cdot c_i\,}$$
 <p>$\sigma_i$ has disappeared. <b>The chance of a shortage should be proportional to the cost of the piece.</b> Nothing else matters: not how much is sold, and not how much it varies.</p>
+<p>But a product that varies more surely needs more stock? It does. The rule fixes the <b>chance</b>, and so $z$. The stock itself is $z_i\sigma_i$, and there $\sigma_i$ is back. A jumpy product gets more pieces, but no better promise.</p>
 <p>Turn the dial until the money is the same 1,349. Then $\lambda = 0.0032$:</p>
 ${tab(['', 'Cost', 'Chance of a shortage', 'z', 'Pieces missing per week'], [['Candle', 1, '0.3%', '2.72', '0.10'], ['Lamp', 8, '2.6%', '1.95', '0.39'], ['Chair', 40, '12.9%', '1.13', '0.64'], ['<b>Together</b>', '', '', '', '<b>1.13</b>']])}
 <p>The same money, and only a third of the missing pieces. The chairs are missing more often, and the candles almost never.</p>
+<p>The figure lets you compare both rules with any amount of money. Find out when the difference between them is large: when money is short, or when there is plenty?</p>
 <div data-fig="dial"></div>
 <div data-ask="1"></div>` },
     { id: 'count', lens: 'sc', title: 'What do you count?', html: R`
@@ -102,6 +105,7 @@ ${tab(['', 'On the way on average', 'Price'], PARTS.map(p => [p[0], fmt(p[1], 1)
 <p>Start with nothing. Ask each part: how much shorter does the queue become per dollar, if I buy one more of you?</p>
 $$\frac{P(X_i > s_i)}{c_i}$$
 <p>Buy the piece with the largest number. Then ask again. Craig Sherbrooke built this into a system for the American air force in 1968, for the parts of airplanes. {{shb}}</p>
+<p>Buy piece by piece, and guess each time what comes next. When does the expensive motor get its turn for the first time?</p>
 <div data-fig="buy"></div>
 <p>This is a greedy rule, and greedy rules have disappointed you in S13, R6 and R7. Why is it right here? Because each additional piece of the same part helps <b>less</b> than the one before. The curve is a bowl, and with whole numbers. So the order of buying is the order of the prices in Everett's theorem (T15): every stop on this list is the best possible plan <b>for exactly this amount of money</b>. {{fox}}</p>
 <p>Compare it with "90% for everybody". That means 5 belts, 3 motors and 2 sensors for 35 dollars, and 0.25 people wait on average. With 37 dollars, the list buys 7, 3 and 2, and only 0.13 wait. Two dollars more for belts, and half of the waiting is gone.</p>
@@ -148,6 +152,7 @@ $$\frac{\text{one place}}{\text{n places}} = \sqrt{\frac{1 + (n - 1)\rho}{n}}$$
 <ol><li><b>The center.</b> It gets all orders, $5 \cdot 0.5 = 2.5$ a week. During 6 weeks, 15 pieces are on their way on average. With $S_0$ pieces, the number of regions that wait for the center is $\text{waiting}_{15}(S_0)$.</li>
 <li><b>The delay.</b> By Little, average waiting time = number waiting / arrivals per week:</li></ol>
 $$W = \frac{\text{waiting}_{15}(S_0)}{2.5}$$
+<p>Test the ends. With an empty center, 15 wait, and $W = 15 / 2.5 = 6$ weeks: exactly the lead time of the factory. With a very full center, nobody waits, $W = 0$, and a region sees only its own week on the road. So the center can remove at most 6 weeks from the 7, and each piece in it removes a little less than the one before.</p>
 <ol start="3"><li><b>The regions.</b> For them, the lead time is not 1 week but $1 + W$. So on average $m = 0.5 \cdot (1 + W)$ pieces are on their way to a region. Use the waiting function again, with the stock of the region.</li></ol>
 ${tab(['In the center', 'In each region', 'Delay W, weeks', 'People waiting in all regions'], [0, 5, 10, 15, 20].map(s => { const r = two(s, 20); return [s, (20 - s) / 5, fmt(r.d, 2), s === 15 ? `<b>${fmt(r.w, 2)}</b>` : fmt(r.w, 2)]; }))}
 <p>The best plan: <b>15 in the center and only one in each region</b>. Half as many people wait as in both extreme plans, with the same 20 pieces.</p>
@@ -168,6 +173,7 @@ ${tab(['In the center', 'In each region', 'Delay W, weeks', 'People waiting in a
 <p>Ask each product. In four regions, its safety stock is $\sqrt 4 = 2$ times as large as in one center. This costs holding cost. From the center, each piece travels further and the customer waits longer. Say this costs $t$ per piece. If the four regions are equal and independent, then</p>
 $$\text{near costs more by } \ h\,c_i\,z\,\sigma_i\,(\sqrt n - 1) \qquad\qquad \text{far costs more by } \ t \cdot D_i$$
 <p>Near is better if $t\,D_i > h\,c_i\,z\,\sigma_i(\sqrt n - 1)$. So put a product near the customer if it is sold <b>often</b>, is <b>cheap</b>, and sells <b>evenly</b>. Keep it in the center if it is slow, expensive and jumpy.</p>
+<p>The formula has two borders. If customers do not care at all where the goods come from, $t = 0$, everything belongs in the center. If a long way loses the customer, $t$ is very large, and everything belongs in the regions. The consultants and the head of finance each stand at one of these borders, and argue about products that lie between them.</p>
 <p>It is the opposite of what many people feel. They want the expensive things to be close, because they are "important".</p>
 <div data-ask="15"></div>` },
     { id: 'split', lens: 'data', title: 'The 126 who stay in the center', html: R`
@@ -205,6 +211,7 @@ ${tab(['Plan', 'Money for the whole stock, thousand pounds', 'Pieces delivered a
 <p>The founder wants "everything everywhere": all 500 products in all four regions.</p>
 <div data-essay="2"></div>` },
     { id: 'drill7', lens: 'sc', title: 'Practice: decisions', html: '<div data-drills="28-31"></div>' }],
+  mine: [[R`Explain it`, R`Explain to a shop owner why "95% for every product" is unfair to his own money. Use a candle and a chair, and say what each cent should buy.`], [R`Use it`, R`Look at the things that you keep in reserve at home, such as batteries, medicine or a spare key. Which one is cheap and would hurt most if it were missing? Which one do you store without a good reason?`], [R`Doubt it`, R`The rule promised 38% fewer missing pieces, and reality gave 16%. Is the rule wrong, the bell curve, or the data? What would you check, and would you still use the rule?`]],
   asks: [
     { q: 'All products get the same z. Where does most of the money go?', opts: [['To expensive pieces that vary', 'Money = c · σ · z. A cheap candle needs many pieces but little money.'], ['To the products that sell most', 'Sales do not appear in c · σ · z. A cheap bestseller costs little.'], ['It is spread evenly', 'The chairs cost four times as much as the candles, with a tenth of the pieces.']] },
     { q: 'Product A costs 5, product B costs 20. In the best plan, A is short in 2% of the weeks. And B?', opts: [['In 8%', 'Four times the cost, four times the chance.'], ['In 0.5%', 'Then the expensive one would be protected better. It is the other way round.'], ['In 2%', 'This is the same promise for all, and it wastes money.']] },

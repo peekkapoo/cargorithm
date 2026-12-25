@@ -71,6 +71,7 @@ ${tab(['Nodes', 'Arcs', 'Question'], [['Cities', 'Roads', 'Shortest way?'], ['Th
 <li>Take the city with the smallest distance that is not finished. It is finished now.</li>
 <li>Look at its neighbors: is the way through this city shorter than what they had? Then write down the new distance.</li>
 <li>Go to step 2, until all are finished.</li></ol>
+<p>Follow the wave from Nha Trang, one step at a time. Blue cities have an offer, teal cities are finished. Before each step, say which city will be the next one.</p>
 <div data-fig="wave"></div>
 <p>Edsger Dijkstra published this in 1959, on three pages. {{dij}} He told later that he found it in twenty minutes in a café in Amsterdam, without paper. Every navigation system is a grandchild of this idea.</p>
 <p>Look at what happens from Nha Trang. Da Lat is finished early, with 135 km. It makes an offer to HCMC: $135 + 310 = 445$. But HCMC is not finished yet, only written down. A little later Phan Thiet is finished with 230, and offers $230 + 170 = 400$. The 445 is crossed out. An offer is not a result.</p>
@@ -79,6 +80,7 @@ ${tab(['Nodes', 'Arcs', 'Question'], [['Cities', 'Roads', 'Shortest way?'], ['Th
 <p>In step 2 we say "finished" and never look at this city again. Isn't that brave? Perhaps a shorter way appears later.</p>
 <p><b>Proof.</b> Say $x$ is the city with the smallest distance $d$ among the unfinished ones. Suppose there were a shorter way to $x$. It begins at the start, in the finished area, and ends in $x$, outside. So somewhere it leaves the finished area, to a city $y$. The piece up to $y$ is already at least $d$, because $x$ had the smallest distance of all cities outside. And the rest from $y$ to $x$ is not negative. So the whole way is at least $d$. It is not shorter. $\blacksquare$</p>
 <p>Read the proof again and find the word that carries everything: <b>not negative</b>. As soon as an arc can have a negative length, the method can be wrong. This is not a joke of mathematicians. You will meet such arcs in Part 3.</p>
+<p>You need only three points to see the danger. The direct arc to $x$ costs 5. The arc to $y$ costs 7, and from $y$ to $x$ it costs $-4$. The method finishes $x$ with 5, and never learns that 3 was possible. With a positive last arc, this cannot happen: 7 and something is always more than 5.</p>
 <p>How much work is it? Each city is finished once, and each road is looked at twice. With a good list for "who is next" (in Python, <code>heapq</code>), a million crossings need a few seconds.</p>
 <div data-run="1"></div>
 <div data-ask="4"></div>` },
@@ -89,6 +91,7 @@ ${tab(['', 'Kilometers', 'Hours'], [['Over the highlands', '<b>1,630</b>', '34.6
 <p>50 km less, and 5 hours more. The method is the same and the network is the same. Only one column is different. So the important question is never "what is the shortest way?" but "what does one arc cost me?" For a truck, for example:</p>
 $$\text{cost of a road} = 8 \cdot \text{km} + 120 \cdot \text{hours} + \text{toll} \qquad (\text{thousand VND})$$
 <p>With these numbers the coast wins: $13{,}440 + 3{,}552 = 16{,}992$ against $13{,}040 + 4{,}152 = 17{,}192$. The difference is small. So a toll of 300 thousand on the coast would change the answer.</p>
+<p>Click on other pairs of cities. For which pairs are the two ways the same, and in which part of the country do they separate?</p>
 <div data-fig="route"></div>
 <p class="key">The algorithm is 60 years old and free. The value is in the numbers that you write on the arcs.</p>
 <div data-ask="5"></div>` },
@@ -104,6 +107,7 @@ ${tab(['Keep it for', '1 year', '2 years', '3 years', '4 years', '5 years'], [['
 <p>You have seen this trick before. In S5 the plan of Wagner and Whitin decided in which weeks to order. {{wag}} An arc from week 1 to week 3 means "order now for two weeks", and its length is the order cost plus the holding cost. Their method <i>is</i> a shortest way.</p>
 <div data-ask="6"></div>` },
     { id: 'project', lens: 'sc', title: 'The longest way decides', html: R`
+<p>You looked for the shortest way. In a project, everybody waits for the longest one.</p>
 <p>You open a new warehouse. Nine jobs, and some must wait for others:</p>
 ${tab(['', 'Job', 'Weeks', 'After'], WORK.map(w => [w[0], w[1], w[2], [...w[3]].join(', ') || '–']))}
 <p>Together these are 29 weeks of work, but many jobs run at the same time. When can you open? A job can start when <b>all</b> jobs before it are done, so you need the largest number and not the smallest one:</p>
@@ -111,6 +115,7 @@ $$\text{end}(j) = \text{weeks}(j) + \max_{i \text{ before } j} \text{end}(i)$$
 <p>That gives 14 weeks. It is the <b>longest</b> way through the network: A, C, E, I with $4 + 7 + 2 + 1$. It is called the [[critical path::The longest chain of jobs in a project. If one of its jobs is late, the whole project is late]]. Kelley and Walker presented the idea in 1959, for building and repairing chemical plants. {{kew}}</p>
 <p>Now go backwards from week 14: when must each job end at the latest? The difference is the [[slack of a job::How many weeks a job can be late without making the project late]]. The floor has 2 weeks, the software 1. The racks have 0.</p>
 <p>So everybody is nervous about the software, and nobody calls the company that delivers the racks. The network tells you whom to call. But be careful: if the racks come two weeks earlier, you win only <b>one</b> week. Then another way is the longest one: A, B, F, H, I.</p>
+<p>Make the racks faster in the figure, week by week. Stop when the orange chain changes. From this moment on, money for the racks is wasted.</p>
 <div data-fig="project"></div>
 <div data-run="2"></div>
 <div data-ask="7"></div>` },
@@ -134,6 +139,7 @@ $$\min \sum_{i,j} c_{ij} x_{ij} \qquad \sum_j x_{ij} = s_i \qquad \sum_i x_{ij} 
 $$\underbrace{-1{,}335}_{\text{HCMC}\to\text{Vinh}} \ \underbrace{+\,465}_{\text{Da Nang}\to\text{Vinh}} \ \underbrace{-\,305}_{\text{Da Nang}\to\text{Quy Nhon}} \ \underbrace{+\,615}_{\text{HCMC}\to\text{Quy Nhon}} = -560 \text{ km per ton}$$
 <p>Do it with all 15 tons, and you save $15 \cdot 560 = 8{,}400$ ton-km. This one circle leads exactly to the best plan.</p>
 <p>In 1930, long before the computer and before linear programming, a man named A. N. Tolstoi used this idea for the Soviet railways. He had 10 factories and 68 cities. He went around the circles of the railway map, and improved the plan until no circle helped. About seventy years later Alexander Schrijver gave Tolstoi's numbers to a modern solver. The plan from 1930 was <b>the best possible one</b>. {{svr}}</p>
+<p>Search for the circle yourself. Click on an empty field, read the change per ton, and only accept it if it is negative. When no field helps any more, you have finished without a solver.</p>
 <div data-fig="table"></div>
 <p>A plan is the best one exactly if no circle improves it. One half is clear. The other half: take your plan and a better one. Their difference sends nothing extra into any city, so it consists of circles only. If the sum is cheaper, one of the circles must be cheaper. $\blacksquare$</p>
 <div data-ask="10"></div>` },
@@ -144,6 +150,7 @@ ${tab(['HCMC', 'Da Nang', 'Hai Phong', 'Can Tho', 'Buon Ma Thuot', 'Hanoi', 'Quy
 <p>Now the trader takes over the whole job. He buys everything at the mills and sells everything in the cities:</p>
 $$\underbrace{113{,}975}_{\text{sales}} - \underbrace{52{,}900}_{\text{purchases}} = 61{,}075$$
 <p>This number does not depend on the plan, because all tons are always bought and sold. And no trip brings more than it costs. So <b>every</b> plan costs at least 61,075 ton-km. Ours costs exactly this. Finished. $\blacksquare$</p>
+<p>A good student asks where the prices come from. Choose one place as zero, here HCMC. Then use the routes of the good plan, because on each of them the trader must win exactly nothing. HCMC sends to Can Tho over 170 km, so a ton in Can Tho is worth 170. HCMC sends to Quy Nhon over 615 km, so it is 615 there. Da Nang also sends to Quy Nhon, over 305 km, so a ton in Da Nang is worth $615 - 305 = 310$. Go on like this, and every place gets its number. For a bad plan the same calculation also gives prices, but then some empty route shows a profit. This route is the beginning of the next circle.</p>
 <p>These prices are the shadow prices of the solver. They also answer questions. Where should the next machine stand? A ton in Hai Phong is worth 450 more than a ton in HCMC. So each ton that you make in Hai Phong instead of HCMC saves 450 ton-km.</p>
 <div data-run="3"></div>
 <div data-ask="11"></div>` },
@@ -157,6 +164,7 @@ $$\boxed{\,\underbrace{\sum_j x_{ij}}_{\text{out}} - \underbrace{\sum_j x_{ji}}_
     { id: 'cement', lens: 'sc', title: 'Cement goes south', html: R`
 <p>Vietnam's limestone, and most of its cement plants, are in the north. A large part of the buildings are in the south. Take invented numbers, in thousand tons a month: Ninh Binh makes 120 and Thanh Hoa 70. Hanoi needs 50, Da Nang 25, Nha Trang 15, HCMC 70 and Can Tho 30.</p>
 <p>By road a ton costs 0.8 thousand VND per km. A ship from Hai Phong to HCMC costs 400 thousand per ton. By road, this would be about 1,150. How much should go by sea?</p>
+<p>Before you move the slider, decide: if the ships become a little larger, will cement in HCMC become cheaper?</p>
 <div data-fig="flow"></div>
 ${tab(['The ships can carry', 'Million VND a month', 'A ton in HCMC is worth', 'In Da Nang'], [0, 40, 80, 200].map(c => { const r = cement(c); return [c, fmt(r.cost), '+' + fmt(r.W.HCMC), '+' + fmt(r.W['Da Nang'])]; }))}
 <p>("Is worth" means: more than in Hanoi, in thousand VND per ton.) Now read slowly, because here is a piece of economics.</p>
@@ -180,6 +188,7 @@ ${tab(['From', 'To', 'Containers per hour'], GATE.map(a => [a[0], a[1], a[2]]))}
 <div data-ask="15"></div>` },
     { id: 'cut', lens: 'math', title: 'The narrowest place', html: R`
 <p>How do you prove that 95 is the maximum? Draw a line through the network, with the port on one side and the factories on the other. Everything must cross this line. So no flow can be larger than the capacities that cross it, from the port side to the other side. Such a line is a [[cut::A division of the nodes into two groups, with the source in one and the target in the other. Its capacity is the sum of the arcs that lead from the first to the second group]].</p>
+<p>Look for the smallest line by hand. Move one crossing to the other side, and read the new sum.</p>
 <div data-fig="cut"></div>
 <p>There are $2^4 = 16$ cuts here. The smallest one has 95. And this is always so:</p>
 <p class="key">The largest flow is as large as the smallest cut.</p>
@@ -223,6 +232,7 @@ ${tab(['From', 'To', 'Containers per hour'], GATE.map(a => [a[0], a[1], a[2]]))}
 <p>The city wants to spend 200 billion VND to widen the bridge road from 50 to 70 containers per hour.</p>
 <div data-essay="2"></div>` },
     { id: 'drill7', lens: 'math', title: 'Practice: whole numbers', html: '<div data-drills="28-31"></div>' }],
+  mine: [[R`Explain it`, R`Explain to somebody why Dijkstra's method may say "finished" and never look back. Use the picture with the water, and say which single condition the proof needs.`], [R`Use it`, R`Write down one of your own projects as jobs with "must wait for". Which chain is the longest? Which job has slack, although you worry about it most?`], [R`Doubt it`, R`A city wants to widen its worst bridge from 50 to 70 trucks per hour and expects 20 more. Which question about the whole network do you ask first, and how can the answer be 5, or even 0?`]],
   asks: [
     { q: 'A network has 40 cities and 39 roads, and you can get from every city to every other one. How many different ways lead from A to B (without using a road twice)?', opts: [['Exactly one', 'With n − 1 roads a connected network is a tree. There is no circle, so there is no choice.'], ['At least two', 'Then there would be a circle, and at least 40 roads.'], ['It depends on the lengths', 'Lengths decide which way is best, not how many ways exist.']] },
     { q: 'In the matrix of the roads, what is the entry in row Hanoi, column Hanoi of A²?', opts: [['5, the number of roads at Hanoi', 'Go to a neighbor and come back: one way for each neighbor.'], ['0, because Hanoi has no road to itself', 'That is the entry of A, not of A².'], ['1', 'There is one way for each of the five neighbors.']] },

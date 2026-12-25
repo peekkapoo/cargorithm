@@ -54,6 +54,7 @@ $$\frac{n!}{2} \qquad n = 5:\ 60 \qquad n = 10:\ 1{,}814{,}400 \qquad n = 20:\ 1
 <p>We test it on a famous problem: 52 places in Berlin, from a collection that researchers have used since 1991. {{rei}} Everybody in the world works on the same numbers, so everybody can compare. The best tour is known: <b>7,542</b>.</p>
 ${tab(['Tour', 'Length', 'Longer than the best'], [['A random order', '29,800', '+295%'], ['Nearest neighbor, from place 0', '8,980', '+19%'], ['Nearest neighbor, from the worst place', '10,298', '+37%'], ['Nearest neighbor, from the best place', '8,181', '+8%']])}
 <p>So the rule is much better than chance. And look at its weakness: at the beginning it finds short ways. But it leaves some places behind, and at the end it must collect them with long trips. You know this from R5 and R6. Greedy rules pay at the end.</p>
+<p>Click on different places to begin there. How much does the length change, although the rule stays the same? That difference is pure luck.</p>
 <div data-fig="tour"></div>
 <div data-run="0"></div>` },
     { id: 'try', lens: 'math', title: 'You against the computer', html: R`
@@ -91,6 +92,7 @@ ${tab(['Method', 'Best of 52 starts'], [['Only nearest neighbor', '8,181'], ['An
     { id: 'limits', lens: 'math', title: 'A floor under the tour', html: R`
 <p>To judge a tour, you need a number that <b>every</b> tour must exceed. There are easy ones.</p>
 <p><b>The tree.</b> Take a tour and remove one road. What is left connects all places. So the tour is longer than the cheapest way to connect all places. This is the [[minimum spanning tree::The cheapest set of connections that joins all places. It has no circles]], and it is easy to find: always add the shortest road that connects something new. (This is a greedy rule that is never wrong. There are such miracles.) For Berlin: 6,078.</p>
+<p>Test the tree with four places at the corners of a square with side 1. The cheapest tree has three sides, 3. The best tour has all four, 4. So the floor is right, but it is 25% too low. A tour must come home, and the tree does not know it.</p>
 <p><b>Two roads per place.</b> Each place has one road in and one road out. The two shortest ones cost at least so much. Add this over all places and divide by two, because each road is counted at both ends.</p>
 <p>So the truth lies between 6,078 and 7,542. This is a proof, but a weak one: our tour could still be 24% too long. We need a higher floor.</p>
 <div data-ask="5"></div>` },
@@ -108,6 +110,7 @@ $$\sum_{i, j \in S} x_{ij} \le |S| - 1$$
 <p>Here is the idea that changed operations research. In 1954 George Dantzig, Ray Fulkerson and Selmer Johnson had a map with 49 cities of the United States. {{dfj}} They did not write down all rules. They solved the model <b>without</b> them, looked at the picture, and added only the rules that were broken. Then they solved it again. They did it by hand, and they proved that their tour was the shortest.</p>
 <p>Do the same for Berlin. The first answer has four pieces. Forbid these four, and solve again. The new answer is one closed tour, all numbers are 0 or 1, and its length is <b>7,542</b>.</p>
 <p>Finished. The model with four rules is a floor for all tours, and it is as high as our tour. So the tour is the best of $10^{65}$. The whole proof consists of 52 simple rules and four sentences.</p>
+<p>Is it allowed to leave out rules and then speak of a proof? Yes, and the direction is what matters. A model with fewer rules allows more plans, so its best value can only be lower or equal (R4). If its answer happens to keep all the rules that we left out, it is a real tour. And no real tour can be shorter than the best one of a larger collection.</p>
 <p class="key">You do not need all rules. You need the ones that hurt.</p>
 <p>It does not always go so well. Usually you need several rounds, some broken numbers stay, and then the tree of R4 must help. But with this idea, researchers have solved problems with tens of thousands of places exactly. And you have met it already: the cuts in R4 were the same trick.</p>
 <div data-run="2"></div>
@@ -118,12 +121,14 @@ $$\sum_{i, j \in S} x_{ij} \le |S| - 1$$
 <p>Begin with a stupid plan: every customer gets his own truck. Out, back, out, back. Then join two customers $i$ and $j$ into one trip. What do you save?</p>
 $$\underbrace{2d_{0i} + 2d_{0j}}_{\text{two trips}} - \underbrace{(d_{0i} + d_{ij} + d_{j0})}_{\text{one trip}} = \boxed{\,s_{ij} = d_{0i} + d_{0j} - d_{ij}\,}$$
 <p>One way home and one way out disappear, and the road between the two is new. The saving is large if both are <b>far from the depot and close to each other</b>. This is what every dispatcher knows by feeling: first put together the far customers in the same corner.</p>
+<p>Test the formula at its ends. If both customers live in the same house, $d_{ij} = 0$, and you save one complete trip. If they lie on opposite sides of the depot, then $d_{ij} = d_{0i} + d_{0j}$, and you save nothing: the truck passes the depot anyway. It is never negative as long as the direct way is not longer than a detour.</p>
 <div data-ask="8"></div>` },
     { id: 'merge', lens: 'tech', title: 'Join, join, join', html: R`
 <p>G. Clarke worked at a cooperative in Manchester. In 1964 he and J. W. Wright turned this formula into a rule that is still inside many programs: {{clw}}</p>
 <ol><li>Calculate the saving for each pair, and sort them. The largest comes first.</li>
 <li>Go down the list. Join the two trips if the pair is on different trips, if both customers are at an <b>end</b> of their trip (next to the depot), and if the load still fits.</li></ol>
 <p>Our problem is again a famous one, with 31 customers. {{aug}} The stupid plan has 3,744 km. After 26 joins there are five trips, and <b>842</b> km.</p>
+<p>Go forward join by join. The first ones are far away from the depot. When do the savings become small, and which customers are left at the end?</p>
 <div data-fig="save"></div>
 <div data-run="3"></div>
 <div data-ask="9"></div>` },
@@ -141,6 +146,7 @@ $$\underbrace{2d_{0i} + 2d_{0j}}_{\text{two trips}} - \underbrace{(d_{0i} + d_{i
 ${tab(['Customer', 'Open'], MORNING.slice(1).map(m => [m[0], `${hour(m[3])} to ${hour(m[4])}`]))}
 <p>Follow a tour with two numbers per stop. If you come too early, you wait. If you come too late, somebody is angry:</p>
 $$\text{start}_j = \max\big(\text{open}_j,\ \text{start}_i + \text{work}_i + d_{ij}\big) \qquad \text{start}_j \le \text{close}_j$$
+<p>Try to find a good order yourself before you press the second button. Begin with the customer who closes first, and see why this alone is not enough.</p>
 <div data-fig="clock"></div>
 <p>The shortest tour takes ${SHORTM[1].drive} minutes of driving: ${SHORTM[0].map(i => MORNING[i][0]).join(', ')}. But it comes to the school 52 minutes too late, and to the office 38. Of all 120 orders, only <b>one</b> is on time: ${GOODM[0].map(i => MORNING[i][0]).join(', ')}, with ${GOODM[1].drive} minutes. That is ${pc(GOODM[1].drive / SHORTM[1].drive - 1)} more driving, and on the map it looks crazy.</p>
 <p>So do not laugh at a tour that goes back and forth. Ask for the opening hours first.</p>
@@ -186,6 +192,7 @@ $$2 \cdot 60.4 \cdot 4.1 + 0.57\,\sqrt{31 \cdot 9{,}215} = 495 + 305 = 800$$
 $$\frac{L}{N} = \frac{2r}{C} + 0.57\,\sqrt{\frac{A}{N}}$$
 <p>$N / A$ is the [[density::Customers per square kilometer]]. Take a city of 400 km², a depot 12 km away, and 120 parcels per truck:</p>
 ${tab(['Parcels a day', 500, '2,000', '8,000'], [['km per parcel', ...[500, 2000, 8000].map(n => fmt(perParcel(n), 2))]])}
+<p>Look at the ends of the formula. With more and more parcels the second part disappears, and only the way to the city and back is left, here $24 / 120 = 0.2$ km. No planning gets below this. With very few parcels the second part is everything, and each house is a small journey.</p>
 <p>The company with 8,000 parcels needs less than half of the way per parcel. The small one can plan as cleverly as it wants. It will never win against density. This is why parcel companies fight for every customer in a street where they already stop, why they give discounts to large shops, and why there are few of them.</p>
 <p>Now the price of a promise. Sales offers "choose your time": four windows a day, 8 to 11, 11 to 14, and so on. Then in each window only a quarter of the customers can be visited, over the <b>whole</b> city again. The density falls to a quarter, and the way from door to door doubles. 2,000 parcels with four windows cost ${fmt(perParcel(2000, 400, 120, 12, 4), 2)} km each: exactly as much as 500 parcels without windows.</p>
 <div data-fig="dense"></div>
@@ -216,6 +223,7 @@ ${tab(['Parcels a day', 500, '2,000', '8,000'], [['km per parcel', ...[500, 2000
 <p>A software company promises: "Our artificial intelligence always finds the shortest tours, for any number of trucks." Your boss wants to buy it.</p>
 <div data-essay="2"></div>` },
     { id: 'drill7', lens: 'sc', title: 'Practice: money and time', html: '<div data-drills="28-31"></div>' }],
+  mine: [[R`Explain it`, R`Explain to a child why a tour in which two roads cross can always be made shorter. Draw the crossing, and use only the sentence "the direct way is never longer than a detour".`], [R`Use it`, R`Plan your next round of errands with three or more stops. Write down the order that you would take by feeling. Then test one exchange of two roads, and one move of a stop. Did anything become shorter?`], [R`Doubt it`, R`Software promises tours that are 10% shorter. Ask for the comparison: shorter than what, on which test problems, and measured in kilometers or in hours at the door?`]],
   asks: [
     { q: 'A program tests a million tours per second. For 10 customers it needs 2 seconds. How long for 11?', opts: [['20 seconds', '11 times as many tours.'], ['2.2 seconds', 'The number does not grow by 10%, but by a factor of 11.'], ['4 seconds', 'Doubling would be nice. Factorials are worse.']] },
     { q: 'Why do people find good tours by eye?', opts: [['They see the shape and avoid crossings', 'This is what 2-opt does, step by step.'], ['They calculate all distances', 'Nobody does this.'], ['They know the best tour', 'They are a few percent away, and they do not know it.']] },

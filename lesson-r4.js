@@ -37,6 +37,7 @@ Lessons.r4 = {
   sections: [
   /* ================= Part 1 ================= */
   { id: 'half', lens: 'math', title: 'Two and a half cabins', html: R`
+<p>Until now a plan could contain 21.3 desks. We rounded, and nobody complained. In this stage we decide about warehouses, trucks and machines, and there the comfortable life ends.</p>
 <p>In 1957 Ralph Gomory listened to a talk at the US Navy. A model for a group of ships had a wonderful answer: it needed 1.3 aircraft carriers. Somebody said that a whole number would be nice. {{gmo}} Gomory thought about this sentence and decided to find a method for it.</p>
 <p>Your factory has the same problem in a smaller size. It wants to buy sanding robots and paint cabins:</p>
 ${tab(['', 'Robot', 'Cabin', 'You have'], [['Money (100 million VND)', 7, 5, 23], ['Space (10 m²)', 2, 4, 13], ['Saves (hours a day)', 11, 8, '']])}
@@ -92,6 +93,7 @@ ${tab(['Project', 'Costs', 'Brings a year', 'Per million'], PROJ.map(([n, w, v])
   { id: 'drill2', lens: 'math', title: 'Practice: branch and bound', html: '<div data-drills="4-8"></div>' },
   /* ================= Part 3 ================= */
   { id: 'words', lens: 'data', title: 'What 0 and 1 can say', html: R`
+<p>You have a machine now that can handle decisions with yes and no. What can you say to it?</p>
 <p>A variable that is only 0 or 1 looks poor. In fact it is the richest thing in a model. Let $y_i = 1$ mean "yes, we do $i$". Then you can write sentences:</p>
 ${tab(['Somebody says', 'You write'], [['At most two of these four.', '$y_1 + y_2 + y_3 + y_4 \\le 2$'], ['The saw or the robot, not both.', '$y_1 + y_6 \\le 1$'], ['At least one of them.', '$y_1 + y_6 \\ge 1$'], ['The shop page only with the robot (it is the star of the film).', '$y_5 \\le y_6$'], ['Either both or none.', '$y_1 = y_2$'], ['If we do 1 and 2, then also 3.', '$y_1 + y_2 - 1 \\le y_3$'], ['If a truck drives, it costs 500 and carries at most 20.', '$x \\le 20\\,y$ and $500\\,y$ in the goal'], ['If we buy from him, then at least 100.', '$x \\ge 100\\,y$']])}
 <p>There is a safe way to find such a line, and to check it: write down all cases. "Only with" means that one case is forbidden, $y_5 = 1$ with $y_6 = 0$. Now look for a line that this point breaks and all others keep. $y_5 \le y_6$: $1 \le 0$ is false, good. $0 \le 0$, $0 \le 1$ and $1 \le 1$ are true. Done.</p>
@@ -101,7 +103,7 @@ ${tab(['Somebody says', 'You write'], [['At most two of these four.', '$y_1 + y_
 <p>A harder one. Two jobs need the same machine. Job 1 takes 3 hours, job 2 takes 4. Let $s_1$ and $s_2$ be the start times. Then <b>either</b> job 1 is first, $s_1 + 3 \le s_2$, <b>or</b> job 2 is first, $s_2 + 4 \le s_1$. But a model needs <b>all</b> its rows to be true. An "or" does not exist.</p>
 <p>The trick: a variable $y$ that switches one row off.</p>
 $$s_1 + 3 \le s_2 + M(1 - y) \qquad\qquad s_2 + 4 \le s_1 + M y$$
-<p>With $y = 1$ the first row is the real rule. The second one says that $s_2 + 4$ is smaller than something enormous, and that is always true. With $y = 0$ it is the other way round. $M$ is only a number that is large enough, and everybody calls it [[big M::A large number that switches a rule off if a yes-or-no variable has the right value]].</p>
+<p>With $y = 1$ the first row is the real rule. The second one says that $s_2 + 4$ is smaller than something enormous, and that is always true. With $y = 0$ it is the other way round. $M$ is only a number that is large enough, and everybody calls it [[big M::A large number that switches a rule off if a yes-or-no variable has the right value]]. Test it with numbers. Job 1 at 0 and job 2 at 3, with $y = 1$ and $M = 100$: $3 \le 3$ and $7 \le 100$. Both true. Now start job 2 at 2: the first row says $3 \le 2$, and the plan is refused.</p>
 <p>This little trick carries half of all models in this stage: the machines of S13, open or closed warehouses (R6), trucks that arrive one after the other (R7). In Part 4 you will see its dark side.</p>
 <div data-run="2"></div>` },
   { id: 'pairs', lens: 'sc', title: 'Yes, no, and a life', html: R`
@@ -118,6 +120,7 @@ $$\max \sum_r n_r z_r \qquad \sum_{r \text{ with couple } i} z_r \le 1 \quad\tex
   { id: 'drill3', lens: 'data', title: 'Practice: say it with 0 and 1', html: '<div data-drills="9-14"></div>' },
   /* ================= Part 4 ================= */
   { id: 'trick', lens: 'math', title: 'The switch in a factory', html: R`
+<p>A switch needs a large number. How large? This question looks like a detail for programmers. It decides whether you get an answer.</p>
 <p>You know this product from S5: demand for six months, 40, 10, 60, 30, 5 and 55 pieces. Each order costs 60, and a piece costs 1 for each month on the shelf. In S5 a table of Wagner and Whitin found the best plan. Now write it as a model. $x_t$ is what comes in month $t$, $S_t$ is the stock at the end, $y_t$ says if there is an order:</p>
 $$\min \sum_t (60\,y_t + S_t) \qquad S_{t-1} + x_t - d_t = S_t \qquad x_t \le M y_t$$
 <p>The last row is the switch. Without an order ($y_t = 0$) nothing can come. With an order, $M$ must be large enough so that it does not disturb. The whole demand is 200, so $M = 200$ is enough. Many people write 1,000,000. "It is only a big number," they say. "It makes no difference."</p>
@@ -146,13 +149,15 @@ ${tab(['', 'Model with M = 200', 'Model with shares'], [['Bound of the relaxatio
   { id: 'drill4', lens: 'math', title: 'Practice: big and small M', html: '<div data-drills="15-19"></div>' },
   /* ================= Part 5 ================= */
   { id: 'cut', lens: 'math', title: 'Divide, and round down', html: R`
+<p>You can write a better model by thinking. Can a computer also make a model better, without understanding it?</p>
 <p>Back to the robots and cabins, and to Gomory. He had this idea a few days after the talk about the 1.3 carriers. Look at the row for the space:</p>
 $$2x + 4y \le 13 \quad\Rightarrow\quad x + 2y \le 6.5$$
-<p>We only divided by 2. But $x$ and $y$ are whole, so $x + 2y$ is whole. A whole number that is at most 6.5 is at most <b>6</b>. So:</p>
+<p>So far this is nothing new. We only divided by 2. But $x$ and $y$ are whole, so $x + 2y$ is whole. A whole number that is at most 6.5 is at most <b>6</b>. So:</p>
 $$x + 2y \le 6$$
 <p>This is a new row, and no whole plan breaks it. But the corner $(1.5,\ 2.5)$ does: $1.5 + 5 = 6.5$. The false answer is cut off. Such a row is called a [[cut::A new row that no whole plan breaks, but the present answer of the relaxation does]].</p>
 <p>It works with sums of rows, too. Take the money row once and the new row twice:</p>
 $$(7x + 5y) + 2(x + 2y) \le 23 + 12 \quad\Rightarrow\quad 9x + 9y \le 35 \quad\Rightarrow\quad x + y \le 3.89 \quad\Rightarrow\quad x + y \le 3$$
+<p>Go through the two cuts in the figure. Watch two things: which corner disappears, and whether a dot is lost.</p>
 <div data-fig="cuts"></div>
 <p>With this second cut, the best corner is $(3, 0)$ with 33. It is whole. So it is the best plan, and you have proved it with two lines and without a tree.</p>
 <div data-ask="10"></div>` },
@@ -226,6 +231,7 @@ ${tab(['Color', ...Array.from({ length: 8 }, (_, t) => 'W' + (t + 1))], COLOR.ma
 <p>The <b>owner</b> asks about the 60 projects. You have a plan and a gap.</p>
 <div data-essay="2"></div>` },
   { id: 'drill7', lens: 'tech', title: 'Practice: stop or wait?', html: '<div data-drills="28-31"></div>' }],
+  mine: [[R`Explain it`, R`Explain to somebody how you can be sure that no plan is better, although you have looked at only seven of 64. Use the budget of the owner and the sentence "at most".`], [R`Use it`, R`Choose one decision with a fixed cost from your life, such as a season ticket or a gym. Write it with a yes-or-no variable and the smallest correct M. What happens if you choose M a hundred times too large?`], [R`Doubt it`, R`The solver has run for an hour and shows a gap of 3%. A colleague wants to wait until tomorrow for the best plan. Which question about your data decides who is right?`]],
   asks: [
     { q: 'You need a whole number of trucks. The relaxation says 6.2 trucks, cost 6.2 million. What do you know for sure?', opts: [['The real cost is at least 6.2 million', 'The relaxation is never worse than the real problem.'], ['You need 6 trucks', 'With 6 trucks something may not fit.'], ['You need 7 trucks', 'Perhaps. But rounding up can also break a rule, or be too many.']] },
     { q: 'Your computer tests all plans for 30 projects in one second. How long does it need for 50?', opts: [['12 days', '20 projects more: $2^{20}$ is about a million. A million seconds are 12 days.'], ['20 seconds', 'Each project doubles the time. It does not add a second.'], ['Less than an hour', 'An hour has 3,600 seconds, that is only 12 more projects.']] },

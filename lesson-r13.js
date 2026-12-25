@@ -68,6 +68,7 @@ $$\text{profit}_s = \sum_c \max(0,\ u_c - k_{sc}) - f_s$$
 <p>If it is positive, the place opens. If not, it stays closed. This is an easy problem: one line for each place. And the result is a floor:</p>
 $$\boxed{\,L(u) = \sum_c u_c - \sum_s \max(0,\ \text{profit}_s)\,}$$
 <p>Why is this a floor for every real plan? In a real plan, each customer is served once, so what we collect and what we pay out are the same. The money goes round in a circle, and the plan costs what it costs. But here, each place may also do whatever is best for itself. More freedom, so the total can only be lower. It is true for <b>every</b> $u$, even for stupid ones.</p>
+<p>Look at the simplest price list, $u = 0$ for everybody. Nobody opens, nothing is collected, and the floor is 0. True, but useless. Then the lists in the table:</p>
 ${tab(['Prices', 'Collected', 'Profit of A, B, C', 'Floor'], [[5, 5, 5, 5], [7, 5, 6, 7], [8, 6, 6, 8], [10, 8, 8, 10]].map(u => { const f = floorAt(u); return [u.join(', '), f.all, f.o.map(p => fmt(p[1])).join(', '), `<b>${f.f}</b>`]; }))}
 <p>In R6, the offers were not allowed to be too high. Now they may be, but profits are subtracted. With 10, 8, 8, 10 the places become rich, and the floor falls to 14. The best prices lie in the middle and give 25. And opening A and C costs 25. The gap is zero.</p>
 <p>This is [[Lagrangian relaxation::Take away the rule that makes a problem hard, and put a price on breaking it. For each price, the easy problem gives a floor]]. Marshall Fisher called it one of the most useful ideas of the 1970s. {{fsl}}</p>
@@ -83,6 +84,7 @@ $$u_c \leftarrow \max\big(0,\ u_c + t \cdot (1 - \text{number of places that ser
 <p>And the step $t$? A good rule: take a part $\theta$ of what is still missing, divided by the sum of the squared mistakes.</p>
 $$t = \theta \cdot \frac{\text{ceiling} - \text{floor now}}{\sum_c (\text{mistake}_c)^2}$$
 <p>If the floor does not rise for some rounds, make $\theta$ smaller. Now let the prices of the 25 cities of Vietnam learn. We start with the freight from the fifth nearest place:</p>
+<p>Before you move the slider: the floor starts at 11 and the real plan at 87. Which of the two will come to 56.33 first?</p>
 <div data-fig="learn"></div>
 <p>Look at round 10. The floor is 55.2, and we already have a plan for 56.7. So we <b>know</b> that this plan is at most 2.7% too expensive. After 19 rounds, the floor touches the ceiling at 56.33. No solver was used, only adding and comparing.</p>
 <div data-run="0"></div>
@@ -139,6 +141,7 @@ $$V(x) = \max\Big(V(x - 1),\ \max_i\ V(x - \text{length}_i) + y_i\Big)$$
     { id: 'drill3', lens: 'math', title: 'Practice: patterns', html: '<div data-drills="10-14"></div>' },
     { id: 'loop', lens: 'tech', title: 'Two programs talk to each other', html: R`
 <p>Now let it run. The <b>master</b> plans with the patterns that it has, and says what each length is worth. The <b>knapsack</b> takes these prices and looks for a pattern worth more than one bar. The new pattern becomes a column, and the master plans again.</p>
+<p>Follow the talk round by round. Watch the prices: which length becomes cheaper after a good pattern for it has been found?</p>
 <div data-fig="talk"></div>
 <p>In round 5 the best pattern in the whole world is worth exactly 1. So no pattern, written or not, can improve the plan. <b>80.5 bars is the best of the linear program with all patterns</b>, although we have seen only some of them.</p>
 <p>And there is a proof that you can check without a computer. The last prices are 0.4, 0.4, 0.3 and 0.2. No bar can be cut into pieces worth more than 1. All ordered pieces together are worth $40 \cdot 0.4 + 60 \cdot 0.4 + 75 \cdot 0.3 + 90 \cdot 0.2 = 80.5$. So you need at least 80.5 bars.</p>
@@ -172,6 +175,7 @@ ${tab(['Run', 1, 2, 3, 4, 5], [['Kilometers', 810, 868, 815, 827, 844]])}
     { id: 'letters', lens: 'math', title: 'Every letter is a rule', html: R`
 <p>Write the letter as a rule. $\theta$ is what the boss believes about the freight, and $y_A = 1$ means that A is open:</p>
 $$\theta \ge 22 - 6\,y_A - 6\,y_C$$
+<p>Test the letter with the plan that nobody has tried yet, A and C. It says: at least $22 - 6 - 6 = 10$. The true freight of this plan is 12. So a letter can be too low, but never too high. This is why the boss may trust every letter, and why he needs more than one.</p>
 <p>This is true for every plan. If B is closed, the freight can only be higher. In general: let $u_c$ be what customer $c$ pays in the plan of the boss. A place $s$ can save $\max(0,\ u_c - k_{sc})$ for him, and no more:</p>
 $$\boxed{\,\theta \ \ge\ \sum_c u_c - \sum_s \Big(\sum_c \max(0,\ u_c - k_{sc})\Big)\, y_s\,}$$
 <p>(These are the prices of Part 1 again! A letter is a relaxation, with the prices that fit the plan of the boss.)</p>
@@ -196,6 +200,7 @@ ${tab(['Round', 'The boss opens', 'He believes', 'True cost', 'Letter: freight i
 <p>In 1983 Scott Kirkpatrick, Daniel Gelatt and Mario Vecchi at IBM took an idea from metal. {{kgv}} If you cool hot steel quickly, its atoms freeze where they are, and it breaks easily. If you cool it slowly, they have time to find good places.</p>
 <p>So give the search a temperature $T$. A step that makes the tour shorter is always accepted. A step that makes it <b>longer</b> by $\Delta$ is accepted with the chance</p>
 $$P = e^{-\Delta / T}$$
+<p>At the two ends you find methods that you know. If $T$ goes to 0, no bad step is ever accepted: this is the search of R7. If $T$ is enormous, every step is accepted: this is a blind walk. Neither is good. The strength lies in the way from one to the other.</p>
 <p>At $T = 100$, a step that costs 100 more is accepted in 37% of the cases, one that costs 500 in less than 1%. At $T = 5$, almost no bad step survives. Begin hot and cool down slowly. This is [[simulated annealing::A search that also accepts worse steps, often at the beginning and almost never at the end]].</p>
 <p>We test it on Berlin, with 20 runs each. Each run starts with a random tour, and a step turns a piece of the tour around.</p>
 ${tab(['Steps', 'Always cold', 'Cooled from 300 to 5', 'Always hot (300)'], [['10,000', '8,280', '8,152', '15,895'], ['100,000', '8,264', '7,654', '14,760'], ['300,000', '8,264', '<b>7,543</b>', '14,434']])}
@@ -244,6 +249,7 @@ ${tab(['What you see', 'Idea', 'Gives a floor?', 'Example'], [['One group of rul
 <p>The network model with 300 possible warehouses has run all night. The solver reports a plan for 91.4 million, a floor of 88.0 million, and it goes on. The board meets at ten.</p>
 <div data-essay="2"></div>` },
     { id: 'drill7', lens: 'math', title: 'Practice: believe it or not', html: '<div data-drills="28-31"></div>' }],
+  mine: [[R`Explain it`, R`Explain to a friend what a floor and a ceiling are, and why somebody who knows both can stop although he does not know the best plan. Use the price of a flat or a flight as an example.`], [R`Use it`, R`Think of a large task of yours. Which single rule or decision ties all its parts together? What would happen if you put a price on it, or decided it first and let the rest follow?`], [R`Doubt it`, R`A search found 798 km, and the old plan had 815. Write down four questions about the test, and one about the floor, before you believe that the new method is better.`]],
   asks: [
     { q: 'Your model has 30 machines and takes an hour. Each new machine doubles the time. You buy a computer that is 8 times as fast. How many machines can you plan in an hour?', opts: [['33', '8 = 2 · 2 · 2, so three more.'], ['240', 'Only if the work grew in proportion.'], ['60', 'For 30 more machines, you would need a computer that is a billion times as fast.']] },
     { q: 'Your plan costs 200. A relaxation says 190. What do you know?', opts: [['The plan is at most 10 too expensive', 'The best cost lies between 190 and 200.'], ['There is a plan for 190', 'Perhaps not. The easier problem can break rules.'], ['The best plan costs 195', 'The truth can be anywhere between the two.']] },

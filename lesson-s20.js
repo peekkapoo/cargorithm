@@ -45,6 +45,7 @@ Lessons.s20 = {
 <p>Put yourself on the side of the carrier. What does the trip cost him?</p>
 ${tab(['Part', 'Calculation', 'Thousand VND'], [['Fuel, tires, toll', '1,700 km · 9', '15,300'], ['Driver, loan, insurance', '2.5 days · 2,800', '7,000'], ['Loading and unloading', '', '1,700'], ['One way', '', '<b>24,000</b>']])}
 <p>Is there anything in this table that depends on the weight? Nearly nothing. A full truck needs a bit more fuel, perhaps 10%. All the rest is the same for 1 ton and for 15 tons. So the truck costs, and not the ton:</p>
+<p>Drive with 15 tons, then with 7.5, then with 3. Watch how the price of a kg reacts, and at which end of the curve one more ton helps most.</p>
 <div data-fig="truck"></div>
 <p>This is the first law of transport. The cost of a trip is <b>fixed</b>. The cost per kilogram is this fixed cost divided by what is on the truck. Each half-empty truck doubles the price of the goods on it. A price "per ton and kilometer", as you often read, is always a price for a certain load.</p>
 <div data-ask="0"></div>
@@ -54,6 +55,7 @@ ${tab(['Part', 'Calculation', 'Thousand VND'], [['Fuel, tires, toll', '1,700 km 
 ${tab(['From', 'Thousand VND per kg'], RATE.map(([k, p]) => [k ? fmt(k) + ' kg' : 'less than 100 kg', fmt(p, 1)]).concat([['a whole truck', '34,000 for all']]))}
 <p>Now the strange bill is clear. 450 kg at 5.0 are 2,250. But 500 kg at 4.2 are 2,100. So you write "500 kg" on the paper, although there are only 450. This is allowed, it is common, and it has a name: "ship as". You know such edges from the discounts in S15.</p>
 <p>Where does the zone begin? The bill for 500 kg is 2,100. At 5.0 per kg you reach it with $2{,}100 / 5 = 420$ kg. So between 420 and 500 kg you always pay for 500.</p>
+<p>In general: if the next price $p_2$ begins at $Q$ kg and you pay $p_1$ below it, then from $Q \cdot p_2 / p_1$ on you should ship as $Q$. The closer the two prices are, the smaller this zone. If they are equal, it disappears, and the bill is an honest straight line.</p>
 <p>The same thought gives the border to the whole truck. At 3.0 per kg, 34,000 buy 11,333 kg. If you have more than 11.3 tons, take the whole truck, and let a quarter of it be empty. It is also faster, because nobody unloads it on the way.</p>
 <div data-ask="1"></div>
 <div data-run="0"></div>` },
@@ -85,6 +87,7 @@ $$\max\; 55\,s + 55 \cdot 1.25\,t \qquad s + t \le 68 \qquad 0.12\,s + 1.25\,t \
   { id: 'drill2', lens: 'sc', title: 'Practice: weight and space', html: '<div data-drills="4-8"></div>' },
   /* ================= Part 3 ================= */
   { id: 'bills', lens: 'data', title: 'Somebody published the bills', html: R`
+<p>Until now all numbers came from one invented carrier. Is the first law of transport more than a good story? For this you need bills.</p>
 <p>Freight prices are secrets. Carriers do not like to show them, and customers do not like to tell what they pay. But there is a treasure. The American program for HIV medicine, which you know from S15, had to publish not only its orders but also its freight costs. {{usd}} You get ${fmt(Bills.length)} deliveries between 2006 and 2015: the way, the country, the weight, the freight, and the value of the goods.</p>
 <div data-fig="bills"></div>
 <p>At first sight, chaos. The bills go from less than one dollar to hundreds of thousands. But both axes are drawn in a special way: each step is a factor of 10. And now you see that the clouds are long and go up like a road.</p>
@@ -98,6 +101,7 @@ $$\text{freight} = A \cdot w^{\beta}$$
 $$\ln(\text{freight}) = \ln A + \beta \ln w$$
 <p>This is a straight line, with the slope $\beta$. So you can use everything from K1: regression on the logarithms. For all deliveries of at least 30 kg:</p>
 ${tab(['', 'Deliveries', 'β', 'A', 'Explained (R²)'], ['Airplane', 'Truck', 'Ship'].map((n, i) => [n, fmt(LINE[i].n), fmt(LINE[i].b, 2), fmt(LINE[i].A), pc(LINE[i].r2)]))}
+<p>Why must $\beta$ lie between 0 and 1? If it were above 1, two half shipments would be cheaper than one whole one, and everybody would split his goods until the effect was gone. If it were below 0, a heavier shipment would cost less, and people would add stones. (On a small scale this does happen: it is the "ship as" zone of Part 1.) So the data had little choice about the range. What they tell you is the place within it.</p>
 <p>What does $\beta = 0.61$ mean for your work? <b>Twice the weight costs $2^{0.61} = 1.53$ times as much</b>, and not 2 times. Per kg you save $1 - 2^{0.61 - 1} = 24\%$. Ten times the weight: 59% less per kg. For trucks and ships the effect is even stronger, because there a larger part of the cost is fixed.</p>
 <p>The first law of transport from Part 1 is really there, in thousands of bills written by hundreds of people who had never heard of it.</p>
 <div data-run="2"></div>
@@ -126,6 +130,7 @@ $$C(Q) = \frac{D}{Q}\,A\,Q^{\beta} + h\,Q = D A\,Q^{\beta - 1} + h\,Q$$
 $$-(1 - \beta)\,D A\,Q^{\beta - 2} + h = 0 \quad\Rightarrow\quad \boxed{\,Q^* = \left(\frac{(1 - \beta)\,D A}{h}\right)^{\frac{1}{2 - \beta}}}$$
 <div data-fig="size"></div>
 <p>Test it with the two ends. If $\beta = 0$, each shipment costs the same, $A$. Then $Q^* = \sqrt{DA/h}$. This is the EOQ of S5! (Without the 2, because the goods wait at both ends.) If $\beta = 1$, there is no reason to wait, and $Q^* = 0$: send everything at once. Real life lies between, and so does the formula.</p>
+<p>The formula also has a border that it does not know: the vehicle. If $Q^*$ is larger than one truck, the law $AQ^\beta$ ends there, because the second truck costs as much as the first. Then a full truck is the answer, and the formula only told you the direction.</p>
 <p>For the medicine: 150 kg a week, 72 dollars per kg, 25% a year, and the line for airplanes. $Q^* = ${fmt(QM)}$ kg, a shipment every ${fmt(QM / MED.D, 1)} weeks. This costs ${fmt(week(QM, MED.D, AIR.A, AIR.b, MED.h))} dollars a week. One shipment every week costs ${fmt(week(150, MED.D, AIR.A, AIR.b, MED.h))}.</p>
 <p>And the bottom of the curve is flat, as in S5. Half of $Q^*$ costs only ${pc(week(QM / 2, MED.D, AIR.A, AIR.b, MED.h) / week(QM, MED.D, AIR.A, AIR.b, MED.h) - 1)} more. So do not wait for ${fmt(QM)} kg if a customer is waiting. But do not send 150 kg either.</p>
 <div data-ask="9"></div>
@@ -142,6 +147,7 @@ $$-(1 - \beta)\,D A\,Q^{\beta - 2} + h = 0 \quad\Rightarrow\quad \boxed{\,Q^* = 
 <p>Baumol and Vinod wrote in 1970 that you can compare all ways of transport if you translate everything into stock. {{bav}} A slow ship means more goods on the way. An unpunctual one means more safety stock. You know both parts from S15:</p>
 $$\text{cost per kg} = \underbrace{f}_{\text{freight}} + \underbrace{h L}_{\text{on the way}} + \underbrace{h\,z\,\frac{\sqrt{L\sigma^2 + D^2 s^2}}{D}}_{\text{safety stock}}$$
 <p>With 25% a year, $h = 25 \cdot 0.25 / 52 = 0.12$ dollars per kg and week. Seven weeks cost 0.84. The airplane saves six weeks, or 0.72 dollars per kg, and costs 4.45 more. For money alone, no shirt should ever fly.</p>
+<p>Read the formula at its ends. Sand has nearly no value, so $h \approx 0$, and only $f$ is left: always the cheapest way. Diamonds have an enormous $h$, and $f$ no longer matters: always the fastest. All real decisions lie between sand and diamonds.</p>
 <div data-ask="11"></div>
 <p>Turn the question round: how much must a kg be worth, so that it should fly? Six weeks at 25% a year are 2.9% of the value. If 2.9% shall pay 4.45 dollars, the kg must be worth 154 dollars. Phones, medicine, chips. This number is called the break-even value density. It is the first thing to calculate when somebody asks "ship or airplane?"</p>` },
   { id: 'tariff', lens: 'sc', title: 'But many shirts do fly', html: R`
@@ -155,6 +161,7 @@ $$\text{cost per kg} = f + hL + \text{safety stock} + v \cdot \ell \cdot L$$
 <p>The forwarder offers four ways:</p>
 ${tab(['Way', 'Dollars per kg', 'Weeks', '± weeks'], WAY.map(w => [w[0], fmt(w[1], 2), fmt(w[2], w[2] % 1 ? 1 : 0), fmt(w[3], 1)]))}
 <p>Move the two sliders, and see which way wins:</p>
+<p>Begin with the shirt, 25 dollars and 0%. Raise only the loss, and note when the winner changes. Then go back and raise only the value.</p>
 <div data-fig="map"></div>
 <p>The map has four countries. Bottom left, goods that are cheap and patient: the ship. Top right, valuable and impatient: the airplane. Between them the train, and the mixture "ship to Dubai, then airplane". Nobody can say "the train is good". It is good for goods in its country.</p>
 <p>And notice the form of the borders. What counts is only the <b>product</b> of value and loss. A shirt for 25 dollars that loses 4% a week has the same border as a phone part for 100 dollars that loses 1%.</p>
@@ -171,6 +178,7 @@ ${tab(['Way', 'Dollars per kg', 'Weeks', '± weeks'], WAY.map(w => [w[0], fmt(w[
 $$p_N + p_S = 46$$
 <p>If all trucks are full in both directions, the numbers are equal: $q$ trucks north and $q$ south. Then $p_N = \frac{120 - q}{2}$ and $p_S = \frac{76 - q}{2}$. Put them into the first equation:</p>
 $$\frac{196 - 2q}{2} = 46 \quad\Rightarrow\quad q = 52, \quad p_N = 34, \quad p_S = 12$$
+<p>One more test. If both directions wanted the same, $120 - 2p$ each, then $p_N = p_S = 23$, half of the round trip. So the difference between the two prices has nothing to do with the road. It measures only how unequal the demand is.</p>
 <p>Here are the two prices of the first page. Nearly three to one, for the same road, and nobody cheats. Now suppose that the south sends much less, only $20 - 2p_S$. The same calculation gives $q = 24$ and $p_S = -2$. Negative? Then the price is 0, and some trucks drive home empty. The way north must carry the whole cost: $p_N = 46$, 28 trucks go north, 20 come back full and 8 empty.</p>
 <div data-fig="two"></div>
 <p>You have seen this rule in R3: <b>if something is left over, its price is zero. If it has a price, nothing is left.</b> The free places on the way back are a limit with slack. The prices of transport are shadow prices. A linear program finds them without any theory:</p>
@@ -188,6 +196,7 @@ $$\frac{196 - 2q}{2} = 46 \quad\Rightarrow\quad q = 52, \quad p_N = 34, \quad p_
 <p>A shoe company sells 1,000 boxes a week in Europe, ± 400. A box costs 2 dollars by ship (7 weeks) and 8 by air (1 week). A box in stock or on the way costs 0.60 a week, because shoes become old. A missing box costs 25.</p>
 <p>All by ship: 2,000 for the freight, 4,200 for 7,000 boxes on the water, and a large safety stock, together ${fmt(7803)} dollars a week. All by air: ${fmt(8567)}. The ship wins. The question seems to be answered.</p>
 <p>But why "all"? A part of the demand is <b>certain</b>. The company will sell 700 boxes in nearly every week. These can swim, they need no speed. Only the uncertain part needs the airplane. So send a fixed number by ship every week, and fill up by air when the stock is low:</p>
+<p>Two dashed lines show the pure plans. Before you move the slider, decide where the mixture can be better than both.</p>
 <div data-fig="base"></div>
 <p>With 850 boxes by ship and the rest by air (15% on average), it costs ${fmt(7161)}, 8% less than the best single way. Allon and Van Mieghem studied this policy. They call it [[tailored base-surge::Use the cheap, slow source for a constant base, and the fast, expensive one only when demand is above it]], and gave a square-root formula for the size of the base. {{alv}}</p>
 <p>The idea is larger than ships and airplanes. A cheap supplier far away and a fast one nearby (S15). Permanent workers and overtime (S10). Your own trucks and rented ones. Each time: the base slow and cheap, the peaks fast and expensive.</p>
@@ -208,6 +217,7 @@ $$\text{ship: } 18{,}000 \cdot 0.053 / 1{,}000 = 0.95 \text{ kg} \qquad \text{ai
 <p>And your friend with the small furniture workshop wants to know why his bill for the airplane was so high, 600 kg for chairs that weigh 220.</p>
 <div data-essay="2"></div>` },
   { id: 'drill7', lens: 'sc', title: 'Practice: base, peak and carbon', html: '<div data-drills="26-31"></div>' }],
+  mine: [[R`Explain it`, R`A friend found two prices for the same road, 34 million to the north and 12 million to the south. Explain why nobody cheats. Use the farmer with the sheep, or a better example of your own.`], [R`Use it`, R`Take a parcel that you sent or received. Estimate its real weight and its volume weight. Which one was paid for, and how could the box be changed?`], [R`Doubt it`, R`The line through 4,096 bills explains about half of the differences. Your manager wants to use it to judge one single bill. What can the line do, what can it not do, and what do you need instead?`]],
   asks: [
     { q: 'A truck drives with 5 tons and not with 15. What happens to the cost per ton?', opts: [['It becomes three times as high', 'The trip costs the same, and a third of the goods must pay it.'], ['It stays the same', 'Then the trip with 5 tons would cost a third.'], ['It falls, because the truck is lighter', 'You save a little fuel, that is all.']] },
     { q: 'You have 95 kg. Up to 100 kg the price is 6.0 per kg, from 100 kg on 5.0. What do you do?', opts: [['Pay for 100 kg: 500 and not 570', 'The zone begins at $500 / 6 = 83$ kg.'], ['Pay for 95 kg', '$95 \\cdot 6 = 570$'], ['Take out 5 kg and send 90', '$90 \\cdot 6 = 540$, still more than 500, and 5 kg stay at home.']] },
