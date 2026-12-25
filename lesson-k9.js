@@ -75,6 +75,7 @@ ${tab(['Level', 'Example', 'Reaction'], [['<b>Stop</b>', 'Empty file, pattern be
 <p>The file is healthy. Is the model? A single large error says nothing. Demand is noisy. But if the errors point in the <b>same direction</b> week after week, the world has moved. You know the tool from S14, the CUSUM of Ewan Page. {{pag}} Divide each error by its usual size (standard deviation), then collect:</p>
 $$S_t = \max\,(0,\; S_{t-1} + e_t - k), \qquad \text{alarm if } S_t > h$$
 <p>The allowance $k = 0.5$ eats up the noise. A change that pushes the errors up by 1 adds 0.5 per week on average, so a limit of $h = 4$ is reached after about eight weeks. A second sum, with $-e_t$, watches the other direction.</p>
+<p>The two numbers have different jobs. $k$ decides <b>which</b> changes you want to see. A change smaller than 0.5 is eaten up completely in most weeks, and you will find it late, or never. $h$ decides <b>how sure</b> you want to be. So first ask which change would cost you money, and then choose $k$ as half of it.</p>
 <div data-fig="cusum"></div>
 <p>How good is an alarm? Two numbers describe it: how long until a <b>false</b> alarm, and how long until a <b>real</b> change is found.</p>
 ${tab(['Limit h', 'Weeks until a false alarm', 'Weeks to find a change of 0.5', 'of 1', 'of 2'], [['3', '118', '17', '6.4', '2.7'], ['4', '335', '27', '<b>8.4</b>', '3.3'], ['5', '931', '38', '10.4', '4.0'], ['6', '2,552', '51', '12.4', '4.7'], ['One single error above 3', '741', '161', '44', '6.3']])}
@@ -136,6 +137,7 @@ $$C(T) = \frac{K}{T} + \frac{d\,T}{2} \qquad\Rightarrow\qquad T^* = \sqrt{\frac{
 <p>Two estimates for the same product: the machine says 100, the person says 160. Who is right? Probably neither. If both are honest and their errors are independent, with the standard deviations $\sigma_m$ and $\sigma_p$, then the best mixture gives each one a weight that shrinks with its variance (K6):</p>
 $$w_{\text{person}} = \frac{\sigma_m^2}{\sigma_m^2 + \sigma_p^2}$$
 <p>If the machine is usually wrong by 20 and the person by 40, the person gets $\frac{400}{400 + 1{,}600} = 20\%$. The mixture: $100 + 0.2 \cdot 60 = 112$. Its error is $\sqrt{\frac{400 \cdot 1{,}600}{2{,}000}} = 17.9$, smaller than <b>both</b>.</p>
+<p>Check the ends. If the machine is never wrong, the person gets the weight 0. If the person knows the answer because the customer has just called, his error is zero, and he gets everything. So the same Ms. Green deserves different weights on different days. It depends on what she knows, and not on how sure she sounds.</p>
 <p>So even a worse estimate helps, if its mistakes are <b>different</b> ones. This is the whole secret of good teams of people and machines. A person who looks at the same chart as the machine has the same errors, and only adds noise. A person who has talked with the customer has other errors.</p>
 <p>What follows for the design of the work? Do not ask people "Is this number right?" Ask them: "<b>What do you know that the machine cannot know?</b>" A promotion, a photo in a magazine, a shop that closes. And let the machine calculate what this means.</p>
 <div data-ask="13"></div>` },
@@ -166,6 +168,7 @@ $$0.95^{20} = 0.36$$
 <p>What helps? A check after each step that finds a share $c$ of the mistakes, and lets the step be repeated. Then the chance that a step is wrong <b>and</b> accepted is</p>
 $$q = \frac{(1 - p)(1 - c)}{1 - (1 - p)\,c}$$
 <p>(The step ends right with probability $p$, wrong and unseen with $(1-p)(1-c)$, or begins again with $(1-p)c$. The denominator is the geometric series of T3.) With $p = 0.95$ and $c = 0.9$: $q = 0.0052$, and $(1 - q)^{20} =$ <b>90%</b>.</p>
+<p>At the ends, the formula says what it should. A check that finds nothing, $c = 0$, leaves $q = 1 - p$: you have only lost time. A perfect check, $c = 1$, gives $q = 0$, even with a bad worker. He only needs more attempts.</p>
 <div data-fig="chain"></div>
 <p>Compare: to reach 90% without a check, each step must be right with 99.5%. That would be a model with ten times fewer mistakes. The check is often much easier to build than the better model. And it is <b>your</b> part of the work.</p>
 <div data-run="7"></div>
@@ -193,8 +196,9 @@ $$v^* = \frac{r}{p\, s}$$
     { id: 'spiral', lens: 'math', title: 'The model that eats its own cooking', html: R`
 <p>Until now, the world gave the data, and the model learned. But your model <b>acts</b>. Its orders decide what is on the shelf, and the shelf decides what can be sold. Next month, the model learns from these sales.</p>
 <p>A product with a demand of 100 a week, sometimes 70, sometimes 130. The rule: order the average of the sales. In a week with a demand of 130, only 100 are sold. In a week with 70, 70 are sold. So the average of the sales is <b>below</b> the average of the demand: 88. Next time, order 88. Then the sales are lower again …</p>
+<p>Press "Other luck" a few times. Does the line ever come back by itself?</p>
 <div data-fig="spiral"></div>
-<p>After two years, the shop orders <b>49</b>, half of the demand. The demand has never changed! And the cruel part: during these two years, the forecast error became <b>smaller</b>. If you order very little, you sell exactly what you ordered. The dashboard is green, and the business dies.</p>
+<p>After two years, the shop orders <b>49</b> on average over many tries, half of the demand. (A single try, as in the picture, can end somewhat higher or lower.) The demand has never changed! And the cruel part: during these two years, the forecast error became <b>smaller</b>. If you order very little, you sell exactly what you ordered. The dashboard is green, and the business dies.</p>
 <p>With 20% on top, the circle stops at 110. This is one more reason for the quantile of R12: it keeps the shelf open for the truth. The best repair is to write down the <b>wishes</b>, not only the sales. (In a web shop: how often was a sold-out product clicked?)</p>
 <p>Such circles are everywhere. A route planner sends all trucks to the empty road. A supplier with a bad score gets only the difficult orders. Always ask: <b>does my model change the data from which it will learn?</b></p>
 <div data-run="10"></div>
@@ -225,6 +229,7 @@ ${tab(['Step', 'What you need', 'Costs more than normal, pounds a year if it sta
 <p>The director comes back from a conference: "We will give the purchasing to an AI agent. It reads the mails, plans, orders and pays. It is right in 98% of the steps!" Propose what it may do in the first three months.</p>
 <div data-essay="2"></div>` },
     { id: 'drill7', lens: 'sc', title: 'Practice: circles, ladders, costs', html: '<div data-drills="27-31"></div>' }],
+  mine: [[R`Explain it`, R`Explain why a model that is seven months old can be healthy, and a file that is one week old can be dangerous. Use an experienced cook and old fish.`], [R`Use it`, R`Take something that runs automatically in your life, such as a standing order or a phone setting. When did you check it for the last time, and which simple question at the door would find a mistake?`], [R`Doubt it`, R`The forecast error of a model becomes smaller every month, and everybody is happy. Which other number must you see before you are happy, too, and how can a dying shop produce such a chart?`]],
   asks: [
     { q: 'What is the first question if somebody shows you a problem with a model?', opts: [['How many pounds a year does it cost?', 'Then you know what to repair first.'], ['Who has made the mistake?', 'It does not repair anything.'], ['Which newer algorithm exists?', 'The model is only a small box in the middle.']] },
     { q: 'Why was the April model still good in November?', opts: [['It has learned rules about ratios, and gets fresh sales every Monday', 'The input moves with the world.'], ['Because the sales did not change from April to November', 'They doubled in autumn.'], ['Because old models are always better', 'The January models were bad.']] },

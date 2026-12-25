@@ -42,7 +42,7 @@ Lessons.r5 = { code: 'R5', title: 'Network problems', cpim: null,
     ['Whole numbers for free', ['free', 'lost', 'report', 'drill7'], 60, 'You will prove why these plans never contain half a truck, and see which rule destroys this gift.']],
   sections: [
     { id: 'lines', lens: 'math', title: 'What stays if you take the picture away', html: R`
-<p>In S19 the shelves left you few choices. On a road map you have many. Look at a map of Vietnam: rivers, mountains, colors, names. To plan a trip you need almost nothing of it. Only this: which places are connected, and how long is each road?</p>
+<p>S16 asked how much goes from the center to each region. This lesson asks on which way it goes. In S19 the shelves left you few choices. On a road map you have many. Look at a map of Vietnam: rivers, mountains, colors, names. To plan a trip you need almost nothing of it. Only this: which places are connected, and how long is each road?</p>
 <p>A [[network::Points and connections between them. Also called a graph]] has [[nodes::The points of a network: cities, warehouses, moments in time]] and [[arcs::The connections of a network. An arc has a direction, and often a length, a cost or a capacity. Without a direction it is also called an edge]]. Ours has 25 cities and 33 roads. A road that can be used in both directions is two arcs.</p>
 <p>Three small facts, before we calculate:</p>
 <ul><li>25 cities could have $\frac{25 \cdot 24}{2} = 300$ direct roads. There are 33. Real networks are almost empty. All fast methods live from this.</li>
@@ -187,7 +187,7 @@ ${tab(['From', 'To', 'Containers per hour'], GATE.map(a => [a[0], a[1], a[2]]))}
 <p>No. Send 5 containers from East to the ring. The ring is full, so 5 containers from West must go away from there, to the bridge. The bridge has room for them. Together 95. To find this, a program must be able to <b>take back</b> a decision. So it adds a backward arc for everything that already flows: "from Ring back to West, up to 40". Then it searches for a way again. This is the idea of Ford and Fulkerson. {{ffu}}</p>
 <div data-ask="15"></div>` },
     { id: 'cut', lens: 'math', title: 'The narrowest place', html: R`
-<p>How do you prove that 95 is the maximum? Draw a line through the network, with the port on one side and the factories on the other. Everything must cross this line. So no flow can be larger than the capacities that cross it, from the port side to the other side. Such a line is a [[cut::A division of the nodes into two groups, with the source in one and the target in the other. Its capacity is the sum of the arcs that lead from the first to the second group]].</p>
+<p>How do you prove that 95 is the maximum? Draw a line through the network, with the port on one side and the factories on the other. (In R4, a "cut" was a new row in a model. This is another cut: a line through a map.) Everything must cross this line. So no flow can be larger than the capacities that cross it, from the port side to the other side. Such a line is a [[cut::A division of the nodes into two groups, with the source in one and the target in the other. Its capacity is the sum of the arcs that lead from the first to the second group]].</p>
 <p>Look for the smallest line by hand. Move one crossing to the other side, and read the new sum.</p>
 <div data-fig="cut"></div>
 <p>There are $2^4 = 16$ cuts here. The smallest one has 95. And this is always so:</p>

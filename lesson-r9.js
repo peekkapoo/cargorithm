@@ -46,7 +46,7 @@ $$\text{error} = \frac{s}{\sqrt n}, \qquad\text{for a probability}\qquad \sqrt{\
 <p>The error does not ask how complicated the inside is. Three suppliers or three hundred, with ships, strikes and holidays: always $s/\sqrt n$. This is the strength of simulation. Its weakness is the same: the error says <b>nothing</b> about whether the inside is right. Keep this in mind until Part 7.</p>
 <div data-ask="1"></div>` },
     { id: 'make', lens: 'tech', title: 'Trucks from random numbers', html: R`
-<p>A computer can only throw numbers $U$ between 0 and 1, all equally likely. Three ways lead from there to the real world:</p>
+<p>In D1 you wrote your first loop. With one more command, it can play with chance. A computer can only throw numbers $U$ between 0 and 1, all equally likely. Three ways lead from there to the real world:</p>
 <ul><li><b>Backwards through the curve</b> (T6): a gap is $-\ln(1 - U)/\lambda$.</li>
 <li><b>From your list:</b> you have 110 measured times? Take one of them by chance, and put it back. It needs no formula, and it keeps every strange long time.</li>
 <li><b>From parts:</b> four random gaps in a row give a sum with less variation. This is the gamma distribution with shape 4, with $c^2 = \frac14$.</li></ul>

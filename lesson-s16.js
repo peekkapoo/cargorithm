@@ -105,7 +105,7 @@ ${tab(['Region', 'Need for four weeks', 'Error of the forecast', 'In stock now']
 <p>And how do you calculate it? For a bell-shaped error, the same chance means the same $z$. Region $i$ needs the level $\mu_i + z\sigma_i$. Add all levels, and the sum must be what is there:</p>
 $$z = \frac{\text{all lamps} - \sum \mu_i}{\sum \sigma_i} = \frac{2{,}300 + 1{,}060 - 2{,}880}{630} = 0.76$$
 <p>This one number does everything. Hanoi gets the level $800 + 0.76 \cdot 240 = 983$, has 60, so 923 go on the truck. The chance of running out is 22% everywhere.</p>
-<p>Test the formula at its ends. If the ship brings exactly the average need, the top of the fraction is zero, so $z = 0$ and each region runs out with 50%. If it brings less, $z$ is negative: the lack is shared as well, and nobody is saved at the cost of another. And if one forecast has no error, $\sigma_i = 0$, this region gets exactly its need and no lamp more.</p>
+<p>Test the formula at its ends. If the ship and the stock together are exactly the average need, the top of the fraction is zero, so $z = 0$ and each region runs out with 50%. If there is less, $z$ is negative: the lack is shared as well, and nobody is saved at the cost of another. And if one forecast has no error, $\sigma_i = 0$, this region gets exactly its need and no lamp more.</p>
 <p>Notice who gets a cushion: not the largest region, but the one with the largest <b>error</b>. And if somebody has more than his level, he gets nothing. Take him out of the sums and calculate again.</p>
 <div data-ask="6"></div>
 <div data-run="1"></div>

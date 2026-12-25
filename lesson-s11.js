@@ -32,7 +32,7 @@ Lessons.s11 = { code: 'S11', title: 'Master scheduling', cpim: 4, lead: 'The pla
   sections: [
   /* ================= Part 1 ================= */
   { id: 'split', lens: 'sc', title: '4,800 hours of what?', html: R`
-<p>In S10 the factory decided: 30 people from May on, so 4,800 hours a month. The plan was made in hours and for families, because nobody knows in January which desk will be sold in May. Now it is the end of April. The workshop asks: what do we make next week?</p>
+<p>In S10 the factory decided: 30 people from May on, so 4,800 hours a month. The plan was made in hours and for families, because nobody knows in January which desk will be sold in May. Now it is the end of April. The workshop asks: what do we make next week? (Everything in this lesson begins with the number of pieces that are really there. If the records are wrong, S4 comes first.)</p>
 <p>Go down the stairs, one step at a time. May has about four weeks, so 1,200 hours a week. The plan for the families says 1,000 desks, 1,280 shelves and 360 cabinets for the month. There are two kinds of desks, 120 cm and 160 cm wide. In the last months 40% of the buyers took the small one.</p>
 ${tab(['Article', 'Per month', 'Per week', 'Hours per piece', 'Hours per week'], ART.map((a, i) => [a, fmt(WD[i] * 4), WD[i], fmt(sum(BH.map(r => r[i])), 1), fmt(WD[i] * sum(BH.map(r => r[i])))]).concat([['<b>Together</b>', '', '', '', `<b>${fmt(sum(WD.map((d, i) => d * sum(BH.map(r => r[i])))))}</b>`]]))}
 <p>1,090 of 1,200 hours. The rest is for cleaning, repairs, and things that nobody has planned.</p>

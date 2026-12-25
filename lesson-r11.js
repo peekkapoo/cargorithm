@@ -60,7 +60,7 @@ $$\min_x \; \underbrace{10\,(x_N + x_S)}_{\text{now}} + \underbrace{\sum_s p_s\,
     { id: 'copies', lens: 'tech', title: 'One copy for each future', html: R`
 <p>How do you give this to a solver? Write the second stage <b>once for each future</b>. The places $x_N, x_S$ exist only once. But the flows get an index $s$:</p>
 $$\begin{aligned} \min\ & 10\,(x_N + x_S) + \sum_s p_s\,\big(8\,t_s + 30\,o_s\big) \\ & \text{stored in the north in future } s \;\le\; x_N \qquad \text{for each } s \\ & \text{stored in the south in future } s \;\le\; x_S \qquad \text{for each } s \\ & \text{all pallets of future } s \text{ are stored somewhere} \end{aligned}$$
-<p>This is an ordinary linear model, only larger. With 2 regions and 4 futures, there are 2 variables for now and 6 for each future: 26 together. The solver sees no "chance" at all. It sees four copies of the world that share the same $x$.</p>
+<p>This is an ordinary linear model, as in R2, only larger. With 2 regions and 4 futures, there are 2 variables for now and 6 for each future: 26 together. The solver sees no "chance" at all. It sees four copies of the world that share the same $x$.</p>
 <p>And this sharing is the whole point. If each future had its own $x_s$, the model would fall apart into four small ones, and each would find its own perfect hall. That is the plan of somebody who can see the future.</p>
 <div data-run="1"></div>
 <div data-ask="3"></div>` },
@@ -71,7 +71,7 @@ $$\begin{aligned} \min\ & 10\,(x_N + x_S) + \sum_s p_s\,\big(8\,t_s + 30\,o_s\bi
 <li><b>EV</b>, the plan for the average future, in the real futures: 3,680.</li></ul>
 $$\boxed{\ \text{WS} \;\le\; \text{SP} \;\le\; \text{EV}\ }$$
 <p>This is always true. The proof needs two sentences. Let $x^*$ be the best plan. In each future $s$, a plan made only for $s$ is at least as cheap as $x^*$ there. Take the average over $s$: WS ≤ SP. And the average plan is <b>one</b> of the plans among which SP looks for the best one. So SP ≤ EV. $\blacksquare$</p>
-<p>When are all three equal? If one plan is the best one in <b>every</b> future, the future does not matter for the decision, however uncertain it is. So uncertainty alone costs nothing. It costs something only if different futures ask for different decisions. Keep this test: before you build a large model, ask whether you would do anything differently.</p>
+<p>When is there no gap between WS and SP? If one plan is the best one in <b>every</b> future, nobody has to know the future to decide, however uncertain it is. So uncertainty alone costs nothing. It costs something only if different futures ask for different decisions. Keep this test: before you build a large model, ask whether you would do anything differently.</p>
 <p>In our example, WS is exactly the 2,700 of the slide. This happens because all costs are linear and the average plan fits its average future perfectly. Remember it: <b>a plan for the average shows you the cost of somebody who can see the future.</b> And then you have to live without this gift.</p>
 <div data-ask="4"></div>` },
     { id: 'worth', lens: 'sc', title: 'What is it worth to know?', html: R`
@@ -120,7 +120,7 @@ ${tab(['Skills', 'Cost per week', 'Share of the full benefit'], [['None', '5,552
 <div data-ask="9"></div>` },
     { id: 'cuts', lens: 'math', title: 'Learn the future step by step', html: R`
 <p>With 10,000 futures and 100 variables in each, the model has a million variables. But it has a special form. If you fix the places $x$, all futures become <b>independent</b> small problems. How can the first stage learn from them?</p>
-<p>By prices! Solve each small problem for the present $x$. It tells you its cost, and by its shadow price (R3) how much this cost would fall with one more place. Together: a <b>straight line that touches the cost curve from below</b>, because the curve is a bowl (T15). Such a line is called a [[cut::A straight line below a convex cost curve. Many cuts together describe the curve from below]].</p>
+<p>By prices! Solve each small problem for the present $x$. It tells you its cost, and by its shadow price (R3) how much this cost would fall with one more place. Together: a <b>straight line that touches the cost curve from below</b>, because the curve is a bowl (T15). (It is a third meaning of a known word: not the new row of R4, and not the line through the map of R5.) Such a line is called a [[cut::A straight line below a convex cost curve. Many cuts together describe the curve from below]].</p>
 <div data-fig="cuts"></div>
 <ol><li>Choose an $x$. Solve all small problems. This gives one cut, and a real cost: an <b>upper</b> bound.</li>
 <li>Give all cuts that you have to the first stage. It finds the lowest point of the lines: a <b>lower</b> bound, and the next $x$.</li>

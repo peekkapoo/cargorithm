@@ -190,7 +190,7 @@ $$2 \cdot 60.4 \cdot 4.1 + 0.57\,\sqrt{31 \cdot 9{,}215} = 495 + 305 = 800$$
     { id: 'density', lens: 'sc', title: 'Why the second parcel is cheaper', html: R`
 <p>Divide the formula by $N$. Then you have the way per parcel:</p>
 $$\frac{L}{N} = \frac{2r}{C} + 0.57\,\sqrt{\frac{A}{N}}$$
-<p>$N / A$ is the [[density::Customers per square kilometer]]. Take a city of 400 km², a depot 12 km away, and 120 parcels per truck:</p>
+<p>(In T9, "density" described how close together the chance lies. Here it is people on a map.) $N / A$ is the [[density::Customers per square kilometer]]. Take a city of 400 km², a depot 12 km away, and 120 parcels per truck:</p>
 ${tab(['Parcels a day', 500, '2,000', '8,000'], [['km per parcel', ...[500, 2000, 8000].map(n => fmt(perParcel(n), 2))]])}
 <p>Look at the ends of the formula. With more and more parcels the second part disappears, and only the way to the city and back is left, here $24 / 120 = 0.2$ km. No planning gets below this. With very few parcels the second part is everything, and each house is a small journey.</p>
 <p>The company with 8,000 parcels needs less than half of the way per parcel. The small one can plan as cleverly as it wants. It will never win against density. This is why parcel companies fight for every customer in a street where they already stop, why they give discounts to large shops, and why there are few of them.</p>
