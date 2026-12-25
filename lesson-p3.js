@@ -34,6 +34,7 @@ Lessons.p3 = { code: 'P3', title: 'Project: a 12-week plan for a sewing workshop
   { id: 'brief', lens: 'sc', title: 'The assignment', html: R`
 <p>The online shop from projects 1 and 2 sells a lot of bags. Eight of them come from a small sewing workshop. Its owner, Mrs. Moss, has heard about your work and writes:</p>
 <p>"Mr. Hale has planned our workshop for thirty years, with a pencil, every Friday. My nephew says that this is over, and that we need planning software for £6,000 a year. Mr. Hale says that no computer has ever sewn a bag. Please make a plan for the next twelve weeks. Tell me if I should buy the software. And whatever you find, <b>explain it so that Mr. Hale agrees</b>. I do not want to lose him. One page, please."</p>
+<p>Read the letter twice. It contains a question about a plan, a question about money, and a question about a person. A beginner sees only the first one.</p>
 <p>You visit the workshop and write down:</p>
 ${tab(['', ''], [['The team', '4 people work together on one line, 38 hours a week. No Saturday'], ['A new pattern', '2 hours for new cloth, thread and settings, and £20 of cloth for the first trials'], ['A bag on the shelf', '1 penny a week, for space and money'], ['A bag too late', '10 pence for each week of waiting. The shop gets a discount'], ['Speed', '70 large bags an hour, 90 lunch bags, 120 of the small Charlotte bags']])}
 <p>The bags and their weekly sales are real. {{ret}} The workshop, its people, its costs and its stock are invented. Today is the Friday of week 36. The plan is for the weeks 37 to 48. These weeks are in the data, but they are <b>the future</b>. You play them in Part 4, and not before.</p>
@@ -107,7 +108,7 @@ ${tab(['On paper', 'Cost', 'Starts', 'On the shelf', 'Bag-weeks too late'], [bil
 <div data-ask="8"></div>
 <div data-essay="0"></div>` },
   { id: 'paper', lens: 'data', title: '9. The real weeks', html: R`
-<p>Now open the future. Take both plans exactly as they are, and let the real customers of the weeks 37 to 48 come.</p>
+<p>Now open the future. Take both plans exactly as they are, and let the real customers of the weeks 37 to 48 come. Write down your guess before: how much of the £${fmt(PH.cost - PS.cost)} will survive?</p>
 <div data-run="7"></div>
 ${tab(['Twelve weeks, fixed plan', 'On paper', 'Real', 'Bag-weeks too late'], [['Mr. Hale', gbp(PH.cost), gbp(RH.cost), fmt(RH.late)], ['Solver', gbp(PS.cost), gbp(RS.cost), fmt(RS.late)]])}
 <p>The advantage of ${gbp(PH.cost - PS.cost)} has shrunk to ${gbp(RH.cost - RS.cost)}, and the solver's customers wait much longer. In the figure above, choose "What really came", and look at the Charlotte bag. Customers wanted ${fmt(REAL12[7])} and not ${fmt(F12[7])}. No plan for twelve weeks can know this.</p>
@@ -141,7 +142,8 @@ $$${fmt(AVG('h') - .1 * AVL('h'))} + ${fmt(AVL('h'))}\,p = ${fmt(AVG('r') - .1 *
 <p>At ${fmt(B1 * 100)} pence for each week of waiting, both ways cost the same. The shop sells such a bag for £2.08. So Mr. Hale's full weeks are right only if a bag that is one week late costs more than ${pc(B1 / 2.08)} of its price. This is a question that Mrs. Moss can answer, and no computer can.</p>
 <div data-ask="12"></div>` },
   { id: 'ask', lens: 'math', title: '13. What is an hour worth?', html: R`
-<p>Then what is the model good for? For the questions that no rule can answer. "What if?" takes a few seconds, and all other things stay the same.</p>
+<p>You have advised yourself out of the expensive software. It would be easy to put the model into the bin now, and it would be wrong.</p>
+<p>What is the model good for? For the questions that no rule can answer. "What if?" takes a few seconds, and all other things stay the same.</p>
 <div data-run="11"></div>
 ${tab(['Twelve weeks on paper', 'Cost', 'Saved'], [['As today', gbp(ASK.base), ''], ['2 more hours each week', gbp(ASK.h40), gbp(ASK.base - ASK.h40)], ['8 more hours: each Saturday', gbp(ASK.h46), gbp(ASK.base - ASK.h46)], ['A change in 1 hour, with £10 of cloth', gbp(ASK.quick), gbp(ASK.base - ASK.quick)]])}
 <p>One more hour is worth about ${gbp(HOUR, 2)}. An hour on a Saturday costs four people with 50% extra, about £90. So the Saturday makes no sense, not even before week 40, because the plan starts early enough. This number, the value of one more hour, has a name of its own: the shadow price. You will learn in R3 how to read it without solving again.</p>
@@ -163,7 +165,7 @@ ${tab(['Weeks 41–44, meters', ...NAMES, 'Webbing'], [['Ordered from the plan',
 <p>Here is also the weak point of our test. It assumed that the right cloth was always there. In the real workshop, this has a price. Write it on your page.</p>
 <div data-ask="15"></div>` },
   { id: 'talk', lens: 'sc', title: '16. Mr. Hale answers', html: R`
-<p>You have found that his rule costs ${pc(AVG('h') / AVG('r') - 1)} more than necessary, and also that the expensive software would be no better than his rule plus one sentence. Both are true. Now talk to him. For each of his sentences, choose the answer that you would give.</p>
+<p>Being right is not enough. In S14 you saw that a system which nobody accepts is replaced by Excel after three weeks, and the same is true for advice. You have found that his rule costs ${pc(AVG('h') / AVG('r') - 1)} more than necessary, and also that the expensive software would be no better than his rule plus one sentence. Both are true. Now talk to him. For each of his sentences, choose the answer that you would give.</p>
 <div data-fig="talk"></div>
 <div data-essay="1"></div>` },
   { id: 'picture', lens: 'data', title: '17. One chart', html: R`
@@ -179,6 +181,7 @@ ${tab(['Weeks 41–44, meters', ...NAMES, 'Webbing'], [['Ordered from the plan',
 <p>Wait one day if you can. Then read the page twice: once as Mrs. Moss, who has two minutes, and once as Mr. Hale, who looks for a reason to be angry. Tick only what is really there.</p>
 <div data-fig="rubric"></div>
 <p>The page is now in your <a href="#portfolio">portfolio</a>. In an interview, this project is worth more than a model that "saved 14%". You built the model, you tested it honestly, and you advised against buying it. Stage 3 also has an exam: <a href="#exam-3">42 questions in 140 minutes, with new numbers each time</a>.</p>` }],
+  mine: [[R`Explain it`, R`Explain to Mrs. Moss in four sentences how a plan can be 14% cheaper on paper and bring almost nothing in reality.`], [R`Use it`, R`Think of a person near you who does something well "by feeling". Which three questions would you ask to write down the rule, and how would you find the one sentence that improves it?`], [R`Doubt it`, R`You tested three periods of twelve weeks. Which result of your page would you trust less if you had only one of them, and which one would still stand?`]],
   asks: [
     { q: 'The two orders for week 40 are known in week 36. What does this change for the plan?', opts: [['They go into the need of week 40, on top of the forecast, and part of the work can be done earlier', 'A promised order is not a forecast. It has a date and a quantity.'], ['Nothing, they are part of the normal sales', 'The mean of the last twelve weeks does not contain them.'], ['The forecast of all weeks must be raised', 'Then you would make too many bags in the other eleven weeks.']] },
     { q: 'Week 40 needs 56 hours of sewing. The weeks before need 30 of 38 hours, plus changes. What follows?', opts: [['The work for week 40 must be spread over several weeks before it', 'Hours cannot be stored, but bags can. 18 hours too much are more than one week has free.'], ['One week earlier is enough', 'A week has about 8 free hours, and changes eat a part of them.'], ['The plan is impossible', 'Over the four weeks together there is enough time.']] },

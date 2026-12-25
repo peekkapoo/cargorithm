@@ -37,13 +37,14 @@ Lessons.d5 = { code: 'D5', title: 'SQL, part 2', cpim: null, lead: 'In D3 you as
   sections: [
   /* ================= Part 1 ================= */
   { id: 'keep', lens: 'data', title: 'The problem with GROUP BY', html: R`
+<p>In D3 you learned to ask a database one question at a time. In this lesson the questions become more like those of a real company: compare each row with its group, with yesterday, with the price of that day. At the end your query runs every Monday without you. The first step is small, and it changes how you think about a table.</p>
 <p>The export manager asks: "Show me each country with its sales, and its <b>share</b> of all sales." The sales of a country are easy: <code>GROUP BY</code>. But the share needs two numbers from two levels in the same line: the country and the total. <code>GROUP BY</code> can give you one level at a time. After grouping, the single rows are gone.</p>
 <p>In D3 you would have written a second query inside the first one. There is a better tool. A [[window function::A function that looks at a set of rows around the current row and gives one value for this row. The rows are not melted together]] looks at other rows, takes what it needs, and leaves your row as it is. You recognize it by the word <code>OVER</code>:</p>
 ${code(`SELECT invoice, country, value,
        sum(value) OVER ()                     AS total,
        sum(value) OVER (PARTITION BY country) AS total_country
 FROM v;`)}
-<p>The brackets say which rows the function may see. Empty brackets: all rows. <code>PARTITION BY country</code>: only the rows with the same country as mine. Click a row and look through its window:</p>
+<p>The brackets say which rows the function may see. Empty brackets: all rows. <code>PARTITION BY country</code>: only the rows with the same country as mine. Click a row and look through its window: Before you click, say how many rows each of the two sums will use.</p>
 <div data-fig="window"></div>
 <p>Ten rows go in, ten rows come out. That is the whole difference:</p>
 ${tab(['', 'GROUP BY', 'Window'], [['Rows in the result', 'One for each group', 'As many as before'], ['Details like the invoice', 'Gone', 'Still there'], ['Good for', 'Reports', 'Comparing a row with its group, its neighbours, its past']])}
@@ -59,6 +60,7 @@ GROUP BY country;`)}
 <p>And a warning from K2: <code>value / avg(value) OVER (PARTITION BY code)</code> is a nice column for a report. As a column for a <b>forecast</b> it is a leak, because the mean contains the future.</p>
 <div data-run="0"></div>` },
   { id: 'late1', lens: 'data', title: 'When is the window calculated?', html: R`
+<p>A window can see other rows. Which rows exactly? You must know the moment in which it looks.</p>
 <p>You remember the order in which a query works. The windows come late:</p>
 <p><code>FROM</code> and <code>JOIN</code> → <code>WHERE</code> → <code>GROUP BY</code> → <code>HAVING</code> → <b>windows</b> → <code>SELECT</code> → <code>ORDER BY</code> → <code>LIMIT</code></p>
 <p>Two things follow, and both surprise people. {{sqw}}</p>
@@ -73,6 +75,7 @@ ${small(['customer', 'value', 'row_number()', 'rank()', 'dense_rank()'], [['A', 
   { id: 'drill1', lens: 'data', title: 'Practice: windows', html: R`<div data-drills="0-4"></div>` },
   /* ================= Part 2 ================= */
   { id: 'running', lens: 'math', title: 'Add up as you go', html: R`
+<p>So far the rows in a window had no order. Give them one, and the window learns about time.</p>
 <p>If you add <code>ORDER BY</code> to a <code>sum</code> window, it changes its nature. The window no longer reaches to the end of the group. It reaches from the first row <b>to the current one</b>:</p>
 ${code(`sum(value) OVER (PARTITION BY country ORDER BY day)`)}
 <p>This is the running total. In T9 you met it as an area that grows. In formulas, with the values $x_1, x_2, \dots$:</p>
@@ -83,7 +86,8 @@ $$S_n = x_1 + x_2 + \dots + x_n \qquad\text{and back:}\qquad x_n = S_n - S_{n-1}
   { id: 'ties', lens: 'data', title: 'The trap with equal days', html: R`
 <p>These are real orders from Japan. A C before the number means a credit note.</p>
 ${small(['day', 'invoice', 'value', 'default', 'with ROWS'], [['2011-03-04', '545645', 18, 13366, 13366], ['2011-03-07', 'C545739', -46, 13302, 13320], ['2011-03-07', '545845', 16, 13302, 13336], ['2011-03-07', 'C545891', -16, 13302, 13320], ['2011-03-07', 'C545892', -18, 13302, 13302], ['2011-04-04', 'C548731', -1591, 11711, 11711]])}
-<p>Four orders came on 7 March. In the column "default", all four have the same total. The reason: without more words, the window goes to the current <b>value of the ORDER BY</b>, and takes all rows with the same day. This is called <code>RANGE</code>. If you want to stop at the current <b>row</b>, you must say so:</p>
+<p>Look at the third line before you read on. Four different orders have the same running total. Has the computer made a mistake?</p>
+<p>No. It has answered exactly what was asked. Four orders came on 7 March. In the column "default", all four have the same total. The reason: without more words, the window goes to the current <b>value of the ORDER BY</b>, and takes all rows with the same day. This is called <code>RANGE</code>. If you want to stop at the current <b>row</b>, you must say so:</p>
 ${code(`sum(value) OVER (ORDER BY day, time, invoice
                  ROWS UNBOUNDED PRECEDING)`)}
 <p>Two habits protect you: always write the frame (<code>ROWS …</code>), and always order by something that is different for every row. With only <code>ORDER BY day</code>, the order inside one day is chance, and tomorrow the same query may show other numbers.</p>
@@ -106,6 +110,7 @@ ${code(`sum(sales) OVER (ORDER BY sales DESC, code ROWS UNBOUNDED PRECEDING)
   { id: 'drill2', lens: 'math', title: 'Practice: running and moving', html: R`<div data-drills="5-9"></div>` },
   /* ================= Part 3 ================= */
   { id: 'holes', lens: 'sc', title: 'The mean of the weeks that exist', html: R`
+<p>All tricks so far worked on rows that exist. The most expensive mistake with tables comes from rows that do not.</p>
 <p>What does the Netherlands buy in a normal week? You group by week and take the mean: £7,491. The planner multiplies by 54 weeks and gets £404,514. But the real total is £284,662. What went wrong?</p>
 <p>The table has 38 rows, not 54. In 16 weeks nobody ordered, and <b>a week without orders has no row</b>. The mean of 38 weeks is the mean of the good weeks. With the zeros it is £5,272.</p>
 <div data-fig="weeks"></div>
@@ -158,6 +163,7 @@ ${code(`sum(new) OVER (PARTITION BY customer ORDER BY day, invoice
   { id: 'drill4', lens: 'math', title: 'Practice: islands', html: R`<div data-drills="15-19"></div>` },
   /* ================= Part 5 ================= */
   { id: 'asof', lens: 'sc', title: 'The price changed in April', html: R`
+<p>A calendar tells you what did not happen. The next question is about what <b>was</b> true, and is not true any more.</p>
 <p>The freight company raises its prices. Somebody opens the table <code>countries</code> and overwrites 8 with 9. The next morning, the freight cost of the whole last year has changed. No order was touched, and every report about the past is wrong.</p>
 <p>So a price is not a number. It is a number <b>with a time</b>. Never overwrite it. Add a row:</p>
 ${small(['zone', 'valid_from', 'freight'], [[1, '2010-01-01', 8], [1, '2011-04-01', 9], [1, '2011-10-01', 10], [2, '2010-01-01', 14], [2, '2011-06-01', 16]])}
@@ -197,7 +203,7 @@ ${tab(['Floor', 'What is there', 'Rule'], [['Raw', 'The data exactly as they cam
 <p>What you want has a name. A step $f$ is [[idempotent::Doing it twice gives the same result as doing it once: f(f(x)) = f(x)]] if</p>
 $$f(f(x)) = f(x)$$
 <p>The button "floor 5" in a lift is idempotent. You can press it ten times. The button "one floor up" is not. The absolute value is idempotent, "add 1" is not. "Set the stock to 40" is, "take 3 from the stock" is not.</p>
-<p>So a load must say how the result should <b>be</b>, not what to add. Two ways:</p>
+<p>Test it with the nervous colleague: he presses the button twice. So a load must say how the result should <b>be</b>, not what to add. Two ways:</p>
 ${tab(['Way', 'In SQL', 'Good if'], [['Delete and write', "<code>DELETE … WHERE day >= '2011-12-05'</code>, then <code>INSERT</code> for the same days", 'You always load whole days'], ['Upsert (update or insert)', '<code>INSERT … ON CONFLICT (day, country) DO UPDATE SET value = excluded.value</code>', 'Single rows change']])}
 <p>For the second way, the table needs a <code>PRIMARY KEY (day, country)</code>. It is how the database sees that this row is already there. {{squ}} There is a small difference: if a country disappears from a day, because its only order was cancelled, the upsert leaves the old row where it is. "Delete and write" removes it.</p>
 <div data-ask="15"></div>
@@ -245,6 +251,7 @@ ${tab(['Test', 'As a query'], [['The key is unique', '<code>GROUP BY day, countr
 <div data-essay="1"></div>
 <div data-essay="2"></div>` },
   { id: 'drill7', lens: 'math', title: 'Practice: chains', html: R`<div data-drills="28-31"></div>` }],
+  mine: [[R`Explain it`, R`Explain to a manager why the average of £7,491 a week and the total of the year do not fit together, although no number in the table is wrong. What is missing, and who should have written it down?`], [R`Use it`, R`Think of a list that you keep, such as spending or training. Which days have no entry, and does "no entry" mean zero or unknown? Say how the answer changes your weekly average.`], [R`Doubt it`, R`The pipeline has run for a year without a single error message. Is this good news? Name three tests that you would add, and say which one you trust most.`]],
   asks: [
     { q: 'A table has 2,406 orders from 37 countries. How many rows does <code>SELECT country, sum(value) OVER (PARTITION BY country) FROM v</code> return?', num: 2406, tol: .1, hint: 'Does a window melt rows together?', why: 'All 2,406 rows stay. The total of a country is written into each of its rows.' },
     { q: 'You want the share of each French order in the sales of <b>all</b> countries. You write <code>value / sum(value) OVER ()</code> and <code>WHERE country = \'France\'</code> in the same query. What do you get?', opts: [['The share in the French sales', 'WHERE works first. The window never sees the other countries.'], ['The share in the sales of all countries', 'For this, the window must be calculated in a step before the filter.'], ['An error', 'The query runs. This is the dangerous part.']] },

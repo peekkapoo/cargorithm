@@ -46,6 +46,7 @@ order_report_final_2_new_MAI.py`)}
 <p>[[reproducible::Another person can take your data and your code and get the same numbers]] means: same data, same code, same numbers. It does not mean that the numbers are right. But without it, nobody can find out. When three researchers asked for data and code of 204 papers in the journal <i>Science</i>, they could repeat the results of about 26%. {{stn}}</p>
 <div data-ask="0"></div>` },
   { id: 'snap', lens: 'tech', title: 'Take a photo of the folder', html: R`
+<p>You need a memory for your work that does not depend on file names and good intentions.</p>
 <p>[[Git::A program that saves versions of a folder, with a message for each version, and can bring every version back]] solves this. You work in one folder, with one name for each file. When something is finished, you take a photo of the <b>whole folder</b>. Such a photo is called a [[commit::A saved state of all files, with an ID, a time, an author, a message, and a link to the state before]]. Git keeps all of them.</p>
 <p>Between your folder and the album there is a table. You first put on the table what shall be in the next photo (<code>git add</code>), then you press the button (<code>git commit</code>). Why two steps? So that you can change five files and still make two clean photos: "Correct the lead time" and "New colours in the chart".</p>
 <div data-fig="git1"></div>
@@ -54,6 +55,7 @@ order_report_final_2_new_MAI.py`)}
   { id: 'finger', lens: 'math', title: 'A fingerprint for every file', html: R`
 <p>Your first commit got an ID like <code>29be47f</code>. Where does it come from? It is not a running number and not chance. It is calculated from the content, with a [[hash function::A rule that turns a text of any length into a short number of fixed length. The smallest change of the text gives a completely different number]]. Git takes the word <code>blob</code>, the length and the content of a file, and mixes all bits until 160 bits are left, written with 40 signs from 0 to f:</p>
 ${tab(['Content', 'ID'], [['<code>version 1</code>', '<code>' + gitId('blob', utf8('version 1\n')) + '</code>'], ['<code>version 2</code>', '<code>' + gitId('blob', utf8('version 2\n')) + '</code>']])}
+<p>Change one letter in your mind: would you expect a similar ID? Look at the two lines again. Nothing of the first ID has survived in the second one, and this is the whole purpose.</p>
 <p>Three things follow:</p>
 <ul><li><b>Same content, same ID.</b> If a file did not change between two photos, Git stores it only once. So 200 photos of a large folder need little space. {{pgt}}</li><li><b>Every change is visible.</b> One comma more, and the ID is different.</li><li><b>You cannot rewrite history secretly.</b> The ID of a commit contains the IDs of all files, the message, <b>and the ID of the commit before</b>. If you change something old, all IDs after it change.</li></ul>
 <p>Could two different files have the same ID by accident? With $N$ possible IDs and $n$ files there are about $n^2/2$ pairs, and each pair is equal with the probability $1/N$. (This is the birthday problem: among 23 people, two share a birthday with more than 50%.)</p>
@@ -64,6 +66,7 @@ $$P(\text{two equal}) \approx 1 - e^{-n^2/(2N)}$$
   { id: 'drill1', lens: 'math', title: 'Practice: photos and fingerprints', html: R`<div data-drills="0-3"></div>` },
   /* ================= Part 2 ================= */
   { id: 'diff', lens: 'math', title: 'What has changed?', html: R`
+<p>A history is only useful if you can read it. The first question is always the same.</p>
 <p><code>git diff</code> shows old lines with a minus and new lines with a plus. It looks simple, but how does a program find the changes? It only has two texts. It does not know what you did.</p>
 <p>The idea: find the longest list of lines that stand in both texts <b>in the same order</b>. These lines stayed. Everything else was deleted or is new. Let $L(i, j)$ be the length of this list for the first $i$ lines of the old text and the first $j$ lines of the new one:</p>
 $$L(i, j) = \begin{cases} L(i-1, j-1) + 1 & \text{if line } i = \text{line } j \\ \max\big(L(i-1, j),\ L(i, j-1)\big) & \text{else} \end{cases}$$
@@ -87,6 +90,7 @@ $$\text{number of tests} = \lceil \log_2 n \rceil \qquad\qquad \log_2 1000 \appr
   { id: 'drill2', lens: 'math', title: 'Practice: differences and searches', html: R`<div data-drills="4-8"></div>` },
   /* ================= Part 3 ================= */
   { id: 'branch', lens: 'tech', title: 'A second line of history', html: R`
+<p>Up to now one person worked in one line of time. Real work is not so simple, not even if you work alone.</p>
 <p>You want to try a new safety rule. It will take three days, and perhaps it is a bad idea. In these days, the report must still run every morning. So you need two versions at the same time.</p>
 <p>A [[branch::A name that points to a commit and moves forward with each new commit on it]] is not a copy of the folder. It is only a <b>name</b> that points to a commit. With each new commit, the name moves on. The main line is usually called <code>main</code>. You make a second name, work there, and when it is good, you bring the two lines together: <code>git merge</code>.</p>
 <div data-fig="git3"></div>
@@ -94,12 +98,14 @@ $$\text{number of tests} = \lceil \log_2 n \rceil \qquad\qquad \log_2 1000 \appr
   { id: 'conflict', lens: 'math', title: 'How a merge thinks', html: R`
 <p>A merge does not compare two versions. It compares <b>three</b>: yours, theirs, and the last one that you had in common, the base. For each piece of the text:</p>
 ${tab(['Base', 'Mine', 'Theirs', 'Result'], [['1.65', '1.65', '2.05', '2.05 (only they changed it)'], ['1.65', '1.28', '1.65', '1.28 (only I changed it)'], ['1.65', '2.05', '2.05', '2.05 (both want the same)'], ['1.65', '1.28', '2.05', '<b>Conflict.</b> A person must decide']])}
+<p>Try the last line without the first column. You see 1.28 and 2.05, and you cannot say who has changed something.</p>
 <p>Without the base, line 1 and line 2 would look the same: "1.28 or 2.05?" The base tells who moved. This is why a common history is worth so much.</p>
 <p>In a conflict, Git writes both versions into the file, between the marks <code>&lt;&lt;&lt;&lt;&lt;&lt;&lt;</code> and <code>&gt;&gt;&gt;&gt;&gt;&gt;&gt;</code>. It is not an error. It is a question to you. And be careful in the other case too: if two people change <b>different</b> lines, Git merges without a word. But the result can be nonsense, for example if one changes the unit from days to weeks and the other adds a line that still thinks in days. Git understands lines, not meaning.</p>
 <div data-ask="7"></div>` },
   { id: 'small', lens: 'math', title: 'Why small steps are better', html: R`
 <p>Two people work on a file with $L$ lines. Each one changes $k$ lines somewhere. How likely is it that they touch the same line at least once? The second person avoids the $k$ lines of the first one $k$ times in a row:</p>
 $$P(\text{conflict}) \approx 1 - \left(1 - \frac{k}{L}\right)^k \approx 1 - e^{-k^2/L}$$
+<p>Before you look at the figure, guess the risk for two people who each change 20 of 400 lines.</p>
 <div data-fig="clash"></div>
 <p>The $k$ stands there with a square. If you wait twice as long before you merge, the risk (while it is small) is <b>four times</b> as high. With 400 lines: 5 changed lines each, 6%. Ten lines, 23%. Forty lines, 99%.</p>
 <p>Real people do not change random lines, they work in the same places, so it is worse. The habit that follows: small branches, merged after one or two days. In a team, a colleague reads the changes before the merge. On GitHub this is called a [[pull request::A request on GitHub to merge a branch. Others can read the changes, ask questions and approve them]]. It finds mistakes, and after it two people understand the code.</p>
@@ -107,6 +113,7 @@ $$P(\text{conflict}) \approx 1 - \left(1 - \frac{k}{L}\right)^k \approx 1 - e^{-
   { id: 'drill3', lens: 'math', title: 'Practice: merge', html: R`<div data-drills="9-13"></div>` },
   /* ================= Part 4 ================= */
   { id: 'cells', lens: 'tech', title: 'Click in any order', html: R`
+<p>Git protects files. But there is a place where your numbers can go wrong although no file has changed.</p>
 <p>Many analysts work in a [[notebook::A document of text, code cells and results. The cells can be run one by one, in any order]]. You write a few lines, run them, look at the chart, write the next lines. It is wonderful for exploring. And it has a trap. You can run the cells <b>in any order</b>, and as often as you like. The variables remember everything. The page does not show it.</p>
 <div data-fig="cells"></div>
 <p>The file looks the same after each of these runs. If you save it now, the reader sees four clean cells and a number that they do not produce.</p>
@@ -154,6 +161,7 @@ ${tab(['', 'In Git', 'Not in Git'], [['Code, text, small tables', 'Yes', ''], ['
   { id: 'drill5', lens: 'math', title: 'Practice: versions', html: R`<div data-drills="19-22"></div>` },
   /* ================= Part 6 ================= */
   { id: 'tests', lens: 'tech', title: 'Example, edge, old mistake', html: R`
+<p>Everything so far makes sure that you get the <b>same</b> result again. A wrong result can also be the same every time. So we need something that asks if it is right.</p>
 <p>In D1 you wrote your first <code>assert</code> and refused four broken programs. Now you use tests in a real project. They live in a file of their own, <code>test_report.py</code>, and one command runs all of them, <code>pytest</code>. Three kinds are enough to begin:</p>
 ${tab(['Kind', 'Example', 'Why'], [['An example that you can do by hand', '<code>assert order_up_to(40, 9) == 40 * 2 + 1.65 * 9 * 2 ** 0.5</code>', 'It shows how the function is meant'], ['The edges', 'No sales at all, one single product, a missing value', 'Most mistakes live here (D1)'], ['Every mistake that has ever happened', '"Orders with a credit note on the same day"', 'It must never come back']])}
 <p>The third kind is worth the most. When you find a mistake, first write a test that fails because of it. Then repair the code until the test passes. Now you know two things: that you have understood the mistake, and that it is gone.</p>
@@ -217,6 +225,7 @@ git push -u origin main`)}
 <div data-essay="2"></div>
 <div data-ask="19"></div>` },
   { id: 'drill7', lens: 'math', title: 'Practice: is it worth it?', html: R`<div data-drills="28-31"></div>` }],
+  mine: [[R`Explain it`, R`Explain to a colleague who saves files as "final_2_new" what a commit is, and why taking back a mistake with a new commit is more honest than deleting it. Use the accountant.`], [R`Use it`, R`Take one report or homework of last year. Could a stranger make the same numbers again today? List what is missing: the data, the versions, the order of the steps, the reasons.`], [R`Doubt it`, R`"All our tests are green." Which mistakes can still be in the program? Name one that an example test cannot find and that a property test could find.`]],
   asks: [
     { q: 'Two teams get the same data and the same code, and both get 96 pens. What is certain?', opts: [['The result is reproducible', 'And now both can look for mistakes in the same calculation.'], ['The result is right', 'Both could repeat the same mistake. The professors\' file gave −0.1% every time.'], ['The data are correct', 'Nobody has tested them yet.']] },
     { q: 'You changed <code>report.py</code> and <code>notes.txt</code>. You only write <code>git add report.py</code>, and then <code>git commit -m "Correct the lead time"</code>. What is in the commit?', opts: [['The whole folder, with the new report.py and the old notes.txt', 'A commit is a photo of everything. Files that you did not add appear as they were before.'], ['Only report.py', 'The photo always shows all files. But only one is new.'], ['Both changes', 'The second one still lies in your folder and waits.']] },

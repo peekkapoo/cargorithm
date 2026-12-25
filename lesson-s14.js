@@ -25,6 +25,7 @@ Lessons.s14 = { code: 'S14', title: 'Quality and technology', cpim: 8, lead: 'A 
   sections: [
   /* ================= Part 1 ================= */
   { id: 'ring', lens: 'sc', title: 'No two rings are the same', html: R`
+<p>S13 gave every order its place and its hour. All these plans had one silent sentence in them: what the machine makes is good. In this lesson we test the sentence. We begin with real measurements.</p>
 <p>A piston ring sits in the engine of a car and keeps the oil where it belongs. Its inside diameter should be 74 mm. A machine presses thousands of them. Every so often, a worker takes five rings and measures them. These are the first three samples, in mm: {{mon}}</p>
 ${tab(['Sample', 'Ring 1', 'Ring 2', 'Ring 3', 'Ring 4', 'Ring 5', 'Mean', 'Range'], [0, 1, 2].map(i => [i + 1, ...Rings[i].map(v => fmt(v, 3)), `<b>${fmt(MEANS[i], 4)}</b>`, fmt(SPAN[i], 3)]))}
 <p>No ring is exactly 74. The steel is a little different, the temperature changes, the machine shakes. There are hundreds of small reasons, and nobody can say which one made which ring. This is [[common cause variation::The result of many small reasons that are always there. It belongs to the process, and only a change of the process can make it smaller]].</p>
@@ -36,6 +37,7 @@ ${tab(['Sample', 'Ring 1', 'Ring 2', 'Ring 3', 'Ring 4', 'Ring 5', 'Mean', 'Rang
 <p>Step 1: the noise. Take the mean of the 25 ranges: $\bar R = ${fmt(RB, 5)}$ mm. How does a range become a standard deviation? For five normal values, the range is on average 2.326 standard deviations. (For two values it is 1.128. You derived this in D7.)</p>
 ${tab(['Parts in a sample, $n$', ...Object.keys(D2)], [['Mean range in $\\sigma$, called $d_2$', ...Object.values(D2).map(v => fmt(v, 3))]])}
 $$\hat\sigma = \frac{\bar R}{d_2} = \frac{${fmt(RB, 5)}}{2.326} = ${fmt(SD, 5)} \text{ mm}$$
+<p>Test the number with your eyes. The first three samples have ranges between about 0.02 and 0.04 mm. That is two to four times 0.01, as it should be for five values.</p>
 <p>Step 2: the limits for the <b>mean</b> of five. T10 says that a mean of $n$ values has the standard deviation $\sigma/\sqrt n$. Three of them in both directions:</p>
 $$\boxed{\;\text{limits} = \bar{\bar x} \pm 3\,\frac{\hat\sigma}{\sqrt n}\;} \;=\; ${fmt(CL, 4)} \pm 3 \cdot \frac{${fmt(SD, 5)}}{\sqrt 5} \;=\; ${fmt(CL - 3 * SE, 4)} \text{ and } ${fmt(CL + 3 * SE, 4)}$$
 <p>Why not simply the standard deviation of all 125 rings? If the machine had moved during these days, this number would contain the movement. The limits would be wide, and the chart would call a moving machine normal. How you choose the sample decides what you can see. Never put rings from two machines into one sample.</p>
@@ -43,6 +45,7 @@ $$\boxed{\;\text{limits} = \bar{\bar x} \pm 3\,\frac{\hat\sigma}{\sqrt n}\;} \;=
   { id: 'chart', lens: 'data', title: 'Samples 26 to 40', html: R`
 <p>The first 25 samples come from a quiet time. They taught us what is normal. From now on we only compare. Here is the whole [[control chart::Values over time with a centre line and two limits that were calculated from a quiet time. A point outside is a signal to look for a special cause]] with the next 15 samples:</p>
 <div data-fig="rings"></div>
+<p>Go through the new samples one after the other in the figure, and say at which point you would stop the machine.</p>
 <p>Sample 37 is outside. The machine did not break suddenly. Look at the last ten points: they climb. A tool that wears out looks like this. The rings are still fine for the customer, as you will see in part 3. This is the beauty of it: <b>the chart speaks before there is a bad ring.</b></p>
 <p>There is a second chart, for the ranges. It watches if the rings of one sample become more different from each other. The machine can be right on average and still shake more and more. For five parts, the upper limit is $2.114\,\bar R = ${fmt(2.114 * RB, 3)}$ mm. The largest range here is ${fmt(Math.max(...SPAN), 3)} mm, so the noise has not changed. Only the centre moved.</p>
 <p>Always look at the range chart first. If the noise is not stable, the limits of the means make no sense, because they were made from it.</p>
@@ -114,6 +117,7 @@ $$E\big[k\,(x - T)^2\big] = k\,\big(\sigma^2 + (\mu - T)^2\big)$$
   { id: 'drill3', lens: 'math', title: 'Practice: does it fit?', html: R`<div data-drills="10-14"></div>` },
   /* ================= Part 4 ================= */
   { id: 'gauge', lens: 'math', title: 'Measure the measuring', html: R`
+<p>All numbers of the last three parts came from a gauge, and we have believed every one of them. Why?</p>
 <p>Mai measures the same desk leg three times and gets 719.99, 719.97 and 719.98 mm. The leg has not changed. So part of the variation that we see does not come from the legs at all. It comes from the <b>gauge</b>, the instrument, and the hand that holds it.</p>
 <p>What you write down is the true length plus an error. If both are independent, the variances add (T5):</p>
 $$\sigma^2_{\text{seen}} = \sigma^2_{\text{part}} + \sigma^2_{\text{gauge}}$$
@@ -134,6 +138,7 @@ $$P(\text{bad} \mid \text{alarm}) = \frac{47.5}{246.5} = 19\%$$
   { id: 'drill4', lens: 'math', title: 'Practice: gauges and cameras', html: R`<div data-drills="15-18"></div>` },
   /* ================= Part 5 ================= */
   { id: 'waste', lens: 'sc', title: 'Four hours for five minutes', html: R`
+<p>You can see mistakes now, and you can measure them. Now to the more pleasant part: making things better. The largest reserve in most factories is not in the machines.</p>
 <p>A desk top needs five steps of one minute each: saw, edge, drill, clean, pack. It is carried in stacks of 50. A stack moves on when all 50 are finished. How long does a desk top need for its five minutes of work?</p>
 $$\text{in stacks of } b:\; \text{steps} \cdot b \cdot t = 5 \cdot 50 \cdot 1 = 250 \text{ minutes}$$
 <p>It waits for its 49 brothers, five times. Now put the five machines next to each other and hand over each piece at once. The first one is ready after 5 minutes, and then one comes each minute:</p>
@@ -154,6 +159,7 @@ $$0.97^{12} = 69\%$$
 <p>The glue of the desks is too weak: it breaks at 56 kg. You can change the temperature, the pressure and the time. What would you do? Most people change one thing at a time:</p>
 ${tab(['', 'Strength'], [['Everything as today', '56'], ['Temperature higher', '57'], ['Pressure higher', '53'], ['Time longer', '56']])}
 <p>The result: temperature brings almost nothing, pressure makes it worse, time does nothing. "We have tried everything." Now look what happens if you try <b>all combinations</b> of low and high, $2^3 = 8$ experiments:</p>
+<p>Click through the corners of the cube, and look for the best one. Which two settings must come together?</p>
 <div data-fig="cube"></div>
 <p>With a high temperature <b>and</b> a high pressure, the glue holds 72 kg. One at a time, nobody could see it. The pressure helps only when it is warm. This is an [[interaction::The effect of one setting depends on another one. Together they do something that the single effects do not show]].</p>
 <p>How do you calculate the effects? The effect of the temperature is the mean of the four warm experiments minus the mean of the four cold ones:</p>
@@ -210,6 +216,7 @@ $$0.98^{30} = 55\%$$
 <div data-essay="2"></div>
 <div data-ask="19"></div>` },
   { id: 'drill7', lens: 'math', title: 'Practice: systems and data', html: R`<div data-drills="28-31"></div>` }],
+  mine: [[R`Explain it`, R`Explain to a careful worker why he makes the parts worse when he corrects the machine after each single part. Use two numbers that are only noise.`], [R`Use it`, R`Choose a number that you see every day, such as your travel time. Which reasons are always there, and which would be a special one? Say when you would react, and when you would do nothing.`], [R`Doubt it`, R`A supplier shows a capability of 1.34 from 30 parts and a camera that "finds 95% of all faults". Which question do you ask about each of the two numbers?`]],
   asks: [
     { q: 'Which one is a special cause?', opts: [['A new batch of steel is harder than all others before', 'One reason, not always there. You can find it and talk to the supplier.'], ['The rings differ by a few thousandths from each other', 'Always there, with hundreds of small reasons.'], ['The room is a little warmer at noon, every day', 'This is a part of the normal process. If it matters, change the process.']] },
     { q: 'The mean range of samples of <b>two</b> parts is 0.0564 mm. What is σ in mm?', num: .05, tol: .0002, hint: 'For two parts, $d_2 = 1.128$.', why: '$0.0564/1.128 = 0.050$' },

@@ -40,8 +40,10 @@ Lessons.k2 = { code: 'K2', title: 'Judging a model', cpim: null, lead: 'A model 
   sections: [
   /* ================= Part 1 ================= */
   { id: 'perfect', lens: 'data', title: 'One day, one perfect curve', html: R`
+<p>K1 ended with a warning: a model can touch every point and still know nothing. In this lesson we take the warning seriously. How do you recognize such a model, and how complicated may a model be? We begin with the most tempting result that exists, an error of zero.</p>
 <p>The manager of the order desk wants to know how many orders arrive in each half hour, to have enough people there. You get the data of one day: 1 February 2011, ${sum(DAYS[0])} orders between 8:30 and 17:30. {{ret}} You draw a curve through the 18 numbers and give it to him.</p>
 <p>Which curve? Take a polynomial. It has a knob, the <b>degree</b>. Degree 0 is a flat line, 1 is a line, 2 is a parabola with one hill. Each step gives one coefficient more, and the curve may turn once more. Regression (K1) finds the best coefficients for each degree.</p>
+<p>Turn the knob up slowly in the figure. Say at which degree you would stop, if you had only this one day.</p>
 <div data-fig="curve"></div>
 <p>With 18 coefficients for 18 points, the curve hits every point. The error is exactly 0. Then come the other 55 days, up to 19 April:</p>
 ${tab(['Degree', 'Coefficients', 'Error on 1 February', 'Error on the 55 other days'], [0, 2, 5, 9, 17].map(d => { const [a, b] = ONE(d); return [d, d + 1, fmt(a, 2), d === 2 || d === 17 ? `<b>${fmt(b, 2)}</b>` : fmt(b, 2)]; }))}
@@ -55,6 +57,7 @@ ${tab(['Degree', 'Coefficients', 'Error on 1 February', 'Error on the 55 other d
 <p>So one sentence replaces all the praise for a "perfect fit": <b>only the error on new data counts.</b> The error on the training data answers another question: how well can the model remember?</p>
 <div data-ask="1"></div>` },
   { id: 'noise', lens: 'math', title: 'Why does nonsense help?', html: R`
+<p>We have seen that a flexible model learns noise. Can we say how much? This matters, because otherwise you will be impressed by any $R^2$.</p>
 <p>In K1, columns of random numbers made $R^2$ go up. Now you can calculate by how much. Remember the picture: the prediction is a shadow on the plane of the columns, and the residual stands at a right angle on this plane.</p>
 <p>You have $n$ rows. Take away the mean, and the target lives in $n - 1$ directions. A column of random numbers points in a random direction. There is no reason why one direction should catch more than another one. So each nonsense column catches, on average, one of these $n - 1$ equal parts of the variation:</p>
 $$\boxed{\;\text{average } R^2 \text{ of } k \text{ nonsense columns} = \frac{k}{n - 1}\;}$$
@@ -68,7 +71,8 @@ $$R^2_{\text{adj}} = 1 - (1 - R^2)\,\frac{n - 1}{n - k - 1}$$
   { id: 'spag', lens: 'data', title: 'Fifteen teams, fifteen curves', html: R`
 <p>Why does a complicated model fail? A trick helps you to see it: imagine that not one team, but fifteen teams get this task. Each one gets <b>another day</b> as its training data. Everything else is the same.</p>
 <div data-fig="teams"></div>
-<p>Look at the two ends:</p>
+<p>Look at degree 0 first, and then at 17. In each picture, ask two questions. Do the teams agree with each other? And are they right on average?</p>
+<p>You find opposite answers at the two ends:</p>
 <ul><li><b>Degree 0.</b> The teams almost agree. And they are all wrong in the same places: too high in the morning, too low at noon. More teams would not help.</li><li><b>Degree 17.</b> <b>On average</b> the teams are right. But each single curve is wild. And you are not the average of fifteen teams. You are one of them.</li></ul>
 <p>So there are two ways to be wrong. A model can be too stiff to see the truth. This is called [[bias::The systematic error of a method: the difference between its average prediction and the truth. T10 used the same word for an estimate]]. Or it can move too much with the accidents of its data. This is called [[variance of a model::How much the prediction changes when the model gets other training data of the same kind]].</p>
 <div data-ask="3"></div>` },
@@ -101,6 +105,7 @@ $$\text{error on new data} \approx \text{training error} \cdot \frac{n + p}{n - 
   { id: 'drill2', lens: 'math', title: 'Practice: bias and variance', html: R`<div data-drills="5-9"></div>` },
   /* ================= Part 3 ================= */
   { id: 'shuffle', lens: 'data', title: 'A shuffled test lies', html: R`
+<p>The most important sentence of this lesson is short: only the error on new data counts. But what is "new"? Nearly everybody believes that he knows, and many are wrong.</p>
 <p>The most common recipe for a test: mix all rows, put 25% aside, train on the rest. Let us do it with 500 products in 48 weeks, 24,000 numbers. The task: predict the sales of a product in a week. We work with $\ln(\text{units} + 1)$, because the products differ by a factor of 1,000. The error is the root of the mean squared error (RMSE).</p>
 ${tab(['Model', 'Test on a random quarter', 'Test on the last 12 weeks'], SPLIT.map(([n, a, b]) => [n, fmt(a, 3), `<b>${fmt(b, 3)}</b>`]))}
 <p>Two things are wrong with the first column.</p>
@@ -126,6 +131,7 @@ ${tab(['The model will meet', 'So the test must have', 'How to cut'], [['The nex
   { id: 'drill3', lens: 'math', title: 'Practice: cut the data', html: R`<div data-drills="10-14"></div>` },
   /* ================= Part 4 ================= */
   { id: 'leak', lens: 'sc', title: 'Too good to be true', html: R`
+<p>Suppose that your test is cut correctly. One more thing can spoil it, and it sits in the columns and not in the rows.</p>
 <p>A student predicts which deliveries will be late. He gets 97% right on test data, cut by time, everything correct. One of his columns is "number of phone calls about this order". Customers call <b>because</b> the delivery is late.</p>
 <p>This is [[leakage::Information gets into the training or into the columns that will not exist at the moment of the prediction]]. The column is in the table today, but on the morning when you need the prediction, it is empty. Typical cases in a supply chain:</p>
 ${tab(['Column', 'Why it is a leak'], [['Weight on the invoice', 'The invoice is written after the delivery'], ['Status "closed by the claims team"', 'Exists only if something went wrong'], ['Sales of the product in this year', 'Contains the weeks that you want to predict'], ['Values filled with the mean of the column', 'The mean was calculated with the test weeks'], ['The same order twice', 'One copy is in training, the other in the test']])}
@@ -153,6 +159,7 @@ ${tab(['Data', 'What for', 'How often'], [['Training', 'Find the coefficients', 
   { id: 'drill4', lens: 'math', title: 'Practice: leaks and luck', html: R`<div data-drills="15-19"></div>` },
   /* ================= Part 5 ================= */
   { id: 'pull', lens: 'math', title: 'Do not believe the extremes', html: R`
+<p>You can judge a model honestly now. Can you also make a better one? Part 2 has given you a hint. If the variance is the problem, then a method that moves less could be better, even if it is wrong on purpose.</p>
 <p>You need the normal sales level of each of the 500 products, and you have only three weeks. The obvious estimate is the mean of these three weeks. It has no bias. Can you do better?</p>
 <p>Yes, and with a very simple trick: <b>pull every product a little towards the mean of all products.</b> Let $\bar x$ be the mean of the product, and $M$ the mean of all products. The new estimate is $M + c\,(\bar x - M)$ with a $c$ below 1. Move the slider. The error is measured with the 16 weeks after that.</p>
 <div data-fig="pull"></div>
@@ -160,7 +167,7 @@ ${tab(['Data', 'What for', 'How often'], [['Training', 'Find the coefficients', 
 $$\text{error}(c) = (1 - c)^2\,\tau^2 + c^2\,\frac{\sigma^2}{n}$$
 <p>A parabola in $c$. T8: derivative 0.</p>
 $$-2(1 - c)\,\tau^2 + 2c\,\frac{\sigma^2}{n} = 0 \quad\Rightarrow\quad \boxed{\;c = \frac{\tau^2}{\tau^2 + \sigma^2/n}\;}$$
-<p>Read it: how much of the differences that you see is real? Here $\sigma^2 = ${fmt(SHR.s2, 2)}$ and $\tau^2 = ${fmt(SHR.t2, 2)}$, so $c = ${fmt(SHR.t2, 2)}/(${fmt(SHR.t2, 2)} + ${fmt(SHR.s2 / 3, 2)}) = ${fmt(SHR.c, 2)}$. The error falls from ${fmt(SHR.err(1), 3)} to ${fmt(SHR.err(SHR.c), 3)}, for one multiplication. It is the end of K1 again: a product with three wonderful weeks will be more normal soon.</p>
+<p>Read it: how much of the differences that you see is real? Here $\sigma^2 = ${fmt(SHR.s2, 2)}$ and $\tau^2 = ${fmt(SHR.t2, 2)}$, so $c = ${fmt(SHR.t2, 2)}/(${fmt(SHR.t2, 2)} + ${fmt(SHR.s2 / 3, 2)}) = ${fmt(SHR.c, 2)}$. The error falls from ${fmt(SHR.err(1), 3)} to ${fmt(SHR.err(SHR.c), 3)}, for one multiplication. It is the end of K1 again: a product with three wonderful weeks will be more normal soon. Now test the edges. With very many weeks, $\sigma^2/n$ disappears, $c$ becomes 1, and you believe the product. If all products were equal, $\tau^2 = 0$, then $c = 0$, and you believe only the mean of all.</p>
 <div data-ask="12"></div>
 <div data-run="4"></div>` },
   { id: 'ridge', lens: 'math', title: 'A price for large slopes', html: R`
@@ -232,6 +239,7 @@ ${tab(['Line', 'For our forecast'], [['Decision', 'Weekly order of 500 products,
 <div data-essay="2"></div>
 <div data-ask="20"></div>` },
   { id: 'drill7', lens: 'math', title: 'Practice: costs and decisions', html: R`<div data-drills="29-31"></div>` }],
+  mine: [[R`Explain it`, R`Explain with a student who learns the answers of last year's exam by heart why a model without mistakes can be the worst one. What is the new exam in your example, and what would a fair test look like?`], [R`Use it`, R`Your grade in one exam, the sales of one week, the time of one trip: choose such a single result and pull it towards the normal value. How far do you go, and what would make you go less far?`], [R`Doubt it`, R`A colleague reports 97% correct predictions. Write down the first three things that you look for, and say why the size of the number makes you more suspicious and not less.`]],
   asks: [
     { q: 'Which model would you use to plan the next day?', opts: [['The parabola, degree 2', 'It has the smallest error on days that it has not seen.'], ['Degree 17, because its error is 0', 'This 0 is about yesterday. On the other days it is the worst.'], ['Degree 9, as a compromise', 'Half of a mistake is still a mistake. Look at the last column of the table.']] },
     { q: 'Training error 40, test error 42. The simple rule "like last week" has 25. What is wrong?', opts: [['Underfitting: the model misses something real', 'Both errors are large and close together. A simple rule shows that more is possible.'], ['Overfitting', 'Then the training error would be much smaller than the test error.'], ['Nothing, both errors are nearly equal', 'Equal is not the same as good.']] },
