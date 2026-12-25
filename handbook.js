@@ -274,6 +274,15 @@ const R_ = String.raw, Formulas = [
     ['Standard error of the slope', R_`SE(b) = \frac{s}{\sqrt{\sum (x_i - \bar x)^2}}, \quad s^2 = \frac{\sum e_i^2}{n - 2}`, 'How sure is the slope?', 'Spread out the values of $x$', R_`$12/\sqrt{36} = 2$`, 'k1-sure'],
     ['Explained share', R_`R^2 = 1 - \frac{\sum e_i^2}{\sum (y_i - \bar y)^2}`, 'Compare models with the same target and rows', 'Never falls when a column is added', R_`$1 - 100/400 = 0.75$`, 'k1-share'],
     ['Twins', R_`\frac{1}{1 - r^2}`, 'How much does the variance of a slope grow?', '$r$: correlation of the two columns', '0.90: 5.3 times', 'k1-twins']]],
+  ['Judging a model', [
+    ['Error in three parts', R_`E(y - \hat y)^2 = \sigma^2 + \text{bias}^2 + \operatorname{Var}(\hat y)`, 'Why is a model wrong on new data?', R_`$\sigma^2$: noise that no model removes`, '4 + 4 + 3 = 11', 'k2-split'],
+    ['Price of the coefficients', R_`\text{variance} = \frac{p}{n}\,\sigma^2`, 'What does each new column cost?', '$p$: coefficients, $n$: rows', R_`$\frac{14}{50} \cdot 630 = 176.4$`, 'k2-count'],
+    ['From training to new data', R_`\text{new error} \approx \text{training error} \cdot \frac{n + p}{n - p}`, 'Regression with a small bias, squared errors', 'A test on new data is better, if you have them', R_`$80 \cdot \frac{60}{40} = 120$`, 'k2-count'],
+    ['Nonsense columns', R_`\text{average } R^2 = \frac{k}{n - 1}`, 'How much do $k$ random columns explain?', '$n$: rows', '8 columns, 41 weeks: 20%', 'k2-noise'],
+    ['The lucky winner', R_`E(\text{best rank}) = \frac{1}{m + 1}`, '$m$ models that are equally good', '0: the best possible luck', '19 models: among the top 5%', 'k2-luck'],
+    ['How far to pull', R_`c = \frac{\tau^2}{\tau^2 + \sigma^2/n}`, 'Few data for each of many products', R_`$\tau^2$: true differences, $\sigma^2/n$: noise of the mean`, R_`$2.04/(2.04 + 0.32) = 0.87$`, 'k2-pull'],
+    ['Ridge regression', R_`(X^T X + \lambda I)\,\beta = X^T y`, 'Many columns or twins', R_`One column: slope times $S/(S + \lambda)$`, R_`$60/(20 + 10) = 2$`, 'k2-ridge'],
+    ['Tests, step by step', R_`T - a - h + 1`, 'How many honest tests do the data give?', '$a$: end of the first training, $h$: weeks ahead', R_`$48 - 30 - 4 + 1 = 15$`, 'k2-ahead']]],
   ['Linear programming', [
     ['Slack', R_`a^T x + s = b, \quad s \ge 0`, 'Turn a limit into an equation', '$s$: what is left', R_`$x + 3y \le 90$ at $(20, 10)$: $s = 40$`, 'r2-left'],
     ['Number of corners, at most', R_`\binom{n + m}{m}`, 'Why testing all corners is hopeless', '$n$ decisions, $m$ limits', '2 and 2: 6', 'r2-zeros'],
