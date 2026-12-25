@@ -41,7 +41,7 @@ Then open <http://localhost:8000>.
 | `study.js` | Practice (2,021 kinds of problems, free Python and SQL) and progress |
 | `exam.js` | The exam of each stage (new numbers each time) and the portfolio with its export |
 | `handbook.js` | Terms taken from the lessons, 479 formulas with examples, and the search |
-| `lesson.js` | The lesson page: one part at a time, contents list, progress, feedback |
+| `lesson.js` | The lesson page: one part at a time, contents list, progress, feedback. Also "Make it yours" at the end of a lesson, and the notebook that collects the answers |
 | `lesson-*.js` | One lesson per file |
 | `entry.js` | The 25 questions of the entry test |
 | `store.js`, `store-d2.js`, `store-t3.js`, `store-s3.js`, `store-d4.js`, `store-t6.js`, `store-s8.js`, `store-d7.js`, `model.js` | Invented data from fixed seeds, real flights, real demand per day and week, customers and promotions, and the maths behind the figures |

@@ -48,64 +48,76 @@ Lessons.p0 = { code: 'P0', title: 'Project: a decision for the store', lead: 'Th
   sections: [
   { id: 'brief', lens: 'sc', title: 'The assignment', html: R`
 <p>The owner writes: "Customers complain and there is never any cash. My nephew says we should simply order more. Please tell me how we are doing, and what I should change first. One page."</p>
-<p><code>products.csv</code> has 8 rows: sku, name, category, cost, price. The clerk typed the daily numbers by hand into <code>daily_raw.csv</code>: date, sku, opening, received, asked, sold, closing. Money is in thousand VND. The data are invented, the kinds of mistakes are not.</p>
-<p>The project is different from a lesson. The tasks tell you <b>what</b> to find, not how. Look back into the lessons as often as you like. Do not open a solution before you have a result of your own. A wrong result of your own teaches more than a correct one that you copied.</p>
+<p>Read the message again, because everything that you do in this project must serve it. She does not ask for an analysis. She has a decision to make, and a nephew who has already made it for her. Your page has to be better than his advice, and she must be able to see why.</p>
+<p>You have two files. <code>products.csv</code> has 8 rows: sku, name, category, cost, price. The clerk typed the daily numbers by hand into <code>daily_raw.csv</code>: date, sku, opening, received, asked, sold, closing. Money is in thousand VND. The data are invented, the kinds of mistakes are not.</p>
+<p>This is the first time that you use everything together, and it will feel different from a lesson. In a lesson, the title of the section tells you which tool you need. Here the tasks tell you only <b>what</b> to find. Choosing the way yourself is the skill that you are practising, so look back into the lessons as often as you like, but do not open a solution before you have a result of your own. A wrong result of your own teaches more than a correct one that you copied, because it shows you what you believed.</p>
 <p>You may work in this page, with plain Python or with <code>import pandas as pd</code>, in Google Colab, or in Excel.</p>
 <div class="row"><button type="button" data-copy="daily_raw.csv">Copy daily_raw.csv</button><button type="button" data-copy="products.csv">Copy products.csv</button><span class="soft" id="copied" role="status"></span></div>
 <div data-fig="copy"></div>` },
   { id: 'dirty', lens: 'data', title: '1. What is wrong with the file?', html: R`
-<p>There should be 8 products on 28 days, so 224 rows. Do not repair anything yet. First count the faults, because the number of faults tells you how much to trust the clerk's other numbers.</p>
+<p>Before you can say anything about the store, you must know whether you can believe the file. There should be 8 products on 28 days, so 224 rows. Do not repair anything yet. First count the faults. Their number tells you more than where to repair, it also tells you how carefully the clerk worked, and so how much you should trust the numbers that look fine.</p>
 <div data-run="0"></div>
-<p>These four checks look at the form of the cells. A number can have the right form and still be wrong. For that you need a rule that connects several cells:</p>
+<p>These four checks look at the form of the cells. As you saw in D2, a number can have the right form and still be wrong, and then only a rule that connects several cells can find it. This file offers two such rules:</p>
 $$\text{opening} + \text{received} - \text{sold} = \text{closing} \qquad\qquad \text{closing today} = \text{opening tomorrow}$$
+<p>The first one connects the cells of one row, the second one connects two days. A fault that breaks both of them has two witnesses against it.</p>
 <div data-ask="0"></div>` },
   { id: 'clean', lens: 'data', title: '2. Repair by rule, and write it down', html: R`
-<p>Three principles separate cleaning from guessing:</p>
+<p>Now repair. The difficulty is not to change a cell. The difficulty is to know when you are allowed to. Three principles separate cleaning from guessing:</p>
 <ol><li><b>Repair only what a rule can prove.</b> If opening, received and sold are there, closing follows. If two rules agree on the new value, you can be sure.</li><li><b>Never change the original file.</b> Make a new one.</li><li><b>Log every change</b>: which row, which column, old value, new value, reason. Somebody will ask you in three months.</li></ol>
+<p>The third one takes the most time and seems to bring nothing today. But without a log, nobody can distinguish your repaired file from an invented one, and after three months this includes yourself.</p>
 <div data-run="1"></div>
 <div data-ask="1"></div>
 <p>From tomorrow you work with <code>daily.csv</code>, a clean file that is already checked. So a mistake of today cannot follow you.</p>` },
-  { id: 'money', lens: 'sc', title: '3. How much did the store earn?', html: R`<p>Calculate revenue, cost of goods sold and gross margin for all four weeks.</p><div data-run="2"></div>` },
-  { id: 'service', lens: 'sc', title: '4. How well were customers served?', html: R`<p>Calculate the fill rate of each product, and the profit that was lost because goods were missing.</p><div data-run="3"></div>` },
-  { id: 'stock', lens: 'sc', title: '5. Where is the money lying?', html: R`<p>Calculate the average stock value at cost and the days of supply of each product. Use the evening stock.</p><div data-run="4"></div>` },
+  { id: 'money', lens: 'sc', title: '3. How much did the store earn?', html: R`
+<p>The file is clean, and the owner's message can be translated into numbers. Start with the size of the business, because every later number will be compared with it. A loss of 500 is a disaster for one store and a rounding error for another. Calculate revenue, cost of goods sold and gross margin for all four weeks.</p>
+<div data-run="2"></div>` },
+  { id: 'service', lens: 'sc', title: '4. How well were customers served?', html: R`
+<p>"Customers complain" is the first half of her problem. Find out which products they complain about and how much it costs. The fill rate answers the first question, and the lost profit answers the second one. Calculate both for each product, and check whether the two rankings agree. If they do not, you will have to decide which one belongs on the page.</p>
+<div data-run="3"></div>` },
+  { id: 'stock', lens: 'sc', title: '5. Where is the money lying?', html: R`
+<p>"There is never any cash" is the second half. Money that was paid for goods and has not come back lies on the shelf, so look for it there. Calculate the average stock value at cost and the days of supply of each product. Use the evening stock. Then compare the result with the last one: the products with too little stock and those with too much are not the same.</p>
+<div data-run="4"></div>` },
   { id: 'cause', lens: 'data', title: '6. The supplier or the shelf?', html: R`
-<p>Coffee, eggs and milk lose the most profit. There are two possible causes. A planned delivery did not come: then the supplier is the problem. Or everything came and it was not enough: then the shelf level is too low.</p>
+<p>Coffee, eggs and milk lose the most profit. Here the nephew would order more of all three. But a loss can have two causes. A planned delivery did not come, and then the supplier is the problem. Or everything came and it was not enough, and then the shelf level is too low. His advice repairs only the second kind, so before you accept or refuse it, you must know how large each part is.</p>
 <p>Deliveries are planned for 4, 8, 11, 15, 18, 22 and 25 March. Cut the 28 days into cycles: a new cycle starts when goods really arrive. A cycle that contains a planned day without goods is a cycle with a missed delivery. Add the lost units of the two kinds.</p>
 <div data-run="5"></div>` },
   { id: 'options', lens: 'math', title: '7. Three plans for the eggs', html: R`
-<p>The nephew's plan is not the only one. For each plan, calculate what the last 28 days would have cost: lost profit, plus 2% of the evening stock at cost for old and broken eggs, plus extra trips.</p>
+<p>For the eggs, both causes play a part, so there is more than one way to repair them. This is the point where many reports stop thinking. They find a problem, name the first solution, and recommend it. A solution is only good compared with others, so calculate at least three. For each plan, find what the last 28 days would have cost: lost profit, plus 2% of the evening stock at cost for old and broken eggs, plus extra trips.</p>
 <div class="scroll"><table><thead><tr><th>Plan</th><th>What changes</th><th>Who must act</th></tr></thead><tbody>
 <tr><td>A. Higher shelf</td><td>Level 87 instead of 62. Part 2 of S2 found it as the cheapest level</td><td>The owner, tomorrow</td></tr>
 <tr><td>B. Reliable supplier</td><td>Level 62, and all planned deliveries come</td><td>The supplier</td></tr>
 <tr><td>C. Third delivery</td><td>Level 62, and one more delivery every Saturday, 6, 13, 20 and 27 March. Each trip costs ${TRIP}</td><td>The owner, by contract</td></tr></tbody></table></div>
+<p>The last column has nothing to do with mathematics, but it often decides. A plan that the owner can start tomorrow is worth more than a slightly better one for which she needs somebody else's agreement.</p>
 <div data-run="6"></div>` },
   { id: 'together', lens: 'sc', title: '8. The trip that carries two products', html: R`
-<p>For eggs alone, the third delivery is only a little cheaper than a reliable supplier, and it costs 160 for trips every four weeks. But a Saturday trip can carry milk as well, and it is paid for only once.</p>
+<p>For eggs alone, the third delivery is only a little cheaper than a reliable supplier, and it costs 160 for trips every four weeks. If you had only the eggs in mind, you would probably drop it. But a Saturday trip can carry milk as well, and it is paid for only once.</p>
 <div class="scroll"><table><thead><tr><th>28 days, without trips</th><th>Today</th><th>A. Best level</th><th>B. Reliable</th><th>C. Third delivery</th></tr></thead><tbody>${[['Eggs', E], ['Milk', K]].map(([n, x]) => `<tr><td>${n}</td><td>${fmt(x.now)}</td><td>${fmt(x.high)}</td><td>${fmt(x.rely)}</td><td>${fmt(x.more)}</td></tr>`).join('')}</tbody></table></div>
 <div data-ask="2"></div>
 <div data-fig="plans"></div>
-<p>This is a general pattern. A fixed cost makes a plan look bad for one product and good for a group. If you optimize product by product, you never find it. Lessons S5 and R4 return to shared costs.</p>` },
+<p>Compare the three plans for eggs alone and for both products together. The order changes, although no number for a single product has changed. The reason is the fixed cost of the trip. As with the weekly fee of the courier in T1, it looks heavy when one product carries it and light when two share it. If you optimize product by product, you never find such a plan, because it is not the best one for anybody alone. Lessons S5 and R4 return to shared costs.</p>` },
   { id: 'sure', lens: 'data', title: '9. How much of this is luck?', html: R`
-<p>Raising the egg level from 62 to 87 would have saved ${sum(gain)} in lost profit and cost ${fmt(hold)} in spoiled eggs. The saving comes from only 7 cycles: ${gain.join(', ')}. What if the next four weeks bring other cycles?</p>
-<p>We cannot see the future, but we can ask how much the result depends on this particular set of 7. Write the cycles on 7 cards. Draw a card, note it, <b>put it back</b>, and draw again until you have 7. This is one possible month. Repeat it a thousand times. The method is called the [[bootstrap::Draw new samples from your own sample, with replacement, to see how much a result varies]].</p>
+<p>You now have a plan with a number. Before you put it on the page, ask how much of the number is luck. Raising the egg level from 62 to 87 would have saved ${sum(gain)} in lost profit and cost ${fmt(hold)} in spoiled eggs. But the whole saving comes from only 7 cycles: ${gain.join(', ')}. More than half of them brought nothing. What if the next four weeks bring other cycles?</p>
+<p>We cannot see the future, but we can ask how much the result depends on this particular set of 7. Write the cycles on 7 cards. Draw a card, note it, <b>put it back</b>, and draw again until you have 7. Some cards will come twice and some not at all, so this is another month that could have happened with the same kind of cycles. Repeat it a thousand times, and you see how much such months differ. The method is called the [[bootstrap::Draw new samples from your own sample, with replacement, to see how much a result varies]].</p>
 <div data-run="7"></div>
 <div data-ask="3"></div>
-<p>The bootstrap has a limit too. It only knows cycles that have happened. It cannot invent Tet, a new competitor, or two missed deliveries in a row.</p>` },
+<p>The bootstrap has a limit that you should know before you use it in front of others. It only knows cycles that have happened. It cannot invent Tet, a new competitor, or two missed deliveries in a row. So it tells you how uncertain the result is if the world stays as it was, and this is the smallest uncertainty that you must admit.</p>` },
   { id: 'shampoo', lens: 'math', title: '10. The quiet product', html: R`
-<p>Nobody complains about shampoo, so nobody talks about it. It is filled up to 36 bottles, and ${fmt(B.S01.inv)} thousand VND lie on the shelf, ${fmt(B.S01.inv / T.inv * 100)}% of all money in stock. In the 8 cycles customers asked for ${Store.cycles('S01').map(c => c.asked).join(', ')} bottles.</p>
-<p>With a level of 13 nothing would have been lost. Would you choose 13? The largest demand so far is not the largest demand possible. A bottle more costs little, so a small reserve is reasonable. Let us take 14 for the calculation, and you decide in your report.</p>
+<p>One product has been silent through the whole project. Nobody complains about shampoo, so nobody talks about it. It is filled up to 36 bottles, and ${fmt(B.S01.inv)} thousand VND lie on the shelf, ${fmt(B.S01.inv / T.inv * 100)}% of all money in stock. In the 8 cycles, customers asked for ${Store.cycles('S01').map(c => c.asked).join(', ')} bottles.</p>
+<p>With a level of 13, nothing would have been lost. Would you choose 13? The largest demand so far is not the largest demand possible, and 8 cycles are few. Another bottle costs little, so a small reserve is reasonable. Let us take 14 for the calculation, and you decide in your report.</p>
 <div data-ask="4"></div>
-<p>Money that becomes free and profit that comes back every month are two different kinds of money. The first arrives once. Never add them.</p>` },
+<p>Be careful when you present this result. Money that becomes free and profit that comes back every month are two different kinds of money. The first arrives once, when the shelf becomes emptier, and the second arrives again and again. If you add them, the sum means nothing, and an owner who believes it will be disappointed in the second month.</p>` },
   { id: 'position', lens: 'sc', title: '11. Take a position', html: R`
-<p>You have enough numbers. Before you write the report, decide. A page that lists everything and recommends nothing leaves the work to the reader.</p>
+<p>You have enough numbers. The most common mistake now is to put all of them on the page and to leave the decision to the reader. She has asked you because she does not want to do this work herself. So decide before you write, while you can still change your mind for a good reason. If you find this difficult, imagine that the nephew sits next to her and asks: "And why is this better than ordering more?"</p>
 <div data-essay="0"></div>` },
   { id: 'write', lens: 'sc', title: '12. Write the page', html: R`
-<p>Write in English, at most 300 words. Start with the answer, not with the method. A structure that works:</p>
+<p>Write in English, at most 300 words. Start with the answer and not with the method. This feels wrong at first, because you found the answer at the end. But the owner has two minutes, and if she stops reading after the first sentence, she should still know the most important thing. A structure that works:</p>
 <ol><li><b>One sentence</b> with the most important message.</li><li><b>Four numbers</b> that describe the store: revenue, gross margin, fill rate, days of supply.</li><li><b>Two problems</b>, each with its cause and its number.</li><li><b>Two plans</b> for the fresh products, with costs, and the one you choose.</li><li><b>Who does what, and when.</b></li><li><b>What you do not know</b>, and how the owner can find out.</li></ol>
+<p>The last point needs some courage. Many people leave it out because they fear that it makes them look weak. It has the opposite effect. A reader who sees that you know the limits of your numbers will trust the rest.</p>
 <div data-fig="paper"></div>` },
   { id: 'grade', lens: 'data', title: '13. Grade it like a stranger', html: R`
-<p>Wait one day if you can. Then read your page as the owner would, and tick only what is really there. The project is passed when all ten are ticked. For a second opinion, send the page to Claude with the button above and ask for a strict review.</p>
+<p>Wait one day if you can. Today you know what you wanted to say, and you will read it even where it is not written. Then read your page as the owner would, and tick only what is really there. The project is passed when all ten are ticked. For a second opinion, send the page to Claude with the button above and ask for a strict review.</p>
 <div data-fig="rubric"></div>` }],
+  mine: [[R`Explain it`, R`The nephew reads your page and says: "In the end, you also want to order more." Answer him in four or five sentences. Where is he right, and what did he not see?`], [R`Use it`, R`Which step of this project would you do in the same way with the numbers of another shop, a club or your own budget? Write down your own list of steps, from the first question to the page, with at most eight lines.`], [R`Doubt it`, R`Which result in your page would you defend against anybody, and which one are you least sure of? What would you measure next week to become surer?`]],
   asks: [
     { q: 'The clerk types 41 instead of 14 into one cell. In which column could neither of the two rules find the mistake?', opts: [['asked', 'It appears in neither rule. You can only see that sold must not be larger than asked. A number that is too high stays invisible.'], ['sold', 'Then opening + received − sold no longer equals closing.'], ['closing', 'Then it does not fit the row, and it does not fit the opening of the next day.'], ['received', 'Then the balance of the row is broken.']] },
     { q: 'In one row the balance is broken. Opening is 98, received 0, sold 28, closing 7. The next day opens with 70. What is the best repair?', opts: [['Set closing to 70, because both rules give this value', '$98 + 0 - 28 = 70$, and the next opening is 70. The clerk swapped the digits: 07.'], ['Set sold to 91, because then the row is balanced', 'The row is balanced, but the next day still opens with 70. One rule is not enough.'], ['Delete the row', 'You would lose correct numbers for demand and sales on that day.'], ['Set closing to the average of the days before', 'That is a guess. Here a rule gives the exact value.']] },
