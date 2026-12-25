@@ -332,6 +332,23 @@ const R_ = String.raw, Formulas = [
     ['Covered people', R_`z_c \le \sum_{s:\,d_{sc} \le R} y_s`, 'Who lives within $R$ km?', 'One open place in the circle is enough', '2 places, 200 km: 74%', 'r6-cover'],
     ['With closures', R_`\text{cost} + q\sum_s \text{extra}_s`, 'Which plan is cheap on bad days, too?', '$q$: how often a warehouse is closed (small)', '56.3 + 0.05 · 130.2 = 62.8', 'r6-closed'],
     ['Regret', R_`\frac{\text{cost of the plan}}{\text{best cost in this future}} - 1`, 'How wrong can a decision become?', 'Choose the plan with the smallest worst regret', '72.0 / 68.1 − 1 = 5.7%', 'r6-future']]],
+  ['Tours', [
+    ['Number of tours', R_`\frac{n!}{2}`, 'How many ways to visit $n$ customers from a depot?', 'Both directions are the same tour', '10 customers: 1,814,400', 'r7-truck'],
+    ['Untie a knot (2-opt)', R_`d_{ab} + d_{cd} - d_{ac} - d_{bd}`, 'Is it shorter to exchange two roads?', 'Positive: do it. The piece in the middle is turned around', '30 + 25 − 18 − 22 = 15 km', 'r7-cross'],
+    ['No closed round', R_`\sum_{i,j \in S} x_{ij} \le |S| - 1`, 'Forbid that a tour falls into pieces', 'Add it only for the pieces that you see', '3 places: at most 2 roads', 'r7-pieces'],
+    ['Saving of a pair', R_`s_{ij} = d_{0i} + d_{0j} - d_{ij}`, 'What do you win if one truck visits both?', 'Far from the depot and close to each other: a large saving', '40 + 35 − 10 = 65 km', 'r7-saving'],
+    ['Start of a visit', R_`\max(\text{open}_j,\ \text{start}_i + \text{work}_i + d_{ij})`, 'When does the work begin?', 'It must not be later than the closing time', 'max(60, 45) = 60', 'r7-clock'],
+    ['Length of a tour', R_`L \approx k\sqrt{nA}`, 'How long is a tour through unknown addresses?', '$n$ customers in the area $A$. $k$: 0.92 for 10, 0.81 for 80, 0.71 for very many', '0.83 · √(40 · 100) = 52 km', 'r7-root'],
+    ['Way per parcel', R_`\frac{2r}{C} + 0.57\sqrt{\frac{A}{N}}`, 'What does density bring?', '$r$: depot to the area, $C$: parcels per truck, $N$: parcels a day', '24 / 120 + 0.57 · √(400 / 2,000) = 0.45 km', 'r7-density']]],
+  ['Best with rules', [
+    ['Touch the fence', R_`\nabla f = \lambda \nabla g`, 'Where is the best point on $g = b$?', 'The last unit brings the same everywhere', '20 / √16 = 15 / √9 = 5', 't15-touch'],
+    ['The price of a rule', R_`\lambda = \frac{dV}{db}`, 'What is one more unit of the budget worth?', R_`$V(b)$: value of the best plan. Falls when $b$ grows`, 'V = 50√b: 25 / √25 = 5', 't15-lambda'],
+    ['Lot in a small room', R_`q_i = \sqrt{\frac{2Kd_i}{h_i + 2\lambda v_i}}`, 'Many products share one room', R_`$v_i$: space per piece, $\lambda$: price of space`, 'Pillows: 190 becomes 97', 't15-room'],
+    ['Loose or tight', R_`\lambda_j \ge 0, \quad \lambda_j\,(b_j - g_j(x)) = 0`, 'Which rules have a price?', 'Free space: price 0. Price: no free space', '20 hours free: λ = 0', 't15-kkt'],
+    ['Bowl', R_`f(ta + (1-t)b) \le t f(a) + (1-t) f(b)`, 'When is a flat point the best of all?', 'The straight line never lies below the curve', R_`$x^2,\ \frac1x,\ e^x$`, 't15-bowl'],
+    ['Bound from a price', R_`\max f \ \le\ \max_x \big[f(x) - \lambda(g(x) - b)\big]`, 'How good can a plan be at best?', R_`True for every $\lambda \ge 0$. The lowest bound is the best one`, '625 / 4 + 25 · 4 = 256.3', 't15-floor'],
+    ['Price inside a solver', R_`\lambda_j = \frac{\mu}{\text{free}_j}`, 'What does an interior point method say about a rule?', R_`$\mu$ goes to zero`, '1 / 0.01 = 100', 't15-barrier'],
+    ['Best mixture', R_`w_i = \frac{1/\sigma_i^2}{\sum_j 1/\sigma_j^2}, \quad \sigma = \frac{1}{\sqrt{\sum 1/\sigma_j^2}}`, 'Mix things that vary', 'Only if they are independent', '1, 2, 3 days: 73%, 18%, 8% and 0.86 days', 't15-variance']]],
   ['Many variables', [
     ['Prediction with two slopes', R_`f(p + s) \approx f(p) + \nabla f \cdot s`, 'What happens if several knobs turn a little?', R_`$\nabla f$: all partial derivatives, $s$: the step`, R_`$675 + 70 \cdot 1 + 20 \cdot 1 = 765$ (true: 756)`, 't14-arrow'],
     ['With the bend', R_`f(p + s) \approx f(p) + \nabla f \cdot s + \tfrac12 s^T H s`, 'Taylor in many variables', '$H$: the matrix of all second derivatives', '765 − 9 = 756', 't14-bend'],
