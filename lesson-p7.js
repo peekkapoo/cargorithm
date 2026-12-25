@@ -82,6 +82,7 @@ $$\max \sum_{(i,j)} x_{ij} \qquad \sum_j x_{ij} \le d_i, \qquad \sum_i x_{ij} \l
 <p>In words: choose any group $M$ of products. The products outside of $M$ can sell at most their demand. The products inside can sell at most the capacity of all the plants that they can use, $P(M)$. So</p>
 $$\text{sales} \;\le\; \sum_{i \notin M} d_i + 100 \cdot |P(M)| \qquad \text{for every group } M$$
 <p>and for the best group, it is an equality. There are $2^{10} = 1{,}024$ groups, and a computer can do this for all futures at once.</p>
+<p>Check it with the two ends. If $M$ is empty, the formula says: you cannot sell more than all demands together. If $M$ holds all ten products, it says: you cannot sell more than all plants can build, 1,000. These two limits are the same for every design. What makes one design better than another are the groups between them.</p>
 <p>And this is more than a trick for speed. You now have <b>two independent programs</b> for the same number. If they agree in many futures, both are probably right. In research, nobody checks your code. So check yourself, in a second way.</p>
 <div data-run="2"></div>
 <div data-ask="6"></div>` },
@@ -198,6 +199,7 @@ ${code(`flexibility-replication/
 <li><b>Do it again.</b> Two more papers that work well, and that we have repeated ourselves as a test: the Theta method on 3,003 series of the M3 competition (Assimakopoulos and Nikolopoulos, 2000), and the shortest tour through 49 cities (Dantzig, Fulkerson and Johnson, 1954; they calculated with 42 of them, and so did we). {{dfj}}</li>
 <li><b>Ask a real company.</b> The best question of all is the one that somebody in a warehouse asks you on a Tuesday.</li></ol>
 <p>And keep the two sentences that were in every lesson, in one form or another. <b>What decision will change?</b> And: <b>how do you know?</b></p>` }],
+  mine: [[R`Explain it`, R`Explain the main result of the paper to somebody who has never seen a factory. Say why the last link is the most valuable one, without any number.`], [R`Use it`, R`Look back at all your projects. Which one would you show first in an interview? Say in two sentences which decision it changed, and in one sentence how you know that it is right.`], [R`Doubt it`, R`Choose the claim in your own report of which you are least sure. What would you have to see to give it up? Write this sentence into the discussion.`]],
   asks: [
     { q: 'What is the question of the paper?', opts: [['How much flexibility is enough, and in which form?', 'Not "if", but "how much".'], ['How can a plant build more cars?', 'The capacity stays the same.'], ['Which car will be sold most?', 'The demand is uncertain, and it stays so.']] },
     { q: 'You download the program of an author, run it, and get the same numbers. What have you done?', opts: [['Reproduced it: same data, same code', 'Useful, but a mistake in the code would be repeated, too.'], ['Replicated it', 'For this, you need your own data or your own program.'], ['Proved that the claim is true', 'You have proved that the program runs.']] },
