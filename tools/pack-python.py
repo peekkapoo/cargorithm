@@ -1,4 +1,4 @@
-"""Unpacks numpy, pandas, matplotlib and scipy.optimize (with the solver HiGHS) from the official Pyodide 0.27.7 release into plain files: py/pkg/, py/chart/ and py/opt/.
+"""Unpacks numpy, pandas, matplotlib, scipy.optimize (with the solver HiGHS), scikit-learn and LightGBM from the official Pyodide 0.27.7 release into plain files: py/pkg/, py/chart/, py/opt/ and py/learn/.
 
 The site may load only its own files, and a page cannot fetch a wheel from another host. So the Python sources
 become one JSON file (one [path, source] per line, like stdlib.json). The compiled modules are WebAssembly files.
@@ -41,11 +41,11 @@ def pack(folder, wheels, std=(), only=None, libs=()):
                 p = i.filename
                 if any(s in p for s in SKIP) or only and not only(p):
                     continue
-                if p.endswith((".py", "/METADATA", "matplotlibrc", ".mplstyle")):
+                if p.endswith((".py", "/METADATA", "matplotlibrc", ".mplstyle", "lightgbm/VERSION.txt", "sklearn/utils/_estimator_html_repr.css", "utils/_repr_html/estimator.css")):
                     text.append([p, z.read(p).decode("utf-8")])
                 elif p.endswith(".so") or p.endswith(".ttf") and p.rsplit("/")[-1] in FONTS:
                     binary.append([p, z.read(p)])
-                elif "LICENSE" in p.upper() and not p.endswith("/"):
+                elif ("LICENSE" in p.upper() or p.endswith("/COPYING")) and not p.endswith("/"):
                     notes.append(f"===== {p}\n" + z.read(p).decode("utf-8", "replace"))
     for archive, p in libs:  # a shared library that several modules use
         with zipfile.ZipFile(SRC / archive) as z:
@@ -66,3 +66,8 @@ def pack(folder, wheels, std=(), only=None, libs=()):
 pack("pkg", ["numpy-2.0.2", "pandas-2.2.3", "python_dateutil-2.9.0", "pytz-2024.1", "six-1.16.0"], ("ctypes/", "unittest/", "xml/", "doctest.py", "pdb.py", "optparse.py", "encodings/cp1252", "encodings/utf_16", "encodings/utf_32", "encodings/mac_roman"))
 pack("chart", ["matplotlib-3.8.4", "pillow-10.2.0", "contourpy-1.3.0", "kiwisolver-1.4.5", "cycler-0.12.1", "pyparsing-3.1.2", "packaging-24.2"])
 pack("opt", ["scipy-1.14.1"], only=lambda p: (p.count("/") == 1 or p.split("/")[1] in PARTS) and "cython_special" not in p, libs=[("openblas-0.3.26.zip", "libopenblas.so")])
+# scikit-learn needs more of scipy (stats, integrate, interpolate, ndimage, cluster). These parts come on top of py/opt/.
+MORE = ("stats", "integrate", "interpolate", "ndimage", "cluster")
+pack("learn", ["scikit_learn-1.6.1", "joblib-1.4.0", "threadpoolctl-3.5.0", "lightgbm-4.5.0", "scipy-1.14.1"],
+     ("pydoc.py", "multiprocessing/", "http/", "socketserver.py", "concurrent/", "distutils", "cProfile.py", "profile.py", "pstats.py"),
+     only=lambda p: not p.startswith("scipy") or p.split("/")[1] in MORE or "cython_special" in p)

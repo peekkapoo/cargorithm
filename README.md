@@ -15,7 +15,8 @@ An interactive self-study course that leads from basic algebra to operations res
 | 2. First decisions | T7 derivatives, T8 finding the best point, S5 order quantities, S6 forecasting, T9 integrals, T10 confidence intervals, S17 queues, S7 safety stock, S8 newsvendor, T11 tests, S9 bullwhip, D7 dashboards, and the project with 50 products and a budget | Ready |
 | 3. Plan the plant | T12 vectors and matrices, T13 linear equations, S10 S&OP, R1 building a model, R2 linear programming, S11 master scheduling, S12 MRP, S13 capacity and schedules, T14 many variables, K1 regression, K2 judging a model, D5 SQL part 2, D6 work that others can repeat, S14 quality and technology, and the project with a 12-week plan for a workshop | Ready |
 | 4. The core of operations research | R3 duality and sensitivity, S15 suppliers, R4 whole numbers, S16 distribution and returns, S20 transport, S19 warehouses, R5 networks, R6 locations, R7 vehicle routing, T15 optimization with rules, S18 stock for many products and places, R13 large problems, and the project with a network of warehouses and trucks | Ready |
-| 5 to 7 | 14 more lessons and 3 projects | Planned in `course.js` |
+| 5. Machine learning for demand | K3 classification, K4 trees and boosting. Next: K5, K6, T16, K7, K8 and the project | In work |
+| 6 to 7 | 7 more lessons and 2 projects | Planned in `course.js` |
 
 ## Run it
 
@@ -36,9 +37,9 @@ Then open <http://localhost:8000>.
 | `core.js` | Saving, formulas, charts, questions, drills, code editor |
 | `motion.js` | Sliding charts, step-by-step players, the parcel, keyboard answers |
 | `pages.js` | Home, sources, entry test, review, routing |
-| `study.js` | Practice (1,573 kinds of problems, free Python and SQL) and progress |
+| `study.js` | Practice (1,637 kinds of problems, free Python and SQL) and progress |
 | `exam.js` | The exam of each stage (new numbers each time) and the portfolio with its export |
-| `handbook.js` | Terms taken from the lessons, 394 formulas with examples, and the search |
+| `handbook.js` | Terms taken from the lessons, 409 formulas with examples, and the search |
 | `lesson.js` | The lesson page: one part at a time, contents list, progress, feedback |
 | `lesson-*.js` | One lesson per file |
 | `entry.js` | The 25 questions of the entry test |
@@ -47,13 +48,15 @@ Then open <http://localhost:8000>.
 | `store-r1.js`, `store-r2.js`, `store-s10.js`, `store-t13.js`, `store-s14.js` | The modelling layer `model.py` over HiGHS, the diet data, monthly sales of a plastics maker, an input-output table, and measured piston rings |
 | `store-git.js` | A small Git for the page, with real object IDs |
 | `store-p3.js` | The Python module `workshop.py` of project 3, its data and the plans of the solver. Needs `store-s3.js` and `store-r1.js` |
+| `store-k3.js`, `store-k4.js` | 24,000 real flights with the weather, and the helpers `late.py` and `trees.py` of K3 and K4 |
 | `sources.js` | Every source, with what was really read |
 | `py/` | Python 3.12 in the browser. `run.js` is ours, the rest is Pyodide |
 | `py/pkg/` | numpy 2.0 and pandas 2.2 for the browser, 36 MB. Loaded only when a program imports them |
 | `sql/` | SQLite in the browser. `run.js` is ours, `sql-wasm.*` is sql.js 1.17, `export.json` holds 46,431 real order lines |
 | `py/chart/` | matplotlib 3.8 for the browser, 14 MB. Loaded only when a program imports it |
 | `py/opt/` | scipy.optimize with the solver HiGHS for the browser, 33 MB. Loaded only when a program imports it |
-| `tools/pack-python.py` | Makes `py/pkg/`, `py/chart/` and `py/opt/` from the official Pyodide release |
+| `py/learn/` | scikit-learn 1.6, LightGBM 4.5 and the rest of scipy for the browser, 41 MB. Loaded only when a program imports them |
+| `tools/pack-python.py` | Makes `py/pkg/`, `py/chart/`, `py/opt/` and `py/learn/` from the official Pyodide release |
 | `catalog.js`, `words.js` | Names and parts of all lessons, and the text for handbook and search. Made by `tools/build-index.cjs`: run `node tools/build-index.cjs` after every change to a lesson |
 | `tools/pack-retail.py` | Makes `sql/export.json` and `store-s3.js` from the public data sets |
 | `lib/` | KaTeX and its fonts |

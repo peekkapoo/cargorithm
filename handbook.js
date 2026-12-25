@@ -366,6 +366,23 @@ const R_ = String.raw, Formulas = [
     ['A letter to the boss', R_`\theta \ge \sum_c u_c - \sum_s \Big(\sum_c \max(0, u_c - k_{sc})\Big) y_s`, 'Tell a big decision what it will cost', '$u_c$: what customer $c$ pays in the last plan', 'Freight ≥ 22 − 6A − 6C', 'r13-letters'],
     ['Accept a bad step', R_`P = e^{-\Delta/T}`, 'Leave a valley', 'Hot at the beginning, cold at the end', 'Δ = 100, T = 50: 13.5%', 'r13-heat'],
     ['At least one good run', R_`1 - (1-p)^n`, 'How many runs do I need?', 'Independent runs, chance $p$ each', 'p = 0.4, 5 runs: 92%', 'r13-test']]],
+  ['Yes or no', [
+    ['Odds and log-odds', R_`\text{odds} = \frac{p}{1-p}, \quad z = \ln \frac{p}{1-p}`, 'Take the walls away from a chance', 'Chances between 0 and 1', '25%: odds 1/3, z = −1.10', 'k3-odds'],
+    ['Logistic function', R_`p = \frac{1}{1 + e^{-z}}, \quad z = b + \sum_j w_j x_j`, 'Turn any number into a chance', 'Slope: $p(1-p)$', 'z = 0.7: 66.8%', 'k3-squash'],
+    ['Odds ratio', R_`e^{w}`, 'What does a coefficient do?', 'It multiplies the odds, and not the chance', 'w = 0.914 (rain): 2.49', 'k3-read'],
+    ['Log loss', R_`-\frac1n \sum_i \big[y_i \ln p_i + (1-y_i)\ln(1-p_i)\big]`, 'Judge chances', '$y$ is 1 or 0. Honest chances win on average', 'Said 1%, and it happened: 4.61', 'k3-loss'],
+    ['Slope of the log loss', R_`\frac1n \sum_i (p_i - y_i)\, x_{ij}`, 'Teach a logistic model', 'Said minus happened, times the column', 'At the best point it is 0', 'k3-learn'],
+    ['AUC', R_`P(\text{chance of a yes} > \text{chance of a no})`, 'Is the order right?', 'Says nothing about the size of the chances', '0.5 is luck, 1 is perfect', 'k3-pairs'],
+    ['Where to cut', R_`p > \frac{A}{D}`, 'When should you act?', 'Acting costs $A$ and prevents the damage $D$. The chances must be true', '60 / 400 = 15%', 'k3-cut'],
+    ['Precision and recall', R_`\frac{\text{caught}}{\text{all alarms}}, \quad \frac{\text{caught}}{\text{all that happened}}`, 'Two shares of the same four numbers', 'Both depend on the cut', '626/2532 = 25%, 626/886 = 71%', 'k3-four'],
+    ['Undo balancing', R_`\text{odds} = \text{odds}_{\text{said}} \cdot \frac{\pi}{1-\pi}`, 'A model learned from data made 50 to 50', R_`$\pi$: true share`, 'Says 40%, π = 14.7%: 10.3%', 'k3-balance']]],
+  ['Trees', [
+    ['Gini impurity', R_`G = 2p(1-p)`, 'How mixed is a group?', 'Weight the groups after a question with their size', '4 of 12 late: 0.444', 'k4-mix'],
+    ['Mean of many trees', R_`\rho\,\sigma^2 + \frac{1-\rho}{B}\,\sigma^2`, 'What can a forest win?', R_`$\rho$: correlation of two trees. The first part stays`, 'ρ = 0.5, B = 10: 55%', 'k4-mean'],
+    ['Never drawn', R_`\Big(1 - \frac1n\Big)^n \approx 36.8\%`, 'Which rows does a tree not see?', 'Drawn with putting back, as many as there are', 'More than a third', 'k4-bag'],
+    ['Boosting', R_`F \leftarrow F + \nu \cdot \text{tree}(y - p)`, 'Each tree repairs what is left', 'Stop where the loss on new data is lowest', 'ν = 0.05: 184 trees', 'k4-left'],
+    ['Step of a leaf', R_`\frac{\sum (y_i - p_i)}{\sum p_i(1-p_i)}`, 'How far does a leaf push the log-odds?', 'One step of Newton', '25 / 16 = 1.56', 'k4-compass'],
+    ['Shapley value', R_`\text{mean over all orders of } \big[v(\text{with}) - v(\text{without})\big]`, 'Divide one forecast among its reasons', 'Explains the model, and not the world', '17.2 + 28.2 + 10.7 = 56', 'k4-fair']]],
   ['Many variables', [
     ['Prediction with two slopes', R_`f(p + s) \approx f(p) + \nabla f \cdot s`, 'What happens if several knobs turn a little?', R_`$\nabla f$: all partial derivatives, $s$: the step`, R_`$675 + 70 \cdot 1 + 20 \cdot 1 = 765$ (true: 756)`, 't14-arrow'],
     ['With the bend', R_`f(p + s) \approx f(p) + \nabla f \cdot s + \tfrac12 s^T H s`, 'Taylor in many variables', '$H$: the matrix of all second derivatives', '765 − 9 = 756', 't14-bend'],
