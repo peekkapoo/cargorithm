@@ -458,6 +458,13 @@ const R_ = String.raw, Formulas = [
     ['Quantile regression', R_`\min \sum_i \tau\, u_i + (1 - \tau)\, v_i, \quad a + b z_i + u_i - v_i = y_i`, 'How do I fit a line with 80% below it?', 'A linear model: u is too little, v too much', '220 points, τ = 0.8: 175 below, 2 on the line', 'r12-line'],
     ['Level with a price for money', R_`P(D \le x) = \frac{u - \lambda c}{u + o}`, 'How do I share a small budget?', '$c$: purchase price. Turn λ up until the money is enough', 'u = 40, o = 10, c = 60, λ = 0.25: 50%', 'r12-money'],
     ['Loss of a decision', R_`\text{cost}(\text{choice made with } \hat c) - \text{cost}(\text{best choice})`, 'What did the error really cost?', 'Zero if the choice is still the best one', 'Forecast 100 and 120, truth 150 and 160: 0', 'r12-regret']]],
+  ['Models in daily operation', [
+    ['CUSUM for forecasts', R_`S_t = \max(0,\; S_{t-1} + e_t - k), \quad \text{alarm if } S_t > h`, 'Do the errors point in one direction?', '$e_t$: error divided by its standard deviation. Usual: k = 0.5, h = 4 or 5', 'h = 4: a change of 1 is found after 8.4 weeks', 'k9-cusum'],
+    ['False alarms per week', R_`\frac{2 \cdot \text{products}}{\text{weeks until a false alarm}}`, 'Will people still read the alarms?', 'Two directions for each product', '1,000 products, h = 4: about 6 a week', 'k9-thousand'],
+    ['When to train again', R_`T^* = \sqrt{\frac{2K}{d}}`, 'How often does the model need a new training?', '$K$: cost of one training. $d$: weekly cost of one week of age', 'K = 300, d = 3.5: 13 weeks', 'k9-renew'],
+    ['Machine and person', R_`w_{\text{person}} = \frac{\sigma_m^2}{\sigma_m^2 + \sigma_p^2}`, 'How much weight for a second opinion?', 'Only if the errors are independent', '20 and 40: the person gets 20%', 'k9-mix'],
+    ['Many steps with a check', R_`q = \frac{(1-p)(1-c)}{1 - (1-p)\,c}, \qquad \text{jobs} = (1-q)^n`, 'How far can I trust an agent?', 'p: a step is right. c: the check finds a mistake', 'p = 0.95, c = 0.9, 20 steps: 90%, not 36%', 'k9-chain'],
+    ['When is a review worth it?', R_`v^* = \frac{r}{p\, s}`, 'Which orders does a person look at?', 'r: cost of a review. p: chance of a mistake. s: lost share', '4 / (0.02 · 0.5) = 400 pounds', 'k9-limit']]],
   ['Many variables', [
     ['Prediction with two slopes', R_`f(p + s) \approx f(p) + \nabla f \cdot s`, 'What happens if several knobs turn a little?', R_`$\nabla f$: all partial derivatives, $s$: the step`, R_`$675 + 70 \cdot 1 + 20 \cdot 1 = 765$ (true: 756)`, 't14-arrow'],
     ['With the bend', R_`f(p + s) \approx f(p) + \nabla f \cdot s + \tfrac12 s^T H s`, 'Taylor in many variables', '$H$: the matrix of all second derivatives', '765 − 9 = 756', 't14-bend'],

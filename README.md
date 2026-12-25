@@ -17,7 +17,7 @@ An interactive self-study course that leads from basic algebra to operations res
 | 4. The core of operations research | R3 duality and sensitivity, S15 suppliers, R4 whole numbers, S16 distribution and returns, S20 transport, S19 warehouses, R5 networks, R6 locations, R7 vehicle routing, T15 optimization with rules, S18 stock for many products and places, R13 large problems, and the project with a network of warehouses and trucks | Ready |
 | 5. Machine learning for demand | K3 classification, K4 trees and boosting, K5 advanced forecasting, K6 thousands of items, T16 eigenvalues and SVD, K7 clustering and PCA, K8 causal inference, and the project with orders for 1,000 products | Ready |
 | 6. Deciding under uncertainty | R8 queues, R9 simulation, T17 Markov chains, R10 dynamic programming, R11 optimization under uncertainty, R12 from forecast to decision, and the project with orders by ship and by plane | Ready |
-| 7. Practice and research | 1 lesson and the final project | Planned in `course.js` |
+| 7. Practice and research | K9 models in daily operation, and the final project: replicate a published paper | K9 is ready. The project is being prepared |
 
 ## Run it
 
@@ -38,9 +38,9 @@ Then open <http://localhost:8000>.
 | `core.js` | Saving, formulas, charts, questions, drills, code editor |
 | `motion.js` | Sliding charts, step-by-step players, the parcel, keyboard answers |
 | `pages.js` | Home, sources, entry test, review, routing |
-| `study.js` | Practice (1,989 kinds of problems, free Python and SQL) and progress |
+| `study.js` | Practice (2,021 kinds of problems, free Python and SQL) and progress |
 | `exam.js` | The exam of each stage (new numbers each time) and the portfolio with its export |
-| `handbook.js` | Terms taken from the lessons, 473 formulas with examples, and the search |
+| `handbook.js` | Terms taken from the lessons, 479 formulas with examples, and the search |
 | `lesson.js` | The lesson page: one part at a time, contents list, progress, feedback |
 | `lesson-*.js` | One lesson per file |
 | `entry.js` | The 25 questions of the entry test |
@@ -57,6 +57,7 @@ Then open <http://localhost:8000>.
 | `store-r11.js`, `store-r12.js` | Eight packing teams with `teams.py`, forecasts for six levels and 1,000 products (made with LightGBM only from the weeks before each Monday) with `decide.py`, and 250 invented mornings at a bridge |
 | `store-p5.js` | Forecasts for eleven Mondays, large order lines, and the judge `buyer.py` |
 | `store-p6.js` | Forecasts for the next ten weeks on ten Mondays, 40 invented ships, and the simulator `warehouse.py` |
+| `store-k9.js` | Orders of models that were trained once and then left alone, 1,224 invented changes by people, and tools to break the sales table, `ops.py` |
 | `sources.js` | Every source, with what was really read |
 | `py/` | Python 3.12 in the browser. `run.js` is ours, the rest is Pyodide |
 | `py/pkg/` | numpy 2.0 and pandas 2.2 for the browser, 36 MB. Loaded only when a program imports them |
