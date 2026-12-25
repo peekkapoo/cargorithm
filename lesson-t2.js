@@ -13,233 +13,249 @@ Lessons.t2 = { code: 'T2', title: 'Functions and their graphs', lead: 'A formula
   sections: [
   /* ================= Part 1 ================= */
   { id: 'price', lens: 'sc', title: 'Which price earns the most?', html: R`
-<p>A stall sells cups of fresh fruit. Each cup costs <b>14</b> thousand VND to make. The owner has noticed that a higher price brings fewer customers. In this example, every extra 1 in price loses 3 customers a day. At price $p$ the stall sells</p>
+<p>In T1 you compared two offers that somebody else had made. Now you make the offer yourself. A stall sells cups of fresh fruit, and each cup costs <b>14</b> thousand VND to make. The owner has noticed that a higher price brings fewer customers: every extra 1 in price loses 3 customers a day. At price $p$, the stall sells</p>
 $$q = 180 - 3p \quad \text{cups a day.}$$
+<p>A low price brings many customers who leave little money, and a high price brings much money from few customers. Somewhere between them lies the best price. Before you look for it, say where you expect it.</p>
 <div data-ask="0"></div>
-<p>Try some prices. Each try leaves a dot. Stop when you believe that you have found the best one, then show the whole curve.</p>
+<p>In the figure, each price that you try leaves a dot. Stop when you believe that you have found the best one, and only then show the whole curve.</p>
 <div data-fig="price"></div>
-<p>With few dots you are guessing. The curve makes the answer obvious. It has one top, and you can see how flat it is there: a price of 35 or 39 loses almost nothing. That second fact is as useful as the first, because real prices end in round numbers.</p>` },
+<p>With a few dots you were guessing, because you could not know what happens between them. The curve shows all prices at once, and it tells you two things. It has only one top, so there is no second good price hidden somewhere. And it is flat near the top: a price of 35 or 39 loses almost nothing. The second fact is as useful as the first one, because real prices end in round numbers.</p>
+<p>This is the reason for a whole lesson about graphs. A formula answers one question at a time. A graph shows the shape of all answers, and the shape decides how careful you must be.</p>` },
   { id: 'function', lens: 'math', title: 'A function is a machine with one output', html: R`
-<p>A [[function::A rule that gives exactly one output for every allowed input]] takes an input and gives back exactly one output. We write $f(x)$ and say "f of x". The brackets do not mean multiplication here. For the stall:</p>
+<p>To talk about shapes, we need a word for the thing that has the shape. A [[function::A rule that gives exactly one output for every allowed input]] takes an input and gives back exactly one output. We write $f(x)$ and say "f of x". The brackets do not mean multiplication here, they only show what goes into the machine. For the stall:</p>
 $$q(p) = 180 - 3p \qquad q(30) = 180 - 3 \times 30 = 90$$
-<p>The same function has three faces. Move the input and watch all three.</p>
+<p>"Exactly one output" is the important part. If the same price gave 90 cups in one calculation and 70 in another, nobody could plan with it. The same function can be shown in three ways. In the figure, move the input and check that all three always say the same.</p>
 <div data-fig="faces"></div>
-<ul><li>The <b>formula</b> is exact and short.</li><li>The <b>table</b> is what data look like. You never see the formula in a company, only the table.</li><li>The <b>graph</b> shows the shape.</li></ul>
+<p>Why do we need three ways to say one thing? Because each of them hides what another one shows. The formula is exact and short, but you cannot see from it that the sales fall to zero at 60. The graph shows this at once, but you cannot read exact values from it. The table is what data look like. In a company you will never be given the formula. You get a table with some of the values, and finding the function behind it is your work. The last part of this lesson and all of lesson K1 are about this step.</p>
 <h3>Which inputs make sense?</h3>
-<p>The formula accepts any number, but the stall does not. Below price 0 there is no sale, and above price 60 the formula gives a negative number of cups. The set of allowed inputs is the [[domain::All inputs for which the function makes sense]]. Here it is $0 \le p \le 60$. A computer will not warn you when you leave it.</p>
+<p>The formula accepts any number, but the stall does not. Below price 0 there is no sale, and above 60 the formula gives a negative number of cups. The set of allowed inputs is the [[domain::All inputs for which the function makes sense]], here $0 \le p \le 60$. A computer will not warn you when you leave it. It calculates $q(70) = -30$ without hesitation, and if you multiply this by a profit of 56 per cup, you get a loss that nobody could ever make.</p>
 <h3>A function of a function</h3>
-<p>Profit depends on cups, and cups depend on price. Put one function into the other:</p>
+<p>The owner is not interested in cups but in profit. The profit depends on the cups, and the cups depend on the price. So put one function into the other:</p>
 $$\text{profit}(p) = \underbrace{(p - 14)}_{\text{earned per cup}} \times \underbrace{(180 - 3p)}_{\text{cups}}$$
-<p>This is called composition. Most models in this course are built like this, from small functions that you understand one at a time.</p>` },
+<p>This is called composition, and nearly every model in this course is built in this way. A model with a hundred parts looks frightening as a whole. But each part is a small function that you can understand alone, and then you only have to follow what goes into what.</p>` },
   { id: 'line', lens: 'math', title: 'Lines: a start and a speed', html: R`
-<p>Courier A from lesson T1 costs $180 + 6n$. Any function of this form is a line:</p>
+<p>The simplest shape is the straight line, and you have already worked with it. Courier A from lesson T1 costs $180 + 6n$. Every function of this form is a line:</p>
 $$f(x) = a + bx$$
-<p>$a$ is the [[intercept::The value of the function at x = 0. In costs, it is the fixed part]], the value at $x = 0$. $b$ is the [[slope::How much the output changes when the input grows by 1]], the change in the output when $x$ grows by 1. In a cost line, the intercept is the fixed cost and the slope is the cost of one more unit.</p>
+<p>Two numbers describe it completely. $a$ is the [[intercept::The value of the function at x = 0. In costs, it is the fixed part]], the value at $x = 0$, where the line starts. $b$ is the [[slope::How much the output changes when the input grows by 1]], the change of the output when $x$ grows by 1. In a cost line, the intercept is the cost that you pay before the first unit, and the slope is the cost of each further unit. Change them one after the other in the figure, and describe in words what each of them does to the line.</p>
 <div data-fig="line"></div>
-<p>The slope is the same everywhere on a line. Take any two points and divide the rise by the run:</p>
+<p>The intercept moves the whole line up or down. The slope turns it. What makes a line special is that the slope is the same everywhere: the next box costs 6 whether it is the second one or the thousandth. So you may take any two points and divide the rise by the run:</p>
 $$b = \frac{y_2 - y_1}{x_2 - x_1}$$
 <h3>From two bills to a price list</h3>
-<p>A warehouse sent you 40 pallets for 2,600 and 70 pallets for 3,950. You were never told the tariff. If it is a line, two bills are enough to find it:</p>
+<p>This formula lets you find a price list that nobody has shown you. A warehouse sent you 40 pallets for 2,600 and 70 pallets for 3,950. The 30 additional pallets cost 1,350 more, and what they cost is the slope. The rest of each bill must be the fixed part:</p>
 $$b = \frac{3950 - 2600}{70 - 40} = \frac{1350}{30} = 45 \qquad a = 2600 - 45 \times 40 = 800$$
-<p>So the tariff is 800 fixed and 45 per pallet. A third bill would test the assumption. If it does not fit, the tariff is not a line. Fitting a line to many noisy points is lesson K1.</p>` },
+<p>So the tariff is 800 fixed and 45 per pallet. But we have assumed that it is a line, and two points can never contradict this, because there is a line through any two points. Only a third bill can test the assumption. If it does not fit, the warehouse calculates in another way, perhaps with a discount for large deliveries. In lesson K1 you will put a line through many points that do not fit exactly.</p>` },
   { id: 'perbox', lens: 'sc', title: 'The cost of one box', html: R`
-<p>Courier A costs $180 + 6n$ in total. What does <b>one box</b> cost on average? Divide by $n$:</p>
+<p>A line says what all boxes cost together. A manager often asks for something else: what does <b>one box</b> cost on average? Divide the total cost of courier A by the number of boxes:</p>
 $$\frac{180 + 6n}{n} = \frac{180}{n} + 6$$
-<p>With 10 boxes it is 24, with 60 it is 9, with 600 it is 6.3. The fixed fee is shared by more boxes, so the average falls toward 6 and never quite arrives. The curve $180/n$ is steep at first and flat later. This is the picture behind the phrase "economies of scale".</p>` },
+<p>This is no longer a line. With 10 boxes, one box costs 24, with 60 it costs 9, and with 600 it costs 6.3. The price of the courier for each box has not changed. What has changed is the share of the weekly fee that each box must carry. The more boxes there are, the smaller this share is, so the average falls toward 6 and never quite arrives.</p>
+<p>The curve $180/n$ is steep at first and flat later, and this shape has consequences. The step from 10 to 20 boxes saves 9 for each box, and the step from 610 to 620 almost nothing. When people speak of "economies of scale", they mean the steep part. A small company can gain much by growing, and a large one with the same cost structure gains nearly nothing. So before you agree to a plan because "it brings economies of scale", ask on which part of the curve the company stands.</p>` },
   { id: 'drill1', lens: 'math', title: 'Practice: lines', html: R`<p>Draw a small sketch for each problem, even a bad one. It catches wrong signs.</p><div data-drills="0-8"></div>` },
   /* ================= Part 2 ================= */
   { id: 'parabola', lens: 'math', title: 'Hills and valleys', html: R`
-<p>Open the brackets of the profit function:</p>
+<p>Back to the profit of the stall. The graph was a hill, and we want to find its top without trying. First open the brackets:</p>
 $$(p - 14)(180 - 3p) = -3p^2 + 222p - 2520$$
-<p>A function with a square as its highest power is [[quadratic::A function of the form ax² + bx + c. Its graph is a parabola]]. Its graph is a parabola. There are two ways to write it, and each one shows something different.</p>
+<p>The highest power is a square, so this is a [[quadratic::A function of the form ax² + bx + c. Its graph is a parabola]] function, and its graph is a parabola. It can be written in two forms:</p>
 $$ax^2 + bx + c \qquad\qquad a(x - h)^2 + k$$
-<p>In the second form you can read the top or bottom directly. It is the point $(h, k)$, called the [[vertex::The highest or lowest point of a parabola]]. A square is never negative. So if $a$ is positive, the smallest value is $k$, reached at $x = h$. If $a$ is negative, $k$ is the largest value. {{osa}}</p>
+<p>Both describe the same curve, but they answer different questions. The first form is easy to calculate with. The second one shows the top or the bottom directly, and the reason is simple. A square is never negative. So $a(x - h)^2$ is zero at $x = h$, and everywhere else it has the sign of $a$. If $a$ is negative, every step away from $h$ lowers the value, so $k$ is the largest one. If $a$ is positive, $k$ is the smallest one. The point $(h, k)$ is called the [[vertex::The highest or lowest point of a parabola]]. {{osa}}</p>
+<p>Move the vertex in the figure. Watch which numbers of the second form change, and how much more the numbers of the first form change.</p>
 <div data-fig="parabola"></div>
-<p>Notice the symmetry. Points at the same distance left and right of $h$ have the same value. That gives a shortcut. The profit is zero at $p = 14$, where nothing is earned per cup, and at $p = 60$, where nobody buys. The top must lie exactly in the middle:</p>
+<p>The curve is also symmetric. Two points at the same distance to the left and to the right of $h$ have the same height, because the square does not see the sign of the distance. This gives us the top of the profit without any calculation with brackets. The profit is zero at $p = 14$, where nothing is earned on a cup, and at $p = 60$, where nobody buys. The top must lie exactly between them:</p>
 $$p^* = \frac{14 + 60}{2} = 37$$
-<p>A star marks the best value of a variable. At 37 the stall sells $180 - 111 = 69$ cups and earns $23 \times 69 = ${fmt(prof(37))}$ a day.</p>` },
-  { id: 'square', lens: 'math', title: 'Where the vertex formula comes from', html: R`
-<p>Not every parabola has easy zeros. The general formula is</p>
+<p>A star marks the best value of a variable. At 37 the stall sells $180 - 111 = 69$ cups and earns $23 \times 69 = ${fmt(prof(37))}$ a day. The result also has a meaning in words: the best price lies in the middle between the cost and the price at which the last customer goes away.</p>` },
+  { id: 'square', lens: 'math', title: 'How to see the top in the formula', html: R`
+<p>The shortcut worked because we knew where the profit is zero. Not every parabola has such easy zeros, and some never reach zero. For these there is a general formula:</p>
 $$h = -\frac{b}{2a}$$
-<p>You could memorize it. It is better to see it once. The idea is to build a perfect square, because $(x + d)^2 = x^2 + 2dx + d^2$.</p>
+<p>You could learn it by heart, but then you would have to believe it. It is better to see once where it comes from, also because the same trick will find the best order size in Part 4. The idea is to change the first form into the second one. For this we need a perfect square, $(x + d)^2 = x^2 + 2dx + d^2$. The first two terms are already there, so the question is only which $d^2$ is missing.</p>
 <div class="scroll"><table class="work"><tbody>
 <tr><td>$-3p^2 + 222p - 2520$</td><td>start</td></tr>
 <tr><td>$-3\,(p^2 - 74p) - 2520$</td><td>take $-3$ out of the first two terms</td></tr>
 <tr><td>$-3\,(p^2 - 74p + 37^2 - 37^2) - 2520$</td><td>half of 74 is 37. Add and subtract its square, so nothing changes</td></tr>
 <tr><td>$-3\,(p - 37)^2 + 3 \cdot 37^2 - 2520$</td><td>the first three terms are a perfect square</td></tr>
 <tr><td>$-3\,(p - 37)^2 + 1587$</td><td>$3 \cdot 1369 = 4107$, and $4107 - 2520 = 1587$</td></tr></tbody></table></div>
-<p>The bracket is zero at $p = 37$, and there the profit is 1,587. It is the same answer as from symmetry. With letters instead of numbers, the same five lines give $h = -b/2a$. For our case $-222 / (2 \times -3) = 37$.</p>
+<p>The third line is the heart of the trick. We add $37^2$ because the square needs it, and subtract it again because the value must not change. The last line is the second form, and now you can read the answer: the bracket is zero at $p = 37$, and there the profit is 1,587, the same as by symmetry.</p>
+<p>If you write letters in place of the numbers, the same five lines give $h = -b/2a$. For our case it is $-222 / (2 \times -3) = 37$.</p>
 <div data-ask="1"></div>
-<div class="key"><p>In lesson T8 you will find the top of <b>any</b> smooth curve with one idea, the derivative. The vertex is the special case that needs only algebra.</p></div>` },
+<p>In lesson T8 you will find the top of <b>any</b> smooth curve with one idea, the derivative. The vertex is the special case that needs only algebra.</p>` },
   { id: 'wrong', lens: 'data', title: 'What does a wrong guess cost?', html: R`
-<p>The owner of the stall is not sure that 37 is exactly right. What does a mistake cost? You have already done the work. In the form with the perfect square, the loss can be read directly:</p>
+<p>The owner is not sure that 37 is exactly right. Her numbers come from watching customers, and she may be wrong. Should she invest time in a better estimate? This depends on what a mistake costs, and the second form already contains the answer. It says how much is lost at each distance from the top:</p>
 $$\text{profit}(p) = 1587 - 3\,(p - 37)^2$$
 <div class="scroll"><table><thead><tr><th>Price</th><th>Distance from 37</th><th>Loss, $3 \times \text{distance}^2$</th><th>Share of the profit</th></tr></thead><tbody>${[36, 35, 33, 29].map(p => `<tr><td>${p}</td><td>${37 - p}</td><td>${3 * (37 - p) ** 2}</td><td>${pc(3 * (37 - p) ** 2 / 1587)}</td></tr>`).join('')}</tbody></table></div>
-<p>Twice the distance costs four times as much. So small mistakes are almost free, and large ones are not. The owner should choose 35, a round price, and lose less than 1%. She should not spend a month on finding out whether 36 or 38 is better.</p>
-<p>Every smooth hill looks like a parabola near its top. That is why this is true far beyond fruit: <b>near the best decision, small errors cost very little.</b> You will meet it again in Part 4, with order sizes instead of prices.</p>` },
+<p>Compare the first line of the table with the third one. The distance is four times as large, and the loss is 16 times as large. The square makes small mistakes almost free and large ones expensive. So the owner should choose 35, a round price, and lose less than 1%. A month of research on whether 36 or 38 is better could not earn back its own cost. But if she is not sure whether the best price is 37 or 55, research is worth its money.</p>
+<p>This is not a special property of fruit. Every smooth hill looks like a parabola near its top, because a top is a place where the curve is neither rising nor falling. So you can expect the same everywhere: <b>near the best decision, small errors cost very little.</b> In T1 you saw it for two offers near the break-even point. In Part 4 you will see it for order sizes, where it is even stronger.</p>` },
   { id: 'code', lens: 'tech', title: 'Let the computer draw the table', html: R`
-<p>Check the algebra with a short program. You will learn Python in lesson D1, so just read it like a text. Predict the output, then run it. It looks for the best price by trying every whole number. That is a poor method for one price, but it needs no theory, and it checks your algebra.</p>
+<p>We have found the top in two ways, by symmetry and with the square. A third way needs no theory at all: let the computer try every whole number. This would be a poor method for a problem with many prices, but it is an honest judge of our algebra. You will learn Python in lesson D1. For now, read the program like a text, predict what it prints, and run it.</p>
 <div data-run="0"></div>
-<p>Then change the cost from 14 to 20. By how much does the best price rise? Many people expect 6. Check it with the vertex formula.</p>` },
+<p>Then use it to test your feeling for the problem. Change the cost from 14 to 20. By how much does the best price rise? Many people expect 6, because they pass the whole increase on to the customer. The program says something else, and the sentence from the last section but two explains it: the best price lies in the middle between the cost and 60. If the cost moves by 6, the middle moves by 3. The stall and its customers share the increase.</p>` },
   { id: 'drill2', lens: 'math', title: 'Practice: hills and valleys', html: R`<div data-drills="8-12"></div>` },
   /* ================= Part 3 ================= */
   { id: 'percent', lens: 'sc', title: 'How strongly do customers react?', html: R`
-<p>The best price depends on how customers react. So you must be able to measure a reaction. Two shops raise a price by 1 thousand VND. The fruit stall loses 3 customers a day, a supermarket loses 200. Who has the more sensitive customers? You cannot say. The numbers depend on the size of the shop and on the unit of money.</p>
-<p>Percentages remove both. The [[price elasticity::The percentage change of the quantity divided by the percentage change of the price]] is</p>
+<p>The best price depended on one number that we took for granted: 3 customers fewer for each extra 1. It describes how customers react, and without it no price can be calculated. So how do you measure a reaction, and how do you compare it between shops?</p>
+<p>Suppose that two shops raise a price by 1 thousand VND. The fruit stall loses 3 customers a day, and a supermarket loses 200. Whose customers are more sensitive? You cannot say. The 200 may be a small part of a very large shop, and the 1 may be a small part of a high price. Both numbers depend on size and on the unit of money. Percentages remove both, and this is the idea of the [[price elasticity::The percentage change of the quantity divided by the percentage change of the price]]:</p>
 $$\varepsilon = \frac{\text{change of quantity in \%}}{\text{change of price in \%}}$$
-<p>For a line $q = a - bp$ you can write it as a formula. A step $\Delta p$ in the price changes the quantity by $-b\,\Delta p$. So</p>
+<p>For a line $q = a - bp$ you can write it as a formula. A step $\Delta p$ in the price changes the quantity by $-b\,\Delta p$, so</p>
 $$\varepsilon = \frac{-b\,\Delta p\, /\, q}{\Delta p\, /\, p} = -b\,\frac{p}{q}$$
-<p>At the price 37 the stall sells 69 cups: $\varepsilon = -3 \times \frac{37}{69} = -1.61$. If the price rises by 1%, the number of cups falls by about 1.6%.</p>
+<p>At the price 37 the stall sells 69 cups, and $\varepsilon = -3 \times \frac{37}{69} = -1.61$. If the price rises by 1%, the number of cups falls by about 1.6%. Now you could compare the stall with a supermarket in another country.</p>
+<p>In the figure you can move along the demand line. Before you do, answer this: the line is straight, so its slope is always $-3$. Will the elasticity be the same everywhere, too?</p>
 <div data-fig="elastic"></div>
-<p>Move the price and watch $\varepsilon$. The slope of the line is always $-3$, but the elasticity is different at every point. At a low price, 1 more is a large percentage of the price and a small percentage of the cups. {{ose}} So "the elasticity of fruit is −1.6" is not a full sentence. You must add <b>at which price</b>.</p>
+<p>It is not. At a low price, 1 more is a large percentage of the price, and 3 cups are a small percentage of the many cups, so the elasticity is weak. At a high price it is the other way round. {{ose}} The customers have not changed, only the place on the line where we measure. So "the elasticity of fruit is −1.6" is not a complete sentence. You must add <b>at which price</b>, and if somebody gives you an elasticity from a study, ask for it.</p>
 <div data-ask="3"></div>` },
   { id: 'top', lens: 'math', title: 'Most revenue is not most profit', html: R`
-<p>Revenue is $p\,q = p(180 - 3p)$. It is zero at $p = 0$ and at $p = 60$, so its top is at 30. The profit had its top at 37. What is special about the price 30?</p>
+<p>Many shops look at their revenue every day and at their profit once a month. Does it matter which of the two they try to make large? Compare the two tops. Revenue is $p\,q = p(180 - 3p)$. It is zero at $p = 0$ and at $p = 60$, so its top is at 30. The profit had its top at 37. The elasticity at 30 has a striking value:</p>
 $$\varepsilon(30) = -3 \times \frac{30}{90} = -1$$
-<p>Is that a coincidence? If the price rises by a small share $r$, the quantity changes by the share $\varepsilon r$. By the rule for products from T1, the revenue is multiplied by</p>
+<p>To see whether this is a coincidence, raise the price by a small share $r$. The quantity then changes by the share $\varepsilon r$, and by the rule for products from T1 the revenue is multiplied by</p>
 $$(1 + r)(1 + \varepsilon r) = 1 + (1 + \varepsilon)\,r + \varepsilon r^2$$
-<p>For a small $r$ the last term is tiny. So the sign of $1 + \varepsilon$ decides:</p>
-<ul><li>$\varepsilon$ between $-1$ and $0$ (customers react weakly): a higher price brings <b>more</b> revenue.</li><li>$\varepsilon$ below $-1$ (customers react strongly): a higher price brings <b>less</b> revenue.</li><li>$\varepsilon = -1$: nothing changes. This is the top of the revenue.</li></ul>
-<p>Now add the cost of 14 per cup. Going from 30 to 37 loses revenue, $30 \times 90 = 2700$ against $37 \times 69 = 2553$. But 21 cups less have to be made, which saves $21 \times 14 = 294$. A sales team that is paid for revenue will always set the price too low for the company.</p>
+<p>For a small $r$ the last term is tiny, so the sign of $1 + \varepsilon$ decides. If $\varepsilon$ lies between $-1$ and $0$, customers react weakly. The higher price wins more than the lost customers take away, and the revenue <b>rises</b>. If $\varepsilon$ is below $-1$, they react strongly, and the revenue <b>falls</b>. Exactly at $-1$, both effects cancel, and nothing changes any more. This is what it means to stand on the top. So it is no coincidence. The revenue is largest where the elasticity is $-1$, for every demand curve.</p>
+<p>At this point the profit can still grow, because it contains something that revenue does not see, the cost. Going from 30 to 37 loses revenue: $30 \times 90 = 2700$ against $37 \times 69 = 2553$. But 21 cups less have to be made, which saves $21 \times 14 = 294$, twice as much as was lost.</p>
+<p>This has a consequence for people and not only for prices. A sales team that is paid for revenue will prefer the price 30, and it will be right from its own point of view. The company loses 147 a day, although everybody does his job well. When a price seems too low, look at how the people who set it are paid.</p>
 <div data-ask="4"></div>` },
   { id: 'markup', lens: 'math', title: 'The rule behind the best price', html: R`
-<p>For a line with the price $z$ at which nobody buys (here 60) and the cost $c$, the best price is in the middle: $p^* = \frac{c + z}{2}$. Rewrite it as</p>
+<p>We know the best price of one stall. Is there a rule that works for any product, also when we do not know the whole demand line? For a line with the price $z$ at which nobody buys (here 60) and the cost $c$, the best price is in the middle, $p^* = \frac{c + z}{2}$. Write this as</p>
 $$p^* - c = z - p^*$$
-<p>The profit per cup equals the distance to the price at which all customers are gone. Now look at the elasticity. With $q = b(z - p)$ it is $\varepsilon = -\frac{bp}{b(z - p)} = -\frac{p}{z - p}$. At the best price you may replace $z - p$ by $p - c$:</p>
+<p>The profit per cup is equal to the distance to the price at which all customers are gone. The left side is something that every shop knows. The right side is not, but the elasticity contains it. With $q = b(z - p)$ it is $\varepsilon = -\frac{bp}{b(z - p)} = -\frac{p}{z - p}$, and at the best price you may replace $z - p$ by $p - c$:</p>
 $$\varepsilon = -\frac{p}{p - c} \qquad\Longrightarrow\qquad \boxed{\;\frac{p - c}{p} = \frac{1}{|\varepsilon|}\;}$$
-<p>The left side is the margin from T1. So at the best price, <b>the margin is one divided by the strength of the reaction</b>. Check it: $\frac{37 - 14}{37} = 62\%$, and $\frac{1}{1.61} = 62\%$.</p>
-<p>We proved it for a line. It is true for every smooth demand curve, and you will be able to prove that after lesson T8. Read it as a test for any price list. A product with a margin of 25% is priced well only if $\varepsilon = -4$. If you know that customers of this product hardly react, the price is too low.</p>
+<p>The left side of the result is the margin from T1. So at the best price, <b>the margin is one divided by the strength of the reaction</b>. Check it with the stall: $\frac{37 - 14}{37} = 62\%$, and $\frac{1}{1.61} = 62\%$.</p>
+<p>We proved it for a line. It is true for every smooth demand curve, and after lesson T8 you will be able to prove that. The value of the rule is that you can use it as a test without knowing any curve. A product with a margin of 25% is priced well only if $\varepsilon = -4$, which means that a price increase of 1% would drive away 4% of the customers. If you know that customers of this product hardly notice such an increase, the price is too low.</p>
 <div data-ask="5"></div>
-<p><b>Where it ends.</b> The rule looks at one product on one day. A cheap carton of milk brings people into the store who then buy other things. A competitor may answer your price tomorrow. And a price that is the best one for this week can cost you the trust of a customer who stays for years.</p>` },
+<p>The rule has limits, because it looks at one product on one day. A cheap carton of milk brings people into the store who then buy other things, so its best price is lower than the rule says. A competitor may answer your price tomorrow. And a price that is the best one for this week can cost you the trust of a customer who would have stayed for years. The rule tells you what a price earns today, and the other three questions are still yours.</p>` },
   { id: 'drill4', lens: 'math', title: 'Practice: price and reaction', html: R`<div data-drills="12-14"></div>` },
   /* ================= Part 4 ================= */
   { id: 'costs', lens: 'sc', title: 'One cost falls, another rises', html: R`
-<p>In Part 1, the cost of one box could only fall. Here is a cost that turns. A store needs 1,200 boxes a year. Each order costs 50, no matter how large. Keeping one box in stock for a year costs 3. The store orders $Q$ boxes at a time. How large should $Q$ be?</p>
-<ul><li>It places $1200/Q$ orders, which cost $50 \times 1200 / Q$. Large orders make this small.</li><li>It holds about $Q/2$ boxes on average, as you proved with the staircase in T1. That costs $3 \times Q/2$. Large orders make this large.</li></ul>
+<p>In Part 1, the cost of one box could only fall, so more was always better. The interesting decisions are those in which something else rises at the same time. A store needs 1,200 boxes a year. Each order costs 50, no matter how large it is, and keeping one box in stock for a year costs 3. The store orders $Q$ boxes at a time. How large should $Q$ be?</p>
+<p>Look at the two costs separately. The store places $1200/Q$ orders a year, which cost $50 \times 1200 / Q$. This part falls when the orders become larger, like the weekly fee of the courier that is shared by more boxes. But large orders also fill the shelf. As you proved with the staircase in T1, the store holds about $Q/2$ boxes on average, and this costs $3 \times Q/2$. This part rises with $Q$ along a line. In the figure, look at the sum of both, and find its lowest point by eye. Then look at the two parts at this point.</p>
 <div data-fig="eoq"></div>
-<p>The sum of a falling curve and a rising line is a valley. Move $Q$ and find the bottom by eye. Then ask two questions that a picture cannot answer. <b>Why</b> is the bottom exactly there? And how much does it cost if you miss it?</p>` },
+<p>A falling curve and a rising line together make a valley. On its left side, the store pays for too many orders, and on the right side for too much stock. Did you notice that the two parts are equally high at the bottom? The picture shows it, but it cannot tell you <b>why</b>, or whether it is always so. It also cannot tell you what it costs to miss the bottom, for a product with other numbers. For this we need a proof.</p>` },
   { id: 'lowest', lens: 'math', title: 'Find the bottom with a square', html: R`
-<p>Put the numbers of the store into one formula. The first part is the ordering cost, the second part is the holding cost:</p>
+<p>Put the numbers of the store into one formula. The first part is the ordering cost, the second part the holding cost:</p>
 $$C(Q) = \frac{60000}{Q} + 1.5\,Q$$
-<p>The picture puts the bottom near 200. You found the top of a parabola with a perfect square. The same idea works here, because a square is never negative. Write $A = 60000$ and $B = 1.5$, and look at this square:</p>
+<p>The picture puts the bottom near 200. In Part 2 you found the top of a parabola with a perfect square, because a square is never negative. This curve is no parabola, but the argument does not need one. It needs only a square that contains our two terms. Write $A = 60000$ and $B = 1.5$, and look at this one:</p>
 $$\left( \sqrt{\frac{A}{Q}} - \sqrt{B\,Q} \right)^2 = \frac{A}{Q} - 2\sqrt{\frac{A}{Q} \cdot BQ} + BQ = \frac{A}{Q} + BQ - 2\sqrt{AB}$$
-<p>In the middle term the $Q$ cancels. This is the trick. Solve for the cost:</p>
+<p>In the middle term, $Q$ stands once above and once below the line, so it cancels. This is the reason why the trick works: the part that is left over does not depend on our decision. Solve for the cost:</p>
 $$C(Q) = \underbrace{\left( \sqrt{\frac{A}{Q}} - \sqrt{BQ} \right)^2}_{\text{never below 0}} + \underbrace{2\sqrt{AB}}_{\text{does not depend on } Q}$$
-<p>So the cost can never be below $2\sqrt{AB}$. It reaches this value when the square is zero, that is when $\frac{A}{Q} = BQ$. Two results at once:</p>
+<p>Now read the formula like a sentence. The cost consists of something that is never below zero and something that you cannot change. So it can never be below $2\sqrt{AB}$, and it reaches this value when the square is zero, that is when $\frac{A}{Q} = BQ$. This single condition gives both results:</p>
 $$Q^* = \sqrt{\frac{A}{B}} = \sqrt{40000} = 200 \qquad\qquad C^* = 2\sqrt{AB} = 2\sqrt{90000} = 600$$
-<p>At the bottom both parts are equal: 300 for ordering, 300 for holding. With $D$ for the yearly demand, $K$ for the cost of an order and $h$ for the holding cost, $A = KD$ and $B = h/2$. This gives the [[economic order quantity::The order size with the lowest sum of ordering and holding cost: the square root of 2KD/h. Short: EOQ]]:</p>
+<p>It also answers the question of the last section. At the bottom, both parts <b>must</b> be equal, here 300 for ordering and 300 for holding, and this holds for every product. If a store spends much more on holding than on ordering, its orders are too large, and you know this without calculating the best size.</p>
+<p>With $D$ for the yearly demand, $K$ for the cost of an order and $h$ for the holding cost, $A = KD$ and $B = h/2$. This gives the [[economic order quantity::The order size with the lowest sum of ordering and holding cost: the square root of 2KD/h. Short: EOQ]]:</p>
 $$Q^* = \sqrt{\frac{2KD}{h}}$$
-<p>Ford Harris, an engineer, published this formula in 1913. {{har}} It is one of the oldest results of operations research, and you have just proved it without any calculus.</p>
+<p>The root is worth a moment. If the demand becomes four times as large, the best order only doubles. So a product that sells more should be ordered both in larger lots and more often. Ford Harris, an engineer, published this formula in 1913. {{har}} It is one of the oldest results of operations research, and you have just proved it without any calculus.</p>
 <div data-ask="6"></div>` },
   { id: 'flat', lens: 'math', title: 'How flat is the valley?', html: R`
-<p>Suppose you order $Q$ and not $Q^*$. How much more do you pay? At the bottom, each part is half of the total: $\frac{A}{Q^*} = BQ^* = \frac{C^*}{2}$. Use it to compare:</p>
+<p>The formula gives an exact answer, but the container, the pallet and the supplier often want something else. Suppose that you order $Q$ and not $Q^*$. How much more do you pay? At the bottom, each part is half of the total, $\frac{A}{Q^*} = BQ^* = \frac{C^*}{2}$, and we can use this to compare:</p>
 $$C(Q) = \frac{A}{Q} + BQ = \frac{A}{Q^*} \cdot \frac{Q^*}{Q} + BQ^* \cdot \frac{Q}{Q^*} = \frac{C^*}{2} \left( \frac{Q^*}{Q} + \frac{Q}{Q^*} \right)$$
-<p>Write $r = \frac{Q}{Q^*}$ for "how many times too large". Then everything else disappears:</p>
+<p>Write $r = \frac{Q}{Q^*}$ for "how many times too large", and everything else disappears:</p>
 $$\frac{C(Q)}{C^*} = \frac{1}{2}\left( r + \frac{1}{r} \right)$$
-<p>No demand, no price, no cost. This curve is the same for every product in the world.</p>
+<p>Look at what is missing in this formula: the demand, the price and all costs. The additional cost depends only on the factor by which you miss the best size. So this one curve is true for screws and for refrigerators, and it is worth knowing it well. In the figure, find out how far you may go to each side if you accept 10% more cost.</p>
 <div data-fig="ratio"></div>
 <div class="scroll"><table><thead><tr><th>You order</th><th>$r$</th><th>Extra cost</th></tr></thead><tbody>${[[.5, 'half of the best amount'], [.8, '20% too little'], [1.25, '25% too much'], [1.5, '50% too much'], [2, 'twice the best amount']].map(([r, t]) => `<tr><td>${t}</td><td>${r}</td><td>${pc(ratio(r) - 1)}</td></tr>`).join('')}</tbody></table></div>
-<p>Notice the pair 0.5 and 2: half as much and twice as much cost the same. The curve is symmetric for <b>factors</b>, not for differences. Counted in boxes, the left side is steeper: 100 boxes too few cost 25% more, 100 boxes too many cost only 8.3% more. So if you are not sure, order rather too much than too little.</p>
+<p>You may order 36% too little or 56% too much and still pay only 10% more. The table contains another surprise. Half as much and twice as much cost the same, because the curve is symmetric for <b>factors</b> and not for differences. Counted in boxes, the left side is therefore steeper: 100 boxes too few cost 25% more, and 100 boxes too many only 8.3%. So if you are not sure, order rather too much than too little.</p>
 <div data-ask="7"></div>` },
   { id: 'baddata', lens: 'data', title: 'Bad data, good decision', html: R`
-<p>Nobody knows $D$, $K$ and $h$ exactly. The cost of an order is a rough guess in most companies. What if your $K$ is wrong by a factor of 2?</p>
-<p>Two effects work for you. First, $K$ stands under a <b>square root</b>, so $Q$ is wrong only by $\sqrt{2} = 1.41$. Second, the valley is flat:</p>
+<p>Now we can answer an objection that you will hear in every company: "We do not know these costs exactly, so the formula is useless for us." It is true that nobody knows $D$, $K$ and $h$ exactly. The cost of an order is a rough guess in most companies. What happens if your $K$ is wrong by a factor of 2?</p>
+<p>Two effects protect you, one after the other. First, $K$ stands under a <b>square root</b>, so $Q$ is wrong only by $\sqrt{2} = 1.41$. Second, the valley is flat, so even this error costs little:</p>
 $$\frac{1}{2}\left( 1.41 + \frac{1}{1.41} \right) = 1.061$$
 <p>An input that is wrong by 100% makes the decision only 6% more expensive. The formula <b>forgives</b>. This is the main reason why it is still in use after more than a hundred years, although none of its assumptions is quite true.</p>
-<p><b>But be careful what you conclude.</b> A small loss from a wrong $Q$ does not mean that $K$ is unimportant. The lowest possible cost is $C^* = \sqrt{2KDh}$. If you make ordering itself cheaper, for example with an electronic order, so that $K$ falls to a quarter, then $C^*$ falls to a half. Knowing $K$ better saves 6%. <b>Changing</b> $K$ saves 50%. Good engineers ask the second question.</p>
+<p>It would be a mistake to conclude that $K$ is unimportant. We have shown that <b>knowing</b> $K$ better brings little. <b>Changing</b> it is another matter. The lowest possible cost is $C^* = \sqrt{2KDh}$. If you make ordering itself cheaper, for example with an electronic order, so that $K$ falls to a quarter, then $C^*$ falls to a half. The first question, "what is the exact value?", saves 6% at best. The second one, "why is it so high?", saves 50%. Analysts like the first question because it can be answered at a desk. In S5 you will ask the second one for a whole factory.</p>
 <div data-ask="8"></div>
 <div data-essay="1"></div>` },
   { id: 'limit', lens: 'sc', title: 'When the best answer is not allowed', html: R`
-<p>The formula says 200. The truck of the supplier carries only 120 boxes. What now? No new mathematics is needed. The valley falls all the way from the left to 200. So among all allowed amounts, up to 120, the best one is the <b>closest to 200</b>: 120. The best answer lies at the edge.</p>
-<p>What does the small truck cost the company?</p>
+<p>The formula says 200. The truck of the supplier carries only 120 boxes. Does the calculation have to start again? No, because we know the shape. The valley falls all the way from the left to 200. So among all allowed amounts up to 120, each step toward 200 makes things better, and the best one is the <b>closest to 200</b>, which is 120. The best answer now lies at the edge of what is allowed.</p>
+<p>You can also say what the small truck costs the company:</p>
 $$C(120) = \frac{60000}{120} + 1.5 \times 120 = 500 + 180 = 680$$
-<p>That is 80 a year more than 600. So a larger truck is worth at most 80 a year to this product. If the supplier asks for 300 for it, say no. The limit has a price, and you can calculate it. In lesson R3 this idea gets a name, the shadow price, and a method that works for thousands of limits at once.</p>
-<p>Another limit: boxes come on pallets of 90. Allowed are 90, 180, 270. Test the two neighbors of 200: $C(180) = 333.33 + 270 = 603.33$ and $C(270) = 222.22 + 405 = 627.22$. Take 180.</p>
+<p>This is 80 a year more than 600. The number is useful in a negotiation, since a larger truck is worth at most 80 a year for this product. If the supplier asks for 300 more, say no, and if he asks for 50, say yes. The limit has a price, and you can calculate it. In lesson R3 this idea gets a name, the shadow price, and a method that works for thousands of limits at once.</p>
+<p>Another limit is more common. Boxes come on pallets of 90, so 90, 180 and 270 are allowed, but not 200. Test the two neighbors of 200: $C(180) = 333.33 + 270 = 603.33$ and $C(270) = 222.22 + 405 = 627.22$. Take 180. Nobody needs to test 90 or 360, because behind each neighbor the valley only rises.</p>
 <div data-ask="9"></div>
-<p>With one valley, "test the two neighbors" is always enough. Part 5 shows why, and when it is not.</p>` },
+<p>Everything in this section depended on the shape, one valley and nothing else. The next part gives this shape a name and shows what goes wrong without it.</p>` },
   { id: 'drill5', lens: 'math', title: 'Practice: order sizes', html: R`<div data-drills="14-17"></div>` },
   /* ================= Part 5 ================= */
   { id: 'chord', lens: 'math', title: 'The string test', html: R`
-<p>Take the graph of a function. Choose two points on it and stretch a string between them. If the string is never below the graph, wherever you put the two points, the function is called [[convex::A function whose graph never lies above the straight line between two of its points. It curves upward, like a bowl]]. A bowl is convex. A hill is not.</p>
+<p>How can you be sure that a function has only one valley, if you cannot draw it? Here is a test that works for every function. Choose two points on the graph and stretch a string between them. If the string is never below the graph, wherever you put the two points, the function is called [[convex::A function whose graph never lies above the straight line between two of its points. It curves upward, like a bowl]]. A bowl is convex, and a hill is not. In the figure, try to find two points where the string cuts through the graph.</p>
 <div data-fig="chord"></div>
-<p>Now the same in letters. Every point between $x$ and $y$ can be written as $\lambda x + (1 - \lambda) y$ with a share $\lambda$ (lambda) from 0 to 1. The string at this place has the height $\lambda f(x) + (1 - \lambda) f(y)$. So convex means: {{bvx}}</p>
+<p>For one curve, your eyes are enough. For a proof we need letters. Every point between $x$ and $y$ can be written as $\lambda x + (1 - \lambda) y$ with a share $\lambda$ (lambda) from 0 to 1. For $\lambda = \frac12$ it is the middle. The string at this place has the height $\lambda f(x) + (1 - \lambda) f(y)$, the same mixture of the two heights. So the test says: {{bvx}}</p>
 $$f\big( \lambda x + (1 - \lambda) y \big) \;\le\; \lambda f(x) + (1 - \lambda) f(y)$$
-<p><b>Check it for</b> $f(x) = x^2$. Subtract the left side from the right side, open the brackets and collect:</p>
+<p>On the left stands the graph at the mixed point, on the right the string. To see how it is used, check $f(x) = x^2$. Subtract the left side from the right side, open the brackets and collect:</p>
 $$\lambda x^2 + (1 - \lambda) y^2 - \big( \lambda x + (1 - \lambda) y \big)^2 = \lambda (1 - \lambda)(x - y)^2 \;\ge\; 0$$
-<p>It is never negative, so $x^2$ is convex. The right side even says how far the string is above the graph: the farther apart $x$ and $y$ are, the more.</p>
+<p>A product of three things that are never negative is never negative, so $x^2$ is convex. The right side even says how far the string is above the graph, and it grows with the distance between $x$ and $y$. This distance will soon have a price in money.</p>
 <div data-ask="10"></div>` },
   { id: 'average', lens: 'sc', title: 'The average week does not exist', html: R`
-<p>Read the inequality again with $\lambda = \frac{1}{2}$, and let $x$ and $y$ be two weeks:</p>
+<p>The inequality looks like pure mathematics. Read it again with $\lambda = \frac{1}{2}$, and let $x$ and $y$ be two weeks of a warehouse:</p>
 $$\text{cost of the average week} \;\le\; \text{average of the costs}$$
-<p>This is known as Jensen's inequality. {{bvx}} It sounds harmless. Here is what it does to a budget.</p>
-<p>A warehouse pays 10 per hour for 400 hours a week, and 15 for each hour above that. In half of the weeks there are 300 hours of work, in the other half 500. The planner calculates with the average, 400 hours: $400 \times 10 = 4000$ a week.</p>
+<p>This is known as Jensen's inequality. {{bvx}} It says that a plan for the average week promises a cost that is too low, and it says so for every convex cost. How much is it in practice?</p>
+<p>A warehouse pays 10 per hour for 400 hours a week and 15 for each hour above that. In half of the weeks there are 300 hours of work, in the other half 500. The planner takes the average, 400 hours, and writes $400 \times 10 = 4000$ into the budget.</p>
 <div class="scroll"><table class="work"><tbody><tr><td>Quiet week</td><td>$300 \times 10 = 3000$</td></tr><tr><td>Busy week</td><td>$400 \times 10 + 100 \times 15 = 5500$</td></tr><tr><td>True average</td><td>$(3000 + 5500)/2 = 4250$</td></tr></tbody></table></div>
-<p>The budget is 6% too low <b>every</b> year. This is not bad luck. The cost function has a corner at 400 and is convex, so the plan for the average is always too optimistic.</p>
-<p>The error is much larger when the curve is steep. In lesson S2 you will derive that the queue at a dock grows like $\frac{u}{1 - u}$, where $u$ is the share of the time that the dock is busy. Take a dock with $u = 0.60$ on some days and $u = 0.95$ on others:</p>
+<p>The budget is 6% too low, and it will be too low <b>every</b> year. The planner may think that he had bad luck. But the reason is in the shape: in busy weeks the warehouse pays more than usual, and in quiet weeks it does not get the difference back. The two weeks do not cancel each other.</p>
+<p>The error grows with the bend of the curve. In lesson S2 you will derive that the queue at a dock grows like $\frac{u}{1 - u}$, where $u$ is the share of the time that the dock is busy. This curve bends strongly. Take a dock with $u = 0.60$ on some days and $u = 0.95$ on others:</p>
 $$\frac{1}{2}\left( \frac{0.60}{0.40} + \frac{0.95}{0.05} \right) = \frac{1.5 + 19}{2} = 10.25 \qquad \text{but} \qquad \frac{0.775}{0.225} = 3.44$$
-<p>The plan for the average day promises 3.4 trucks in the yard. The true average is over 10.</p>
+<p>The plan for the average day promises 3.4 trucks in the yard, and the true average is over 10. The average day never happens. What the company pays for are the bad days.</p>
 <div data-ask="11"></div>
-<p><b>The mirror image.</b> A hill, such as $\min(D, 40)$, turns the inequality around. A machine that makes at most 40 a day, with a demand of 30 or 50, sells $\frac{30 + 40}{2} = 35$ on average, not 40. Plans with a limit are too optimistic too.</p>` },
+<p>For a hill, such as $\min(D, 40)$, the inequality turns around. A machine that makes at most 40 a day, with a demand of 30 or 50, sells $\frac{30 + 40}{2} = 35$ on average and not 40. The direction is different, but the result for the planner is the same. Costs become higher and sales lower than planned, so whoever plans with averages is too optimistic in both cases.</p>` },
   { id: 'build', lens: 'math', title: 'Build convex functions like bricks', html: R`
-<p>You do not have to test each new function with a string. Three rules are enough for most models of supply chains: {{bvx}}</p>
+<p>The string test is safe but slow, and real cost functions are long. Fortunately, you do not have to test each new function. Three facts are enough for most models of supply chains, because they let you build large convex functions from small ones: {{bvx}}</p>
 <ol><li><b>Lines are convex.</b> The string lies exactly on the graph.</li><li><b>A sum of convex functions is convex.</b> Write the inequality for $f$ and for $g$, and add the two lines. A positive factor does not change it either.</li><li><b>The larger of two convex functions is convex.</b> At every place, $\max(f, g)$ takes the higher one. Its string is above both strings, and each of them is above its own graph.</li></ol>
-<p>Now build. $(x)^+ = \max(0, x)$ is the larger of two lines, so it is convex. The cost with a corner, $h(Q - D)^+ + b(D - Q)^+$, is a sum of two of them. The total distance to a depot is a sum of $|x - s_i|$, and each is the larger of two lines. Ordering cost plus holding cost is a sum of $\frac{A}{Q}$ and a line. All convex.</p>
+<p>With these bricks, you can check everything that you have met so far. $(x)^+ = \max(0, x)$ is the larger of two lines, so it is convex. The cost with a corner from T1, $h(Q - D)^+ + b(D - Q)^+$, is a sum of two of them. The total distance to a depot is a sum of $|x - s_i|$, and each of these is the larger of two lines. Ordering cost plus holding cost is a sum of $\frac{A}{Q}$ and a line. All of them are convex, and that is why each of them had only one valley.</p>
 <div data-ask="12"></div>
-<p>What is <b>not</b> convex: anything with a jump or a hill. The price with a discount from 100 boxes on. A fixed cost that you pay only if you open a warehouse. The profit of the stall is a hill, but there you look for the top, and a hill turned upside down is a bowl.</p>` },
+<p>It is just as useful to recognize what is <b>not</b> convex. A price with a jump at 100 boxes is not, and neither is a fixed cost that you pay only if you open a warehouse. Both contain a decision of the kind "yes or no", and there is nothing halfway between the two. When you find such a part in a problem, you know that it will be harder. The profit of the stall is a hill, but there you look for the top, and a hill turned upside down is a bowl, so it causes no trouble.</p>` },
   { id: 'trap', lens: 'tech', title: 'Why it matters: no traps', html: R`
-<p>Here is the reason why this word is on the first page of every book on optimization. Suppose you stand at a point that is lower than all its neighbors. Is it the lowest point of all?</p>
-<p><b>For a convex function: yes.</b> Proof. Suppose there were a lower point somewhere else. Stretch a string from here to there. The string goes downhill from the first step. The graph is below the string or touches it. So close to you there are points that are lower than you. But you said that there are none. This is a contradiction, so the lower point does not exist.</p>
-<p>So a very simple method always works: walk downhill until it does not go down any more. Try it on both landscapes.</p>
+<p>Books on optimization introduce this word on their first pages. The reason is a question that every search for a best point must answer. You stand at a point that is lower than all its neighbors. Is it the lowest point of all, or is there a deeper valley behind the next hill?</p>
+<p><b>For a convex function, it is the lowest of all.</b> Suppose that there were a lower point somewhere else, and stretch a string from here to there. The string goes downhill from the first step. The graph lies below the string or touches it, so very close to you there are already points that are lower than you. But you said that there are none. This is a contradiction, so the lower point cannot exist.</p>
+<p>The proof has a practical meaning. A very simple method always works: walk downhill until it does not go down any more. You never need to see the whole landscape. Try it on both landscapes in the figure, and start from different places.</p>
 <div data-fig="walk"></div>
-<p>In the second landscape the walker stops in the first valley and believes that the work is done. Nothing in the neighborhood tells him that he is wrong. A computer program has the same problem. This is the true border between easy and hard problems in operations research. It is not the number of variables. A convex problem with a million variables can be easier than a problem with 50 yes-or-no decisions.</p>
+<p>On the first landscape, every start ends at the same point. On the second one, the walker often stops in the wrong valley and believes that the work is done, because nothing in his neighborhood tells him that he is wrong. A computer program has the same problem, and it reports its result with the same confidence.</p>
+<p>This is the true border between easy and hard problems in operations research, and it is not the number of variables. A convex problem with a million variables can be easier than a problem with 50 yes-or-no decisions. So the first question about a new problem is not "how large is it?" but "is it convex?".</p>
 <div data-ask="13"></div>
 <div data-essay="2"></div>` },
   { id: 'drill6', lens: 'math', title: 'Practice: averages and strings', html: R`<div data-drills="17-19"></div>` },
   /* ================= Part 6 ================= */
   { id: 'growth', lens: 'data', title: 'Growth by a percentage is not a line', html: R`
-<p>An online shop ships 200 orders a month and grows by 5% every month. How many orders are there after two years?</p>
+<p>All functions so far described one moment. Many plans are about time, and there a new shape appears. An online shop ships 200 orders a month and grows by 5% every month. How many orders are there after two years?</p>
 <div data-ask="2"></div>
-<p>Each month multiplies the last one by 1.05. After $t$ months:</p>
+<p>The usual mistake is to take 5% of 200, which is 10, and to add it 24 times. But the 5% of the second month is taken from 210 and not from 200, as you saw with percentages in T1. Each month multiplies the last one by 1.05, so after $t$ months:</p>
 $$f(t) = 200 \times 1.05^t$$
-<p>This is an [[exponential function::A function where the variable stands in the exponent. Equal steps in x multiply the output by the same factor]]. In a line, equal steps in time <b>add</b> the same amount. Here, equal steps <b>multiply</b> by the same factor.</p>
+<p>This is an [[exponential function::A function where the variable stands in the exponent. Equal steps in x multiply the output by the same factor]]. In a line, equal steps in time <b>add</b> the same amount. Here, equal steps <b>multiply</b> by the same factor. Look in the figure for the month in which you would first notice the difference between the two.</p>
 <div data-fig="growth"></div>
-<p>For the first months the two curves look alike. That is why people underestimate growth, and why a warehouse that was fine last year is suddenly too small. The same function with a factor below 1 describes decline. Stock that loses 2% of its value a week is worth $0.98^{52} = ${fmt(.98 ** 52 * 100, 0)}\%$ after a year.</p>
+<p>For the first months, the two curves look alike, and this is what makes growth dangerous for planners. They check the plan with the data of half a year, a line fits well, and two years later the warehouse is suddenly too small. The numbers of the first months cannot tell you which curve you are on. You must know how the growth arises. If each customer brings new customers, it multiplies.</p>
+<p>The same function with a factor below 1 describes decline. Stock that loses 2% of its value a week is worth $0.98^{52} = ${fmt(.98 ** 52 * 100, 0)}\%$ after a year.</p>
 <h3>Rules for powers</h3>
 $$b^m \cdot b^n = b^{m+n} \qquad (b^m)^n = b^{mn} \qquad b^{-n} = \frac{1}{b^n} \qquad b^0 = 1$$
-<p>The first rule is only counting: two factors times three factors are five factors. One use: 5% a month is not 60% a year. It is $1.05^{12} - 1 = ${fmt((1.05 ** 12 - 1) * 100, 1)}\%$.</p>` },
+<p>The first rule is only counting, since two factors times three factors are five factors, and the others follow from it. They protect you from a frequent error in contracts and reports: 5% a month is not 60% a year. It is $1.05^{12} - 1 = ${fmt((1.05 ** 12 - 1) * 100, 1)}\%$.</p>` },
   { id: 'logs', lens: 'math', title: 'Logarithms answer "how long?"', html: R`
-<p>The warehouse can handle 400 orders a month. When does the shop reach it? We need $t$ in</p>
+<p>A manager rarely asks how many orders there will be after 24 months. He asks when he needs a larger warehouse. The present one can handle 400 orders a month, so we look for the $t$ with</p>
 $$200 \times 1.05^t = 400 \quad\Rightarrow\quad 1.05^t = 2$$
-<p>The unknown is in the exponent. No operation from T1 can bring it down. So we give the answer a name. The [[logarithm::The exponent. log_b(x) is the power to which b must be raised to get x]] $\log_b(x)$ is the exponent that turns $b$ into $x$. {{osa}}</p>
+<p>The unknown is now in the exponent, and no operation from T1 can bring it down. In such a case, mathematics often gives the answer a name and then studies what can be done with it. The [[logarithm::The exponent. log_b(x) is the power to which b must be raised to get x]] $\log_b(x)$ is the exponent that turns $b$ into $x$: {{osa}}</p>
 $$2^5 = 32 \iff \log_2(32) = 5 \qquad\qquad 10^3 = 1000 \iff \log_{10}(1000) = 3$$
-<p>It turns multiplication into addition, because exponents add:</p>
+<p>So a logarithm is nothing but an exponent, and all its rules are rules for exponents. When you multiply two powers, the exponents add. For the logarithm, this means that it turns multiplication into addition:</p>
 $$\ln(xy) = \ln x + \ln y \qquad\qquad \ln(x^t) = t \ln x$$
-<p>$\ln$ is the logarithm with base $e \approx 2.718$. Any base works for our question. The second rule is the one that brings $t$ down:</p>
+<p>$\ln$ is the logarithm with base $e \approx 2.718$, and any base works for our question. The second rule is the one that we need, because it brings $t$ down from the exponent:</p>
 <div class="scroll"><table class="work"><tbody><tr><td>$1.05^t = 2$</td><td></td></tr><tr><td>$t \ln 1.05 = \ln 2$</td><td>take $\ln$ of both sides</td></tr><tr><td>$t = \dfrac{\ln 2}{\ln 1.05} = \dfrac{0.6931}{0.04879} = ${fmt(Math.log(2) / Math.log(1.05), 1)}$</td><td>divide</td></tr></tbody></table></div>
-<p>The warehouse is full in a little over 14 months. A quick check without a calculator: at a growth of $r$ percent, something doubles after about $72/r$ periods. Here $72/5 = 14.4$.</p>
-<p>Logarithms return in lesson T6 (distributions) and in lesson K3 (logistic regression). Both times for the same reason: they turn products into sums.</p>` },
+<p>The warehouse is full in a little over 14 months. If building a new one takes 18 months, the decision is already late, although today the building is half empty.</p>
+<p>For a quick check without a calculator, remember that at a growth of $r$ percent, something doubles after about $72/r$ periods. Here $72/5 = 14.4$. Logarithms will return in lesson T6 for distributions and in lesson K3 for logistic regression, both times for the same reason: they turn products into sums, and sums are easier.</p>` },
   { id: 'scale', lens: 'data', title: 'Reading a logarithmic scale', html: R`
-<p>Two products grew for two years. Which one grows faster? Look at the normal scale first, answer, and then switch.</p>
+<p>Growth causes one more problem when you draw it. Two products grew for two years. Which one grows faster? Look at the normal scale first and write down your answer. Then switch to the logarithmic scale.</p>
 <div data-fig="logscale"></div>
-<p>On a logarithmic scale, each step up multiplies by the same factor. So growth by a constant percentage becomes a <b>straight line</b>, and its slope shows the percentage. Use this scale to compare growth rates, or when values run from 10 to 100,000. Do not use it to compare amounts. It makes large differences look small, and it cannot show zero.</p>` },
+<p>Most people choose the wrong product at first. On the normal scale, the eye follows the size of the steps, and a large product makes large steps even if it grows slowly. On a logarithmic scale, each step up multiplies by the same factor. Growth by a constant percentage becomes a <b>straight line</b>, and its slope shows the percentage. So the steeper line is the faster product, whatever its size.</p>
+<p>Each scale answers its own question. Use the logarithmic one to compare growth rates, or when values run from 10 to 100,000. Do not use it to compare amounts, because it makes large differences look small, and it cannot show zero. If a report shows sales on such a scale without saying so, a fall by one half may look like a small dip.</p>` },
   { id: 'drill3', lens: 'math', title: 'Practice: growth', html: R`<p>You need a calculator with $\ln$. Python can do it too: <code>import math</code>, then <code>math.log(2)</code>.</p><div data-drills="19-25"></div>` },
   /* ================= Part 7 ================= */
-  { id: 'which', lens: 'data', title: 'Which shape fits the story?', html: R`<p>In real work nobody gives you the formula. You hear a description and must choose a shape. You now know four of them. Try.</p><div data-fig="which"></div>` },
+  { id: 'which', lens: 'data', title: 'Which shape fits the story?', html: R`
+<p>You now know four shapes: the line, the parabola, the curve of a shared fixed cost, and growth by a factor. In a book, the exercise tells you which one to use. In real work nobody does. You hear a story, and you must recognize what happens to the output when the input takes one more step. Does it change by the same amount, by the same factor, or does it turn around? Ask this question for each story in the figure before you choose.</p>
+<div data-fig="which"></div>
+<p>If you chose wrong at some point, look at which question you did not ask. The words "each" and "per" usually point to a line, "percent" points to a factor, and "too much and too little" to a valley. The shape says more about a process than any single number, and it stays true when the numbers change.</p>` },
   { id: 'power', lens: 'data', title: 'Another curve through the same two points', html: R`
-<p>A story helps you to choose a shape. Data help too, but less than people think. Go back to the fruit stall. The owner has tried only two prices. At 30 she sold 90 cups a day, at 40 she sold 60. We drew a line through these points. But here is another curve that goes through both of them, a [[power function::A function of the form A times x to the power k. On two logarithmic scales it is a straight line]]:</p>
+<p>A story helps you to choose a shape. One would think that data settle the question, but they do so less often than people believe. Go back to the fruit stall. In truth, the owner has tried only two prices. At 30 she sold 90 cups a day, and at 40 she sold 60. We drew a line through these two points and calculated a best price from it. But here is another curve that goes through both of them, a [[power function::A function of the form A times x to the power k. On two logarithmic scales it is a straight line]]:</p>
 $$q = A\,p^{\,\varepsilon}$$
-<p>With this curve the elasticity is the same at every price. Take logarithms, and it becomes a line: $\ln q = \ln A + \varepsilon \ln p$. The slope of this line comes from two points, as in Part 1:</p>
+<p>On this curve the elasticity is the same at every price, so customers always react with the same strength in percent. Take logarithms, and it becomes a line: $\ln q = \ln A + \varepsilon \ln p$. The slope of this line comes from two points, as in Part 1:</p>
 $$\varepsilon = \frac{\ln 60 - \ln 90}{\ln 40 - \ln 30} = \frac{-0.405}{0.288} = -1.41$$
-<p>Both curves explain the data perfectly. Between 30 and 40 they hardly differ. Now look at a price of 60. The line says that nobody comes. The power curve says that ${fmt(60 * 1.5 ** (Math.log(60 / 90) / Math.log(40 / 30)))} people still buy.</p>
+<p>Both curves explain the data perfectly. In the figure, first compare them between 30 and 40, and then outside of this range.</p>
 <div data-fig="curves"></div>
-<p>The best price depends on this choice. With the line it is 37. With the power curve, the rule from Part 3 gives $\frac{p - 14}{p} = \frac{1}{1.41}$, so $p = ${fmt(14 / (1 - 1 / 1.409), 0)}$. The data cannot tell you which curve is right. Only a third test price can, and it should be <b>outside</b> the range where both agree.</p>
+<p>Between the two tested prices they hardly differ. At a price of 60, the line says that nobody comes, while the power curve says that ${fmt(60 * 1.5 ** (Math.log(60 / 90) / Math.log(40 / 30)))} people still buy. The best price depends on this difference. With the line it is 37. With the power curve, the rule from Part 3 gives $\frac{p - 14}{p} = \frac{1}{1.41}$, so $p = ${fmt(14 / (1 - 1 / 1.409), 0)}$. The same data give two different pieces of advice.</p>
+<p>No calculation can decide between them, because both fit. Only a third test price can, and not every price will do. At 35, both curves say nearly the same, so the test would teach you nothing. The new price must lie <b>outside</b> the range where the two agree, for example at 50. This is a useful rule for any experiment: test where your explanations disagree.</p>
 <div data-essay="0"></div>` },
-  { id: 'limits', lens: 'data', title: 'When a function misleads you', html: R`
-<ul><li><b>Outside the data.</b> The line $180 - 3p$ came from two prices that the stall has really tried, 30 and 40. At a price of 5 it promises 165 cups. Nobody has seen that. Using a function beyond its data is called [[extrapolation::Using a model for inputs outside the range that it was built on]].</li>
-<li><b>Growth never lasts.</b> $200 \times 1.05^t$ passes the population of any city in the end. Real growth bends when the market is full.</li>
-<li><b>One output is not the whole truth.</b> At price 37 the stall does not sell 69 cups every day. It sells 69 on average, with days of 55 and days of 85. A function gives the centre. The spread around it is the subject of stage 1.</li></ul>
-<div class="key"><p>A good habit: next to every formula in your notes, write the range of inputs for which you trust it.</p></div>` },
+  { id: 'limits', lens: 'data', title: 'Where to stop believing a function', html: R`
+<p>The last section showed the general danger. A function always gives an answer, also when it has no right to. Three situations deserve your attention, because they appear in nearly every project.</p>
+<p>The first is the use of a function outside its data, called [[extrapolation::Using a model for inputs outside the range that it was built on]]. The line $180 - 3p$ came from the two prices 30 and 40. At a price of 5 it promises 165 cups, and nobody has ever seen that. Perhaps people would not trust fruit that is so cheap.</p>
+<p>The second is time, which always leads outside the data, because nobody has data from the future. $200 \times 1.05^t$ passes the population of any city in the end. Real growth bends when the market is full, and the formula does not know about markets.</p>
+<p>The third is less visible. A function gives one output, but the world gives many. At price 37 the stall does not sell 69 cups every day. It sells 69 on average, with days of 55 and days of 85. If the owner prepares exactly 69 cups each morning, she will be short on about half of the days. The function describes the centre, and the spread around it is the subject of stage 1.</p>
+<div class="key"><p>Next to every formula in your notes, write the range of inputs for which you trust it. This costs one line and prevents most of the misuse.</p></div>` },
   { id: 'mixed', lens: 'sc', title: 'Several steps at once', html: R`<p>These two need more than one idea of this lesson. Write the steps down before you calculate.</p><div data-drills="25-27"></div>` }],
+  mine: [[R`Explain it`, R`Your aunt has a small shop. She says: "I must know the exact cost of an order before I can use your formula." Explain in simple words why she can use it anyway, and what she should look at in place of the exact cost.`], [R`Use it`, R`Look for a valley in your own life: something where both too little and too much cost you something (sleep before an exam, how often you shop for food, how much cash you carry). Name the falling part and the rising part. Where do you think the bottom is, and how flat is the valley?`], [R`Doubt it`, R`Find a sentence in the news with the word "average", or with growth in percent. Which shape stands behind it, and what could the sentence hide?`]],
   asks: [
     { q: 'Before you try: which price do you expect to earn the most per day?', opts: [['Somewhere between 30 and 45', 'The best price balances profit per cup and number of cups. The figure below shows where exactly.'], ['The highest price that still sells, near 60', 'At 60 almost nobody buys: $180 - 3 \\times 60 = 0$.'], ['A low price near 20, to sell many cups', 'At 20 you sell 120 cups but earn only 6 on each.']] },
     { q: 'A cost function is $2x^2 - 24x + 100$. At which $x$ is the cost lowest?', num: 6, tol: .01, hint: 'Use $h = -b/2a$ with $a = 2$ and $b = -24$.', why: '$24 / 4 = 6$. Since $a = 2$ is positive, it is a lowest point.' },

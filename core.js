@@ -14,7 +14,7 @@ const Save = (() => { let d = {}, doc = null, shared = null, timer = 0; try { d 
   (async () => { try { const [db, user] = await Promise.all([claude.use('db'), claude.use('user')]), id = db && user && await user.id(); if (!id) return; const ref = db.collection('data/users/' + id).doc('progress'), snap = await ref.get();
     if (snap.exists) { const o = JSON.parse(snap.data().d || '{}'); for (const k in o) if (!d[k] || o[k][1] > d[k][1]) d[k] = o[k]; local(); } else if (snap.metadata?.fromCache) return;
     doc = ref; shared = db.collection('feedback'); push(); document.dispatchEvent(new Event('saved-loaded')); } catch {} })();
-  const STUDY = /^(day|read|quiz|ask|drill|run|code|pass|rev|entry|report|essay|exam)\b/;
+  const STUDY = /^(day|read|quiz|ask|drill|run|code|pass|rev|entry|report|essay|exam|mine)\b/;
   return { get: (k, v = null) => d[k] ? d[k][0] : v, set(k, v) { d[k] = [v, Date.now()]; if (STUDY.test(k)) d['log.' + ymd(new Date())] = [1, Date.now()]; local(); push(); },
     /* Days with study: the log, and for older progress the time at which each entry was saved. */
     dates: () => new Set(Object.keys(d).flatMap(k => k.startsWith('log.') ? [k.slice(4)] : STUDY.test(k) && d[k][1] > 1e12 ? [ymd(new Date(d[k][1]))] : [])), keys: p => Object.keys(d).filter(k => k.startsWith(p)),

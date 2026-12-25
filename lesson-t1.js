@@ -29,186 +29,200 @@ Lessons.t1 = { code: 'T1', title: 'Algebra and how to read notation', lead: 'For
   sections: [
   /* ================= Part 1: Letters and equations ================= */
   { id: 'offers', lens: 'sc', title: 'Two couriers, one choice', html: R`
-<p>A small store sends boxes to its customers every week. Two couriers make an offer. Money is in thousand VND.</p>
+<p>A small store sends boxes to its customers every week, and two couriers make an offer. Money is in thousand VND.</p>
 <ul><li><b>Courier A</b> asks for <b>${A0}</b> per week, plus <b>${A1}</b> for each box.</li><li><b>Courier B</b> asks for <b>${B0}</b> per week, plus <b>${B1}</b> for each box.</li></ul>
-<p>Before you calculate anything, make a guess. Then move the slider and see.</p>
+<p>Each offer is better in one respect. A has the higher weekly fee and the lower price per box, and B has it the other way round. So the question "which courier is cheaper?" has no answer yet, because the answer depends on the number of boxes. Before you calculate anything, make a guess for a store with about 40 boxes a week.</p>
 <div data-ask="0"></div>
+<p>Now test your guess. Move the slider slowly from left to right, and look for two things: the place where the two bars change their order, and what happens to the distance between them after that place.</p>
 <div data-fig="offers"></div>
-<p>The slider finds the answer by trying. That works for one question about one week. A planner has thousands of such questions, with prices that change. So we want a method that finds the number directly. That method is algebra.</p>` },
+<p>With few boxes the weekly fee decides, and B wins. With many boxes the price per box decides, and A wins. After the bars have changed their order, they never change it back, because every further box gives A another advantage of 4.</p>
+<p>The slider has answered the question by trying. This is good enough for one store with one price list. A planner has thousands of such questions, and the prices change every month, so he needs a method that finds the place directly and shows how it depends on the prices. This method is algebra, and it begins with a small trick: calculating with a number before you know it.</p>` },
   { id: 'letters', lens: 'math', title: 'A letter is a number you have not chosen yet', html: R`
-<p>Write $n$ for the number of boxes in a week. The weekly cost of courier A is</p>
+<p>In the figure you moved the number of boxes. On paper we cannot move anything, so we give the number a name. Write $n$ for the number of boxes in a week. The weekly cost of courier A is then</p>
 $$C_A = ${A0} + ${A1}n$$
-<p>Read it aloud: "C A equals one hundred eighty plus six n". Two habits of notation are hidden here:</p>
-<ul><li>$${A1}n$ means $${A1} \times n$. The multiplication sign is left out.</li><li>The small $A$ in $C_A$ is a [[subscript::A small label below the line. It names which one is meant. It is not a calculation]]. It says whose cost this is. $C_A$ and $C_B$ are two different numbers.</li></ul>
-<p>Some words you will meet in every lesson:</p>
+<p>Read it aloud: "C A equals one hundred eighty plus six n". This one line replaces the whole slider, because it is true for every number of boxes at the same time. That is the reason for using letters, and the rest is habit. In $${A1}n$, the sign for multiplication is left out. The small $A$ in $C_A$ is a [[subscript::A small label below the line. It names which one is meant. It is not a calculation]]. It says whose cost is meant, so $C_A$ and $C_B$ are two different numbers.</p>
+<p>The letters in a formula do not all have the same role, and mixing up the roles is the most common reason why a formula looks confusing. The store cannot change the 180 and the 6, because the courier has set them. It can only watch or influence $n$. These roles have names, and you will meet them in every lesson:</p>
 <div class="scroll"><table><thead><tr><th>Word</th><th>Meaning</th><th>Here</th></tr></thead><tbody>
 <tr><td>[[Variable::A quantity that can change, or that you still have to choose]]</td><td>A quantity that can change</td><td>$n$, the number of boxes</td></tr>
 <tr><td>[[Parameter::A number that is fixed for the problem in front of you, but may differ in the next problem]]</td><td>A number given by the situation</td><td>${A0} and ${A1}</td></tr>
 <tr><td>Expression</td><td>A recipe for a number, with no equals sign</td><td>$${A0} + ${A1}n$</td></tr>
 <tr><td>Equation</td><td>A claim that two expressions are equal</td><td>$${A0} + ${A1}n = 300$</td></tr></tbody></table></div>
-<h3>The order of operations</h3>
-<p>Brackets come first, then powers, then multiplication and division, then addition and subtraction. So for $n = 20$:</p>
+<p>The last two lines differ in one important way. An expression only describes a number. An equation makes a claim, and this claim can be false. $180 + 6n = 300$ is true for $n = 20$ and for no other number, and finding this number is called solving the equation.</p>
+<p>To check it, you must calculate in the right order. Brackets come first, then powers, then multiplication and division, then addition and subtraction:</p>
 $$${A0} + ${A1} \times 20 = ${A0} + 120 = 300 \qquad \text{not} \qquad 186 \times 20$$
+<p>The order is only an agreement, but this one fits the store: the 180 is paid once, and only the 6 is paid for every box. Whoever adds first charges the weekly fee twenty times.</p>
 <div data-ask="1"></div>` },
   { id: 'expand', lens: 'math', title: 'Why you may open a bracket', html: R`
-<p>Four stores each receive some boxes of milk and some boxes of coffee. You can count per store and multiply, or count each product and add. The boxes are the same boxes, so both counts must agree. Change the numbers and watch the same area being counted in two ways.</p>
+<p>To solve the question of the couriers, we will have to move terms from one side of an equation to the other. For this we need one rule about brackets, and it is better to see why it is true than to learn it by heart.</p>
+<p>Four stores each receive some boxes of milk and some boxes of coffee. You can count per store and multiply by four, or you can count all the milk and all the coffee and add. In the figure, each square is a box. Change the numbers, and check that the two ways of counting always give the same result.</p>
 <div data-fig="area"></div>
-<p>This is the [[distributive law::a(b + c) = ab + ac. A number outside a bracket multiplies every term inside it]]:</p>
+<p>They must agree, because nobody has added or removed a box. The same squares were only grouped in another way. This is the [[distributive law::a(b + c) = ab + ac. A number outside a bracket multiplies every term inside it]]:</p>
 $$a(b + c) = ab + ac$$
-<p>Used from left to right it opens a bracket. Used from right to left it collects terms: $6n + 10n = (6 + 10)n = 16n$.</p>
-<p>A minus sign in front of a bracket is the number $-1$, so it changes every sign inside:</p>
+<p>The law works in both directions, and each direction has its own use. From left to right it opens a bracket, so that you can reach the letter inside. From right to left it collects terms: $6n + 10n = (6 + 10)n = 16n$. You will need the second direction whenever the same letter appears twice.</p>
+<p>A minus in front of a bracket is the number $-1$, and by the same law it multiplies <b>every</b> term inside:</p>
 $$20 - (n - 3) = 20 - n + 3 = 23 - n$$
-<div class="key"><p><b>The most common mistake</b> is to change only the first sign. If you are unsure, test your result with a number. For $n = 5$ the left side is $20 - 2 = 18$, and the right side is $23 - 5 = 18$.</p></div>` },
-  { id: 'solve', lens: 'math', title: 'Solve: do the same thing to both sides', html: R`
-<p>The two couriers cost the same when</p>
+<p>Here most mistakes happen, because it is tempting to change only the first sign. A sentence from daily life shows why both must change. If you take away a bill of $n$ from which 3 was already paid, you take away 3 less than $n$. When you are unsure, do not think longer about the rule. Put in a number. For $n = 5$ the left side is $20 - 2 = 18$, and the right side is $23 - 5 = 18$. A single number cannot prove that a step is right, but it finds nearly every step that is wrong.</p>` },
+  { id: 'solve', lens: 'math', title: 'An equation is a balance', html: R`
+<p>The slider showed a place where both couriers cost the same. In letters, this place is the number $n$ for which the following claim is true:</p>
 $$${A0} + ${A1}n = ${B0} + ${B1}n$$
-<p>An equation is a balance. If you do the same thing to both sides, it stays in balance. The goal is to end with $n$ alone on one side. Try it. Every button is a legal move, but not every move helps.</p>
+<p>Think of the two sides as the two plates of a balance. It stays level as long as you do the same to both plates. So every such step gives a new equation with the same solution, and we may choose the steps that make it simpler. The goal is to have $n$ alone on one plate.</p>
+<p>In the figure, every button is a legal move, but not every move helps. Try to reach the goal with three moves, and ask yourself after each move what is still standing in the way of $n$.</p>
 <div data-fig="balance"></div>
-<p>The short way, with the reason for each line:</p>
+<p>The short way removes one obstacle after the other: first the smaller number, then the smaller term with $n$, then the factor in front of it.</p>
 <div class="scroll"><table class="work"><tbody>
 <tr><td>$${A0} + ${A1}n = ${B0} + ${B1}n$</td><td>the claim</td></tr><tr><td>$120 + 6n = 10n$</td><td>subtract 60 from both sides</td></tr><tr><td>$120 = 4n$</td><td>subtract $6n$ from both sides</td></tr><tr><td>$30 = n$</td><td>divide both sides by 4</td></tr></tbody></table></div>
-<p><b>Always check.</b> Put 30 back: $180 + 6 \times 30 = 360$ and $60 + 10 \times 30 = 360$. Both sides agree. At 30 boxes a week the couriers cost the same. This number is called the [[break-even point::The quantity at which two options cost the same, or at which profit is zero]].</p>
-<p>Look at what $n = 30$ is made of. Courier A costs 120 more per week. It saves 4 on each box. So you need $120 / 4 = 30$ boxes to earn back the difference. A good answer can be explained like this, without letters.</p>` },
+<p>Always put the result back into the first line, because this finds mistakes in any of the steps: $180 + 6 \times 30 = 360$ and $60 + 10 \times 30 = 360$. At 30 boxes a week, the two couriers cost the same. This number is called the [[break-even point::The quantity at which two options cost the same, or at which profit is zero]].</p>
+<p>The calculation is finished, but the thinking is not. Look at what the 30 is made of. In the line $120 = 4n$, the 120 is the additional weekly fee of courier A, and the 4 is what he saves on each box. So $120 / 4 = 30$ says: you need 30 boxes to earn back the higher fee. This explanation contains no letters, everybody in the store understands it, and it works for every pair of offers of this kind. If you cannot explain a result in this way, you have calculated it but not yet understood it.</p>` },
   { id: 'drill1', lens: 'math', title: 'Practice: letters and equations', html: R`
 <p>Work on paper. Type the result as a number. If you are stuck, open one step, then try to finish alone. "New numbers" gives you the same kind of problem again. Move on when you can solve one without help.</p>
 <div data-drills="0-6"></div>` },
   /* ================= Part 2: Which offer is better? ================= */
-  { id: 'ineq', lens: 'math', title: 'Inequalities: when is A the better choice?', html: R`
-<p>In Part 1 you found the break-even point: with 30 boxes, both couriers cost the same. The decision needs more: for which $n$ is A <b>cheaper</b>?</p>
+  { id: 'ineq', lens: 'math', title: 'Which side of the border are you on?', html: R`
+<p>In Part 1 you found the border: with 30 boxes, both couriers cost the same. But the store does not want to know where the offers are equal. It wants to know for which $n$ courier A is <b>cheaper</b>, and this is a claim with a "smaller than" sign in the middle:</p>
 $$${A0} + ${A1}n &lt; ${B0} + ${B1}n$$
+<p>The balance helps again. If one plate is lighter than the other, it stays lighter when you take the same weight from both. So the steps are the same as before:</p>
 <div class="scroll"><table class="work"><tbody><tr><td>$120 + 6n &lt; 10n$</td><td>subtract 60</td></tr><tr><td>$120 &lt; 4n$</td><td>subtract $6n$</td></tr><tr><td>$30 &lt; n$</td><td>divide by 4</td></tr></tbody></table></div>
-<p>A is cheaper for more than 30 boxes. As an interval this is $(30, \infty)$. A round bracket means that the end is not included. A square bracket means that it is.</p>
+<p>A is cheaper for more than 30 boxes. As an interval, this is written $(30, \infty)$. A round bracket says that the end itself does not belong to it, which is right here, because at exactly 30 nobody is cheaper. A square bracket would include it.</p>
 <h3>The one rule that is different</h3>
-<p>You may add or subtract anything, and multiply or divide by a positive number. But if you multiply or divide by a <b>negative</b> number, the sign turns around. {{osa}} The reason is simple: $2 &lt; 5$, but $-2 &gt; -5$. A minus mirrors the number line. See it:</p>
+<p>There is one step where the picture of the balance fails. If you multiply or divide both sides by a <b>negative</b> number, the sign turns around. {{osa}} You can see why with the numbers 2 and 5. Move them in the figure and watch their partners on the lower line.</p>
 <div data-fig="mirror"></div>
-<p>Example: the store has 80 cartons and sells 12 a day. It wants to order before the stock falls below 20. For how many days $t$ is the stock still at least 20?</p>
+<p>Multiplying by $-1$ mirrors the number line at zero. The number that was farther to the right is now farther to the left, so $2 &lt; 5$ becomes $-2 &gt; -5$. The order has turned, and the sign must follow.</p>
+<p>This is more than a detail, because in a warehouse the interesting letter often has a minus: stock falls. The store has 80 cartons and sells 12 a day, and it wants to order before the stock falls below 20. For how many days $t$ is the stock still at least 20?</p>
 $$80 - 12t \ge 20 \;\Rightarrow\; -12t \ge -60 \;\Rightarrow\; t \le 5$$
-<p>The sign turned in the last step. Five days are fine, the sixth is not. This is the first sketch of a [[reorder point::The stock level at which you place the next order]], which returns in lesson S7.</p>` },
+<p>The sign turned in the last step, and it changes the meaning completely. With the wrong sign you would conclude that the stock is safe from day 5 on, while in reality it is safe <b>until</b> day 5. Common sense helps to check it: a stock that falls is enough at the beginning and not at the end. This small calculation is the first form of a [[reorder point::The stock level at which you place the next order]], which returns in lesson S7 with uncertain sales.</p>` },
   { id: 'break', lens: 'sc', title: 'A price with a jump', html: R`
-<p>With the couriers, the cost grew evenly with each box. Real price lists often jump. A supplier asks for 10 per box, or 9 per box for <b>all</b> boxes if you order at least 100. In mathematics this is a function with two cases:</p>
+<p>The cost of the couriers grew evenly with each box, so there was exactly one border. Real price lists are often less friendly. A supplier asks for 10 per box, or 9 per box for <b>all</b> boxes if you order at least 100. In mathematics, this is a function with two cases:</p>
 $$T(q) = \begin{cases} 10q & \text{if } q < 100 \\ 9q & \text{if } q \ge 100 \end{cases}$$
-<p>You need 95 boxes. They cost 950. But 100 boxes cost 900. Five more boxes cost 50 <b>less</b>. From which need on should you round up to 100? Compare the two:</p>
+<p>Suppose that you need 95 boxes. They cost 950. But 100 boxes cost only 900, so five more boxes make the bill 50 <b>smaller</b>. This looks like a mistake in the price list, and yet it is common. The jump at 100 lowers the price of the first 99 boxes as well, and this is worth more than the additional boxes cost. From which need on should you round up? Compare the normal price with the price for 100:</p>
 $$10q > 900 \quad\Longleftrightarrow\quad q > 90$$
-<p>So for 91 to 99 boxes, you should order 100. No sensible person orders 95.</p>
-<p><b>Now doubt it.</b> The extra boxes must be stored, and perhaps they are never sold. Suppose a box that you do not need costs you 4 (space, risk of damage). With the need $q$ you would have $100 - q$ of them:</p>
+<p>So for 91 to 99 boxes, you should order 100. Nobody who can calculate orders 95.</p>
+<p>Before you recommend this, ask what the model has left out. The additional boxes must be stored, and perhaps they are never sold. Let each box that you do not need cost you 4, for space and the risk of damage. If you need $q$ boxes, you have $100 - q$ too many:</p>
 $$10q > 900 + 4(100 - q) \quad\Longleftrightarrow\quad 14q > 1300 \quad\Longleftrightarrow\quad q > 92.9$$
-<p>The border moves from 90 to 92.9. The advice changes for 91 and 92 boxes only. For all other needs it is safe, even if the 4 is only a guess.</p>
+<p>The border has moved only from 90 to 92.9. The advice changes for 91 and 92 boxes and for nothing else. This is the more valuable result of the two. The 4 was only a guess, and we now know that the guess hardly matters. Whenever a number is uncertain, put it into the formula and watch how far the border moves. Often you will find that you do not need to know it better.</p>
 <div data-ask="10"></div>` },
   { id: 'drill2', lens: 'math', title: 'Practice: inequalities', html: R`<p>Most of these answers must be whole numbers. Read what is asked: the smallest, or the largest.</p><div data-drills="6-10"></div>` },
   /* ================= Part 3: Percentages and any letter ================= */
-  { id: 'percent', lens: 'sc', title: 'Percentages: always ask "of what?"', html: R`
-<p>Prices, taxes and profits are usually given in percent. Percent means "per hundred": $25\% = 25/100 = 0.25$. The number alone says nothing. You must know what it is a percentage <b>of</b>.</p>
-<p>The store buys a carton of milk for 27 and sells it for 36. The profit is 9. Two managers describe the same 9:</p>
+  { id: 'percent', lens: 'sc', title: 'A percentage of what?', html: R`
+<p>The offers so far were given in money. Most prices, taxes and profits in a company are given in percent, and percentages cause more expensive misunderstandings than any formula. Percent means "per hundred", so $25\% = 25/100 = 0.25$. But 25% is not an amount. It becomes one only when you know what it is a percentage <b>of</b>.</p>
+<p>The store buys a carton of milk for 27 and sells it for 36, so it earns 9. Two managers describe the same 9:</p>
 $$\text{margin} = \frac{\text{price} - \text{cost}}{\text{price}} = \frac{9}{36} = 25\% \qquad\quad \text{markup} = \frac{\text{price} - \text{cost}}{\text{cost}} = \frac{9}{27} = 33.3\%$$
-<p>[[Margin::Profit as a share of the selling price]] is a share of the price. [[Markup::Profit as a share of the cost]] is a share of the cost. Companies lose real money when one person says "25%" and the other hears the other one.</p>
+<p>[[Margin::Profit as a share of the selling price]] compares the profit with the price, and [[Markup::Profit as a share of the cost]] compares it with the cost. Both are correct, and both are used in practice, often in the same meeting. If the buyer adds 25% to his cost because the director asked for "25%", he sells the milk for 33.75. The director wanted 36. Every carton brings 2.25 less than planned, and nobody has made a mistake in the calculation.</p>
 <h3>Changes in percent multiply</h3>
-<p>A price of 100 rises by 20%, then falls by 20%. It does not return to 100:</p>
+<p>The same question, "of what?", explains a second surprise. A price of 100 rises by 20% and then falls by 20%, and it does not return to 100:</p>
 $$100 \times 1.20 \times 0.80 = 96$$
-<p>The second 20% is taken of 120, not of 100. To add a percentage $r$, multiply by $(1 + r)$. To take it off, multiply by $(1 - r)$.</p>
+<p>The first 20% was taken of 100, the second one of 120, so more is taken away than was added. This is why changes in percent are multiplied and never added. To raise a number by the share $r$, multiply it by $(1 + r)$, and to lower it, multiply by $(1 - r)$. These two factors will appear in nearly every lesson, for taxes, for growth and for errors.</p>
 <div data-ask="2"></div>` },
-  { id: 'any', lens: 'math', title: 'Solve for any letter', html: R`
-<p>In Part 1 you solved an equation for one number. Now the store wants a margin of 25% on every product. For each cost it needs the price. So we do not want one number. We want a new formula. Write $p$ for the price, $c$ for the cost and $m$ for the margin:</p>
+  { id: 'any', lens: 'math', title: 'One formula for every product', html: R`
+<p>In Part 1 you solved an equation for one number. Now the store wants a margin of 25% on every product. It has 500 products with 500 costs, and it needs 500 prices. Solving 500 equations would be possible, but they all have the same form, so we solve it once with letters. Write $p$ for the price, $c$ for the cost and $m$ for the margin. We know the definition of $m$, and we want $p$ alone on one side:</p>
 <div class="scroll"><table class="work"><tbody>
 <tr><td>$m = \dfrac{p - c}{p}$</td><td>the definition</td></tr><tr><td>$mp = p - c$</td><td>multiply both sides by $p$</td></tr><tr><td>$c = p - mp$</td><td>add $c$, subtract $mp$</td></tr><tr><td>$c = p(1 - m)$</td><td>collect the terms with $p$</td></tr><tr><td>$p = \dfrac{c}{1 - m}$</td><td>divide both sides by $(1 - m)$</td></tr></tbody></table></div>
-<p>Test it: cost 27 and margin 0.25 give $27 / 0.75 = 36$. Correct.</p>
-<p>The moves are the same as with numbers. The only new idea is step 4. When the letter you want appears twice, bring both terms to one side and collect them.</p>
-<div class="key"><p><b>You will use this often.</b> In lesson S5 you will solve a cost equation for the order size. In lesson S7 you will solve a service target for the safety stock. Each time it is these same five lines.</p></div>` },
+<p>Test it with the milk: cost 27 and margin 0.25 give $27 / 0.75 = 36$, as before.</p>
+<p>The moves are the same as with numbers. Only one of them is new, the fourth. The letter that we want appears twice, once alone and once multiplied by $m$, and as long as it does, it cannot stand alone. The distributive law from Part 1 collects both into $p(1 - m)$, and then one division is enough. So when a letter appears twice, bring both terms to the same side and collect them.</p>
+<p>The result also explains the misunderstanding from the last section. The price is the cost divided by $0.75$, and not the cost times $1.25$. For small margins the two nearly agree, which is why the mistake is often not noticed. For a margin of 50%, the first gives 2 times the cost and the second only 1.5 times.</p>
+<p>You will solve formulas in this way in many lessons: in S5 a cost equation for the order size, in S7 a service target for the safety stock. The letters will be others, but the steps are these five lines.</p>` },
   { id: 'drill_p', lens: 'math', title: 'Practice: percentages and formulas', html: R`<p>Before each calculation, say aloud: a percentage of what?</p><div data-drills="10-14"></div>` },
   /* ================= Part 4: How wrong may the numbers be? ================= */
   { id: 'errors', lens: 'math', title: 'How errors travel through a formula', html: R`
-<p>You can now rearrange formulas and work with percentages. Put both together for a question that every planner has. Every number in a real calculation is a little wrong. Demand is a forecast, a price may change, somebody measured in a hurry. How wrong is the result then? You need three rules, and you can derive them in a few lines.</p>
-<p>Let a number that should be $x$ be $x(1 + a)$. For example, $a = 0.05$ means 5% too high.</p>
+<p>Until now every number was exact. In real work, nearly every number is a little wrong. Demand is a forecast, prices change, and somebody measured in a hurry. The question is not how to avoid this, but how wrong the <b>result</b> becomes. A small error may stay small, disappear, or grow into a wrong decision, and the formula itself tells you which of the three will happen.</p>
+<p>Let a number that should be $x$ be $x(1 + a)$. For example, $a = 0.05$ means that it is 5% too high. Then put such numbers into the three operations that appear in nearly every business formula:</p>
 <div class="scroll"><table class="work"><tbody>
 <tr><td><b>Product</b></td><td>$xy(1 + a)(1 + b) = xy(1 + a + b + ab)$</td></tr>
 <tr><td><b>Quotient</b></td><td>$\dfrac{x(1 + a)}{y(1 + b)} = \dfrac{x}{y}\Big(1 + \dfrac{a - b}{1 + b}\Big)$</td></tr>
 <tr><td><b>Difference</b></td><td>$x(1 + a) - y = (x - y)\Big(1 + \dfrac{x}{x - y}\,a\Big)$</td></tr></tbody></table></div>
-<p><b>Read them.</b> In a product, small percentage errors simply add up: 5% and 3% give about 8%. The exact value is $1.05 \times 1.03 = 1.0815$, and the small rest is the product $ab$. In a quotient they subtract, so two errors in the same direction almost cancel.</p>
-<p>The third rule is the dangerous one. The error is multiplied by $\frac{x}{x-y}$. If $x$ and $y$ are close together, this factor is huge. Check it: open the bracket on the right, and $(x - y) + xa$ appears on both sides.</p>
+<p>The first two lines are harmless. In a product, small errors simply add up: 5% and 3% give about 8%. The exact value is $1.05 \times 1.03 = 1.0815$, and the small rest is the product $ab$. In a quotient they are subtracted, so two errors in the same direction almost cancel. If both the total cost and the number of units are 5% too high, the cost per unit is still right.</p>
+<p>The third line is dangerous. In a difference, the error is multiplied by $\frac{x}{x-y}$, and if $x$ and $y$ are close together, this factor is huge. You can check the line yourself: open the bracket on the right, and $(x - y) + xa$ appears on both sides. But it is more important to see what it means. The error belongs to the large number $x$, and it does not become smaller when you subtract $y$. The result, however, is small. So the same error is now a large part of what is left.</p>
+<p>Profit is such a difference. It is what remains when a large cost is taken from a slightly larger revenue. That is why forecasts of revenue can be good while forecasts of profit are poor, in the same company and from the same data.</p>
 <div data-ask="12"></div>` },
-  { id: 'amplify', lens: 'sc', title: 'A shaky break-even and a safe decision', html: R`
-<p>Back to the two couriers of Part 1. Courier A costs $180 + 6n$, courier B $60 + 10n$. The break-even was $n = 120/(10 - 6) = 30$. Suppose the 10 of courier B is not certain. It could be 10% lower or higher.</p>
+  { id: 'amplify', lens: 'sc', title: 'A shaky number and a safe decision', html: R`
+<p>We can now ask how much we should trust the result of Part 1. Courier A costs $180 + 6n$, courier B $60 + 10n$, and the break-even was $n = 120/(10 - 6) = 30$. Suppose that the 10 of courier B is not certain and could be 10% lower or higher.</p>
 <div class="scroll"><table><thead><tr><th>Price per box at B</th><th>Difference to A</th><th>Break-even</th><th>Change</th></tr></thead><tbody><tr><td>9</td><td>3</td><td>$120/3 = 40$</td><td>+33%</td></tr><tr><td>10</td><td>4</td><td>30</td><td></td></tr><tr><td>11</td><td>5</td><td>$120/5 = 24$</td><td>−20%</td></tr></tbody></table></div>
-<p>An error of 10% became 33%. The third rule says why: in the difference $10 - 6$, the error of the 10 is multiplied by $10/4 = 2.5$. Then you divide by it.</p>
-<p>So the break-even point is a shaky number. Does that make the <b>decision</b> shaky? You expect 35 boxes a week. Compare the money, not the break-even:</p>
+<p>An error of 10% has become 33%. The last section explains it. The break-even contains the difference $10 - 6$, and there the error of the 10 is multiplied by $10/4 = 2.5$. Then we divide by this difference, so the error goes directly into the result.</p>
+<p>The break-even point is therefore a shaky number. Does this make the <b>decision</b> shaky as well? These are two different questions, and people often answer the first one when they were asked the second. Suppose that you expect 35 boxes a week, and compare the money:</p>
 <div class="scroll"><table><thead><tr><th>Price at B</th><th>Courier A, 35 boxes</th><th>Courier B, 35 boxes</th><th>If you chose A</th></tr></thead><tbody><tr><td>9</td><td>390</td><td>375</td><td>You lose 15</td></tr><tr><td>10</td><td>390</td><td>410</td><td>You save 20</td></tr><tr><td>11</td><td>390</td><td>445</td><td>You save 55</td></tr></tbody></table></div>
-<p>In the worst case, A costs 15 more, 4% of the bill. Near a break-even point the two options cost almost the same. That is what break-even means. So <b>where you are least certain which one is better, it matters least</b>. Do not spend a week on such a question.</p>
+<p>In the worst case, the choice of A costs 15 too much, which is 4% of the bill. This is no accident. A decision is difficult when you are close to the break-even point, and close to the break-even point both options cost almost the same. That is what the word means. The figure shows this for every number of boxes. Look at the height of the line near the place where it crosses zero, and compare it with the height far away from it.</p>
 <div data-fig="couriers"></div>
+<p>Near the crossing, you cannot be sure who is cheaper, but the line is so low that a wrong choice costs almost nothing. Far away, a wrong choice would be expensive, but there you cannot get it wrong. So <b>where you are least certain which option is better, it matters least</b>. This sentence will save you many hours: before you measure a number more exactly, calculate what a wrong decision would cost.</p>
 <div data-ask="13"></div>` },
   { id: 'landed', lens: 'sc', title: 'Which number deserves your time?', html: R`
-<p>You import chairs. One chair costs 40 dollars at the port of the supplier. A container carries 1,200 chairs and costs 3,600 dollars. The customs duty is 10% of price plus freight. One dollar is 26 thousand VND. What does one chair cost when it arrives?</p>
+<p>With two couriers there was one uncertain number. Usually there are many, and you cannot check all of them. You import chairs. One chair costs 40 dollars at the port of the supplier. A container carries 1,200 chairs and costs 3,600 dollars. The customs duty is 10% of price plus freight, and one dollar is 26 thousand VND. What does one chair cost when it arrives?</p>
 $$c = \Big(p + \frac{F}{N}\Big)(1 + d)\,e = \Big(40 + \frac{3600}{1200}\Big) \times 1.10 \times 26 = ${plain(U0, 1)} \text{ thousand VND}$$
-<p>This is called the [[landed cost::The full cost of an imported product at your door: price, freight, duty and exchange rate]]. Five inputs, and all of them are uncertain. You have one day. Which one do you check?</p>
+<p>This is called the [[landed cost::The full cost of an imported product at your door: price, freight, duty and exchange rate]]. It has five inputs, all of them are uncertain, and you have one day. Which one do you check?</p>
+<p>A simple method is to change each input by the same 10%, one at a time, and to sort the results by size. Before you look, write down which bar you expect to be the longest.</p>
 <div data-fig="tornado"></div>
-<p>Change each input by the same 10%, one at a time, and sort the bars. The picture looks like a tornado, and that is its name. The exchange rate and the price move the result by about 10% each. The other three move it by less than 1%.</p>
-<p><b>Why?</b> Look at the formula. $e$ is a factor of everything, so its error goes through completely. The freight is only 3 of 43 dollars, so only $3/43 = 7\%$ of its error arrives.</p>
-<p>Now switch to "realistic ranges". An exchange rate moves perhaps 3% in half a year. A freight rate can triple. The order of the bars changes. So a tornado with equal steps shows how sensitive the <b>formula</b> is. A tornado with realistic steps shows where the <b>risk</b> is. You need the second one for a decision, and the ranges come from experience, not from mathematics.</p>
+<p>The picture looks like a tornado, and that is its name. The exchange rate and the price move the result by about 10% each, and the other three by less than 1%. The formula shows why. The exchange rate $e$ multiplies everything, so its error goes through completely. The freight is only 3 of 43 dollars, so only $3/43 = 7\%$ of its error arrives in the result.</p>
+<p>It would be easy to stop here and to forget about the freight. Switch the figure to "realistic ranges" before you do. An exchange rate moves perhaps 3% in half a year, while a freight rate can triple. Now the order of the bars changes. The two pictures answer different questions. Equal steps show how sensitive the <b>formula</b> is, and this follows from mathematics. Realistic steps show where the <b>risk</b> is, and for this you need experience with the inputs. A decision needs the second picture, and a report that shows only the first one gives a wrong feeling of safety.</p>
 <div data-ask="14"></div>
 <div data-essay="2"></div>` },
   { id: 'drill6', lens: 'math', title: 'Practice: errors and ranges', html: R`<div data-drills="14-16"></div>` },
   /* ================= Part 5: Sums ================= */
-  { id: 'sigma', lens: 'math', title: 'Σ is a short way to write "add them all"', html: R`
-<p>So far, each formula had a few letters. Real data have hundreds of values, and you need a short way to add them. Here are the cartons of milk that the store sold in one week:</p>
+  { id: 'sigma', lens: 'math', title: 'How to write a long sum in a short way', html: R`
+<p>Each formula so far had a few letters. Real data have hundreds of values, and nobody wants to write hundreds of plus signs. Here are the cartons of milk that the store sold in one week:</p>
 $$x_1 = ${Store.milk[0]},\; x_2 = ${Store.milk[1]},\; x_3 = ${Store.milk[2]},\; x_4 = ${Store.milk[3]},\; x_5 = ${Store.milk[4]},\; x_6 = ${Store.milk[5]},\; x_7 = ${Store.milk[6]}$$
-<p>The subscript is now a position: $x_3$ is the third day. To say "add all seven days" we write</p>
+<p>The subscript has a new job here. In $C_A$ it was a name. In $x_3$ it is a position, the third day. This small change makes the next step possible, because positions can be counted. To say "add all seven days", we write</p>
 $$\sum_{i=1}^{7} x_i = x_1 + x_2 + x_3 + x_4 + x_5 + x_6 + x_7 = ${Store.milk.slice(0, 7).reduce((a, b) => a + b)}$$
-<p>Read it aloud: "the sum of x i, for i from one to seven". The sign has four parts. Below it stands the name of the counter and where it starts. Above it stands where the counter stops. To its right stands what to add each time. {{osa}}</p>
-<p>Change each part and watch the long form.</p>
+<p>Read it aloud: "the sum of x i, for i from one to seven". The sign is a short instruction with four parts. Below it stand the name of the counter and the number where it starts, above it stands the number where it stops, and to its right stands what is added each time. {{osa}}</p>
+<p>Most difficulties with this sign disappear when you write out the long form. The figure does it for you. Change one part at a time, and before you look at the long form, say how many terms it will have.</p>
 <div data-fig="sigma"></div>
-<p>If you know a loop from programming, this is the same thing: start, stop, and what to do each time. You will write it that way in lesson D1.</p>
+<p>If you have programmed before, you know this instruction as a loop, with a start, a stop and something to do each time. You will write it that way in lesson D1.</p>
 <h3>Averages</h3>
-<p>The average of $n$ values is their sum divided by how many there are. A bar over the letter is the usual sign for it:</p>
+<p>The first use of the sign is the average, the sum of $n$ values divided by how many there are. A bar over the letter is the usual symbol for it:</p>
 $$\bar{x} = \frac{1}{n}\sum_{i=1}^{n} x_i$$
+<p>Every letter in this formula has a job, and you know all of them now. Two years of sales with 730 days are written in the same short line as one week.</p>
 <div data-ask="3"></div>` },
-  { id: 'rules', lens: 'math', title: 'Two rules that are always true, and one that never is', html: R`
-<p>Both rules come directly from the distributive law and from the fact that you may add in any order.</p>
-<p><b>1. A constant factor can move outside.</b> If every carton costs 27, you can price each day and add, or add first and price once:</p>
+  { id: 'rules', lens: 'math', title: 'What you may do with a sum, and what you may not', html: R`
+<p>A short notation is useful only if you can calculate with it without writing out the long form each time. Two rules are enough for most of this course. Both come from the distributive law and from the fact that you may add in any order, so there is nothing new to believe.</p>
+<p><b>A constant factor can move outside.</b> If every carton costs 27, you can price each day and add the results, or add the cartons first and price them once:</p>
 $$\sum_{i=1}^{n} 27x_i = 27x_1 + 27x_2 + \dots = 27\sum_{i=1}^{n} x_i$$
-<p><b>2. A sum of two things splits.</b> Milk and coffee can be added together by day, or separately:</p>
+<p><b>A sum of two things splits.</b> Milk and coffee can be added together by day, or each one by itself:</p>
 $$\sum_{i=1}^{n} (x_i + y_i) = \sum_{i=1}^{n} x_i + \sum_{i=1}^{n} y_i$$
-<p>One detail surprises many people. Adding a constant $k$ for each of $n$ days gives $\sum_{i=1}^{n} k = nk$, not $k$.</p>
-<p><b>What never works in general:</b> splitting a product.</p>
+<p>There is one small trap in the second rule. If you add the same constant $k$ for each of $n$ days, $k$ appears $n$ times in the long form, so $\sum_{i=1}^{n} k = nk$ and not $k$. A weekly fee, for example, must be counted once for each week.</p>
+<p>After these two rules, a third one looks natural, and it is <b>false</b>. A product does not split:</p>
 $$\sum p_i x_i \;\ne\; \sum p_i \cdot \sum x_i$$
-<p>Take two products. Prices are 10 and 20, quantities are 3 and 1. Revenue is $10 \cdot 3 + 20 \cdot 1 = 50$. The wrong way gives $30 \cdot 4 = 120$. Multiply first, item by item, and then add. In lesson T12 this pattern gets a name: the dot product.</p>
+<p>Take two products with the prices 10 and 20 and the quantities 3 and 1. The revenue is $10 \cdot 3 + 20 \cdot 1 = 50$. The wrong way gives $30 \cdot 4 = 120$. It multiplies every price with every quantity, also the price of the first product with the quantity of the second, and nobody has bought this. So multiply first, item by item, and then add. The pattern is so important that it gets a name in lesson T12, the dot product.</p>
 <h3>Weighted average</h3>
-<p>If you buy 10 cartons at 26 and 30 cartons at 28, the average price per carton is not 27. More cartons were bought at 28, so 28 must count more:</p>
-$$\frac{\sum w_i x_i}{\sum w_i} = \frac{10 \cdot 26 + 30 \cdot 28}{10 + 30} = \frac{1100}{40} = 27.5$$` },
+<p>The same thought protects you from a frequent mistake with averages. If you buy 10 cartons at 26 and 30 cartons at 28, the average price is not 27, because more cartons were bought at 28. The plain average would treat both prices as equally important. Give each price the weight of its quantity:</p>
+$$\frac{\sum w_i x_i}{\sum w_i} = \frac{10 \cdot 26 + 30 \cdot 28}{10 + 30} = \frac{1100}{40} = 27.5$$
+<p>The numerator is what you paid, and the denominator is what you received. Whenever you doubt how to weigh an average, return to such a division of two totals.</p>` },
   { id: 'stack', lens: 'math', title: 'A sum you can see: 1 + 2 + 3 + … + n', html: R`
-<p>A store receives $n$ boxes and sells one per day. In the evening of each day you count the stock before the last sale: $n$, then $n-1$, down to 1. What is the total of all those counts? Take the staircase, copy it, turn the copy, and fit the two together.</p>
+<p>Some sums can be calculated without adding at all. A store receives $n$ boxes and sells one per day. Each day, before the sale, you count the stock: $n$, then $n-1$, down to 1. What is the total of all these counts? For 100 boxes you could add 100 numbers. But the counts form a staircase, and a staircase has a useful shape. In the figure, copy it, turn the copy, and push the two together.</p>
 <div data-fig="stack"></div>
-<p>Two staircases make a rectangle with $n$ rows and $n + 1$ columns. So one staircase is half of it:</p>
+<p>The two staircases make a rectangle with $n$ rows and $n + 1$ columns. Its area needs no long addition, and one staircase is half of it:</p>
 $$\sum_{k=1}^{n} k = \frac{n(n+1)}{2}$$
-<p>The <b>average</b> stock is this total divided by $n$ days, which is $(n+1)/2$. If you receive 100 boxes and sell them evenly, you hold about 50 on average.</p>
-<div class="key"><p><b>Remember this result.</b> "Average stock is about half of what you order" is one of the two parts of the most famous formula in inventory management, the EOQ. You have just proved that part. The other part comes in lesson T2.</p></div>` },
+<p>The picture is a proof, since it works for every $n$ in the same way, however tall the staircase is. The formula alone would only be something to remember.</p>
+<p>What does the store learn from it? Divide the total by the $n$ days, and you get the average stock, $(n+1)/2$. If you receive 100 boxes and sell them evenly, you hold about 50 on average. So the order size decides the stock: whoever orders twice as much keeps twice as much on the shelf.</p>
+<div class="key"><p>"The average stock is about half of what you order" is one of the two parts of the most famous formula in inventory management, the EOQ. You have just proved this part. In lesson T2 you will meet the other one.</p></div>` },
   { id: 'code', lens: 'tech', title: 'The same sums in Python', html: R`
-<p>You do not need to know Python yet. Read the program first. Decide what it will print. Then press Run. Research on teaching code suggests this order: predict, run, investigate, and only then change and write. {{prm}}</p>
+<p>A computer can carry out the instruction of a $\Sigma$ directly, and this is a good test of whether you have understood it. You do not need to know Python yet. Read the program first and decide what it will print, then press Run. Research on teaching code suggests this order: predict, run, investigate, and only then change and write. {{prm}} The prediction is the important step, because it shows you exactly where your understanding ends.</p>
 <div data-run="0"></div>
-<p>Now change one thing: let the sum run over the weekend only, days 6 and 7. In Python, <code>x[5:7]</code> takes the sixth and the seventh value. Lesson D1 explains why.</p>` },
+<p>The last line prints the cost in two ways, and they agree. This is the first rule of the last section: the factor 27 may stand inside the sum or outside of it.</p>
+<p>Now change one thing. Let the sum run over the weekend only, days 6 and 7. In Python, <code>x[5:7]</code> takes the sixth and the seventh value, and lesson D1 explains why the numbers are different.</p>` },
   { id: 'drill3', lens: 'math', title: 'Practice: sums', html: R`<p>Write the long form first, at least the first two terms and the last one. Then calculate.</p><div data-drills="16-22"></div>` },
   /* ================= Part 6: Tables of letters ================= */
   { id: 'grid', lens: 'math', title: 'Two subscripts', html: R`
-<p>In Part 5, one subscript named the day. Now two factories, A and B, supply three cities. One subscript is not enough to name a truckload: you need to know where it comes from <b>and</b> where it goes. Write $x_{ij}$ for the number of pallets from factory $i$ to city $j$. The first subscript is the row, the second is the column, as in every table.</p>
+<p>In Part 5, one subscript was enough to name a day. Now two factories, A and B, supply three cities. If somebody asks for "the pallets of factory A", the question is not complete, because you also need to know where they go. A shipment has two properties, so its name needs two subscripts. Write $x_{ij}$ for the number of pallets from factory $i$ to city $j$. The first subscript is the row and the second is the column, as in every table.</p>
+<p>The figure shows such a plan as a table. Click through the buttons and find out which rule every allowed plan has to follow: look at the totals at the end of the rows and at the bottom of the columns.</p>
 <div data-fig="grid"></div>
-<p>With this notation, ordinary sentences become short:</p>
+<p>The totals are the interesting part, since a factory cannot send more than it has and a city wants all that it needs. With two subscripts, each of these totals is a short formula:</p>
 <div class="scroll"><table class="work"><tbody>
 <tr><td>Everything that leaves factory 1</td><td>$\sum_{j=1}^{3} x_{1j} = x_{11} + x_{12} + x_{13}$ &nbsp; (add along a row)</td></tr>
 <tr><td>Everything that arrives in city 2</td><td>$\sum_{i=1}^{2} x_{i2} = x_{12} + x_{22}$ &nbsp; (add down a column)</td></tr>
 <tr><td>The total transport cost, if one pallet from $i$ to $j$ costs $c_{ij}$</td><td>$\sum_{i=1}^{2} \sum_{j=1}^{3} c_{ij}\, x_{ij}$ &nbsp; (all six cells)</td></tr></tbody></table></div>
-<p>A [[double sum::Two sums, one inside the other. For each value of the first counter, the second one runs through all its values]] is read from the outside to the inside: take $i = 1$, let $j$ run through 1, 2, 3, then take $i = 2$ and let $j$ run again.</p>
-<p><b>May you change the order?</b> Yes. Row by row or column by column, you add the same six cells. It is the distributive law and the squared area from Part 1 again:</p>
+<p>Fix one subscript and let the other one run, and you add along a row or down a column. Let both run, and you get all cells. A [[double sum::Two sums, one inside the other. For each value of the first counter, the second one runs through all its values]] is read from the outside to the inside: take $i = 1$ and let $j$ run through 1, 2, 3, then take $i = 2$ and let $j$ run again.</p>
+<p>May you change the order of the two sums? Here you may. Row by row or column by column, you add the same six cells, as with the milk and the coffee in Part 1:</p>
 $$\sum_i \sum_j a_{ij} = \sum_j \sum_i a_{ij}$$
 <div data-ask="4"></div>` },
-  { id: 'order', lens: 'math', title: 'When one limit depends on the other', html: R`
-<p>Changing the order needs care when the inner sum does not always run through all values. Here is a case that you will meet in every inventory model.</p>
-<p>A store receives $d_1, d_2, d_3, d_4$ boxes at the start of the weeks 1 to 4, and sells nothing until the end. In week $t$ it holds everything that has arrived so far: $\sum_{s=1}^{t} d_s$. The rent is paid for each box and each week. The total number of "box-weeks" is</p>
+  { id: 'order', lens: 'math', title: 'When the inner sum depends on the outer one', html: R`
+<p>The last rule was easy because every row had the same cells. In many real sums it does not, and then changing the order needs care. It is worth the effort, since the two orders often answer two different questions about the same thing.</p>
+<p>A store receives $d_1, d_2, d_3, d_4$ boxes at the start of the weeks 1 to 4 and sells nothing until the end. In week $t$, it holds everything that has arrived so far, $\sum_{s=1}^{t} d_s$. The rent is paid for each box and each week, so we need the total number of "box-weeks":</p>
 $$\sum_{t=1}^{4} \sum_{s=1}^{t} d_s$$
-<p>Write the pairs $(s, t)$ as a table. The sum contains only the pairs with $s \le t$: a triangle. The formula adds it row by row, week after week.</p>
+<p>The inner sum stops at $t$, so it is longer in later weeks. If you write the pairs $(s, t)$ as a table, only the pairs with $s \le t$ belong to it, and they form a triangle. The formula adds this triangle row by row, week after week. Switch the figure to the other direction and count how often the boxes of the first week appear.</p>
 <div data-fig="tri"></div>
-<p>Now add the same triangle column by column. The boxes of week $s$ are counted in the weeks $s, s+1, \dots, 4$. That is $4 - s + 1$ times:</p>
+<p>Column by column, you follow the boxes and not the weeks. The boxes of week $s$ are counted in the weeks $s, s+1, \dots, 4$, and these are $4 - s + 1$ weeks:</p>
 $$\sum_{t=1}^{4} \sum_{s=1}^{t} d_s = \sum_{s=1}^{4} (4 - s + 1)\, d_s = 4d_1 + 3d_2 + 2d_3 + d_4$$
-<p>The left side asks "how much do I hold each week?" The right side asks "how long does each box stay?" You will meet the same two questions in lesson S2, where they prove Little's law.</p>
+<p>Both sides count the same squares, but they ask different questions. The left side asks: how much do I hold in each week? The right side asks: how long does each box stay? The second form is much easier to calculate, and it also shows that boxes which arrive early are the expensive ones. In lesson S2, the same change of view proves Little's law, one of the most useful laws about warehouses.</p>
 <div data-ask="5"></div>` },
-  { id: 'sets', lens: 'math', title: 'Sets: when counting to n is not enough', html: R`
-<p>Real models do not number their cities from 1 to 3. They have names, and the list changes every month. So we give the whole list one letter and write "for every member of the list".</p>
+  { id: 'sets', lens: 'math', title: 'When counting to n is not enough', html: R`
+<p>In the last sections, the cities had the numbers 1 to 3. This works on paper, but in a company it soon causes trouble. Cities have names, a new one is added in March, another one is closed in June, and after a year nobody remembers which city was number 17. So real models do not count. They give the whole list one letter and say "for every member of the list".</p>
 <div class="scroll"><table><thead><tr><th>You read</th><th>You say</th><th>Example</th></tr></thead><tbody>
 <tr><td>$J = \{\text{North, Center, South}\}$</td><td>"J is the set of North, Center, South"</td><td>The list of cities</td></tr>
 <tr><td>$j \in J$</td><td>"j in J": j is a member of J</td><td>$j$ is one of the three cities</td></tr>
@@ -216,67 +230,73 @@ $$\sum_{t=1}^{4} \sum_{s=1}^{t} d_s = \sum_{s=1}^{4} (4 - s + 1)\, d_s = 4d_1 + 
 <tr><td>$\sum_{j \in J} x_{ij}$</td><td>"The sum over all j in J"</td><td>All cities, in any order</td></tr>
 <tr><td>$\forall\, j \in J$</td><td>"For all j in J"</td><td>One line for each city</td></tr>
 <tr><td>$\{ j \in J : d_j \ge 35 \}$</td><td>"All j in J with d j at least 35"</td><td>Only Center</td></tr></tbody></table></div>
-<p>The last line is a filter. After the colon stands the condition. You can put it directly under a sum. This one adds the pallets on all expensive routes:</p>
+<p>The advantage becomes clear when the list changes. $\sum_{j \in J} x_{ij}$ stays correct with 3 cities and with 300, and nobody has to rewrite the formula.</p>
+<p>The last line of the table is a filter. After the colon stands a condition, and only members that fulfil it belong to the set. You can put such a condition directly under a sum. This one adds the pallets on all expensive routes:</p>
 $$\sum_{(i,j)\,:\, c_{ij} \ge 6} x_{ij}$$
+<p>Read it in two steps: first find the routes that cost at least 6, then add the pallets on these routes. If you have ever filtered a table in Excel and looked at the total, you have calculated exactly this.</p>
 <div data-ask="6"></div>` },
   { id: 'model', lens: 'sc', title: 'Read a whole model', html: R`
-<p>You now have every sign that you need. This is the [[transportation problem::Find the cheapest way to ship goods from several sources to several destinations, with given supplies and demands]], one of the oldest models of operations research. Factory $i$ can make $s_i$ pallets, city $j$ needs $d_j$.</p>
+<p>You now have every sign that you need to read a complete model of operations research. This one is the [[transportation problem::Find the cheapest way to ship goods from several sources to several destinations, with given supplies and demands]], and it is one of the oldest. Factory $i$ can make $s_i$ pallets, and city $j$ needs $d_j$.</p>
 $$\begin{aligned} \min \quad & \sum_{i \in I} \sum_{j \in J} c_{ij}\, x_{ij} \\ \text{subject to} \quad & \sum_{j \in J} x_{ij} \le s_i && \forall\, i \in I \\ & \sum_{i \in I} x_{ij} \ge d_j && \forall\, j \in J \\ & x_{ij} \ge 0 && \forall\, i \in I,\ j \in J \end{aligned}$$
-<p>Say each line in plain words before you read on.</p>
-<ol><li>Find the plan with the smallest total cost.</li><li>No factory ships more than it can make. <b>One</b> line in the formula, but it stands for one condition per factory.</li><li>Every city gets at least what it needs.</li><li>Nobody ships a negative number of pallets. It sounds silly, but a computer would do it: a negative shipment on an expensive route looks like a saving.</li></ol>
-<p>The model does not contain a single number. That is its strength. The same four lines describe 2 factories and 3 cities, or 40 factories and 3,000 shops. The numbers are in a table, and the model says what to do with them.</p>
+<p>At first sight it looks closed. It opens when you read it line by line and ask each time: what would go wrong without this line? Say each line in plain words before you read on.</p>
+<p>The first line is the goal, the plan with the smallest total cost. Without the other lines, the best plan would be to send nothing, because this costs nothing. The third line prevents it: every city gets at least what it needs. The second line keeps the plan possible, since no factory can ship more than it makes. It is only <b>one</b> line, but because of $\forall\, i \in I$ it stands for one condition for each factory. The last line says that nobody ships a negative number of pallets. This sounds too obvious to write down, but a computer would do it. A negative shipment on an expensive route looks to it like a saving.</p>
+<p>The model does not contain a single number, and this is its strength. The same four lines describe 2 factories with 3 cities and 40 factories with 3,000 shops. The numbers stand in a table, and the model says what to do with them. When a price changes, you change the table and not the model.</p>
 <div data-ask="7"></div>` },
-  { id: 'cheapest', lens: 'sc', title: 'Cheapest first?', html: R`
-<p>Go back to the figure above and look for the cheapest plan. A natural rule is: use the cheapest route first, as much as possible, then the next cheapest.</p>
-<p>The cheapest route is B to Center, 2 per pallet. So B sends all its 40 pallets to Center. What remains is forced: A must supply North for 7 and South for 9. The total is ${cost(GREEDY)}.</p>
-<p>Now try one exchange. Move one pallet of B from Center to South, and let A supply Center instead of South:</p>
+  { id: 'cheapest', lens: 'sc', title: 'Why "cheapest first" is not cheapest', html: R`
+<p>A model describes what a good plan is, but it does not say how to find one. Many people would not see a problem here. They would use the cheapest route first, as much as possible, then the next cheapest, and so on. Let us follow this rule with the numbers of the figure above.</p>
+<p>The cheapest route is B to Center, 2 per pallet, so B sends all its 40 pallets there. What remains is forced: A must supply North for 7 and South for 9. The total is ${cost(GREEDY)}.</p>
+<p>Is there a better plan? Do not search at random. Change as little as possible, so that every city still gets its pallets. Move one pallet of B from Center to South, and let A supply Center instead of South:</p>
 <div class="scroll"><table class="work"><tbody>
 <tr><td>B: South instead of Center</td><td>$+3 - 2 = +1$</td></tr><tr><td>A: Center instead of South</td><td>$+4 - 9 = -5$</td></tr><tr><td>Together, for each pallet</td><td>$-4$</td></tr></tbody></table></div>
-<p>All cities still get the same. You can do this 30 times, and the cost falls by 120 to <b>${cost(BESTX)}</b>. The simple rule was ${fmt((cost(GREEDY) / cost(BESTX) - 1) * 100)}% too expensive.</p>
-<p>Why did it fail? It looked at the price of a route and not at what the route <b>takes away</b>. Center has a good alternative: A supplies it for 4. South does not: A costs 9. So the scarce pallets of B belong to South. In economics this is called [[opportunity cost::What you give up by using something here and not in its best other place]]. Method for finding the best plan every time: lessons R2 and R5.</p>
+<p>You can do this 30 times, and the cost falls by 120 to <b>${cost(BESTX)}</b>. The rule that sounded like common sense was ${fmt((cost(GREEDY) / cost(BESTX) - 1) * 100)}% too expensive.</p>
+<p>Why did it fail, although it chose the cheapest route? Because it looked at the price of the route and not at what the route <b>takes away</b> from others. The pallets of B are limited. Center does not depend on them, since A can supply it for 4. South does depend on them, since A costs 9 there. Each pallet that B sends to Center saves 2 there and costs 6 in South. In economics, this is called [[opportunity cost::What you give up by using something here and not in its best other place]].</p>
+<p>The lesson reaches far beyond pallets. Whenever something is limited, the question "where is it cheapest?" must be replaced by "who has the worst alternative?". In this small example you could find the best plan by exchanging pallets. In lessons R2 and R5 you will learn methods that find it every time and prove that nothing better exists.</p>
 <div data-essay="0"></div>` },
   { id: 'drill4', lens: 'math', title: 'Practice: tables of letters', html: R`<div data-drills="22-24"></div>` },
   /* ================= Part 7: Formulas with a corner ================= */
   { id: 'corner', lens: 'math', title: 'Only what is missing', html: R`
-<p>One kind of formula is still missing: formulas that change their behavior at some point, like the price that jumped in Part 2. A store has $Q$ cartons, and customers ask for $D$. How many cartons are missing? If $D = 50$ and $Q = 40$, it is 10. If $D = 30$, it is not $-10$. It is 0. The formula $D - Q$ is right only on one side.</p>
-<p>Cut off the negative part. This operation is so common in operations research that it has its own sign, a small plus:</p>
+<p>All formulas in the last parts had one behaviour everywhere. One kind is still missing: formulas that change their behaviour at some point, like the price that jumped in Part 2. In a warehouse they appear every day. A store has $Q$ cartons, and customers ask for $D$. How many cartons are missing? If $D = 50$ and $Q = 40$, it is 10. If $D = 30$, the formula $D - Q$ gives $-10$, but there are no "minus ten missing cartons". Nothing is missing, so the answer is 0. The formula is right on one side only.</p>
+<p>The repair is to cut off the negative part. This operation is so common in operations research that it has its own sign, a small plus:</p>
 $$(x)^+ = \max(0, x) \qquad \text{missing} = (D - Q)^+ \qquad \text{left over} = (Q - D)^+$$
-<p>The graph is flat at zero and then rises: it has a [[corner::A point where a graph changes its slope at once]]. Three facts follow at once. Check each one with $x = 5$ and with $x = -5$.</p>
+<p>The graph is flat at zero and then rises, so it has a [[corner::A point where a graph changes its slope at once]]. Three facts follow from the definition. Check each one with $x = 5$ and with $x = -5$ before you read the proof.</p>
 $$x = (x)^+ - (-x)^+ \qquad\qquad |x| = (x)^+ + (-x)^+ \qquad\qquad \min(D, Q) = D - (D - Q)^+$$
-<p><b>Proof of the first.</b> If $x \ge 0$, the right side is $x - 0 = x$. If $x < 0$, it is $0 - (-x) = x$. There is no third case. This way of proving, one case after the other, is the normal way for formulas with a corner.</p>
-<p>The third one says: what you sell is what is asked for, minus what is missing. You will use it in S2, D1 and S8.</p>
+<p>To prove the first one, look at the two cases separately. If $x \ge 0$, the right side is $x - 0 = x$. If $x < 0$, it is $0 - (-x) = x$. There is no third case, so the fact is always true. This is the normal way to prove something about a formula with a corner, because on each side of the corner the formula is an ordinary line.</p>
+<p>The third fact is the one that a store needs most. It says that what you sell is what customers ask for, minus what is missing. So if you know the sales and the missing cartons, you know the demand. You will use this in S2, D1 and S8.</p>
 <div data-ask="8"></div>` },
   { id: 'costcorner', lens: 'math', title: 'A cost with a corner', html: R`
-<p>Each carton too many costs $h$, each carton too few costs $b$. The whole cost of a day is one line:</p>
+<p>Now give the two sides a price. Each carton too many costs $h$, and each carton too few costs $b$. The whole cost of a day fits into one line:</p>
 $$K(Q) = h\,(Q - D)^+ + b\,(D - Q)^+$$
-<p>At most one of the two parts is not zero. For one known $D$ the best $Q$ is obvious: $Q = D$, with the cost 0. Now let there be five days with different demand and <b>one</b> $Q$ for all of them. Move it.</p>
+<p>At most one of the two parts is not zero, because a day cannot have too many and too few cartons at the same time. For one known demand, the best $Q$ is obvious: $Q = D$, with the cost 0. The problem becomes interesting when the demand differs from day to day and you must choose <b>one</b> $Q$ for all days. In the figure there are five days. Move $Q$ and watch the heavy line, the average cost. Try to find the lowest point, and look at the place where it lies.</p>
 <div data-fig="vees"></div>
-<p>Each day gives a graph like the letter V, with its corner at the demand of that day. Add the five and divide by 5: you get the average cost per day. It is a chain of straight pieces, and it bends only at the five demands. So you do not need to test every $Q$. <b>One of the corners is always a best answer.</b> On a straight piece you can always walk downhill, or along, until you reach the next corner.</p>
-<p>This is a deep idea in a small example. It is the reason why a computer can solve planning problems with a million variables: it only has to look at corners. Lesson R2 shows how.</p>
+<p>Each day gives a graph like the letter V, with its corner at the demand of that day. The average of five such graphs is a chain of straight pieces, and it bends only at the five demands, because between two demands nothing changes its behaviour. This gives us a strong conclusion. On a straight piece, you can always walk downhill, or at least along, until you reach the next corner. So <b>one of the corners is always a best answer</b>, and you never have to test a value between them.</p>
+<p>Five candidates in place of endlessly many: this is a small example of a deep idea. A plan for a factory may have a million variables, and the number of possible plans is endless. A computer can solve it because the best plan is again found at a corner. Lesson R2 shows how it walks from one corner to the next.</p>
 <div data-ask="9"></div>` },
   { id: 'depot', lens: 'sc', title: 'Where should the depot stand?', html: R`
-<p>Five shops lie on one long road, at the kilometers 2, 5, 6, 20 and 41. A truck drives from the depot to one shop and back, once a day for each shop. Where should the depot stand, so that the total distance is smallest? The distance to the shop at $s_i$ is $|x - s_i|$, so we want the lowest point of</p>
+<p>The same idea answers a question about places. Five shops lie on one long road, at the kilometers 2, 5, 6, 20 and 41. Every day, a truck drives from the depot to each shop and back, one trip for each shop. Where should the depot stand, so that the total distance is smallest? The distance to the shop at $s_i$ is $|x - s_i|$, so we look for the lowest point of</p>
 $$f(x) = \sum_{i=1}^{5} |x - s_i|$$
-<p>Most people answer: at the average, kilometer ${fmt(sum(SHOP) / 5, 1)}. Try it.</p>
+<p>Most people answer: at the average, kilometer ${fmt(sum(SHOP) / 5, 1)}, because the average seems to be fair to everybody. Put the depot there first and note the total distance. Then look for a better place.</p>
 <div data-fig="depot"></div>
-<p><b>Why the middle shop wins.</b> Stand at some point and take one step of 1 km to the right. Every shop on your left becomes 1 km farther, every shop on your right 1 km nearer. So the total changes by</p>
+<p>The best place is the shop in the middle, and one step explains why. Stand at some point and move 1 km to the right. Every shop on your left becomes 1 km farther, and every shop on your right 1 km nearer. So the total changes by</p>
 $$(\text{shops on the left}) - (\text{shops on the right})$$
-<p>As long as there are more shops on the right, a step to the right helps. When there are more on the left, it hurts. So you stop where both sides are equal: at the middle shop, kilometer 6. The value in the middle of a sorted list is called the [[median::The middle value of a sorted list. Half of the values are below it, half above]]. {{han}}</p>
-<p>The proof never asked <b>how far</b> the shops are. Move the last shop from 41 to 400. The average runs away to 86.6. The best place stays at 6.</p>
+<p>As long as there are more shops on the right, a step to the right helps. When there are more on the left, it hurts. So you stop where both sides are equal, at the middle shop, kilometer 6. The value in the middle of a sorted list is called the [[median::The middle value of a sorted list. Half of the values are below it, half above]]. {{han}}</p>
+<p>Notice what the proof did not ask. It never asked <b>how far</b> away the shops are, only on which side they stand. Move the last shop from 41 to 400, and the average runs away to 86.6, while the best place stays at 6. The average reacts to distance, and the median only to the number of shops. In T3 you will see that this makes the median a good summary for data with extreme values.</p>
 <div data-ask="11"></div>
-<p><b>When the answer changes.</b> If the shop at 41 needs three trucks a day, count it three times: 2, 5, 6, 20, 41, 41, 41. The middle is now 20. And if one truck visits all shops in one tour, the total is always twice the distance from the first to the last shop, wherever you stand between them. Then the place does not matter at all. Same road, same shops, another way of working, another answer.</p>
+<p>A result like this is only as good as the assumptions behind it, so change them. If the shop at 41 needs three trucks a day, it counts three times: 2, 5, 6, 20, 41, 41, 41, and the middle is now 20. What matters is the number of trips, and not the number of shops. And if one truck visits all shops in one tour, the total is always twice the distance from the first to the last shop, wherever the depot stands between them. Then the place does not matter at all. The road and the shops are the same in all three cases. Only the way of working has changed, and with it the answer. So before you calculate where a depot should stand, ask how the trucks drive.</p>
 <div data-essay="1"></div>` },
   { id: 'drill5', lens: 'math', title: 'Practice: corners and jumps', html: R`<div data-drills="24-26"></div>` },
-  { id: 'limits', lens: 'math', title: 'When algebra goes wrong', html: R`
+  { id: 'limits', lens: 'math', title: 'How to catch your own mistakes', html: R`
+<p>Everybody makes mistakes in algebra, also people who use it every day. The difference is that they have habits that find the mistakes. The table shows five errors that appear again and again. In the last column you see that two simple habits find nearly all of them: try the step with small numbers, and look at what stands below a fraction.</p>
 <div class="scroll"><table><thead><tr><th>Mistake</th><th>Why it is wrong</th><th>How to catch it</th></tr></thead><tbody>
 <tr><td>$(a + b)^2 = a^2 + b^2$</td><td>The middle part is missing: $(a+b)^2 = a^2 + 2ab + b^2$</td><td>Try $a = b = 1$: 4 is not 2</td></tr>
 <tr><td>$\dfrac{a + b}{a} = b$</td><td>You may cancel a factor, not a term. The correct result is $1 + b/a$</td><td>Try $a = 2$, $b = 4$: 3 is not 4</td></tr>
 <tr><td>Dividing by something that can be zero</td><td>Margin $= (p - c)/p$ has no value when $p = 0$, for example for a free sample</td><td>Ask when the bottom is zero</td></tr>
 <tr><td>Adding boxes to cartons</td><td>The units differ</td><td>Write the unit next to every number</td></tr>
 <tr><td>Averaging averages</td><td>A mean of 2 days and a mean of 20 days do not count the same</td><td>Go back to the sums, or use weights</td></tr></tbody></table></div>
+<p>The last two lines are not errors in the algebra. Every step may be correct, and the result is still nonsense, because the numbers do not belong together. For this there is a third habit.</p>
 <h3>Check the units</h3>
-<p>Units follow the same algebra as numbers. In $C_A = ${A0} + ${A1}n$, the second term is (thousand VND per box) × (boxes per week) = thousand VND per week. The first term has the same unit, so they may be added. If the units do not match, the formula is wrong, and you know it before you put in a single number.</p>` },
+<p>Units follow the same algebra as numbers. In $C_A = ${A0} + ${A1}n$, the second term is (thousand VND per box) × (boxes per week) = thousand VND per week. The first term has the same unit, so the two may be added. If the units do not match, the formula is wrong, and you know it before you have put in a single number. When you have forgotten a formula, the units often tell you how it must look.</p>` },
   { id: 'mixed', lens: 'sc', title: 'Several steps at once', html: R`<p>Real questions do not say which rule you need. Before you calculate, write down what is known, what is asked, and which steps lie between them.</p><div data-drills="26-28"></div>` }],
+  mine: [[R`Explain it`, R`A friend in a shop says: "I take the courier with the lowest price per box." Explain to him, without any formula, when he is right and when he is wrong. Use the words "weekly fee" and "earn back".`], [R`Use it`, R`Find two offers from your own life that have a fixed part and a part per use: phone plans, a gym, a bus pass, a printer. Write both as formulas with one letter, find the break-even point, and say which one you should take and how sure you are.`], [R`Doubt it`, R`Think of a rule that people around you follow because it sounds sensible, like "cheapest first" or "take the average". When would it fail? Name what the rule does not look at.`]],
   asks: [
     { q: 'The store sends about 40 boxes a week. Which courier do you expect to be cheaper?', opts: [['Courier A, with the high weekly fee', `A costs $180 + 6 \\times 40 = 420$. B costs $60 + 10 \\times 40 = 460$. With many boxes the low price per box wins.`], ['Courier B, with the low weekly fee', 'B starts lower, but each box costs 4 more. Move the slider to 40.'], ['They cost the same', 'There is a number of boxes where this is true. Look for it with the slider.']] },
     { q: 'What is $50 + 4n$ when $n = 15$?', num: 110, tol: .01, hint: 'Multiply first: $4 \\times 15$. Then add 50.', why: '$50 + 60 = 110$. If you got 810, you added before you multiplied.' },

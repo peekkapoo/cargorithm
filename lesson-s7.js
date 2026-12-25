@@ -226,6 +226,7 @@ ${tab(['Question', 'Answer', 'From'], [['How much?', '3,795 lamps, or 4,000 if t
 <div data-essay="0"></div>
 <div data-essay="1"></div>` },
   { id: 'drill7', lens: 'math', title: 'Practice: decisions', html: R`<div data-drills="26-31"></div>` }],
+  mine: [[R`Explain it`, R`A shop owner says: "I keep two weeks of stock for every product, so I am safe." Explain to him, without a formula, why the same two weeks can be far too much for one product and far too little for another.`], [R`Use it`, R`Choose something that you must never run out of: medicine, coffee, money for the bus. How long does it take to get more? What is more uncertain, your use or the delivery? Set a reorder point, and say what you would do to make the safety stock smaller.`], [R`Doubt it`, R`In this lesson, a correct formula failed because of something that it did not say. Describe one rule or number that you trust in your studies or work, and write down what it assumes. How could you check it with old data?`]],
   asks: [
     { q: 'A shop sells 50 bags of rice a day without any variation. The supplier needs 6 days. At how many bags do you order?', num: 300, tol: .5, hint: 'Demand during the lead time.', why: '$6 \\cdot 50 = 300$.' },
     { q: 'On the shelf: 400. On order: 600. Promised to customers: 150. What is the inventory position?', num: 850, tol: .5, hint: 'Shelf plus order minus promised.', why: '$400 + 600 - 150 = 850$.' },

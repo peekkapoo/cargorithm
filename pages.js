@@ -55,7 +55,7 @@ const review = () => { const ks = due(), soon = nextReview(); if (!ks.length) {
   $('#end').onclick = () => { ks.forEach(k => Save.set('rev.' + k, Save.get('rev.' + k, 0) + 1)); location.hash = 'home'; }; };
 
 /* ---------- Routing ---------- */
-const PAGES = { home, entry, review, practice, progress, handbook, exam, portfolio }, TAB = { review: 'practice', entry: 'home', exam: 'home', portfolio: 'progress' },
+const PAGES = { home, entry, review, practice, progress, handbook, exam, portfolio, notebook }, TAB = { notebook: 'progress', review: 'practice', entry: 'home', exam: 'home', portfolio: 'progress' },
   /* What a page needs before it can be drawn. The rest comes from the catalog. */
   wants = { exam: v => examOpen(+v || 0) ? need(examList(+v || 0)) : null, portfolio: () => need([...new Set(written().map(x => x.k))]), handbook: needWords, review: () => need(due()), practice: v => need([Lessons[(v || '').split('-')[0]] ? v.split('-')[0] : firstSkill()]), progress: () => need(OPEN.filter(k => Save.keys(`quiz.${k}.`).concat(Save.keys(`ask.${k}.`)).some(x => x.endsWith('.f') && Save.get(x) === 0))) }; let now = '', view = 0;
 const jump = (id, smooth) => { const s = document.getElementById(id); if (!s) return; s.scrollIntoView({ behavior: smooth && !calm.matches ? 'smooth' : 'instant' }); $('h2', s)?.focus({ preventScroll: true }); };
