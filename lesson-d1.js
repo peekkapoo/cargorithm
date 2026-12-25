@@ -23,154 +23,168 @@ Lessons.d1 = { code: 'D1', title: 'Python from zero', lead: 'You will write real
   { id: 'why', lens: 'data', title: 'What a program is good for', html: R`
 <p>Here are the cartons of milk sold in 28 days:</p>
 <p class="data">${M.join(', ')}</p>
-<p>How many days sold more than 15? What is the average on weekends? With a pencil this takes five minutes. The store has 8 products. A chain has 20,000 products in 300 stores. A program is a list of instructions that you write once and use on any amount of data.</p>
-<p>Read this one. Say what you think it prints. Then run it.</p>
+<p>On how many days did the store sell more than 15? What is the average on weekends? With a pencil this takes five minutes, and a pocket calculator hardly helps. Now imagine the same questions for the 8 products of the store, and then for a chain with 20,000 products in 300 stores. The questions have not become harder. There are only more of them, and this is the kind of work for which people are too slow and too expensive.</p>
+<p>A program is a list of instructions that you write once and can use on any amount of data. The thinking is done once, for one product, and the computer repeats it. Read the program below, say what you think it prints, and only then run it.</p>
 <div data-run="0"></div>
-<p>The first run is slow, because a complete Python is loaded into your browser. After that it is fast. You can change anything. You cannot break anything: "Start again" brings back the original.</p>
-<p>Each step in this lesson follows the same order: predict, run, look closer, change, write your own. {{prm}}</p>` },
+<p>The first run is slow, because a complete Python is loaded into your browser. After that it is fast. You may change anything, since you cannot break anything: "Start again" brings back the original.</p>
+<p>Do not skip the prediction. If you only press Run and nod, everything looks clear, and the next day you cannot write a line. A wrong prediction shows you the exact place where your picture of the program differs from the real one. So each step in this lesson follows the same order: predict, run, look closer, change, write your own. {{prm}}</p>` },
   { id: 'values', lens: 'tech', title: 'Four kinds of values', html: R`
+<p>A computer does not know that 36 is a price and M01 a product. It only knows what kind of value it has, and there are four kinds that you will use all the time:</p>
 <div class="scroll"><table><thead><tr><th>Type</th><th>Example</th><th>Use</th></tr></thead><tbody><tr><td><code>int</code></td><td><code>36</code></td><td>Whole numbers: units, days</td></tr><tr><td><code>float</code></td><td><code>0.25</code></td><td>Numbers with a decimal point: rates, averages</td></tr><tr><td><code>str</code></td><td><code>"M01"</code></td><td>Text, always in quotes: names, codes</td></tr><tr><td><code>bool</code></td><td><code>True</code></td><td>Yes or no: is it in stock?</td></tr></tbody></table></div>
-<p>The type decides what an operation does. Predict each line before you run it. One of them will surprise you.</p>
+<p>Why does the kind matter? Because the same sign does different things to different kinds. Predict each line before you run it. One of them will surprise you.</p>
 <div data-run="1"></div>
-<ul><li><code>/</code> always gives a float. <code>//</code> divides and drops the rest. <code>%</code> gives the rest.</li><li><code>**</code> is the power, so $1.05^{12}$ is <code>1.05 ** 12</code>.</li><li>The order of operations is the same as in T1.</li><li><code>"3" + "4"</code> joins two texts. A file often gives you numbers as text. <code>int("3")</code> turns text into a number.</li></ul>` },
+<p>The surprise is <code>"3" + "4"</code>. For numbers, the plus adds. For texts, it joins, and the result is 34. Python has not made a mistake here. It did exactly what is right for text, and it could not know that you meant numbers. This is one of the most frequent errors with real files, because a file often gives you numbers as text. <code>int("3")</code> turns such a text into a number.</p>
+<p>The other lines follow the rules that you know from T1, with a few new signs. <code>/</code> divides and always gives a float, also when the result is whole. <code>//</code> divides and drops the rest, and <code>%</code> gives this rest, which is useful for questions such as "how many full boxes, and how many pieces are left over?". <code>**</code> is the power, so $1.05^{12}$ is <code>1.05 ** 12</code>.</p>` },
   { id: 'names', lens: 'tech', title: 'A name points to a value', html: R`
+<p>Values alone are not enough, because a calculation has several steps and must remember the results between them. For this, you give a value a name:</p>
 <pre class="show">price = 36
 cost = 27
 margin = (price - cost) / price</pre>
-<p>In Python <code>=</code> is not a claim as in mathematics. It is an instruction: calculate the right side, then give the result this name. That is why <code>stock = stock - 5</code> makes sense. It means: take the old stock, subtract 5, call the result stock.</p>
+<p>The sign <code>=</code> looks like the equals sign of mathematics, but it means something else. In T1, an equation was a claim that could be true or false. In Python it is an instruction: calculate the right side, then give the result this name. This explains a line that would be nonsense in mathematics, <code>stock = stock - 5</code>. It means: take the old stock, subtract 5, and call the result stock from now on.</p>
 <div data-ask="0"></div>
-<p>Choose names that a colleague understands: <code>units_sold</code>, not <code>x2</code>. Names have no spaces and do not start with a digit. Capital letters matter: <code>Price</code> and <code>price</code> are two names.</p>
+<p>The computer does not care about the names, but people do. In half a year you will read your own program like a stranger, so choose names that a colleague understands: <code>units_sold</code> and not <code>x2</code>. Names have no spaces and do not start with a digit. Capital letters matter, so <code>Price</code> and <code>price</code> are two different names, and mixing them up is a common reason for the errors that you will meet in a moment.</p>
 <div data-run="2"></div>` },
   { id: 'printing', lens: 'tech', title: 'Print numbers that people can read', html: R`
-<p>Put an <code>f</code> before the quotes, and Python replaces everything in curly brackets by its value. After a colon you say how it should look.</p>
+<p>A correct result can still be useless if nobody can read it. If your report shows a margin as 0.2537313432835821, the reader must do work that the program could have done, and he may believe that all these digits mean something. So decide how a number should look before you show it. Put an <code>f</code> before the quotes, and Python replaces everything in curly brackets by its value. After a colon you say how it should look:</p>
 <div class="scroll"><table><thead><tr><th>Code</th><th>Shows</th></tr></thead><tbody><tr><td><code>f"{0.2537:.1%}"</code></td><td>25.4%</td></tr><tr><td><code>f"{85965:,}"</code></td><td>85,965</td></tr><tr><td><code>f"{13.0449:.2f}"</code></td><td>13.04</td></tr></tbody></table></div>
+<p>Notice that the value itself does not change. The program goes on calculating with all digits, and only the reader sees fewer of them. You will need this difference again in Part 4.</p>
 <div data-run="3"></div>` },
   { id: 'errors', lens: 'tech', title: 'An error message is help', html: R`
-<p>Everybody sees errors every day. Read the <b>last</b> line first. It names the kind of error. The line number tells you where Python gave up, which can be one line after the real mistake.</p>
+<p>From now on, your programs will often stop with a red text. Many beginners take this as a sign that they are not made for programming. But everybody sees such messages every day, also people with twenty years of experience. The difference is that they read them.</p>
+<p>Read the <b>last</b> line first, because it names the kind of error. The line number above it tells you where Python gave up. This can be one line after the real mistake, since a missing bracket is noticed only when the next line makes no sense.</p>
 <div class="scroll"><table><thead><tr><th>Message</th><th>Usual cause</th></tr></thead><tbody><tr><td><code>SyntaxError</code></td><td>A missing colon, quote or bracket</td></tr><tr><td><code>NameError</code></td><td>A typing mistake in a name, or the name was never set</td></tr><tr><td><code>TypeError</code></td><td>Text and numbers were mixed</td></tr><tr><td><code>IndexError</code></td><td>A position that the list does not have</td></tr><tr><td><code>ZeroDivisionError</code></td><td>The bottom of a fraction is zero</td></tr></tbody></table></div>
-<p>This program has two mistakes. Repair one, run it, and read the next message.</p>
+<p>An error message is the friendly case, since the program says that something is wrong and where. Much worse is a program that runs and gives a wrong number, and you will meet some of these in Part 4. The program below has two mistakes. Repair one, run it, and read the next message. Do not try to repair both at once, because then you will not know which change helped.</p>
 <div data-run="4"></div>` },
   /* ================= Part 2: Lists and loops ================= */
   { id: 'lists', lens: 'data', title: 'A list holds many values in order', html: R`
+<p>In Part 1, each value had its own name. For 28 days of sales this would mean 28 names, and a program that must be changed every month. So we put all values under one name, in a fixed order:</p>
 <pre class="show">week = [${W1.join(', ')}]</pre>
-<p>Some questions are answered by functions that Python already has:</p>
+<p>This is Python's version of the $x_1, x_2, \dots, x_7$ from T1: one letter for all values, and a position for each of them. Because Python knows that they belong together, it can answer questions about all of them at once. Predict the answers before you run it.</p>
 <div data-run="5"></div>
-<p><code>week.append(20)</code> adds a value at the end. A list may hold text too: <code>["M01", "E01"]</code>.</p>` },
+<p>You did not have to say how many values there are. The same program works for a week and for a year, and this is the real advantage of a list. <code>week.append(20)</code> adds a value at the end, so a list can grow while the program runs. It may hold text too, for example <code>["M01", "E01"]</code>.</p>` },
   { id: 'index', lens: 'data', title: 'Counting starts at zero', html: R`
-<p>In T1 the first value was $x_1$. In Python it is <code>x[0]</code>. Think of the index as a distance from the start: the first value is zero steps away. Click a box, or move the sliders.</p>
+<p>To use a single value, you need its position. In T1, the first value was $x_1$. In Python it is <code>x[0]</code>. This looks strange until you change your picture of the number. Do not think of it as "the first, the second". Think of it as a distance from the start: the first value is zero steps away. In the figure, click a box or move the sliders, and look for the rule that connects start, stop and the number of boxes.</p>
 <div data-fig="index"></div>
-<p>A [[slice::Part of a list, written as x[start:stop]. The stop position is not included]] <code>x[a:b]</code> starts at <code>a</code> and stops <b>before</b> <code>b</code>. So <code>x[0:7]</code> has exactly 7 values, and the next week is <code>x[7:14]</code>. The pieces fit together without gaps. That is the reason for the strange rule. Negative positions count from the end: <code>x[-1]</code> is the last value.</p>
+<p>A [[slice::Part of a list, written as x[start:stop]. The stop position is not included]] <code>x[a:b]</code> starts at <code>a</code> and stops <b>before</b> <code>b</code>. Many people find this annoying, but it has two good consequences. The number of values is simply <code>b - a</code>, so <code>x[0:7]</code> has exactly 7. And the pieces fit together without gaps: the next week is <code>x[7:14]</code>, and no day is lost or counted twice. If the stop were included, you would have to add 1 somewhere in every program, and sometimes you would forget it. This is the "off-by-one error" that you met in T1.</p>
+<p>Negative positions count from the end, so <code>x[-1]</code> is the last value, however long the list is.</p>
 <div data-ask="1"></div>
 <div data-run="6"></div>` },
   { id: 'loop', lens: 'tech', title: 'A loop is Σ, step by step', html: R`
-<p>In T1 you wrote $\sum_{i=1}^{7} x_i$. A computer can only add two numbers at a time. So it keeps a running total and goes through the list. Press "Next step" and watch the names change.</p>
+<p>The function <code>sum</code> has added the list for you. But most calculations that you will need do not exist as a ready function, so you must know how to go through a list yourself. In T1 you wrote $\sum_{i=1}^{7} x_i$ and could think of all seven values at once. A computer can only add two numbers at a time. So it keeps a running total and goes through the list step by step. In the figure, press "Next step". Before each step, say aloud what <code>total</code> will be.</p>
 <div data-fig="trace"></div>
-<p>Three things to notice. The line with <code>for</code> ends with a colon. The lines that repeat are moved to the right by four spaces. This [[indentation::The empty space at the start of a line. In Python it shows which lines belong together]] is not decoration: it tells Python what belongs to the loop. And <code>total = 0</code> stands <b>before</b> the loop. If it stood inside, the total would start again with every value.</p>
+<p>You have just done the work of the computer, and three details of the program now have a reason. The line with <code>for</code> ends with a colon, because the instructions that belong to it follow. These instructions are moved to the right by four spaces. This [[indentation::The empty space at the start of a line. In Python it shows which lines belong together]] is no decoration, it is the only way in which Python knows what to repeat. And <code>total = 0</code> stands <b>before</b> the loop. If it stood inside, the total would start again with every value, and at the end you would have only the last one. The program would run without any error message, and the result would be wrong.</p>
 <div data-run="7"></div>` },
   { id: 'collect', lens: 'tech', title: 'Loops that build a new list', html: R`
-<p>Often you want one result per value, not one total. Start with an empty list and append.</p>
+<p>A sum turns many values into one. Often you want the opposite of this, one result for each value, for example the revenue of every day. The pattern is the same as before. You start with something empty before the loop, and in each step you add to it. Only this time the empty thing is a list and not a zero:</p>
 <pre class="show">revenue = []
 for units in week:
     revenue.append(units * 36)</pre>
-<p>Python has a short form that says the same thing in one line. It reads almost like mathematics: "units times 36, for each units in week".</p>
+<p>This pattern is so common that Python has a short form for it. It reads almost like mathematics, "units times 36, for each units in week":</p>
 <pre class="show">revenue = [units * 36 for units in week]</pre>
+<p>Both do exactly the same, and neither is better. The short form is good when the calculation is simple enough to be read at a glance. When you have to read such a line three times, the long form is kinder to the next reader.</p>
 <div data-run="8"></div>` },
   /* ================= Part 3: Decisions and functions ================= */
   { id: 'if', lens: 'tech', title: 'Decide with if', html: R`
-<p>Up to now, a program did the same thing with every value. Real rules depend on the value: order only if the stock is low.</p>
+<p>Up to now, a program did the same thing with every value. Real rules depend on the value. A store does not order every product every day, it orders when the stock is low. So the program must be able to choose:</p>
 <pre class="show">if stock == 0:
     print("empty")
 elif stock &lt; 10:
     print("order now")
 else:
     print("fine")</pre>
-<p>Python checks from top to bottom and takes the first true one. Two equals signs ask a question. One equals sign gives a name. Other questions are <code>&lt;</code>, <code>&lt;=</code>, <code>&gt;</code>, <code>&gt;=</code>, and <code>!=</code> for "not equal". Join them with <code>and</code>, <code>or</code> and <code>not</code>.</p>
+<p>Python checks the questions from top to bottom, takes the first one that is true, and skips the rest. This makes the order important. If you asked <code>stock &lt; 10</code> first, an empty shelf would never be reported as empty, because 0 is also below 10.</p>
+<p>Look at the first line again. Two equals signs ask a question, while one gives a name. The other questions are <code>&lt;</code>, <code>&lt;=</code>, <code>&gt;</code>, <code>&gt;=</code>, and <code>!=</code> for "not equal". You can join them with <code>and</code>, <code>or</code> and <code>not</code>.</p>
 <div data-run="9"></div>
 <h3>Loop and if together</h3>
-<p>Often you want only some of the values. If you also need the position, <code>enumerate(milk)</code> gives both. With days numbered from 0 on a Monday, <code>day % 7</code> is the weekday: 5 is Saturday and 6 is Sunday.</p>
+<p>The loop and the decision become powerful when you combine them, because now a program can pick out the values that matter. This is the filter under a sum from T1, "add only those with …". If you also need the position, <code>enumerate(milk)</code> gives both. With days numbered from 0 on a Monday, <code>day % 7</code> is the weekday, since the rest of a division by 7 begins again every week. So 5 is Saturday and 6 is Sunday, and you can finally answer the question about the weekends.</p>
 <div data-run="19"></div>` },
   { id: 'function', lens: 'tech', title: 'Your own functions', html: R`
-<p>In T2 a function was a machine: input in, one output out. In Python you build the machine once and use it many times.</p>
+<p>In T2 a function was a machine with an input and exactly one output. So far, your programs were written for one product. If you want the margin of a second product, you could copy the lines and change the numbers. This works until you find a mistake in the calculation, because now it is in two places, and you will repair only one of them. It is better to build the machine once and use it many times:</p>
 <pre class="show">def margin(price, cost):
     return (price - cost) / price
 
 print(margin(36, 27))    # 0.25</pre>
-<p><code>return</code> gives the result back, so that other code can use it. <code>print</code> only shows it on the screen. Beginners often mix them up. A function that prints and does not return gives back <code>None</code>, which means "nothing".</p>
+<p>The first line gives the machine a name and says what it needs. The last word inside, <code>return</code>, gives the result back, so that other code can use it. Beginners often write <code>print</code> in its place, because on the screen both look the same. But <code>print</code> only shows the result to a person. The program itself gets nothing, and the value of such a function is <code>None</code>, which means "nothing". You cannot calculate with it.</p>
 <div data-ask="2"></div>
 <div data-run="10"></div>
-<p>A good function does one thing and has a name that says so. When a calculation appears for the second time in your program, make it a function.</p>` },
+<p>A good function does one thing, and its name says which. When a calculation appears for the second time in your program, make it a function. The programs in this course consist mostly of small functions that you can test one at a time, like the small functions in T2 from which we built the profit.</p>` },
   { id: 'dict', lens: 'data', title: 'Look things up by name', html: R`
-<p>A list finds things by position. A [[dictionary::A collection of pairs: a key and its value. You look up the value by its key]] finds them by a key, like a price list on the wall.</p>
+<p>A list finds a value by its position. This is good for days, because they have an order. For products it is awkward, since nobody knows that rice is number 17. A [[dictionary::A collection of pairs: a key and its value. You look up the value by its key]] finds a value by a key, like a price list on the wall:</p>
 <pre class="show">price = {"M01": 36, "E01": 32, "R01": 118}
 price["E01"]          # 32
 price["W01"] = 11     # adds a new pair</pre>
-<p>This is the right tool for totals per product. For each sale, look up the total so far and add to it. <code>totals.get(sku, 0)</code> means: the value for this key, or 0 if the key is not there yet.</p>
+<p>Its most important use is a question that you will ask in every project: how much did we sell of each product? The sales come in the order of time, all products mixed. For each sale, look up the total of this product so far and add to it. The first sale of a product needs some care, because there is no total yet. <code>totals.get(sku, 0)</code> solves this: it gives the value for the key, or 0 if the key is not there.</p>
 <div data-run="11"></div>
-<p>Remember this program. In lesson D2 one word, <code>groupby</code>, does the same thing for a million rows. You will know what happens inside.</p>` },
+<p>Look closely at this program, because it contains a pattern that you will use for years. It goes through the rows once and sorts each one into its group. In lesson D2, one word does the same for a million rows, <code>groupby</code>. When you use this word, you will know what happens inside.</p>` },
   { id: 'drill1', lens: 'tech', title: 'Practice: read the code', html: R`<p>Reading comes before writing. Follow each program with a pencil. Do not run it.</p><div data-drills="0-4"></div>` },
   /* ================= Part 4: Put it together ================= */
   { id: 'float', lens: 'tech', title: 'Why 0.1 + 0.2 is not 0.3', html: R`
-<p>Run it. This is not a bug in Python.</p>
+<p>You can now write real programs, and it is time to meet some errors that no message will show you. The first one is not even your fault. Predict the result, and then run it.</p>
 <div data-run="12"></div>
-<p>A computer stores numbers in base 2. In base 10 you cannot write 1/3 exactly. In base 2 you cannot write 1/10 exactly. So the computer keeps the nearest number it has, and tiny errors add up. {{pyt}}</p>
-<ul><li>Never ask whether two floats are equal with <code>==</code>. Use <code>math.isclose(a, b)</code>.</li><li>Round when you <b>show</b> a number, not in the middle of a calculation.</li><li>Keep money in whole units when you can. This store counts in thousand VND.</li></ul>
-<p>It sounds like a detail. In stage 4 a solver will tell you that a warehouse is open with the value 0.9999999. You will know why.</p>` },
+<p>This is no bug in Python. Every calculator and every spreadsheet has the same problem, but most of them hide it. In our base 10, you cannot write 1/3 exactly, because 0.333 never ends. A computer stores numbers in base 2, and there 1/10 never ends. So it keeps the nearest number that it has, and the tiny differences add up. {{pyt}}</p>
+<p>In most cases, an error in the sixteenth digit does not matter. It matters when you ask a question with a yes or a no. The computer answers "no" to <code>0.1 + 0.2 == 0.3</code>, and an order that should have been sent is not sent. So never compare two floats with <code>==</code>, and use <code>math.isclose(a, b)</code>. For the same reason, round when you <b>show</b> a number and not in the middle of a calculation, because each rounding adds an error that is much larger than the one of the computer. And keep money in whole units when you can. This store counts in thousand VND.</p>
+<p>It sounds like a detail for specialists. But in stage 4 a solver will tell you that a warehouse is open with the value 0.9999999, and somebody will ask you whether it is open or not.</p>` },
   { id: 'clinic', lens: 'tech', title: 'The clinic: five sick programs', html: R`
-<p>Each program should print the number in its description. Some stop with an error. The dangerous ones run and give a wrong answer.</p>
-<div data-run="13"></div><div data-run="14"></div><div data-run="15"></div><div data-run="16"></div><div data-run="17"></div>` },
+<p>A doctor does not become good by reading about healthy people. The same is true here: you learn to find mistakes by finding many of them. Each program below should print the number in its description. Some stop with an error, and these are the easy ones. The others run and give a wrong answer, so you have to compare the result with what you expect. For each of them, first say what the program <b>should</b> do in each step, and then look for the first step in which it does something else.</p>
+<div data-run="13"></div><div data-run="14"></div><div data-run="15"></div><div data-run="16"></div><div data-run="17"></div>
+<p>If you look back at the five, you will see that most of the mistakes were not about difficult things. Something stood inside a loop and belonged before it, or a position was wrong by one. Remember your own favourite mistake. You will make it again, and next time you will find it faster.</p>` },
   { id: 'report', lens: 'data', title: 'Write the milk report', html: R`
-<p>Now without a model. Write a function <code>report(sales, price, cost)</code> that returns a dictionary with four keys:</p>
+<p>Now without a model. The store owner wants the same few numbers for every product and every month, so write one function <code>report(sales, price, cost)</code> that returns them all in a dictionary with four keys:</p>
 <ul><li><code>"units"</code>: the total number of units</li><li><code>"average"</code>: units per day</li><li><code>"profit"</code>: units times the profit per unit</li><li><code>"best_day"</code>: the position of the day with the highest sales, counted from 0. If two days are equal, take the first.</li></ul>
+<p>Before you write any code, do it by hand for a tiny list such as <code>[3, 5, 5]</code>. If you know how you found the best day yourself, you know what to tell the computer. The best day is the hardest of the four, because you must remember two things while you go through the list, the highest value so far and its position.</p>
 <div data-run="18"></div>
-<p>Then use it. The same function works for eggs, for rice, and for next month. That is the whole point.</p>` },
+<p>Then use it. The same function works for eggs, for rice, and for next month, although you wrote it with milk in mind. This is what the first section of this lesson promised: the thinking is done once.</p>` },
   /* ================= Part 5: Can you trust your program? ================= */
   { id: 'limits', lens: 'tech', title: 'What can still go wrong', html: R`
-<p>Your report runs. Is it right? These are the usual ways to be wrong without noticing it.</p>
-<ul><li><b>A program that runs is not a program that is right.</b> Test it on a case small enough to check by hand, such as <code>[1, 2, 3]</code>.</li><li><b>Edge cases.</b> What if the list is empty? <code>sum(x) / len(x)</code> stops with ZeroDivisionError.</li><li><b>Copies.</b> <code>b = a</code> does not copy a list. It gives the same list a second name. If you change <code>b</code>, <code>a</code> changes too. Write <code>b = a.copy()</code>.</li><li><b>Code from an AI.</b> It is useful for ideas and often right. Read each line as you did here, and test it. If you cannot explain a line, do not use it for a decision.</li></ul>
-<div data-run="20"></div>` },
-  { id: 'tests', lens: 'tech', title: 'Test the test', html: R`
-<p>The best way to find such mistakes is to look for them on purpose. How do you know that a function is right? You try it on cases where you know the answer. Python has a word for this:</p>
+<p>Your report runs. Is it right? These are two different questions, and the second one is harder, because the computer cannot help you with it. It does what you wrote, and it does not know what you wanted. So a program that runs is not yet a program that is right.</p>
+<p>Where do the silent mistakes hide? One place is the unusual input. Your function was written with a normal month in mind. If a product was not sold at all, the list is empty, and <code>sum(x) / len(x)</code> stops with ZeroDivisionError. Another place is a habit from mathematics. In T1, two letters with the same value were still two things. In Python, <code>b = a</code> does not copy a list. It gives the same list a second name, so if you change <code>b</code>, <code>a</code> changes too. When you want a copy, you must say so: <code>b = a.copy()</code>.</p>
+<div data-run="20"></div>
+<p>A third source has become very common. Code from an AI assistant is useful for ideas and often right, and it looks convincing even when it is wrong. Treat it like the work of a colleague whom you do not know yet. Read each line as you did in this lesson, and test it. If you cannot explain a line, do not use it for a decision, because you will have to answer for the result, and the assistant will not.</p>
+<p>The best protection against all three is the same: try the program on a case that is small enough to be checked by hand. The next section turns this into a method.</p>` },
+  { id: 'tests', lens: 'tech', title: 'How do you test a test?', html: R`
+<p>You try a function on cases for which you know the answer. Python has a word for such a claim:</p>
 <pre class="show">assert days_left(20, 4) == 5</pre>
-<p>If the claim is true, nothing happens. If it is false, the program stops. A good set of tests stays in the file and runs again after every change.</p>
-<p>But how do you know that the <b>tests</b> are good? Tests that always pass prove nothing. So we turn the game around. Below, somebody has written a correct function and four broken ones. Your test must accept the correct one and refuse all four broken ones. You cannot see their code. You only know what the function promises:</p>
+<p>If the claim is true, nothing happens. If it is false, the program stops. This is better than printing a result and looking at it, because a set of such claims stays in the file and runs again after every change. You check once, and the computer remembers to check for ever.</p>
+<p>But a test can be bad, too. If you only try easy cases, everything passes, and you feel safe without a reason. So how good are your tests? To find out, we turn the game around. Below, somebody has written a correct function and four broken ones. Your test must accept the correct one and refuse all four broken ones. You cannot see their code. You only know what the function promises:</p>
 <div class="key"><p><code>days_left(stock, per_day)</code> gives the number of <b>whole</b> days that the stock lasts. If nothing is sold per day, it gives <code>None</code>. An empty shelf lasts 0 days.</p></div>
 <div data-run="24"></div>
-<p>Look at which cases you needed. The normal case found almost nothing. The mistakes sit at the <b>edges</b>: a division with a rest, zero stock, zero sales. This is true for almost every program that you will ever write.</p>
+<p>Look at which cases you needed. The normal case, such as 20 pieces and 4 a day, found almost nothing, because all five functions agree there. The mistakes sit at the <b>edges</b>: a division with a rest, zero stock, zero sales. This will be true for almost every program that you write. So when you choose test cases, do not take three normal ones. Take one normal case, and then ask what the smallest, the emptiest and the strangest input could be.</p>
 <div data-ask="5"></div>` },
   /* ================= Part 6: What people really type ================= */
   { id: 'dirty', lens: 'data', title: 'What people really type', html: R`
-<p>Your functions are now tested, but only with good input. So far your lists contained clean numbers. In a real file somebody typed them, on a phone, at the end of a long day:</p>
+<p>Your functions are now tested, but only with good input. All your lists contained clean numbers, because somebody had cleaned them for you. In a real file a person has typed them, on a phone, at the end of a long day:</p>
 <pre class="show">cells = ["12", " 7", "15 pcs", "", "-", "n/a", "9PCS", "-3", "1.200", "eight"]</pre>
-<p>A human reads this in five seconds. A program has three ways to deal with a cell that it does not understand:</p>
+<p>A human reads this in five seconds and hardly notices that he is making decisions. A program cannot do this. For every cell that it does not understand, you must have told it what to do, and there are only three possibilities:</p>
 <div class="scroll"><table><thead><tr><th>What the program does</th><th>What happens to you</th></tr></thead><tbody>
 <tr><td>It stops with an error</td><td>Annoying today. You know that there is a problem, and where</td></tr>
 <tr><td>It says "I do not know" and goes on</td><td>Good, <b>if</b> it also counts and reports these cells</td></tr>
 <tr><td>It guesses, for example 0</td><td>Comfortable today. Wrong for months</td></tr></tbody></table></div>
-<p>The third way is the most common one and the most expensive one. A quantity of 0 looks like a normal number. Nobody will ever ask about it.</p>
+<p>The third way is the most common one, because it is the most comfortable. The program runs, the report is finished, and nobody complains. It is also the most expensive one. An error message disappears when you repair it. A quantity of 0 looks like a normal number, goes into the average, makes the forecast too low, and causes empty shelves in some months. Nobody will ever ask about it, because nothing looks wrong. The order of the table is therefore the opposite of what most people feel: the most annoying way is the safest one.</p>
 <div data-ask="3"></div>` },
   { id: 'parse', lens: 'tech', title: 'A reader that admits what it does not know', html: R`
-<p>Before you write a function that reads dirty cells, write down its <b>contract</b>: what goes in, what comes out, for every kind of input. Here is ours.</p>
+<p>How do you build a reader of the second kind, one that says "I do not know"? The difficult part is not the code. It is to decide what counts as understood. So before you write such a function, write down its <b>contract</b>: what goes in, what comes out, and why, for every kind of input. Here is ours.</p>
 <div class="scroll"><table><thead><tr><th>Input</th><th>Result</th><th>Reason</th></tr></thead><tbody>
 <tr><td><code>"12"</code>, <code>" 7"</code></td><td>12, 7</td><td>Spaces mean nothing</td></tr><tr><td><code>"15 pcs"</code>, <code>"9PCS"</code></td><td>15, 9</td><td>The unit is known, and it is the right one</td></tr><tr><td><code>"-3"</code></td><td>−3</td><td>A return</td></tr><tr><td><code>""</code>, <code>"-"</code>, <code>"n/a"</code>, <code>"eight"</code>, <code>"1.200"</code></td><td><code>None</code></td><td>Not clear. Do not guess</td></tr></tbody></table></div>
-<p>Four tools for text are enough. <code>t.strip()</code> removes spaces at both ends. <code>t.lower()</code> makes small letters. <code>t.replace("pcs", "")</code> removes a word. <code>t.isdigit()</code> is True if there are only digits and at least one.</p>
+<p>The last row contains two cells that you could read yourself. "eight" is clearly 8, so why does the contract refuse it? Because the next file will contain "ate", "8 or 9" and "acht", and a function that tries to be clever will soon be wrong without telling you. It is better to read little and to be certain. The rest is shown to a person.</p>
+<p>For the code, four tools for text are enough. <code>t.strip()</code> removes spaces at both ends, and <code>t.lower()</code> makes small letters, so that "PCS" and "pcs" become the same. <code>t.replace("pcs", "")</code> removes a word. <code>t.isdigit()</code> is True if there are only digits and at least one, and this last test decides whether you have understood the cell.</p>
 <div data-run="21"></div>
-<p>Now the function meets the whole file. It must never lose a cell without a trace.</p>
+<p>Now the function meets the whole file. Reading the good cells is only half of the job. The program must also count and report the others, so that it never loses a cell without a trace.</p>
 <div data-run="22"></div>` },
   { id: 'dot', lens: 'data', title: 'What does 1.200 mean?', html: R`
-<p>Your function refuses <code>"1.200"</code>. Was that too strict? In Vietnam, Germany or Brazil the dot separates thousands: one thousand two hundred. In the United States and in Python it is a decimal point: one point two. Both are normal, and the cell does not say who typed it.</p>
-<p>A rule such as "three digits after the dot means thousands" is right most of the time. What about <code>"1.250"</code> kilograms of cheese? The cell alone cannot decide. But the row can. It also has a price and an amount, and only one reading fits:</p>
+<p>Your function refuses <code>"1.200"</code>. Was this too strict? In Vietnam, Germany or Brazil the dot separates thousands, so this is one thousand two hundred. In the United States and in Python it is a decimal point, so it is one point two. Both readings are normal, and they differ by a factor of 1,000. The cell does not say who typed it.</p>
+<p>You could invent a rule, such as "three digits after the dot means thousands". It would be right most of the time, and then somebody sells <code>"1.250"</code> kilograms of cheese. However clever the rule is, it uses only the cell, and the cell does not contain the answer. But the row does. It also has a price and an amount, and only one of the readings fits:</p>
 $$\text{quantity} \times \text{price} = \text{amount}$$
 <div data-run="23"></div>
-<p>This is the most important idea of data cleaning: <b>do not make a cleverer guess, look for a second witness.</b> You will use it again in lesson D2 on a file with 612 rows.</p>
+<p>This is the most important idea of data cleaning: <b>do not make a cleverer guess, look for a second witness.</b> A guess that is right in 99% of the cases still puts wrong numbers into a large file, and you do not know where. A second witness tells you which cells are certain and which are not. In lesson D2 you will use it again, on a file with 612 rows.</p>
 <div data-ask="4"></div>` },
   { id: 'policy', lens: 'sc', title: 'Stop or go on?', html: R`
-<p>The last question of this part is not about code. Every night your program reads 20,000 order lines and calculates what the warehouse has to pick in the morning. Tonight it cannot read 60 of them, 0.3%. Should it stop, or go on without them?</p>
-<p>There is no answer that is right for every company. Think about who is hurt in each case, who finds out, and when.</p>
+<p>Your reader now reports the cells that it cannot read. So somebody has to decide what happens next, and this is no longer a question about code. Every night a program reads 20,000 order lines and calculates what the warehouse has to pick in the morning. Tonight it cannot read 60 of them, 0.3%. Should it stop, or go on without them?</p>
+<p>If it stops, 19,940 good lines wait because of 60 bad ones, and in the morning the trucks may stand empty. If it goes on, some customers will not get their goods, and they may find out before you do. No answer is right for every company. To find the right one for yours, think about who is hurt in each case, who finds out, and when. A mistake that is noticed in an hour is a different thing from one that is noticed in a month.</p>
 <div data-essay="0"></div>` },
   { id: 'drill3', lens: 'tech', title: 'Practice: lost cells and two readings', html: R`<div data-drills="4-6"></div>` },
   /* ================= Part 7: Fast enough? ================= */
   { id: 'search', lens: 'tech', title: 'Find the order that is there twice', html: R`
-<p>A program can be right and still be useless, because it does not finish in time. Here is a small task. A list of order numbers contains one number twice. Here are two programs that find it. Both are correct.</p>
+<p>A program can be right and still be useless, because it does not finish in time. Until now you have not noticed this, since your lists were short. Here is a small task from a real warehouse. A list of order numbers contains one number twice, and somebody will be sent the same goods two times. Two programs find it, and both are correct.</p>
 <pre class="show"># Program A: compare every order with every other order
 for i in range(len(orders)):
     for j in range(i + 1, len(orders)):
@@ -182,62 +196,65 @@ for order in orders:
     if order in seen:
         print("twice:", order)
     seen.add(order)</pre>
-<p>A [[set::A collection without order and without repeats. Python finds a value in it at once, however large it is]] is a bag of values without repeats. The question "is it in there?" is answered at once.</p>
-<p>With 100 orders you will not notice a difference. A distributor has 100 orders in half an hour. What happens with a month?</p>
+<p>Program A does what a careful person would do with two sheets of paper: it compares every order with every other one. Program B remembers what it has seen. For this it uses a [[set::A collection without order and without repeats. Python finds a value in it at once, however large it is]], a bag of values without repeats, in which the question "is it in there?" is answered at once.</p>
+<p>With 100 orders you will not notice a difference. A distributor has 100 orders in half an hour. Before you go on, guess what happens with the orders of a month.</p>
 <div data-ask="6"></div>` },
   { id: 'steps', lens: 'math', title: 'Count the steps', html: R`
-<p>Do not measure yet. Count. How many comparisons does program A make for $n$ orders?</p>
+<p>It would be easy to measure the time now. But a measurement tells you only about one computer and one list. If you count the steps, you learn how the program behaves for every size. How many comparisons does program A make for $n$ orders?</p>
 <p>The first order is compared with the $n - 1$ orders after it, the second with $n - 2$, and so on. The last one has nobody left:</p>
 $$S = (n-1) + (n-2) + \dots + 2 + 1 + 0$$
-<p>Write the same sum backward below it, and add the two lines column by column:</p>
+<p>This is the staircase from T1. There you turned the copy and pushed the two together. Here is the same trick without a picture. Write the sum backward below itself, and add the two lines column by column:</p>
 $$\begin{aligned} S &= (n-1) + (n-2) + \dots + 1 + 0 \\ S &= 0 + 1 + \dots + (n-2) + (n-1) \\ 2S &= (n-1) + (n-1) + \dots + (n-1) + (n-1) \end{aligned}$$
-<p>Each of the $n$ columns gives $n - 1$. So $2S = n(n-1)$, and</p>
+<p>Each of the $n$ columns gives $n - 1$, so $2S = n(n-1)$, and</p>
 $$S = \frac{n(n-1)}{2}$$
-<p>For large $n$ this is almost $\frac{1}{2}n^2$. It is a parabola from lesson T2: with 10 times as many orders, the work is 100 times as much. Program B looks at each order once. Its work is $n$ steps: with 10 times as many orders, 10 times as much.</p>
+<p>For large $n$ this is almost $\frac{1}{2}n^2$, a parabola from lesson T2. With 10 times as many orders, the work is 100 times as much. Program B looks at each order once, so its work is $n$ steps, and with 10 times as many orders it is 10 times as much. The two programs do not differ by a fixed factor. The difference grows with the size of the problem, and this is why it is invisible in a small test.</p>
 <div data-run="25"></div>
-<p>People say that A is "of order $n^2$" and B "of order $n$", and write $O(n^2)$ and $O(n)$. The Python manual lists this for all operations. Looking for a value in a <b>list</b> takes $O(n)$, because Python must go through it. In a <b>set</b> or a <b>dictionary</b> it takes $O(1)$ on average: the same short time for ten values and for ten million. {{pyc}}</p>` },
+<p>People say that A is "of order $n^2$" and B "of order $n$", and write $O(n^2)$ and $O(n)$. The Python manual lists this for all operations. Looking for a value in a <b>list</b> takes $O(n)$, because Python must go through it. In a <b>set</b> or a <b>dictionary</b> it takes $O(1)$ on average, the same short time for ten values and for ten million. {{pyc}} So one small word in your program, <code>set</code> in place of <code>list</code>, can decide whether it finishes.</p>` },
   { id: 'measure', lens: 'data', title: 'Now measure', html: R`
-<p><code>time.perf_counter()</code> reads a precise clock. Take the time before and after, and subtract. The program below does the search with a list and with a set.</p>
+<p>A calculation should be checked by an experiment, also when it looks convincing. <code>time.perf_counter()</code> reads a precise clock. Take the time before and after, and subtract. The program below does the search with a list and with a set. Our theory makes a clear prediction: when $n$ doubles, the time for the list should become four times as long, and the time for the set twice.</p>
 <div data-run="26"></div>
-<p>Look at the <b>ratio</b> between neighboring rows, not at the seconds. The seconds belong to your computer. The ratio belongs to the program. When $n$ doubles, the time for the list becomes about four times as long, and the time for the set about twice.</p>
-<div data-fig="growth"></div>` },
+<p>Look at the <b>ratio</b> between neighboring rows and not at the seconds. The seconds belong to your computer, and on another one they will be different. The ratio belongs to the program, and it is what you can take with you. It will not be exactly 4 or 2, because the computer does other things at the same time, but it will be close.</p>
+<div data-fig="growth"></div>
+<p>The figure draws both lines on one scale. For small lists they lie on each other. Then one of them leaves the picture, and the other one stays near the ground. You know this pair from T2, where growth by a factor and growth by a step also looked alike at the beginning.</p>` },
   { id: 'scale', lens: 'sc', title: 'From a test to the real size', html: R`
-<p>The ratio lets you predict. Suppose a program of order $n^2$ needs 0.5 seconds for 1,000 orders. A month has 60,000 orders, 60 times as many. The time grows by $60^2 = 3600$:</p>
+<p>What is a ratio good for? It lets you predict the time for the real size from a small test. Suppose that a program of order $n^2$ needs 0.5 seconds for 1,000 orders. A month has 60,000 orders, 60 times as many, so the time grows by $60^2 = 3600$:</p>
 $$0.5 \times 60^2 = 1800 \text{ seconds} = 30 \text{ minutes}$$
-<p>For a year, 12 times as many, it is $12^2 = 144$ times 30 minutes: three days. The set version needs seconds. A faster computer would be twice as fast. The better idea is a thousand times as fast.</p>
+<p>For a year, 12 times as many, it is $12^2 = 144$ times 30 minutes, which is three days. The set version needs seconds. When a program is slow, people often ask for a faster computer. This would make it perhaps twice as fast. The better idea makes it thousands of times as fast and costs nothing.</p>
 <div data-ask="7"></div>
-<p><b>Do not optimize everything.</b> If the program runs once a week on 500 rows, the slow version is fine, and the one that you can read is better. First ask how large $n$ will become. Then decide. In operations research this question is everywhere: some problems, such as the best route through 50 shops, have so many solutions that no computer can try them all. Lesson R7 starts there.</p>
+<p>Does this mean that every program should be as fast as possible? No. If it runs once a week on 500 rows, the slow version is fine, and the one that you can read is better. Speed costs time to write and often makes a program harder to understand. So first ask how large $n$ will become, then calculate as above, and only then decide. In operations research, this question is everywhere. Some problems, such as the best route through 50 shops, have so many solutions that no computer can try them all, however fast it is. Lesson R7 starts there.</p>
 <div data-essay="1"></div>` },
   { id: 'drill4', lens: 'math', title: 'Practice: count and predict', html: R`<div data-drills="6-8"></div>` },
   /* ================= Part 8: Chance in a program ================= */
   { id: 'coin', lens: 'tech', title: 'Let the computer roll the dice', html: R`
-<p>All programs so far worked with numbers from the past. A decision is about tomorrow, and demand is uncertain. A program can invent demand, thousands of days of it, and try a decision on all of them. This is called a [[simulation::A program that imitates a process, with random numbers for the uncertain parts, many times]]. It is one of the most useful tools in this course, and you know enough Python to build one.</p>
-<p>Python has a module for random numbers. <code>random.randint(8, 17)</code> gives a whole number from 8 to 17, each with the same chance. The numbers are not really random. They come from a formula, and <code>random.seed(1)</code> sets its starting point. With the same seed you get the same numbers every time.</p>
+<p>All programs so far worked with numbers from the past. A decision is about tomorrow, and nobody knows tomorrow's demand. Here the computer offers something that paper cannot. A program can invent demand, thousands of days of it, and try a decision on all of them. This is called a [[simulation::A program that imitates a process, with random numbers for the uncertain parts, many times]]. It is one of the most useful tools in this course, and you know enough Python to build one.</p>
+<p>The uncertain part comes from a module for random numbers. <code>random.randint(8, 17)</code> gives a whole number from 8 to 17, each with the same chance. A computer cannot really be random, since it only follows instructions. The numbers come from a formula, and <code>random.seed(1)</code> sets its starting point. So the same seed gives the same numbers every time.</p>
 <div data-run="27"></div>
-<p>That sounds like a weakness, and it is a gift. A colleague can repeat your result exactly. You can compare two decisions on the <b>same</b> days, so that luck cannot favor one of them.</p>` },
+<p>This sounds like a weakness, but it is a great advantage. A colleague can repeat your result exactly and check it. And you can compare two decisions on the <b>same</b> days, so that luck cannot favor one of them. In a real store you could never do this, because each day happens only once.</p>` },
   { id: 'order', lens: 'sc', title: 'How many cartons should the kiosk order?', html: R`
-<p>A kiosk orders fresh milk every morning. Demand is between 8 and 17 cartons, each number equally likely. A carton costs 27 and sells for 36. What is left in the evening is thrown away.</p>
-<p>For one day with the order $q$ and the demand $d$, the kiosk sells the smaller of the two:</p>
+<p>Now use the tool for a decision. A kiosk orders fresh milk every morning. Demand is between 8 and 17 cartons, each number equally likely. A carton costs 27 and sells for 36, and what is left in the evening is thrown away. How many cartons should it order?</p>
+<p>For one day with the order $q$ and the demand $d$, the kiosk sells the smaller of the two, but it pays for everything that it has ordered:</p>
 $$\text{profit}(q, d) = 36 \cdot \min(q, d) - 27\, q$$
-<p>What would you order? Most people say 12 or 13, because the average demand is 12.5. Write down your number. Then let the program decide.</p>
+<p>What would you order? Most people say 12 or 13, because the average demand is 12.5, and they feel that this is the fair middle. Write down your number and one reason for it. Then let the program decide.</p>
 <div data-run="28"></div>
-<p>The best order is clearly below the average demand. A carton too many costs 27. A carton too few costs only the 9 that you did not earn. So it is wise to be careful. In lesson S8 this becomes a formula, the newsvendor formula.</p>` },
+<p>The best order is clearly below the average demand. The reason is that the two possible mistakes do not cost the same. A carton too many costs 27. A carton too few costs only the 9 that you did not earn. When one side of a mistake is three times as expensive as the other, you should stay away from it, and the middle is not fair at all. You have seen this shape in T1, as a cost with a corner. In lesson S8 the experiment becomes a formula, the newsvendor formula.</p>` },
   { id: 'exact', lens: 'math', title: 'Check it with the exact answer', html: R`
-<p>This example is so small that you can calculate the average exactly. There are ten possible demands with the chance $\frac{1}{10}$ each. For $q = 10$ the kiosk sells 8, 9, or in the other eight cases 10:</p>
+<p>The program has given an answer, and you have learned not to believe a program only because it runs. How can you test a simulation, whose result is different for every seed? Find a case that you can calculate exactly. This example is small enough. There are ten possible demands with the chance $\frac{1}{10}$ each. For $q = 10$, the kiosk sells 8, 9, or in the other eight cases 10:</p>
 $$\text{average sales} = \frac{8 + 9 + 8 \times 10}{10} = 9.7 \qquad \text{average profit} = 36 \times 9.7 - 27 \times 10 = 79.2$$
 <div data-ask="8"></div>
+<p>Compare the exact averages with the simulated ones for each order. Start with few days and then take more.</p>
 <div data-fig="profit"></div>
-<p>Why simulate at all, if the exact answer exists? Because this is the last time that it is so easy. Add a second product, a truck that comes late, customers who buy eggs when the milk is gone. Nobody can write the formula. The simulation needs three more lines. But <b>always</b> start with a case that you can calculate. If the simulation does not hit 79.2 here, it will not be right in the difficult case either.</p>` },
+<p>The points come to rest on the bars, so the simulation does what it should. You may now ask why we simulate at all, if the exact answer exists. Because this is the last time that it is so easy. Add a second product, a truck that comes late, and customers who buy eggs when the milk is gone, and nobody can write the formula any more. The simulation needs three more lines. But then you cannot check it any more either. That is why you should <b>always</b> begin with a case that you can calculate. If the simulation does not hit 79.2 here, it will not be right in the difficult case.</p>` },
   { id: 'howmany', lens: 'data', title: 'How many days are enough?', html: R`
-<p>Simulate only 20 days, and the best order may come out as 8, or 9, or 12, depending on the seed. Move the slider and watch how the simulated points come closer to the exact ones.</p>
-<p>Let us measure it. For each number of days, repeat the whole simulation 200 times with new random numbers. Then look at the <b>typical error</b>: how far the simulated average is from 79.2 on average.</p>
+<p>In the last figure, the points were restless at first. If you simulate only 20 days, the best order may come out as 8, 9 or 12, depending on the seed. So how many days are enough? "As many as possible" is not an answer, because days cost computing time, and in a large model you will feel it.</p>
+<p>Let us measure it. For each number of days, repeat the whole simulation 200 times with new random numbers. Then look at the <b>typical error</b>, which is how far the simulated average is from 79.2 on average.</p>
 <div data-run="29"></div>
-<p>Compare the lines. With <b>four times</b> as many days the error is about <b>half</b>. So one more correct digit, a tenth of the error, needs a hundred times as many days. This rule holds for almost every average, in simulations as well as in surveys. You have found it by experiment. Lesson T10 proves it.</p>
+<p>Compare the lines. With <b>four times</b> as many days, the error is only about <b>half</b>. This is a hard law. One more correct digit means a tenth of the error, and for this you need a hundred times as many days. It holds for almost every average, in simulations as well as in surveys, and it is the reason why exact surveys are so expensive. You have found it by experiment. Lesson T10 proves it.</p>
 <div data-ask="9"></div>
 <h3>What a simulation cannot do</h3>
-<p>More days remove the luck. They do not remove a wrong assumption. If the true demand on rainy days is 5, then a million simulated days with 8 to 17 give a very exact answer to the wrong question. Ask first whether the model is right, and only then how many runs you need.</p>
+<p>More days remove the luck. They do not remove a wrong assumption. If the true demand on rainy days is 5, then a million simulated days with 8 to 17 give a very exact answer to the wrong question, and the many digits make it look more convincing. So ask first whether the model is right, and only then how many runs you need.</p>
 <div data-essay="2"></div>` },
   { id: 'drill5', lens: 'math', title: 'Practice: small worlds by hand', html: R`<div data-drills="8-10"></div>` }],
+  mine: [[R`Explain it`, R`Explain to a friend who has never programmed what a loop does and why the total must be set to zero before it and not inside it. Use an example from a kitchen or a shop.`], [R`Use it`, R`Take a small list from your own life with at least ten numbers (expenses, study hours, steps). Write three questions about it, and for each question say which tool from this lesson answers it: a loop, an if, a dictionary, a function or a simulation. Then write one of the programs on the free Python page.`], [R`Doubt it`, R`Think of a number that a program or an app shows you every day. How could it be wrong without an error message? What small case could you check by hand?`]],
   asks: [
     { q: 'What is <code>stock</code> after these three lines? <code>stock = 20</code>, then <code>stock = stock - 8</code>, then <code>stock = stock * 2</code>', num: 24, tol: .01, hint: 'Go line by line. Each line uses the latest value.', why: '20, then 12, then 24.' },
     { q: 'For <code>x = [4, 8, 15, 16, 23, 42]</code>, what is <code>x[2]</code>?', opts: [['15', 'Position 0 is 4, position 1 is 8, position 2 is 15.'], ['8', 'That is <code>x[1]</code>. Counting starts at zero.'], ['16', 'That is <code>x[3]</code>.']] },
