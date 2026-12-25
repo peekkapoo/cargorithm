@@ -23,69 +23,75 @@ Lessons.p1 = { code: 'P1', title: 'Project: the demand profile of 500 products',
   { id: 'brief', lens: 'sc', title: 'The assignment', html: R`
 <p>The operations manager of an online shop for gifts writes:</p>
 <p>"Our software plans all 500 products in the same way: average of the last weeks plus a safety for 95%. Some products are always missing, others fill the shelves. My two planners look at every product once a month, and they are tired. Please tell me which products need which treatment. One page. I have ten minutes on Friday."</p>
+<p>Read the letter once more, slowly. He does not ask for an analysis. He asks which products should be treated <b>differently</b>. So before you start, write one sentence on paper: which decision will the manager take with your page? If a calculation does not help this decision, leave it out. This sentence is the most useful tool of the whole week, because 500 products offer a thousand interesting things to calculate.</p>
 <p>You get two files. <code>weekly.csv</code> has the columns code, week and units: 48 weeks from January to the beginning of December 2011. <code>prices.csv</code> has the usual price of each product in pounds. The data are real. {{ret}}</p>
-<p>As in project 0, the tasks tell you <b>what</b> to find, not how. Use everything from this stage. The results of earlier lessons (S3, S4, D4, T6) can be read again, but calculate them yourself. Write down each number that surprises you. You will need it on Friday.</p>
-<p>Before you start, write one sentence on paper: which decision will the manager take with your page? If a calculation does not help this decision, leave it out.</p>
+<p>As in project 0, the tasks tell you <b>what</b> to find, not how. You have met some of the results before (S3, S4, D4, T6), but one at a time. The new thing is to bring them together until they carry a decision. Calculate them yourself, and write down each number that surprises you. You will need it on Friday. Before the first calculation, look at some products with your own eyes. The figure sorts them into the groups that you will build in the first half of the project. Open five or six of them in different cells, and ask for each one whether "average of the last weeks" would have been a good order.</p>
 <div data-fig="map"></div>` },
   { id: 'trust', lens: 'data', title: '1. Can you trust the table?', html: R`
-<p>In D4 you learned to ask before you calculate. Four questions are enough here. Does a product appear twice in the same week? Are there negative numbers? Does every product have a price? And what does a missing row mean?</p>
+<p>A manager will change the work of two people because of your numbers. So the first question is not what the table says, but whether you may believe it. In D4 you learned to ask before you calculate. Four questions are enough here. Does a product appear twice in the same week? Are there negative numbers? Does every product have a price? And what does a missing row mean?</p>
+<p>The last one is the most important, because no program will ask it for you. A missing row can mean "nothing was sold" or "nobody wrote it down". For the averages of a whole year, the difference is large.</p>
 <div data-run="0"></div>
 <p>If a check finds nothing, that is a result too. Write it into your log: "checked, 0 cases". In three months you will not remember whether you looked.</p>
 <div data-ask="0"></div>` },
   { id: 'value', lens: 'sc', title: '2. Where is the money?', html: R`
-<p>Sort the products by their value: units of the year times price. Then cut the list into A, B and C at 80% and 95% of the total, as in S4.</p>
+<p>The planners have the same time for every product. Is this wise? It would be, if all products were equally important. Sort the products by their value: units of the year times price. Then cut the list into A, B and C at 80% and 95% of the total, as in S4. Guess first how many products make 80%.</p>
 <div data-run="1"></div>
+<p>Keep in mind what this list can say and what it cannot. It shows where the money moves. In S4 you learned that it does not show who needs the best service, and it says nothing about how hard a product is to plan. For this you need a second direction.</p>
 <div data-ask="1"></div>` },
   { id: 'beat', lens: 'data', title: '3. How does each product sell?', html: R`
-<p>Now the second direction, from S3. How often does a product sell, and how different are the amounts? The borders are 1.32 for the average distance between two weeks with a sale (ADI), and 0.49 for the squared coefficient of variation of the weeks with a sale (CV²).</p>
+<p>The software calculates an average for every product. For which products does an average mean something? In S3 you used two questions. How often does a product sell, and how different are the amounts? The borders are 1.32 for the average distance between two weeks with a sale (ADI), and 0.49 for the squared coefficient of variation of the weeks with a sale (CV²).</p>
 <div data-run="2"></div>
+<p>Look at the number of smooth products. They are the ones for which the rule of the software was made. You now have a first answer to the letter: the same rule for all is a rule for a few.</p>
 <div data-ask="2"></div>` },
   { id: 'matrix', lens: 'data', title: '4. Put both together', html: R`
-<p>Two lists do not make a decision. A table with 3 rows and 4 columns does. For each cell you need two numbers: how many products are inside, and which share of the value.</p>
+<p>You have two lists, and neither of them makes a decision. An A product that sells every week and an A product that sells in jumps need different work, although the money is the same. So put both directions into one table with 3 rows and 4 columns. For each cell you need two numbers: how many products are inside, and which share of the value.</p>
 <div data-run="3"></div>
-<p>Look at the table for some minutes, like at a map. Where are few products with much money? Where are many products with little money? Which cells are almost empty, so that a rule of their own is not worth it?</p>
+<p>Look at the table for some minutes, like at a map, and read it as a planner who has too little time. Where are few products with much money? Their attention pays. Where are many products with little money? Their attention must cost nothing. Which cells are almost empty, so that a rule of their own is not worth it?</p>
 <div data-ask="3"></div>` },
   { id: 'giants', lens: 'data', title: '5. A year in one week', html: R`
-<p>In T5, one single week made a correlation of 0.98. In T6, single large orders broke the promise of 99%. So look for them. For each product, calculate the share of the whole year that was sold in its largest week. If sales were spread evenly, this would be $1/48 = 2\%$.</p>
+<p>The table gives every product a label. A label hides what is inside, so take some products out and look at them. In T5, one single week made a correlation of 0.98. In T6, single large orders broke the promise of 99%. Are such weeks an exception here, or are they common? For each product, calculate the share of the whole year that was sold in its largest week. If sales were spread evenly, this would be $1/48 = 2\%$.</p>
 <div data-run="4"></div>
-<p>What should be done with such a product? The average and the standard deviation describe a week that never existed. The better question goes to the sales team: who bought this, and will he come again?</p>
+<p>What should be done with such a product? The average and the standard deviation describe a week that never existed. No formula will help, and a planner who looks at the numbers once a month will not find anything either. The better question goes to the sales team: who bought this, and will he come again?</p>
 <div data-ask="4"></div>` },
   { id: 'season', lens: 'sc', title: '6. Waiting for Christmas', html: R`
-<p>The shop sells gifts. Weeks 37 to 48 are a quarter of the weeks. If a product sold evenly, they would have 25% of its sales. Find the products that live mainly in this quarter, and those that disappear in it.</p>
+<p>A large week can also have a reason that comes back every year. The shop sells gifts. Weeks 37 to 48 are a quarter of the weeks. If a product sold evenly, they would have 25% of its sales. Find the products that live mainly in this quarter, and those that disappear in it.</p>
 <div data-run="5"></div>
-<p>Now think about the software: "average of the last weeks". For a product with a strong season, what will it order in September? And what in December?</p>
+<p>Now play the software for a moment: "average of the last weeks". For a product with a strong season, what will it order in September? And what in December? It will be late twice, once with too little and once with too much. This explains both complaints in the letter, the products that are missing and the ones that fill the shelves. The rule makes both mistakes with the same products.</p>
 <div data-ask="5"></div>` },
   { id: 'stable', lens: 'data', title: '7. Would another half-year say the same?', html: R`
-<p>You have put 500 products into boxes. A planner will use these boxes for a year. But would the same product land in the same box, if you had looked at another half-year? Classify each product twice: once with weeks 1 to 24, once with weeks 25 to 48.</p>
+<p>Your groups look convincing now, and this is the moment to attack them yourself, before somebody else does. You have put 500 products into boxes. A planner will use these boxes for a year. But would the same product land in the same box, if you had looked at another half-year? Classify each product twice: once with weeks 1 to 24, once with weeks 25 to 48.</p>
 <div data-run="6"></div>
-<p>If a label changes for many products, this does not mean that the label is useless. It means two things. A rule must not depend on it too strongly: the treatment of neighboring groups should not be completely different. And the labels must be calculated again, for example every quarter.</p>
+<p>Many labels change. Does this mean that the work was useless? No, but it changes what you may recommend. A rule must not depend on the label too strongly: the treatment of neighboring groups should not be completely different. And the labels must be calculated again, for example every quarter. If you write this into your page yourself, it makes the page stronger. If the manager finds it out in June, it makes everything else weaker.</p>
 <div data-ask="6"></div>` },
   { id: 'promise', lens: 'math', title: '8. Does the present rule keep its promise?', html: R`
-<p>The software uses $\mu + 1.645\,\sigma$ and promises 95%. In T6 you tested it for all products together. Now test it for each kind of rhythm. Learn from weeks 1 to 24, judge with weeks 25 to 36.</p>
+<p>The manager believes that his software gives him 95%. Does it? The rule is $\mu + 1.645\,\sigma$. In T6 you tested it for all products together. Now test it for each kind of rhythm, and use a fair test, as you learned there. Learn from weeks 1 to 24, judge with weeks 25 to 36.</p>
 <div data-run="7"></div>
+<p>This is probably the strongest number of your page. Everything before has shown that the products are different. This shows that the difference costs the company something, and for which products it costs the most.</p>
 <div data-ask="7"></div>` },
   { id: 'doubt', lens: 'sc', title: 'What do your data not know?', html: R`
 <p>Before you give advice, make a list of the holes. Sales are not demand: if a product was missing, you see zero (S3). You have one Christmas, not five. You do not know the delivery times, the storage costs or the customers. And the prices are the usual ones, without discounts.</p>
-<p>Not all holes matter. A hole matters if a different answer would change your recommendation.</p>
+<p>It is easy to write a long list, and it helps nobody. A manager reads it as "I am not responsible". So go one step further and sort the holes. A hole matters if a different answer would change your recommendation. For each one, imagine the worst answer and ask whether you would still write the same page.</p>
 <div data-essay="0"></div>` },
   { id: 'rules', lens: 'sc', title: '9. Which product needs which treatment?', html: R`
-<p>Now decide. You have two planners. In one month they can look carefully at perhaps 60 products each. For all others, a rule must work alone.</p>
-<p>Make at most <b>five</b> groups. Do not use one rule for each of the twelve cells: nobody would remember them. Each group needs four things:</p>
+<p>Now decide. You have two planners. In one month they can look carefully at perhaps 60 products each. For all others, a rule must work alone. So the scarce thing is not information. It is the attention of two people, and it is a bottleneck as in R0. Give it to the products where an hour brings the most.</p>
+<p>Make at most <b>five</b> groups. Do not use one rule for each of the twelve cells: nobody would remember them, and you have seen that the labels move. A group is only worth having if something different is done for it. Each group needs four things:</p>
 <ol><li>A clear border, so that a program can sort the products without asking you.</li><li>How the demand is forecast: from the last weeks, from last year's season, or not at all.</li><li>How the stock is set: with a bell, with quantiles of the data, with Poisson, or "order only when a customer orders".</li><li>Who looks at it, and how often.</li></ol>
 <div data-essay="1"></div>
 <div data-ask="8"></div>` },
   { id: 'picture', lens: 'data', title: '10. One chart', html: R`
 <p>The page has room for one chart. Which one? Remember D4: first the question, then the chart. The manager's question is "why can I not treat them all in the same way?". A good answer is the map of all products: how often they sell, how uneven they sell, and where the money is.</p>
 <div data-run="8"></div>
-<p>Give your chart a title that says the message, not the content. "A few hundred products sell in lumps" is a message. "ADI against CV²" is not.</p>` },
+<p>Give your chart a title that says the message, not the content. "A few hundred products sell in lumps" is a message. "ADI against CV²" is not. Then show the chart to somebody for five seconds and ask what he has seen. If he describes the axes, the title is not doing its work.</p>` },
   { id: 'write', lens: 'sc', title: '11. Write the page', html: R`
-<p>In English, at most 350 words, for a manager who has never heard of ADI or CV². Use his language: "sells every week", "sells in jumps". A structure that works:</p>
+<p>You know far more now than fits on one page, and leaving things out will hurt. Write in English, at most 350 words, for a manager who has never heard of ADI or CV². Use his language: "sells every week", "sells in jumps". Go back to the sentence that you wrote on the first day, and keep only what serves this decision. A structure that works:</p>
 <ol><li>The recommendation, in one or two sentences.</li><li>What you found: three or four numbers, each with its meaning.</li><li>The groups as a small list: which products, what changes, who does it.</li><li>What the two planners do differently from Monday on.</li><li>How sure you are, and what you could not see in the data.</li><li>One small first step that can be tested in a month, and the number that will show whether it works.</li></ol>
+<p>The last point is the one that most reports forget. A manager rarely says yes to a new system. He often says yes to a test with a clear number at the end.</p>
 <div data-fig="paper"></div>` },
   { id: 'grade', lens: 'sc', title: '12. Grade it like a stranger', html: R`
-<p>Wait one day if you can. Then read the page as the manager would, on a Friday, with ten minutes. Tick only what is really there. The project is passed when all ten are ticked.</p>
+<p>Wait one day if you can. Then read the page as the manager would, on a Friday, with ten minutes. You will see things that you could not see while you were writing, because you no longer remember what you wanted to say. You only see what is there. Tick only what is really there. The project is passed when all ten are ticked.</p>
 <div data-fig="rubric"></div>
 <p>Your reports and written answers are collected in your <a href="#portfolio">portfolio</a>. You can save them as a file there. And stage 1 has an exam: <a href="#exam-1">27 questions in 90 minutes, with new numbers each time</a>. Take it when you feel ready.</p>` }],
+  mine: [[R`Explain it`, R`One of the two planners says: "A computer cannot know my products, so I will continue to look at all of them." Answer in four or five sentences. Where is this planner right, and what do your numbers say?`], [R`Use it`, R`Choose a list of things that you manage yourself (courses, tasks, contacts, expenses). Sort it in two directions that need different actions, and write one rule for each group. Which group gets your attention, and which one runs alone?`], [R`Doubt it`, R`Which of your five groups would you give up first if the manager accepted only four? What does this tell you about the reason for this group?`]],
   asks: [
     { q: 'The table has 500 × 48 = 24,000 cells, but the file has only about 17,000 rows. What are the others?', opts: [['Weeks without a sale. They must become 0, not empty', 'Without the zeros, every average is too high, and slow products look like normal ones.'], ['Missing data. They should be filled with the average', 'Then a product that sells twice a year would sell every week.'], ['They can be ignored', 'For the total of the year, yes. For the rhythm they are the most important thing.']] },
     { q: 'Your A class is defined by value. Which important products does it not see?', opts: [['Cheap products that customers always buy together with others', 'If the cheap ribbon is missing, the whole order may be lost. In S4 this was trap 2: value is not damage.'], ['Products with a high price', 'They have a high value even with few sales.'], ['Products that sell every week', 'Most of them are in A or B anyway.']] },
