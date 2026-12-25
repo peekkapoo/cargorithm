@@ -345,7 +345,7 @@ def formula(rho, B):
     return
 
 for rho in (0, 0.2, 0.5, 0.9):
-    print(rho, [(B, round(tried(rho, B), 3), round(formula(rho, B), 3)) for B in (1, 5, 25, 100)])`, check: R`
+    print(rho, [(B, round(float(tried(rho, B)), 3), round(formula(rho, B), 3)) for B in (1, 5, 25, 100)])`, check: R`
 assert abs(formula(.5, 100) - .505) < 1e-9 and abs(formula(0, 25) - .04) < 1e-9, "rho stays. The rest is divided by B"`, hint: '<code>rho + (1 - rho) / B</code>', answer: R`import numpy as np
 rng = np.random.default_rng(0)
 
@@ -358,7 +358,7 @@ def formula(rho, B):
     return rho + (1 - rho) / B
 
 for rho in (0, 0.2, 0.5, 0.9):
-    print(rho, [(B, round(tried(rho, B), 3), round(formula(rho, B), 3)) for B in (1, 5, 25, 100)])`, done: 'With 0.9, a hundred judges are hardly better than one. First look for different judges, and then for more.' },
+    print(rho, [(B, round(float(tried(rho, B)), 3), round(formula(rho, B), 3)) for B in (1, 5, 25, 100)])`, done: 'With 0.9, a hundred judges are hardly better than one. First look for different judges, and then for more.' },
     { files: 1, wait: 120, task: 'Build a forest by hand. For each tree, draw as many flights as there are, <b>with putting back</b>. scikit-learn may only grow the single trees.', start: IMP + R`from sklearn.tree import DecisionTreeClassifier
 from trees import load, table, auc, bill
 

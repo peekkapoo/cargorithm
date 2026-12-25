@@ -383,6 +383,20 @@ const R_ = String.raw, Formulas = [
     ['Boosting', R_`F \leftarrow F + \nu \cdot \text{tree}(y - p)`, 'Each tree repairs what is left', 'Stop where the loss on new data is lowest', 'ν = 0.05: 184 trees', 'k4-left'],
     ['Step of a leaf', R_`\frac{\sum (y_i - p_i)}{\sum p_i(1-p_i)}`, 'How far does a leaf push the log-odds?', 'One step of Newton', '25 / 16 = 1.56', 'k4-compass'],
     ['Shapley value', R_`\text{mean over all orders of } \big[v(\text{with}) - v(\text{without})\big]`, 'Divide one forecast among its reasons', 'Explains the model, and not the world', '17.2 + 28.2 + 10.7 = 56', 'k4-fair']]],
+  ['Series with a memory', [
+    ['Autocorrelation', R_`r_k = \frac{\sum (y_t-\bar y)(y_{t-k}-\bar y)}{\sum (y_t-\bar y)^2}`, 'Does the past have an echo?', R_`Luck stays inside $\pm 2/\sqrt n$`, '60 months: ±0.26', 'k5-echo'],
+    ['Holt-Winters', R_`\hat y_{t+h} = (\ell_t + h\,g_t)\cdot s`, 'Level, trend and season that learn', 'Each part: some news, and the rest of the old opinion', '(1,200 + 10) · 1.15 = 1,391.5', 'k5-three'],
+    ['Return to the mean', R_`\hat y_{t+h} = \mu + \varphi^h (y_t - \mu)`, 'Forecast an AR(1)', R_`$|\varphi| < 1$. Swing: $\sigma/\sqrt{1-\varphi^2}$`, 'μ = 40, φ = 0.8, today 60: 56', 'k5-forget'],
+    ['Smoothing is ARIMA(0,1,1)', R_`\alpha = 1 - \theta, \quad r_1 = \frac{-\theta}{1+\theta^2}`, 'What do the changes of a series tell?', '$r_1$ of the changes from step to step', 'α = 0.2: r₁ = −0.49', 'k5-same'],
+    ['The range grows', R_`\sigma_h = \sigma\sqrt{1 + (h-1)\alpha^2}`, 'How wrong may smoothing be, $h$ steps ahead?', 'Usually still too small. Measure an honest factor', 'α = 0.3, h = 12: 1.41 σ', 'k5-wide'],
+    ['Croston', R_`\hat y = \frac{\text{size}}{\text{distance}} \cdot \Big(1 - \frac{\alpha}{2}\Big)`, 'Products that are seldom ordered', 'Both are smoothed only when an order comes. Orders must be independent', '11 / 4.4 = 2.5, corrected 2.25', 'k5-croston']]],
+  ['Thousands of series', [
+    ['Partial pooling', R_`\frac{n}{n+\lambda}\,\bar y_i + \frac{\lambda}{n+\lambda}\,\bar y_{\text{all}}`, 'Few data for one product, many for all', 'The fewer data, the stronger the pull', 'n = 15, λ = 5: weight 75%', 'k6-between'],
+    ['Last example', R_`t + h \le \text{today}`, 'Build a table from time without a leak', '$h$: how far ahead you forecast', '80 weeks, h = 4: week 76', 'k6-slide'],
+    ['Poisson loss', R_`\mu - y \ln \mu`, 'Learn to forecast counts', R_`The wish is $y - \mu$. It aims at the mean`, 'Leaf: (52 − 40) / 40 = 0.3', 'k6-count'],
+    ['Error of a sum', R_`\sqrt{N^2 b^2 + N\sigma^2}`, 'Common mistakes add up, own noise cancels', '$b$: mistake that all share, $\sigma$: own noise', 'N = 100, b = 2, σ = 30: 361', 'k6-top'],
+    ['Agree', R_`\text{move} = \text{gap} \cdot \frac{\text{its variance}}{\text{sum of all variances}}`, 'A whole and its parts do not add up', 'Good forecasts move less', 'Gap 10, variances 16, 4, 20: +4, −1, −5', 'k6-two'],
+    ['Agree, for all levels', R_`S(S^{\mathsf T}W^{-1}S)^{-1}S^{\mathsf T}W^{-1}\hat y`, 'The same for a whole tree of sums', '$S$: which products belong to which sum. $W$: variances of the errors', 'A weighted regression', 'k6-shadow']]],
   ['Many variables', [
     ['Prediction with two slopes', R_`f(p + s) \approx f(p) + \nabla f \cdot s`, 'What happens if several knobs turn a little?', R_`$\nabla f$: all partial derivatives, $s$: the step`, R_`$675 + 70 \cdot 1 + 20 \cdot 1 = 765$ (true: 756)`, 't14-arrow'],
     ['With the bend', R_`f(p + s) \approx f(p) + \nabla f \cdot s + \tfrac12 s^T H s`, 'Taylor in many variables', '$H$: the matrix of all second derivatives', '765 − 9 = 756', 't14-bend'],

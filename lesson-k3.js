@@ -281,7 +281,7 @@ for step in range(8):
     w = w - np.linalg.solve(bend, slope)
 
 chance = lambda hour: 1 / (1 + np.exp(-(w[0] + w[1] * hour)))
-print({h: round(chance(h), 3) for h in (6, 12, 18, 21)}, " mean chance", p.mean().round(4), " share of late flights", y.mean().round(4))`, check: R`
+print({h: round(float(chance(h)), 3) for h in (6, 12, 18, 21)}, " mean chance", p.mean().round(4), " share of late flights", y.mean().round(4))`, check: R`
 assert abs(w[0] + 3.1605) < .002 and abs(w[1] - .12472) < .0002, f"w = {w}. The slope is X.T @ (p - y) / len(y)"`, hint: '<code>X.T @ (p - y) / len(y)</code>', answer: IMP + R`
 d = pd.read_csv("departures.csv")
 learn = d[d.date <= 273]
@@ -298,7 +298,7 @@ for step in range(8):
     w = w - np.linalg.solve(bend, slope)
 
 chance = lambda hour: 1 / (1 + np.exp(-(w[0] + w[1] * hour)))
-print({h: round(chance(h), 3) for h in (6, 12, 18, 21)}, " mean chance", p.mean().round(4), " share of late flights", y.mean().round(4))`, done: 'Six steps, and the slope is zero. The mean chance is exactly the share of late flights, as the calculation promised. The first loss, 0.693, is ln 2: the price of saying 50% for everything.' },
+print({h: round(float(chance(h)), 3) for h in (6, 12, 18, 21)}, " mean chance", p.mean().round(4), " share of late flights", y.mean().round(4))`, done: 'Six steps, and the slope is zero. The mean chance is exactly the share of late flights, as the calculation promised. The first loss, 0.693, is ln 2: the price of saying 50% for everything.' },
     { files: 1, task: 'All columns. The helpers of this lesson are in <code>late.py</code>. <code>times</code>: by which factor does each column multiply the odds?', start: IMP + R`from late import load, columns, fit
 
 learn, test = load()
