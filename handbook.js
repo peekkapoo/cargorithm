@@ -262,6 +262,12 @@ const R_ = String.raw, Formulas = [
     ['Inverse of a 2 × 2 matrix', R_`\frac{1}{ad - bc}\begin{pmatrix} d & -b \\ -c & a \end{pmatrix}`, 'Two unknowns, two totals', R_`$ad - bc$ must not be 0`, R_`$20x + 10y = 50$, $10x + 20y = 40$: $x = 2$, $y = 1$`, 't13-small'],
     ['Total need with several levels', R_`x = (I - B)^{-1} d`, 'Bill of materials, or industries that use each other', '$B$: direct use per piece. $d$: sold to customers', R_`One industry uses 25% itself, customers want 300: $300/0.75 = 400$`, 't13-levels'],
     ['Error of a solution', R_`\frac{\lVert \Delta x \rVert}{\lVert x \rVert} \le \kappa \cdot \frac{\lVert \Delta b \rVert}{\lVert b \rVert}`, 'How much can you trust the solution of a system?', R_`$\kappa$: condition number, <code>np.linalg.cond(A)</code>`, R_`$\kappa = 50$, data wrong by 0.2%: up to 10%`, 't13-measure']]],
+  ['Work that others can repeat', [
+    ['Two equal IDs', R_`P \approx 1 - e^{-n^2/(2N)}`, 'Fingerprints, short IDs, birthdays', '$n$: things, $N$: possible IDs', R_`10,000 commits, $N = 16^7$: 17%`, 'd6-finger'],
+    ['Lines that stay', R_`L(i,j) = L(i{-}1,j{-}1) + 1 \text{ or } \max(L(i{-}1,j), L(i,j{-}1))`, 'What did a person change in a text?', 'First case: the two lines are equal', 'A B C D and A C D E: 3', 'd6-diff'],
+    ['Tests to find the bad version', R_`\lceil \log_2 n \rceil`, 'One of $n$ versions broke the program', 'Always test the middle', '1,000 versions: 10', 'd6-bisect'],
+    ['Risk of a conflict', R_`1 - (1 - k/L)^k \approx 1 - e^{-k^2/L}`, 'Two people change $k$ lines each', '$L$: lines in the file', '10 of 400: 23%', 'd6-small'],
+    ['Random tests', R_`1 - (1 - p)^n`, 'Will $n$ random inputs find the mistake?', '$p$: part of the inputs with the mistake', '1%, 300 inputs: 95%', 'd6-tests']]],
   ['Many variables', [
     ['Prediction with two slopes', R_`f(p + s) \approx f(p) + \nabla f \cdot s`, 'What happens if several knobs turn a little?', R_`$\nabla f$: all partial derivatives, $s$: the step`, R_`$675 + 70 \cdot 1 + 20 \cdot 1 = 765$ (true: 756)`, 't14-arrow'],
     ['With the bend', R_`f(p + s) \approx f(p) + \nabla f \cdot s + \tfrac12 s^T H s`, 'Taylor in many variables', '$H$: the matrix of all second derivatives', '765 − 9 = 756', 't14-bend'],

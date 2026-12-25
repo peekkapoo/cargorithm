@@ -205,3 +205,33 @@ input[type=file]::file-selector-button{font:inherit;font-weight:600;font-size:15
 .fig label.filter { min-width: 0; max-width: 100%; } .fig select { max-width: 100%; }
 @media (max-width: 560px) { .fig table.tight { font-size: 14px; } .fig table.tight td, .fig table.tight th { padding-left: 3px; padding-right: 3px; } }
 article>pre,section>pre,.body pre{overflow-x:auto;max-width:100%}
+.gitbox{display:grid;gap:14px;margin-top:12px}
+.gm{margin:0;padding:0;list-style:none;display:grid;gap:4px;font-size:15.5px}
+.gm li{padding-left:28px;position:relative;color:var(--soft)}
+.gm li:before{content:"";position:absolute;left:4px;top:.32em;width:14px;height:14px;border-radius:50%;box-shadow:inset 0 0 0 2px var(--line)}
+.gm li.gnow{color:var(--ink)}
+.gm li.gnow:before{box-shadow:inset 0 0 0 2px var(--hot)}
+.gm li.gdone:before{background:var(--teal);box-shadow:none}
+.gt{background:var(--sea);color:#e3f1f3;border-radius:16px;padding:14px 18px;font:13.5px/1.55 "JetBrains Mono",ui-monospace,monospace}
+.gt pre{margin:0 0 6px;padding:0;background:none;color:inherit;font:inherit;white-space:pre-wrap;overflow-wrap:anywhere}
+.gt pre.gi{color:#8fd8d2}
+.gt pre.gok{color:#a9f0e6;font-weight:600}
+.gt .ga{color:#8ff0c8}
+.gt .gd{color:#ffb4a1}
+.gout{height:230px;overflow-y:auto}
+.gt form{display:flex;gap:10px;align-items:center;border-top:1px solid #ffffff22;padding-top:10px;margin-top:6px}
+.gt input{flex:1;min-width:0;background:none;border:0;color:#fff;font:inherit;font-size:16px;outline:0;padding:4px 0}
+.gt form:focus-within{border-top-color:#8fd8d2}
+.gc{display:flex;flex-wrap:wrap;gap:8px}
+.gc button,.ge>button,.gcell{background:var(--bg);color:var(--ink);padding:7px 13px;min-height:0;font-size:14px;border-radius:99px}
+.gc button:hover,.ge>button:hover,.gcell:hover{color:var(--teal)}
+.gc code{background:none;padding:0;font-weight:500}
+.ge>button{font-weight:600}
+.gs{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:18px;align-items:start}
+.gf{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.gf button{padding:6px 11px;min-height:0;font:13px "JetBrains Mono",ui-monospace,monospace}
+.gf button[aria-pressed=true]{background:var(--navy);color:var(--bg)}
+.ge textarea{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);height:270px;box-sizing:border-box;font:13px/1.6 "JetBrains Mono",ui-monospace,monospace;white-space:pre;overflow:auto;resize:vertical;margin-bottom:8px}
+.gh text{fill:var(--ink)}
+.gh svg{display:block;margin-top:6px;overflow:hidden}
+@media (max-width:760px){.gs{grid-template-columns:minmax(0,1fr)}.gout{height:200px}.gt{padding:12px 14px}}
