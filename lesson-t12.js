@@ -29,13 +29,16 @@ Lessons.t12 = { code: 'T12', title: 'Vectors and matrices', cpim: null, lead: 'A
   sections: [
   /* ================= Part 1 ================= */
   { id: 'list', lens: 'sc', title: 'Three numbers, one order', html: R`
+<p>In stage 2 almost every problem had one product, or one rule for many products. From now on we plan whole factories: many products, many parts, many weeks at the same time. The mathematics for this is not difficult, but it needs a new way of writing. This lesson gives you the language, and the rest of the stage uses it on every page.</p>
 <p>A small factory in Da Nang makes office furniture: desks, shelves and cabinets. A customer orders 30 desks, 20 shelves and 10 cabinets. You can write this in three sentences. Or you can write</p>
 $$x = ${col(X)}$$
 <p>This is a [[vector::A list of numbers in a fixed order. Every position has a meaning]]. It looks like nothing special. The important word is <b>order</b>. The first place always means desks, the second shelves, the third cabinets. As long as everybody keeps to it, you do not have to write the names any more.</p>
+<p>Is this only a shorter way to write? For three products, yes. But a way of writing can change what you are able to think. Nobody would like to divide with Roman numbers.</p>
 <p>A single number of the vector is called an entry, and $x_2 = 20$ is the second one. A vector with 3 entries is called a 3-vector. The warehouse of project 1 had 500 products, so one week of sales was a 500-vector. And one product over a year was a 48-vector. {{vml}}</p>
 <p>Nobody can draw an arrow with 500 directions. But you will see that you can calculate with it as if you could. That is the whole trick of this lesson: you think in two dimensions, where you can see everything, and the formulas do not notice how many there really are.</p>
 <div data-ask="0"></div>` },
   { id: 'combine', lens: 'math', title: 'Add and stretch', html: R`
+<p>What can you do with such a list? Begin with the two simplest things that happen in a sales office.</p>
 <p>On Tuesday a second customer orders 10 desks, 0 shelves and 5 cabinets. Together:</p>
 $$${col(X)} + ${col([10, 0, 5])} = ${col([40, 20, 15])}$$
 <p>Vectors are added place by place. That is allowed only if both have the same length <b>and</b> the same meaning at each place. A computer checks the first. The second is your job. Nobody stops you from adding "desks, shelves, cabinets" to "shelves, cabinets, desks". The result looks fine, and the truck brings the wrong furniture.</p>
@@ -44,6 +47,7 @@ $$12 \cdot ${col(X)} = ${col(X.map(v => v * 12))}$$
 <p>With these two operations you can build a [[linear combination::Some vectors, each multiplied by a number, and then added up]]: $3a + 5b - 2c$. It sounds harmless. But half of applied mathematics is one single question: can I get this vector as a combination of those? How many small and large trucks give me the capacity that I need? Which mixture of three suppliers gives me the right grades? T13 is only about this question.</p>
 <div data-ask="1"></div>` },
   { id: 'dot', lens: 'math', title: 'One operation for everything', html: R`
+<p>Adding and stretching give you vectors again. But a manager usually asks for one number.</p>
 <p>What does the order cost? A desk sells for 2,400 thousand VND, a shelf for 1,500, a cabinet for 3,000. Multiply place by place, and add:</p>
 $$30 \cdot 2{,}400 + 20 \cdot 1{,}500 + 10 \cdot 3{,}000 = 132{,}000$$
 <p>You have done this a hundred times: it is the "SUMPRODUCT" of Excel. In mathematics it is called the [[dot product::Multiply two vectors place by place and add everything up. The result is one number]], and it is written like this:</p>
@@ -52,11 +56,13 @@ $$\boxed{\;p^T x = p_1 x_1 + p_2 x_2 + \dots + p_n x_n\;}$$
 <p>Now look at what else you know. They are all the same operation:</p>
 ${tab(['First vector', 'Second vector', 'Dot product'], [['Prices', 'Pieces', 'Value of the order'], ['Weight per piece', 'Pieces', 'Weight of the truck'], ['Probabilities', 'Values', 'Expected value (T5)'], ['Weights $\\alpha(1-\\alpha)^k$', 'Demand of old weeks', 'Smoothed forecast (S6)'], ['Only ones', 'Anything', 'The sum'], ['1 for "belongs to it", otherwise 0', 'Sales of all products', 'Sales of this group'], ['Itself', 'Itself', 'Sum of the squares']])}
 <p>The sixth line is worth a second look. A vector with 0 and 1 is a question in the form of numbers: "Are you a lunch box?" The dot product with the sales gives the answer for all lunch boxes. This is how a computer groups data.</p>
+<p>So when you see a sum of products from now on, look for the two lists behind it. Most formulas of the stages 1 and 2 become one short line, and the computer has one very fast operation for all of them.</p>
 <div data-ask="2"></div>
 <div data-run="0"></div>` },
   { id: 'drill1', lens: 'math', title: 'Practice: lists', html: R`<div data-drills="0-4"></div>` },
   /* ================= Part 2 ================= */
   { id: 'length', lens: 'math', title: 'How long is a list?', html: R`
+<p>In project 1 you compared products by one number, the value. Now each product is a list of 48 numbers. Can you say which two products are <b>similar</b>? For this you need a distance, and before that a length. For two entries you know it from school.</p>
 <p>Two entries are a point on a map: 3 km to the east, 4 km to the north. How far is it from home in a straight line? By Pythagoras, $\sqrt{3^2 + 4^2} = 5$ km.</p>
 <p>What about three entries: 3 east, 4 north, and 12 up? The way on the ground is 5. This and the height form a new right angle: $\sqrt{5^2 + 12^2} = 13$. Put one into the other, and the root in the middle disappears:</p>
 $$\sqrt{\big(\sqrt{3^2 + 4^2}\big)^2 + 12^2} = \sqrt{3^2 + 4^2 + 12^2}$$
@@ -70,9 +76,10 @@ $$d(a, b) = \lVert a - b \rVert$$
 <p>Take the real shop again. {{ret}} Each of the 500 products is a vector with 48 weeks. Now you can ask the computer: "Which product is nearest to the wooden Christmas heart?" It calculates 499 distances and takes the smallest. This is called the [[nearest neighbor::The vector with the smallest distance to a given one]], and it is one of the oldest methods of machine learning. A new product without any history: look for its neighbors by color, size and price, and take their demand as the first forecast.</p>
 <p>The answer for the heart (${fmt(TOT[HEART])} pieces a year):</p>
 ${tab(['Nearest by distance', 'Pieces a year', 'Distance'], near(HEART, far, 5).map(([j, d]) => [nice(j), fmt(TOT[j]), fmt(d)]))}
-<p>The paper chains are good. But snap cards and a harmonica? They have nothing to do with Christmas. And there is another article in the shop, a pizza plate in a gift box, that sells mostly in the same weeks. It is not in the list. Why? It sells only ${fmt(TOT[PIZZA])} pieces a year. In a list of large and small products, the distance mostly compares <b>size</b>. Our question was about <b>rhythm</b>. The computer has answered correctly, but another question.</p>
+<p>Look at the list as a buyer would. The paper chains are good. But snap cards and a harmonica? They have nothing to do with Christmas. And there is another article in the shop, a pizza plate in a gift box, that sells mostly in the same weeks. It is not in the list. Why? It sells only ${fmt(TOT[PIZZA])} pieces a year. In a list of large and small products, the distance mostly compares <b>size</b>. Our question was about <b>rhythm</b>. The computer has answered correctly, but another question.</p>
 <div data-ask="4"></div>` },
   { id: 'units', lens: 'math', title: 'Grams, kilos and nonsense', html: R`
+<p>Size was one reason for a silly answer. There is a second one, and it is even easier to overlook.</p>
 <p>You look for the product that is most similar to a lamp of 1.2 kg for 400 thousand VND. Two candidates:</p>
 ${tab(['', 'Weight', 'Price', 'Distance, weight in kg', 'Distance, weight in g'], [['Lamp', '1.2 kg', '400', '', ''], ['Candidate 1', '1.3 kg', '460', fmt(root(.01 + 3600), 0), fmt(root(1e4 + 3600), 0)], ['Candidate 2', '9 kg', '410', fmt(root(7.8 ** 2 + 100), 0), fmt(root(7800 ** 2 + 100), 0)]])}
 <p>In kilograms, candidate 2 wins: a lamp that weighs as much as a bicycle. In grams, candidate 1 wins. The world has not changed. Only the unit has. So a distance between vectors with <b>different</b> kinds of entries has no meaning until you decide how much one kilogram counts against one thousand dong.</p>
@@ -82,7 +89,8 @@ ${tab(['', 'Weight', 'Price', 'Distance, weight in kg', 'Distance, weight in g']
   { id: 'drill2', lens: 'math', title: 'Practice: lengths and distances', html: R`<div data-drills="5-9"></div>` },
   /* ================= Part 3 ================= */
   { id: 'schwarz', lens: 'math', title: 'How large can a dot product be?', html: R`
-<p>Two vectors $a$ and $b$ with fixed lengths. You may turn them as you like. When is $a^T b$ largest? Try it with $a = (3, 4)$ and a $b$ of length 5: with $(5, 0)$ you get 15, with $(0, 5)$ 20, with $(3, 4)$ 25, with $(4, -3)$ 0. It seems that 25, the product of both lengths, is the limit, and that you reach it when both point in the same direction. This is true in every dimension.</p>
+<p>We want to compare rhythms and forget the size. So we ask about directions and not about lengths. The dot product seems to know something about directions. How much?</p>
+<p>Two vectors $a$ and $b$ with fixed lengths. You may turn them as you like. When is $a^T b$ largest? Try it with $a = (3, 4)$ and a $b$ of length 5: with $(5, 0)$ you get 15, with $(0, 5)$ 20, with $(3, 4)$ 25, with $(4, -3)$ 0. It seems that 25, the product of both lengths, is the limit, and that you reach it when both point in the same direction. This is true in every dimension. With $(-3, -4)$ it is −25.</p>
 $$\boxed{\;|a^T b| \;\le\; \lVert a \rVert \cdot \lVert b \rVert\;}$$
 <p><b>Proof.</b> A square is never negative. So whatever the vectors are, this length is at least 0. Take first $a$ and $b$ of length 1:</p>
 $$0 \le \lVert a - b \rVert^2 = a^T a - 2\,a^T b + b^T b = 2 - 2\,a^T b \quad\Rightarrow\quad a^T b \le 1$$
@@ -93,13 +101,15 @@ $$0 \le \lVert a - b \rVert^2 = a^T a - 2\,a^T b + b^T b = 2 - 2\,a^T b \quad\Ri
 <p>So we have a number between −1 and 1 that does not care about lengths. In two dimensions it is the cosine of the angle between both arrows. In 48 dimensions we simply take it as the definition of an angle:</p>
 $$\cos\theta = \frac{a^T b}{\lVert a \rVert\,\lVert b \rVert}$$
 <p>1 means the same direction: one is a multiple of the other, such as a large and a small product with the same rhythm. 0 means a right angle. For sales, which are never negative, it means: whenever one sells, the other does not. The word for a right angle in all dimensions is [[orthogonal::At a right angle. The dot product is 0]].</p>
+<p>Turn the red arrow in the figure. Look for the position in which the cosine is 0, and for the one in which it is 1. Then change only the length, and watch what stays the same.</p>
 <div data-fig="arrows"></div>
 <p>And now an old debt from T5. There we said that a correlation always lies between −1 and 1, and you had to believe it. Take two columns of data, and subtract from each its own mean. Call the results $\tilde a$ and $\tilde b$. Then</p>
 $$\rho = \frac{\sum (a_i - \bar a)(b_i - \bar b)}{\sqrt{\sum (a_i - \bar a)^2}\sqrt{\sum (b_i - \bar b)^2}} = \frac{\tilde a^T \tilde b}{\lVert \tilde a \rVert\,\lVert \tilde b \rVert}$$
 <p>A correlation <b>is</b> a cosine, of the two vectors without their means. So by Cauchy-Schwarz it lies between −1 and 1. Debt paid. And "uncorrelated" means nothing else than "at a right angle". K1 will use this picture for regression.</p>
 <div data-ask="7"></div>` },
   { id: 'twins', lens: 'data', title: 'Find the twins', html: R`
-<p>Ask the same question again, now with the angle. Choose a product, and switch between distance and angle.</p>
+<p>Now we can repeat the search for the neighbors of the wooden heart, and this time ask for the rhythm.</p>
+<p>Choose a product, and switch between distance and angle.</p>
 <div data-fig="twins"></div>
 <p>Look at the wooden heart. With the angle, its neighbors are nearly all Christmas decoration, and the pizza plate with its ${fmt(TOT[PIZZA])} pieces is among them (${fmt(cos(HEART, PIZZA), 2)}). Its name does not say Christmas, but its customers do. The computer has found the season without reading a single name. The picnic basket finds a picnic hamper and a hammock.</p>
 <p>But then look at the doormats. "Black Flock" and "Welcome Puppies" have a cosine of ${fmt(cos(FLOCK, PUP), 2)}. Perfect twins? Look at the bars. Both have two enormous weeks, 23 and 27, with more than 500 pieces each. Probably one customer bought both, twice. Without these two weeks the cosine is ${fmt(noMax(FLOCK, PUP), 2)}. Squares make large entries very loud, as you know from the variance. A few giant orders can decide the direction of the whole arrow.</p>
@@ -109,6 +119,7 @@ $$\rho = \frac{\sum (a_i - \bar a)(b_i - \bar b)}{\sqrt{\sum (a_i - \bar a)^2}\s
   { id: 'drill3', lens: 'math', title: 'Practice: angles', html: R`<div data-drills="10-14"></div>` },
   /* ================= Part 4 ================= */
   { id: 'table', lens: 'sc', title: 'What do we need for 30, 20 and 10?', html: R`
+<p>Up to here, vectors described things. In a factory something <b>happens</b> to them: products become parts, and parts become material. For this we need a table that works like a machine.</p>
 <p>Back to the factory. The order is 30 desks, 20 shelves and 10 cabinets. Which parts must be on the shelf on Monday? The construction office has a table:</p>
 ${tab(['Per piece', ...ITEMS], PARTS.map((p, i) => [p, ...A[i]]))}
 <p>Boards: a desk needs 2, a shelf 4, a cabinet 5. So $2 \cdot 30 + 4 \cdot 20 + 5 \cdot 10 = ${NEED[0]}$. This is a dot product, the first <b>row</b> with the order. The same for the legs, the screws and the handles. Write all four at once:</p>
@@ -118,25 +129,30 @@ $$${mat(A)} ${col(X)} = ${col(NEED)}$$
 <p>And note the difference between 3 and 1,000 products. For you it is a disaster. For $b = Ax$ nothing changes. It is still one line.</p>
 <div data-ask="9"></div>` },
   { id: 'two', lens: 'math', title: 'Two ways to read the same line', html: R`
+<p>You have calculated $Ax$ in one way. There is a second way to see the same numbers, and good engineers change between both without noticing it.</p>
 <p>You can read $Ax$ by <b>rows</b>, as above: "How many boards? How many legs?" Each row asks one question about the whole order.</p>
 <p>You can also read it by <b>columns</b>. The first column is everything that one desk needs. So 30 desks need 30 times this column:</p>
 $$30 \cdot ${col(T(A)[0])} + 20 \cdot ${col(T(A)[1])} + 10 \cdot ${col(T(A)[2])} = ${col(NEED)}$$
 <p>It is the same sum in another order. But the picture is a different one. $Ax$ is a <b>linear combination of the columns</b> of $A$, and $x$ says how much of each. This second way is the more important one. It answers questions such as: "Which bundles of parts can come out at all?" Only mixtures of the three columns. If you find 190 boards and 1 leg on the invoice, no order in the world can be the reason.</p>
+<p>Change the order in the figure, and switch between the two pictures. The results never change.</p>
 <div data-fig="read"></div>
 <p>The shapes tell you what is allowed. A 4 × 3 matrix eats a 3-vector and gives a 4-vector. The number of columns must be equal to the length of the vector. It is not a rule to learn by heart: there must be one amount for each product.</p>
 <div data-ask="10"></div>
 <div data-run="2"></div>` },
   { id: 'plane', lens: 'math', title: 'A matrix moves the plane', html: R`
+<p>You cannot see what a 4 × 3 matrix does. But you can see what a small one does, and then trust the formulas for the large ones.</p>
 <p>If a matrix has two rows and two columns, points go in and points come out. So you can see what it does. Take a small house, multiply every corner by the matrix, and draw the result.</p>
 <div data-fig="house"></div>
 <p>The first column is the place where the arrow $(1, 0)$ lands. The second column is where $(0, 1)$ lands. Everything else follows, because every point is a combination of these two. That is why the whole table can be so small: it only has to say where the basic directions go.</p>
 <p>Some matrices with a name:</p>
 ${tab(['Matrix', 'What it does'], [[`$${mat([[1, 0], [0, 1]])}$`, 'Nothing. This is the [[identity matrix::Ones on the diagonal, zeros elsewhere. It leaves every vector as it is]], written $I$. It is the 1 of the matrices'], [`$${mat([[2, 0], [0, 1]])}$`, 'Makes everything twice as wide'], [`$${mat([[0, 1], [1, 0]])}$`, 'Swaps both coordinates'], [`$${mat([[1, 1], [0, 1]])}$`, 'Pushes the upper part to the right'], [`$${mat([[1, 2], [1, 2]])}$`, 'Presses the whole plane onto one line']])}
+<p>Before you use the button "Flat", say what will happen to the house.</p>
 <p>The last one is special. After it, the house is a flat stroke. Different points have landed at the same place, and nobody can say any more where they came from. Some information is lost forever. Exactly this makes some systems of equations impossible to solve, and it is the heart of T13.</p>
 <div data-ask="11"></div>` },
   { id: 'drill4', lens: 'math', title: 'Practice: matrix times vector', html: R`<div data-drills="15-19"></div>` },
   /* ================= Part 5 ================= */
   { id: 'chain', lens: 'math', title: 'Why the rule is so strange', html: R`
+<p>One machine turns products into parts. A second one stands behind it.</p>
 <p>The parts are made from raw material. A second table says how much:</p>
 ${tab(['Per part', ...PARTS], RAW.map((p, i) => [p, ...B[i].map(v => plain(v, v % 1 ? 2 : 0))]))}
 <p>How much wood, steel and paint does the order need? In two steps: first $b = Ax$ gives the parts, then $Bb$ gives the material. But the buyer wants <b>one</b> table: material per desk, per shelf, per cabinet. Then he can use it for every order. Let us find it.</p>
@@ -145,10 +161,11 @@ $$0 \cdot 2 + 0.8 \cdot 4 + 0.01 \cdot 16 + 0.1 \cdot 1 = ${plain(BA[1][0], 2)} 
 <p>This is the row "steel" of $B$ times the column "desk" of $A$. We go over all the ways from steel to the desk: through the boards, through the legs, through the screws, through the handles. Along each way we multiply, and over all ways we add. So:</p>
 $$\boxed{\;(BA)_{ij} = \sum_k B_{ik}\,A_{kj}\;} \qquad ${mat(B)} ${mat(A)} = ${mat(BA)}$$
 <p>Nobody has invented this rule to make students unhappy. It is the only one for which "first $A$, then $B$" is the same as one single table: $B(Ax) = (BA)x$. The proof is what you have just done, with letters: exchange the order of two sums.</p>
+<p>Click some cells in the figure, and say aloud which ways you go before you read them.</p>
 <div data-fig="cell"></div>
 <div data-ask="12"></div>` },
   { id: 'order', lens: 'tech', title: 'First socks, then shoes', html: R`
-<p>For numbers, $3 \cdot 5 = 5 \cdot 3$. For matrices this is almost always <b>wrong</b>. $BA$ means: first products to parts, then parts to material. $AB$ would mean: first parts to material, then products to parts. This makes no sense, and the shapes do not even fit. And when they fit, the results differ. First turn the house and then stretch it is not the same as first stretch and then turn. First socks, then shoes.</p>
+<p>For numbers, $3 \cdot 5 = 5 \cdot 3$. For matrices this is almost always <b>wrong</b>. $BA$ means: first products to parts, then parts to material. $AB$ would mean: first parts to material, then products to parts. This makes no sense, and the shapes do not even fit. And when they fit, the results differ. First turn the house and then stretch it is not the same as first stretch and then turn. First socks, then shoes. Is there an exception? Two stretches along the axes can be exchanged, and so can two turns in the plane. But never expect it.</p>
 <p>What you <b>may</b> do is to move the brackets: $(CB)A = C(BA)$. The three machines stand in the same order. You only decide which two you put together first. For the result it does not matter. For the computer it matters a lot:</p>
 ${tab(['', 'Multiplications', 'With 10,000 products, 5,000 parts, 200 materials'], [['$(BA)x$: first the large table', '$200 \\cdot 5{,}000 \\cdot 10{,}000$ and then a little', '10 billion'], ['$B(Ax)$: from the right, vector by vector', '$5{,}000 \\cdot 10{,}000 + 200 \\cdot 5{,}000$', '51 million']])}
 <p>Two hundred times faster, only because of two brackets. A rule for your programs: when a vector stands at the end, start there, and never multiply two large matrices without need. {{vml}} But if you need the table $BA$ a thousand times, for a thousand orders, calculate it once and keep it.</p>
@@ -160,12 +177,13 @@ $$2 \cdot 60 + 4 \cdot 25 + 16 \cdot 0.5 + 1 \cdot 15 = ${COST[0]}$$
 $$A^T p = ${mat(T(A))} ${col(PRICE)} = ${col(COST)}$$
 <p>Now calculate the value of the material for the whole order. You can do it in two ways: price of the parts times number of the parts, or cost per product times number of products.</p>
 $$p^T (A x) = ${fmt(dot(PRICE, NEED))} \qquad\qquad (A^T p)^T x = ${fmt(dot(COST, X))}$$
-<p>The same, and it must be: only the brackets have moved, $p^T A x$. This small equation is a check that every ERP system should make every night: the value of all parts taken from the shelf must be equal to the standard cost of all products made. If it is not, a bill of materials is wrong.</p>
+<p>Is it a coincidence that both are the same? No. Only the brackets have moved, $p^T A x$. This small equation is a check that every ERP system should make every night: the value of all parts taken from the shelf must be equal to the standard cost of all products made. If it is not, a bill of materials is wrong.</p>
 <p>Remember this picture: amounts forward with $A$, prices backward with $A^T$. In R3 it will return under the name duality, and it will be the deepest idea of the whole course.</p>
 <div data-ask="14"></div>` },
   { id: 'drill5', lens: 'math', title: 'Practice: matrix times matrix', html: R`<div data-drills="20-24"></div>` },
   /* ================= Part 6 ================= */
   { id: 'numpy', lens: 'tech', title: 'One sign for all of it', html: R`
+<p>On paper you have enough now. For 500 products and 48 weeks you need the computer, and it speaks almost the same language.</p>
 <p>In numpy, a vector and a matrix are both arrays. The sign <code>@</code> is the matrix product:</p>
 <pre><code>A @ x          # matrix times vector
 B @ A          # matrix times matrix
@@ -179,6 +197,7 @@ ${tab(['Code', 'What disappears', 'Result'], [['<code>Y.sum(axis=1)</code>', 'th
 <div data-ask="15"></div>
 <div data-run="3"></div>` },
   { id: 'groups', lens: 'data', title: 'Groups are a matrix, too', html: R`
+<p>A report has families, regions and totals. Most people build them with many small formulas, one for each sum. There is a better picture.</p>
 <p>A company has 6 products in 2 families and wants the sales per family. Write a matrix with one row for each family, and a 1 where a product belongs to it:</p>
 $$G\,y = ${mat([[1, 1, 1, 0, 0, 0], [0, 0, 0, 1, 1, 1]])} y$$
 <p>Put a third row with only ones on top, and you also have the total. Now $G$ contains the whole structure of the report: which product goes into which sum. Change one 1, and a product moves to another family, in every report at once.</p>
@@ -186,27 +205,30 @@ $$G\,y = ${mat([[1, 1, 1, 0, 0, 0], [0, 0, 0, 1, 1, 1]])} y$$
 <p>And the errors? If the weekly errors of the products have the variances and covariances in a table $V$, then the variances of the families stand on the diagonal of $G V G^T$. Check it for one row $g$ of ones: $g V g^T$ adds up all variances and all covariances. This is the formula of T5 for the variance of a sum, for all groups at once.</p>
 <div data-ask="16"></div>` },
   { id: 'traps', lens: 'tech', title: 'Three mistakes that give no error', html: R`
-<p>The dangerous mistakes are those that produce a number.</p>
+<p>With matrices you can calculate much in one line. You can also be wrong in one line. A program that stops with an error is annoying. The dangerous mistakes are those that produce a number.</p>
 <p><b>1. The star.</b> <code>A * B</code> multiplies place by place. <code>A @ B</code> is the matrix product. For two square tables both work, and give different results. If you wanted the parts and wrote a star, the computer is silent.</p>
 <p><b>2. The helpful stretch.</b> Numpy tries to make shapes fit by repeating: a column of 500 minus a list of 500 gives a table of 500 × 500, and not 500 numbers. This is called [[broadcasting::Numpy repeats a smaller array so that it fits a larger one. Useful, and dangerous when you did not want it]]. {{npb}} Then you take the mean of 250,000 numbers and wonder. So print <code>.shape</code> after each important step. It costs one second.</p>
-<p><b>3. The wrong order.</b> The columns of the bill of materials are "desk, shelf, cabinet". The order list from the shop is sorted by the alphabet: "cabinet, desk, shelf". The shapes fit perfectly. Every number is wrong. Numpy knows only positions and no names. In pandas, <code>A[x.index] @ x</code> brings the columns into the order of the list first. The best protection is a check that must be true, such as the one from Part 5: $p^T(Ax) = (A^T p)^T x$, with the standard cost from another system.</p>
+<p><b>3. The wrong order.</b> The columns of the bill of materials are "desk, shelf, cabinet". The order list from the shop is sorted by the alphabet: "cabinet, desk, shelf". The shapes fit perfectly. Every number is wrong. Numpy knows only positions and no names. In pandas, <code>A[x.index] @ x</code> brings the columns into the order of the list first. The best protection is a check that must be true, such as the one from Part 5: $p^T(Ax) = (A^T p)^T x$, with the standard cost from another system. (You will do this in every project from now on.)</p>
 <p>Notice what the three have in common: the calculation is fine, and the meaning is lost. A matrix has no labels. You are the label.</p>
 <div data-ask="17"></div>
 <div data-essay="0"></div>` },
   { id: 'drill6', lens: 'math', title: 'Practice: shapes and sums', html: R`<div data-drills="25-28"></div>` },
   /* ================= Part 7 ================= */
   { id: 'weeks', lens: 'sc', title: 'A plan is a matrix', html: R`
+<p>Now use everything together for one real question of a planner.</p>
 <p>The factory plans four weeks. Each column is one week:</p>
 ${tab(['Plan', 'Week 1', 'Week 2', 'Week 3', 'Week 4'], ITEMS.map((p, i) => [p, ...WEEK[i]]))}
 <p>Call this table $X$. Then $AX$ is the table of all parts in all weeks, in one line. Each column of the result is the need of one week.</p>
 ${tab(['Need', 'Week 1', 'Week 2', 'Week 3', 'Week 4'], PARTS.map((p, i) => [p, ...AW[i].map(v => fmt(v))]))}
 <p>The supplier of boards can deliver at most 210 a week. Look at the first line. Weeks 3 and 4 do not work: ${AW[0][2]} and ${AW[0][3]}. All others are fine. In week 3 the shelves are the reason: 30 shelves need 120 boards. What can be done?</p>
+<p>Try it yourself first. You have five minutes. Can you find a plan in which every week works and nothing is late?</p>
 <div data-fig="plan"></div>
-<p>Move 10 shelves from week 3 to week 2. Now week 3 needs ${AW[0][2] - 40}, and week 2 ${AW[0][1] + 40}. That does not work either: too much for week 2. Now add up the whole line. The plan needs ${sum(AW[0])} boards, and four deliveries bring 840. So <b>no</b> way of moving can work. At least ${sum(AW[0]) - 840} boards' worth of furniture must wait until week 5. One sum has saved you an afternoon of trying.</p>
+<p>You did not find one? Go through it slowly. Move 10 shelves from week 3 to week 2. Now week 3 needs ${AW[0][2] - 40}, and week 2 ${AW[0][1] + 40}. That does not work either: too much for week 2. Now add up the whole line. The plan needs ${sum(AW[0])} boards, and four deliveries bring 840. So <b>no</b> way of moving can work. At least ${sum(AW[0]) - 840} boards' worth of furniture must wait until week 5. One sum has saved you an afternoon of trying.</p>
 <p>But which pieces wait, and which ones move forward? You try, and each try changes several numbers. With 3 products and 4 weeks this is a game. With 200 products and 52 weeks nobody can play it. But look at what we have: unknown numbers in a table, a rule $AX \le$ capacity for each week, and a cost for each change. This is a <b>linear program</b>, and in R1 and R2 the computer will solve it. You have just written its largest part.</p>
 <div data-ask="18"></div>
 <div data-run="4"></div>` },
   { id: 'sparse', lens: 'tech', title: 'Mostly nothing', html: R`
+<p>Our tables were small enough to print. Does this way of thinking survive in a real company?</p>
 <p>A car maker has 30,000 parts and 2,000 variants. The table has 60 million places. But one variant uses perhaps 5,000 of the parts, and one part appears in a few variants only. In many real tables, more than 95% of the entries are 0. Such a matrix is called [[sparse::A matrix in which almost all entries are zero. Store only the others]].</p>
 <p>So do not store the zeros. Store a list of three columns: row, column, value. "Part 17, product 4, 2 pieces." Does this look familiar? It is exactly the form in which a database keeps a bill of materials, and also the form of <code>weekly.csv</code>, where a week without sales had no row (S3). A sparse matrix and a database table are the same thing. And a matrix product is a JOIN with a SUM:</p>
 <pre><code>SELECT b.part, SUM(b.qty * o.qty) AS need
@@ -220,9 +242,11 @@ GROUP BY b.part;</code></pre>
 ${tab(['Question', 'Calculation', 'Answer'], [['What do we need in week 3?', 'Column 3 of $AX$', `${AW.map((r, i) => `${fmt(r[2])} ${PARTS[i].toLowerCase()}`).join(', ')}`], ['What does the material of a cabinet cost?', '$A^T p$', `${COST[2]} thousand VND`], ['Steel becomes 10% more expensive. Which product suffers most?', 'Row "steel" of $BA$', `The cabinet, with ${plain(BA[1][2], 2)} kg. The shelf hardly notices it, with ${plain(BA[1][1], 2)}`], ['A customer orders 5 desks more in week 3. Is it possible?', 'Column "desk" of $A$', '10 more boards. No, week 3 is already full']])}
 <p>The last two answers need no new calculation at all. They are already in the table. That is the real gain. A person who calculates each order from the beginning can answer one question a day. A person who has the matrix can answer "what if?" in the meeting.</p>
 <p>And one warning for later. All this rests on the word <b>linear</b>: twice as many desks need twice as many parts. For boards this is true. For paint it is not quite true: cleaning the machine costs a liter each time, for 5 desks or for 50. For prices with a discount it is false. Every matrix in this course contains this assumption. Ask for it before you trust the result.</p>
+<p>Look back at the beginning. Three numbers in a fixed order looked like nothing special. Now they carry a plan, a price list, a season and a report. T13 asks the question in the other direction: the parts are given, and which order can you make with them?</p>
 <div data-essay="1"></div>
 <div data-essay="2"></div>` },
   { id: 'drill7', lens: 'math', title: 'Practice: plans', html: R`<div data-drills="29-32"></div>` }],
+  mine: [[R`Explain it`, R`Explain to a friend what a bill of materials does with an order, once by rows and once by columns. Use a recipe for pancakes and a table for breakfast, and no letters.`], [R`Use it`, R`Describe yourself or a product with five numbers, and then find the nearest of three friends or products. Which column decides the result, and which weight would you give to it?`], [R`Doubt it`, R`A program says that two products are "98% similar". Name three reasons why this number can be true and useless, and say which picture you would look at.`]],
   asks: [
     { q: 'A vector has the entries "kilometers, hours, euros" of one trip. What can go wrong if another office sends (3, 120, 85) for such a trip?', opts: [['It may have another order: hours, kilometers, euros', 'Three hours and 120 kilometers would make sense. Nothing in the vector says so.'], ['A vector must not contain different units', 'It may. Every place has its own meaning.'], ['The vector is too short', 'It has three entries, as agreed.']] },
     { q: 'A small truck carries 4 pallets and 1 ton, a large one 18 pallets and 12 tons. What is the second entry of $3 \\cdot \\text{small} + 2 \\cdot \\text{large}$?', num: 27, tol: .01, hint: 'The second entry is the tons.', why: '$3 \\cdot 1 + 2 \\cdot 12 = 27$ tons. The first entry is 48 pallets.' },

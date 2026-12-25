@@ -28,6 +28,7 @@ Lessons.k1 = { code: 'K1', title: 'Linear regression', cpim: null, lead: 'How ma
   sections: [
   /* ================= Part 1 ================= */
   { id: 'cloud', lens: 'data', title: 'Sixteen weeks of orange juice', html: R`
+<p>In T14 the demand of the two desks was given: 10 fewer pieces for each unit of price. Where do such numbers come from? Nobody can look them up. They must be learned from data, and this lesson is about how it is done, and about how easily you learn the wrong thing.</p>
 <p>You know these numbers from S3: one juice, Minute Maid, in 58 stores in Chicago, during 16 weeks. {{dff}} Each point is a week.</p>
 <div data-fig="fit"></div>
 <p>In ten of the weeks the price was 2.99. In five weeks there was a large price cut with an advertisement. The manager asks a simple question: "What do we sell at 2.50?" There was no such week.</p>
@@ -50,16 +51,18 @@ $$\frac{\partial S}{\partial a} = -2\sum_i e_i = 0 \qquad\qquad \frac{\partial S
 $$\boxed{\;b = \frac{\sum (p_i - \bar p)(q_i - \bar q)}{\sum (p_i - \bar p)^2} = \frac{\text{covariance}}{\text{variance of } p} \qquad a = \bar q - b\,\bar p\;}$$
 <p>Is it the lowest point and not a saddle? $S$ is a sum of squares, so it is a bowl. (The test of T14 gives $4n\sum(p_i - \bar p)^2 > 0$.) $\blacksquare$</p>
 <p>Do it once by hand, with four points: $(2, 9), (3, 7), (4, 4), (5, 4)$. The means are 3.5 and 6. The top is $(-1.5)(3) + (-0.5)(1) + (0.5)(-2) + (1.5)(-2) = -9$, the bottom $2.25 + 0.25 + 0.25 + 2.25 = 5$. So $b = -1.8$ and $a = 6 + 1.8 \cdot 3.5 = 12.3$.</p>
-<p>For the juice the computer finds $\hat q = ${big(LIN.b[0])} ${sg(LIN.b[1]).replace(/(\d)(\d{3})$/, '$1{,}$2')}\,p$. One dollar more costs about 31,000 cartons. At 2.50 we expect ${fmt(LIN.b[0] + LIN.b[1] * 2.5)} cartons.</p>
+<p>For the juice the computer finds $\hat q = ${big(LIN.b[0])} ${sg(LIN.b[1]).replace(/(\d)(\d{3})$/, '$1{,}$2')}\,p$. One dollar more costs about 31,000 cartons. At 2.50 we expect ${fmt(LIN.b[0] + LIN.b[1] * 2.5)} cartons. Test it with the regular price: at 2.99 the line expects about ${fmt(LIN.b[0] + LIN.b[1] * 2.99)}, and this is roughly what the ten normal weeks show.</p>
 <div data-ask="2"></div>
 <div data-run="0"></div>` },
   { id: 'drill1', lens: 'math', title: 'Practice: lines by hand', html: R`<div data-drills="0-4"></div>` },
   /* ================= Part 2 ================= */
   { id: 'shadow', lens: 'math', title: 'The same line, without any derivative', html: R`
+<p>Two derivatives, two equations, finished. Why look at it a second time? Because the first way hides something that you will need for models with a hundred columns.</p>
 <p>Now forget the picture with the points. Look at the data as <b>columns</b> (T12). The sales are one arrow $y$ with 16 numbers, an arrow in a space with 16 dimensions. The prices are another arrow $p$, and there is an arrow of sixteen ones, $\mathbf 1$.</p>
 <p>A prediction $a\mathbf 1 + b p$ is a mixture of two arrows. All possible mixtures together form a plane in this space (T12). Our $y$ does not lie in the plane, because no line fits perfectly. The sum of squares is $|y - \hat y|^2$, the squared <b>distance</b> from the tip of $y$ to a point of the plane. So the question "which line fits best?" becomes:</p>
 <p><b>Which point of the plane is closest to $y$?</b></p>
 <p>Every child knows the answer: drop straight down. The closest point is the one below, where the connection stands at a right angle on the plane. It is the shadow of $y$ when the sun is directly above.</p>
+<p>Move $b$ in the figure until the red line is as short as possible. Then read the dot product.</p>
 <div data-fig="shadow"></div>
 <p>The proof is Pythagoras. Let $\hat y$ be the point with the right angle, and $z$ any other point of the plane. Then $y$, $\hat y$, $z$ form a triangle with a right angle at $\hat y$, and</p>
 $$|y - z|^2 = |y - \hat y|^2 + |\hat y - z|^2 \ge |y - \hat y|^2 \qquad\blacksquare$$
@@ -83,6 +86,7 @@ $$X^T(y - X\beta) = 0 \quad\Rightarrow\quad \boxed{\;X^T X\,\beta = X^T y\;}$$
   { id: 'drill2', lens: 'math', title: 'Practice: shadows and equations', html: R`<div data-drills="5-9"></div>` },
   /* ================= Part 3 ================= */
   { id: 'ad', lens: 'data', title: 'A surprise', html: R`
+<p>The machine works. Now use it, and be careful, because it will answer any question that you ask, also a wrong one.</p>
 <p>A price is better seen in percent than in dollars (T7). So take logarithms of both sides: $\ln q = \alpha + \beta \ln p$. Then $\beta$ is the elasticity, and Part 4 will say more about it. The result for the 16 weeks:</p>
 $$\ln \hat q = ${plain(LOG.b[0], 2)} ${sg(LOG.b[1], 2)}\,\ln p$$
 <p>If the price falls by 1%, sales grow by 5.4%. That is a very strong effect. The marketing manager is excited and wants to cut the price by 10%.</p>
@@ -106,7 +110,7 @@ $$\boxed{\;b_{\text{short}} = \beta + \gamma \cdot \delta\;}$$
 <p>With our numbers: the effect of the advertisement is $\gamma = ${plain(WITH.b[2], 3)}$. The slope of "ad" on $\ln p$ is $\delta = ${plain(DELTA.b[1], 3)}$ (cheap weeks have advertisements). So</p>
 $$${plain(WITH.b[1], 3)} + ${plain(WITH.b[2], 3)} \cdot (${plain(DELTA.b[1], 3)}) = ${plain(WITH.b[1] + WITH.b[2] * DELTA.b[1], 3)}$$
 <p>Exactly the short slope. This error is called [[omitted variable bias::The error in a coefficient when a variable is missing that influences the result and moves together with the column]]. It needs <b>two</b> things at once: the forgotten variable must influence the sales ($\gamma \ne 0$), and it must move together with the price ($\delta \ne 0$). If one of them is 0, you may forget it in peace.</p>
-<p>The formula is also useful if you have <b>no</b> data about $z$. You can still say the direction. "In hot weeks people drink more juice, and in hot weeks we raise the price. So $\gamma > 0$ and $\delta > 0$, and our price effect looks weaker than it is." This is how professionals argue in a meeting.</p>
+<p>The formula is also useful if you have <b>no</b> data about $z$. You can still say the direction. "In hot weeks people drink more juice, and in hot weeks we raise the price. So $\gamma > 0$ and $\delta > 0$, and our price effect looks weaker than it is." This is how professionals argue in a meeting. Often the direction is all that you need for a decision.</p>
 <div data-ask="8"></div>
 <div data-run="2"></div>` },
   { id: 'drill3', lens: 'math', title: 'Practice: more columns', html: R`<div data-drills="10-14"></div>` },
@@ -135,7 +139,8 @@ ${tab(['Model with 176 rows', 'Elasticity', 'Standard error'], [['One line for a
   { id: 'drill4', lens: 'math', title: 'Practice: logs and dummies', html: R`<div data-drills="15-18"></div>` },
   /* ================= Part 5 ================= */
   { id: 'look', lens: 'data', title: 'An X-ray of the model', html: R`
-<p>The coefficients are only the part that the model has understood. What it has <b>not</b> understood is in the residuals. If the model is good, they look like noise: no pattern, whatever you draw on the horizontal axis. So always make one picture: prediction on the horizontal axis, residual on the vertical one.</p>
+<p>You have a model that you like. This is the most dangerous moment of the whole work. A doctor who likes his first diagnosis does not look at the X-ray any more.</p>
+<p>The coefficients are only the part that the model has understood. What it has <b>not</b> understood is in the residuals. If the model is good, they look like noise: no pattern, whatever you draw on the horizontal axis. So always make one picture: prediction on the horizontal axis, residual on the vertical one. Go through the five pictures and name the problem before you read the table.</p>
 <div data-fig="look"></div>
 ${tab(['You see', 'It means', 'Try'], [['A cloud without a shape', 'Good', ''], ['A smile or a frown', 'The true connection is a curve', 'Logs, or a square'], ['A trumpet: small errors left, large ones right', 'Large values have large errors', 'Logs of the target'], ['Two clouds', 'A group is missing', 'A dummy variable'], ['One lonely point', 'A mistake, or the most interesting day of the year', 'Go and ask']])}
 <p>In D4 you saw data sets with the same mean, spread and correlation that look completely different. {{mat}} They also have the same regression line. Without a picture, nobody would notice.</p>
@@ -151,7 +156,7 @@ $$h_i = \frac{1}{n} + \frac{(x_i - \bar x)^2}{\sum_j (x_j - \bar x)^2}$$
   { id: 'time', lens: 'data', title: 'The order of the weeks', html: R`
 <p>Data over time have one more trap. Draw the residuals in the order of the weeks. If a positive one is usually followed by a positive one, then something slow is missing: a trend, a season, a competitor who closed. The weeks are then not independent, and sixteen weeks do not contain the information of sixteen weeks (T10: 740 flights that were only 104).</p>
 <p>A quick test: the correlation of each residual with the one before. Between −0.4 and +0.4 is normal for 16 weeks. (The rule from T10: about $\pm\frac{2}{\sqrt n}$, a little less here.) For our juice it is −0.14. Nothing to see.</p>
-<p>The worst case is two series that both simply grow. The number of pharmacies in Ho Chi Minh City and the number of electric cars in Norway have a wonderful $R^2$. Both have a trend, and any two trends fit each other. The cure is to compare <b>changes</b> and not levels: does one grow faster in the months in which the other one grows faster?</p>
+<p>The worst case is two series that both simply grow. The number of pharmacies in Ho Chi Minh City and the number of electric cars in Norway would probably show a wonderful $R^2$. Both have a trend, and any two trends fit each other. The cure is to compare <b>changes</b> and not levels: does one grow faster in the months in which the other one grows faster?</p>
 <div data-ask="14"></div>` },
   { id: 'drill5', lens: 'math', title: 'Practice: residuals and leverage', html: R`<div data-drills="19-22"></div>` },
   /* ================= Part 6 ================= */
@@ -162,7 +167,7 @@ $$b = \sum_i w_i y_i \qquad w_i = \frac{x_i - \bar x}{S_{xx}} \qquad S_{xx} = \s
 <p>The variance of a weighted sum of independent numbers is the sum of the squared weights times $\sigma^2$ (T5):</p>
 $$\text{Var}(b) = \sigma^2 \sum_i w_i^2 = \sigma^2\,\frac{S_{xx}}{S_{xx}^2} = \frac{\sigma^2}{S_{xx}} \quad\Rightarrow\quad \boxed{\;SE(b) = \frac{\sigma}{\sqrt{S_{xx}}}\;} \qquad\blacksquare$$
 <p>Estimate $\sigma$ from the residuals: $s = \sqrt{\frac{\sum e_i^2}{n - 2}}$. Two coefficients were fitted, so you divide by $n - 2$.</p>
-<p>Read the formula. Your slope becomes better if the noise is small, and if <b>the prices are spread out</b>. A store that always asks 2.99 will never learn its elasticity, even in a hundred years. This is an instruction for managers: if you want to learn, you must change something.</p>
+<p>Now read the formula. Your slope becomes better if the noise is small, and if <b>the prices are spread out</b>. A store that always asks 2.99 will never learn its elasticity, even in a hundred years. This is an instruction for managers: if you want to learn, you must change something.</p>
 <p>For the short model: $SE = ${fmt(LOG.se[1], 2)}$. With 14 degrees of freedom, the 95% interval is $-5.40 \pm 2.14 \cdot 0.70$, so from ${fmt(LOG.b[1] - 2.145 * LOG.se[1], 1)} to ${fmt(LOG.b[1] + 2.145 * LOG.se[1], 1)}. The bootstrap of T10 gives nearly the same: −7.0 to −4.6. But remember Part 3: the interval knows only about chance. It does <b>not</b> know that the advertisement is missing. A small standard error around a wrong number is still a wrong number.</p>
 <div data-ask="15"></div>` },
   { id: 'share', lens: 'math', title: 'R² and its tricks', html: R`
@@ -185,6 +190,7 @@ $$\frac{1}{1 - r^2} = \frac{1}{1 - 0.90^2} = 5.3$$
   { id: 'drill6', lens: 'math', title: 'Practice: uncertainty', html: R`<div data-drills="23-27"></div>` },
   /* ================= Part 7 ================= */
   { id: 'cause', lens: 'sc', title: 'Goes together, or causes?', html: R`
+<p>Everything so far was calculation. The last part is about words, and most mistakes with regressions are made there.</p>
 <p>A regression describes how the columns move <b>together in your data</b>. Whether one causes the other is a question that no formula can answer. For each result, go through four explanations before you believe the first one:</p>
 ${tab(['Possibility', 'Example'], [['$x$ causes $y$', 'The lower price brings customers'], ['$y$ causes $x$', 'Cities with more police have more crime. The police go where crime is'], ['Something else causes both', 'The advertisement: with it the price falls, and the sales rise'], ['The choice of the data', 'You study only the products that still exist. The failed ones are not in the file']])}
 <p>In supply chains the second one is everywhere. Products with a high safety stock have more stockouts. So does safety stock cause stockouts? No, planners give more stock to the difficult products. If a computer learns from such data, it will recommend to lower the stock.</p>
@@ -211,6 +217,7 @@ ${tab(['Model', 'With advertisement', 'Without'], [['Line, price only', fmt(LIN.
 <div data-essay="1"></div>
 <div data-essay="2"></div>` },
   { id: 'drill7', lens: 'math', title: 'Practice: reading results', html: R`<div data-drills="28-31"></div>` }],
+  mine: [[R`Explain it`, R`Explain to a marketing manager why the same data first say "5.4%" and then "1.6%", although both calculations are correct. Use the newspaper and no formula.`], [R`Use it`, R`Take a claim about yourself of the form "when I do X, Y gets better". Name a third thing that moves together with X and also influences Y. In which direction does it push your belief?`], [R`Doubt it`, R`A report shows a coefficient with a very small error and a high R². Which three questions can neither of these two numbers answer?`]],
   asks: [
     { q: 'The line predicts 20,000 cartons, and 23,500 were sold. What is the residual?', num: 3500, tol: .5, hint: 'True minus predicted.', why: 'Positive: more was sold than the line says.' },
     { q: 'One week has a typing error: 280,000 cartons and not 28,000. Which line suffers more?', opts: [['The line by squares', 'The error counts with its square. It pulls the line with all its force.'], ['The line by absolute values', 'It behaves like the median. One wild point can do little.'], ['Both the same', 'This would be true only without wild points.']] },

@@ -46,6 +46,7 @@ ${tab(['Week', ...WK], [['Legs', ...LEGS.map(v => v ? fmt(v) : '')], ['Hours', .
 <p>Look at the sum. ${fmt(sum(LEGS) * HL)} hours are needed in the weeks 1 to 7, and ${fmt(7 * CAP)} are there. So the problem is not the amount. The problem is that hours, unlike legs, cannot be stored. An hour in which nobody welds in week 4 is gone.</p>
 <div data-ask="0"></div>` },
   { id: 'real', lens: 'data', title: 'The number on the paper', html: R`
+<p>Before you repair the plan, ask whether the 160 is true. If this number is wrong, all other work is for nothing.</p>
 <p>Where do the 160 hours come from? There are 5 welding places and a week of 40 hours. That makes 200. Then reality begins:</p>
 <ul><li>Some of the time nobody works at the place: cleaning, meetings, repairs, a missing part. Of 200 hours, 176 are used. The <b>utilization</b> is 88%.</li>
 <li>In these 176 hours, work for 160 standard hours is finished, because some legs take longer than the standard says. The <b>efficiency</b> is 91%.</li></ul>
@@ -55,11 +56,13 @@ $$5 \cdot 40 \cdot 0.88 \cdot 0.91 = ${fmt(200 * .88 * .91, 0)} \text{ hours}$$
 <div data-ask="1"></div>` },
   { id: 'move', lens: 'sc', title: 'Five ways to find 80 hours', html: R`
 <p>In week 5, 240 hours are needed and 160 are there. What can you do?</p>
+<p>Which one would you try first? A good planner has an order for these answers, from the cheap ones to the expensive ones, and he begins at the top:</p>
 <ol><li><b>Earlier.</b> Weld a part of the legs in week 4, which is empty. This costs only a week of storage.</li>
 <li><b>Longer.</b> Saturday work. Quick, expensive, and it cannot go on for months.</li>
 <li><b>Elsewhere.</b> Send 667 legs to another company. You lose the profit and some control of the quality.</li>
 <li><b>Less.</b> Do the desks of week 7 really have to be 500? This is a question for the master schedule.</li>
 <li><b>Better.</b> A new clamp saves a minute per leg. This is slow, but it is the only way that stays.</li></ol>
+<p>Move legs in the figure until as many weeks as possible fit. Then ask what the figure has not told you.</p>
 <div data-fig="load"></div>
 <p>With 667 legs one week earlier, week 5 fits. The same for week 7. And week 3? There, 228 hours are needed. But in week 2 there is a problem that the hours do not show: the tube for these legs arrives only in week 3. On the shelf are 200 m, enough for 266 legs or 32 hours. So ${fmt(228 - 32 - 160)} hours remain, and only the ways 2, 3 and 4 are left.</p>
 <p>This is the real difficulty of planning: <b>material and hours must fit at the same time.</b> Whoever plans the material first and the hours later goes in circles. In R1 you learned to put both into one model. For three departments and eight weeks, this is still easy.</p>
@@ -81,6 +84,7 @@ ${tab(['', 'First is finished', 'Second is finished', 'Sum'], [['$i$ before $j$'
 $$(2p_i + p_j) - (2p_j + p_i) = p_i - p_j > 0$$
 <p>So the swap makes the plan better. Therefore a sequence in which a longer order stands directly before a shorter one can never be the best. Only one kind of sequence has no such pair: sorted from short to long. $\blacksquare$</p>
 <p>This rule is called [[shortest processing time::Do the shortest work first. It gives the smallest average time in the shop. Short: SPT]]. Smith proved it in 1956, in a paper of eight pages. {{smi}} For our six orders:</p>
+<p>Test it on the smallest case. Two orders, 9 hours and 1 hour. Long first: finished at 9 and 10. Short first: at 1 and 10. The last one does not notice anything, and the first one wins 8 hours.</p>
 $$\text{average time: } ${fmt(one(FCFS).mean, 1)} \to ${fmt(one(SPT).mean, 1)} \text{ hours}$$
 <p>One third less, without any new machine. And by Little's law (S2), a shorter average time means less work in the shop at the same output. The rule that is good for the average customer is also good for the floor space.</p>
 <p>Remember how the proof works, because you will need it twice more: <b>look at two neighbors, swap them, and ask who gains.</b> It is called an exchange argument.</p>
@@ -90,7 +94,7 @@ $$\text{average time: } ${fmt(one(FCFS).mean, 1)} \to ${fmt(one(SPT).mean, 1)} \
 <p>Not all customers are equal. Give each order a weight $w$, for example the money that a waiting hour costs. We want the smallest sum of $w \cdot C$, where $C$ is the time when the order is finished. Swap two neighbors again:</p>
 <p>If $j$ goes before $i$, then $i$ is finished $p_j$ later, which costs $w_i p_j$. And $j$ is finished $p_i$ earlier, which saves $w_j p_i$. The swap is worth it if</p>
 $$w_j\,p_i > w_i\,p_j \quad\Leftrightarrow\quad \boxed{\;\frac{w_j}{p_j} > \frac{w_i}{p_i}\;}$$
-<p>So sort by <b>weight per hour</b>, the largest first. Three orders: 6 hours with weight 12, 2 hours with weight 6, 5 hours with weight 5. The ratios are 2, 3 and 1. The second one goes first, then the first, then the third.</p>
+<p>So sort by <b>weight per hour</b>, the largest first. Three orders: 6 hours with weight 12, 2 hours with weight 6, 5 hours with weight 5. The ratios are 2, 3 and 1. The second one goes first, then the first, then the third. Test the edges. If all weights are equal, the rule becomes "shortest first". If all orders take the same time, it becomes "most important first". So our first rule was only a special case.</p>
 <p>You have met this number before. In R0 the van took the boxes with the highest profit per kilogram, and a scarce machine should make the product with the highest profit <b>per hour of the bottleneck</b>. It is one idea: if something is scarce, divide by it.</p>
 <div data-ask="5"></div>` },
   { id: 'drill2', lens: 'math', title: 'Practice: sequences', html: R`<div data-drills="5-9"></div>` },
@@ -124,6 +128,7 @@ ${(() => { const L = [['As they came', one(FCFS)], ['Shortest first', one(SPT)],
   { id: 'drill3', lens: 'math', title: 'Practice: due dates', html: R`<div data-drills="10-14"></div>` },
   /* ================= Part 4 ================= */
   { id: 'gantt', lens: 'sc', title: 'First cut, then paint', html: R`
+<p>One machine was already full of surprises. A desk needs more than one.</p>
 <p>Now each order needs two machines, always in the same direction: first the saw, then the paint line. Eight orders wait. An order can be painted only when it is cut, and each machine does one order at a time.</p>
 ${tab(['Order', 1, 2, 3, 4, 5, 6, 7, 8], [['Cutting, hours', ...TWO.map(v => v[0])], ['Painting, hours', ...TWO.map(v => v[1])]])}
 <p>The goal is the [[makespan::The time from the start of the first order to the end of the last one]]: when can everybody go home? A picture with one line per machine and time to the right is called a [[Gantt chart::A picture of a schedule: one line for each machine, and bars that show which order runs when]]. Click two orders to swap them.</p>
@@ -153,6 +158,7 @@ $$\min(a_i, b_j) \le \min(a_j, b_i)$$
   { id: 'shop', lens: 'sc', title: 'Every order takes its own way', html: R`
 <p>In a real workshop, the orders do not all walk in the same direction. A cabinet goes from the saw to the drill to the paint line. A repair starts at the paint line and goes back to the drill. Each order has its own list of machines. This is called a <b>job shop</b>.</p>
 <p>Here is a small one: six orders, six machines, each order visits each machine once. All together 36 steps. Every step must wait for two things: its own order must be ready with the step before, and the machine must be free.</p>
+<p>Before you compare the rules in the figure, bet on one of them. Remember how good "shortest first" was with one machine.</p>
 <div data-fig="shop"></div>
 <p>In practice, nobody makes a complete plan. When a machine becomes free, the worker looks at the queue and takes one order by a simple rule. Such a [[dispatching rule::A simple rule that decides which waiting order a free machine takes next]] needs no computer. The picture shows what this costs. The best plan needs 55 hours. "Most work left first" needs ${span(SHOP.w[1])}, a good result. "Shortest step first" needs ${span(SHOP.s[1])}, which is 60% more. The short orders run away, and at the end the long ones are alone in an empty hall.</p>
 <div data-ask="12"></div>` },
@@ -176,10 +182,12 @@ $$s_i + p_i \le s_j + M(1 - y) \qquad\qquad s_j + p_j \le s_i + M y$$
   { id: 'drill5', lens: 'math', title: 'Practice: workshops', html: R`<div data-drills="19-22"></div>` },
   /* ================= Part 6 ================= */
   { id: 'cards', lens: 'sc', title: 'A line that controls itself', html: R`
+<p>We have made the plan cleverer and cleverer. Is it possible that the workshop needs no plan at all, at least for the next hour?</p>
 <p>At Toyota, people asked a different question. Why does a computer in an office tell the welder what to do, if the assembly next door knows exactly what it needs?</p>
 <p>So they turned the direction round. The legs stand next to the assembly in boxes of 20. On each box there is a card, in Japanese <i>kanban</i>. When the assembly opens a box, the card goes back to the welding shop. For the welder, the card is an order: "20 legs, please". <b>No card, no work.</b> There is no plan, no table and no message. The first complete description in English, from 1977, was written by four people of Toyota. {{sug}}</p>
 <p>How many cards do you need? Little's law again. The assembly uses $d$ legs an hour. From the moment when a card goes back until the full box stands there again, $T$ hours pass. During this time $d \cdot T$ legs are used. They must be in the boxes. Add a share $\alpha$ for surprises, and divide by the box:</p>
 $$\boxed{\;n = \frac{d \cdot T \cdot (1 + \alpha)}{\text{pieces per box}}\;} \qquad \frac{25 \cdot 4 \cdot 1.2}{20} = 6 \text{ cards}$$
+<p>Test the parts of the formula. If the box comes back twice as fast, half of the cards are enough. If the boxes are half as large, you need twice as many cards, for the same number of legs. Now remove cards in the figure until the assembly waits too often for your taste.</p>
 <div data-fig="cards"></div>
 <p>With 5 cards, exactly the average, the assembly stands still for ${pc(kanban(5).stop)} of the time. With 7 for only ${pc(kanban(7).stop)}. So $\alpha$ is a safety stock, and it has the same shape as in S7: each further card helps less.</p>
 <p>The most important thing is what the cards <b>limit</b>. With 6 cards there can never be more than 120 legs, whatever happens. If the assembly stops, the welder stops some hours later, when all boxes are full. In a system with a plan, he would weld until the hall is full. Hopp and Spearman say that this is the true meaning of "pull": not the card, but the limit for the work in the shop. {{hop}}</p>
@@ -202,7 +210,7 @@ ${tab(['Condition', 'What happens without it'], [['Steady need, day by day', 'A 
   { id: 'drill6', lens: 'math', title: 'Practice: cards and mixtures', html: R`<div data-drills="23-27"></div>` },
   /* ================= Part 7 ================= */
   { id: 'random', lens: 'data', title: 'New orders at every moment', html: R`
-<p>Until now, all orders were there at 7 o'clock and all times were known. At 10 o'clock an urgent order arrives, the saw is broken, and your perfect plan is old. So how good are the simple rules, if work arrives all the time? Let one machine run with a load of 90%, with 100,000 random orders. Each one gets a due date: its own work plus 0 to 20 hours.</p>
+<p>Until now, all orders were there at 7 o'clock and all times were known. At 10 o'clock an urgent order arrives, the saw is broken, and your perfect plan is old. So how good are the simple rules, if work arrives all the time? Let one machine run with a load of 90%, with 100,000 random orders. Each one gets a due date: its own work plus 0 to 20 hours. Which rule do you expect to win, and who will pay for it?</p>
 ${tab(['Rule', 'Average hours in the shop', 'Late', 'Worst delay, hours'], SIM.map(v => [v[0], fmt(v[1], 1), pc(v[2]), fmt(v[3])]))}
 <p>"Shortest first" is amazing. Less than half of the time, and only a third of the late orders, although it never looks at a due date. Then look at the last column. One order waited for <b>${SIM[1][3]} hours</b>. It was long, and there was always something shorter. Nobody decided to forget this customer. The rule did.</p>
 <p>The last line is the engineer's answer: take the good rule, and put a limit on the harm. Shortest first, but whoever has waited for 40 hours goes to the front. The average is still nearly half, and the worst case is as good as with a fair queue.</p>
@@ -228,6 +236,7 @@ ${tab(['If the question is', 'then', 'and it is'], [['How long do orders stay on
 <div data-essay="1"></div>
 <div data-essay="2"></div>` },
   { id: 'drill7', lens: 'math', title: 'Practice: the live workshop', html: R`<div data-drills="28-31"></div>` }],
+  mine: [[R`Explain it`, R`Prove to a friend with two dishes in one kitchen, 40 minutes and 5 minutes, why the short one should be cooked first. Then name the goal for which your proof is worthless.`], [R`Use it`, R`Write down your open tasks with their hours and their dates. Sort them once by length and once by date. For which goal is each list the best, and which one do you follow in reality?`], [R`Doubt it`, R`A supplier says: "On average our orders are finished in four days, better than ever." Which rule may stand behind this number, and which customer would you like to talk to?`]],
   asks: [
     { q: 'A week has 1,200 legs with 0.12 hours and 300 beams with 0.2 hours. The department has 160 hours. How many hours are missing?', num: 44, tol: .01, hint: 'Add the hours of both parts.', why: '$144 + 60 = 204$, and $204 - 160 = 44$.' },
     { q: 'On paper a department has 300 hours. Utilization 80%, efficiency 95%. How many standard hours can you plan at most?', num: 228, tol: .01, hint: 'Multiply all three.', why: '$300 \\cdot 0.8 \\cdot 0.95 = 228$. And to keep the queues short, plan a little less.' },

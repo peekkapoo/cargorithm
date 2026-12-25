@@ -36,6 +36,7 @@ Lessons.s10 = { code: 'S10', title: 'Sales and operations planning', cpim: 2, le
 <p>The monthly process in which sales, production, purchasing and finance decide this together is called [[sales and operations planning::A monthly process in which all departments agree on one plan for demand, production, stock and money. Short: S&OP]]. {{the}} The calculation is Parts 1 to 5 of this lesson. The meeting is Part 6.</p>
 <div data-ask="0"></div>` },
   { id: 'unit', lens: 'math', title: 'You cannot add desks and shelves', html: R`
+<p>A plan needs numbers, and here the first difficulty appears at once.</p>
 <p>The sales department plans three families of products for August: ${fmt(DESK[7])} desks, ${fmt(SHELF[7])} shelves and ${fmt(CAB[7])} cabinets. Is this more than in July, with ${fmt(DESK[6])}, ${fmt(SHELF[6])} and ${fmt(CAB[6])}? There are more desks and cabinets, and fewer shelves.</p>
 <p>Pieces cannot answer this question. A cabinet is much more work than a shelf. You need a unit in which all three can be added. For the question "how many people?", the right unit is <b>hours of work</b>. In T13 you found them: 2 hours for a desk, 1 for a shelf, 3 for a cabinet.</p>
 $$\begin{aligned} \text{July: } & 2 \cdot ${plain(DESK[6])} + 1 \cdot ${plain(SHELF[6])} + 3 \cdot ${plain(CAB[6])} = ${plain(D[6])} \\ \text{August: } & 2 \cdot ${plain(DESK[7])} + 1 \cdot ${plain(SHELF[7])} + 3 \cdot ${plain(CAB[7])} = ${plain(D[7])} \end{aligned}$$
@@ -50,11 +51,13 @@ ${tab(['', ...MON.slice(0, 6)], [['Hours', ...D.slice(0, 6).map(v => fmt(v))], [
 ${tab(['', ...MON.slice(6)], [['Hours', ...D.slice(6).map(v => fmt(v))], ['Workers', ...CHASE.slice(6)]])}
 <p>Together ${fmt(sum(D))} hours. That is ${fmt(sum(D) / 12)} a month, or ${sum(D) / 12 / H} workers. In August it is ${D[7] / H}, in February ${D[1] / H}. The peak is 60% above the average.</p>
 <p>And what about the errors? You know from S6 that a forecast for one product and one week can be off by half, and a forecast for a whole group and a month by a few percent. The errors of the single products partly cancel each other. So the aggregate plan is not only shorter than a plan for each product. It is also <b>more reliable</b>. Which desk in which color will be sold in August? Nobody knows in January, and nobody has to know. How many hours of work? That can be said quite well.</p>
-<p>This is the real reason to plan in two steps: first the total, early, because people and money need time. Later the single product, when you know more. S11 does the second step.</p>
+<p>An objection is natural here. By adding everything up we have thrown away the details, so the plan must be worse. It is the other way round.</p>
+<p>You must fix people and money early, and at this time only the total is known well. This is the real reason to plan in two steps: first the total, early, because people and money need time. Later the single product, when you know more. S11 does the second step.</p>
 <div data-ask="2"></div>` },
   { id: 'drill1', lens: 'math', title: 'Practice: from pieces to people', html: R`<div data-drills="0-4"></div>` },
   /* ================= Part 2 ================= */
   { id: 'levers', lens: 'sc', title: 'What does one more hour cost?', html: R`
+<p>You know the need for every month. What can you do about it, and at what price?</p>
 <p>The accountant and the personnel office give you their numbers. All costs are in thousand VND.</p>
 ${tab(['', 'Cost', 'Note'], [['A worker', '12,800 a month', `${H} hours, so 80 per hour. Paid also when there is no work`], ['Overtime', '120 per hour', 'At most 40 hours a month for each person'], ['Hiring', '8,000 per person', 'Advertisement, papers, two slow weeks at the beginning'], ['Dismissal', '12,000 per person', 'Payment at the end, and time of the office'], ['Stock', '12 per hour of work and month', 'Space, money that is tied up, damage. A desk is 2 hours, so 24']])}
 <p>The overtime has a legal frame. In Vietnam it must be paid with at least 150% on normal days. The limit is 40 hours in a month and 200 hours in a year, with exceptions up to 300 in some industries. {{vnl}} 40 hours are a quarter of a normal month. So overtime can stretch a factory by 25% for a short time, and not for a whole summer.</p>
@@ -62,6 +65,7 @@ ${tab(['', 'Cost', 'Note'], [['A worker', '12,800 a month', `${H} hours, so 80 p
 <p>There are two more levers. You can let customers wait. The cost is a discount and some lost customers, and it is hard to measure. Or you can pay another workshop to do the work. And there is a lever in another building: the <b>demand</b>. A price that is 5% lower in May moves some desks from August to May. S3 showed how, and how easily you deceive yourself about it. A good S&OP meeting asks for both sides: can we make more in August, and can we sell less in August?</p>
 <div data-ask="3"></div>` },
   { id: 'early', lens: 'math', title: 'How early should you build?', html: R`
+<p>A list of prices is not yet a decision. A decision compares two of them. So take the levers in pairs.</p>
 <p>You need one additional hour of work in August. Everybody already works full time. First way: overtime in August, 120. Second way: somebody has free time in an earlier month and makes the desk then. The hour itself is paid in any case, 80. But the finished work lies in the warehouse, 12 for each month.</p>
 <p>With $k$ months between building and selling, the second way costs $80 + 12k$. It is better as long as</p>
 $$80 + 12k < 120 \quad\Longleftrightarrow\quad k < \frac{40}{12} \approx 3.3$$
@@ -73,6 +77,7 @@ $$80 + 12k < 120 \quad\Longleftrightarrow\quad k < \frac{40}{12} \approx 3.3$$
 <p>Next question: hire somebody for the summer, or let the others work overtime? A new worker for $k$ months costs 8,000 at the beginning, 12,000 at the end, and 12,800 for each month. He gives $160k$ hours. So one hour costs</p>
 $$\frac{20{,}000 + 12{,}800\,k}{160\,k} = 80 + \frac{125}{k}$$
 <p>For one month this is 205, much more than overtime. For four months it is ${fmt(80 + 125 / 4, 1)}. The border is at $\frac{125}{k} = 40$, so $k = 3.1$. <b>Hire for four months or more. For a shorter peak, use overtime.</b></p>
+<p>All three prices are in one figure. Move the months, and look for the point where all three lines nearly meet.</p>
 <div data-fig="price"></div>
 <p>And the other direction: in October there is too little work for ten people. Do you dismiss them, if you need them again in some months? To dismiss and hire again costs 20,000. To keep somebody without work costs 12,800 a month. Break-even: ${fmt(20 / 12.8, 1)} months. So on paper, keep people for one empty month, and not for two.</p>
 <p>On paper. This number contains no experience, no trust, and no reputation in the town. A dismissed carpenter takes ten years of knowledge with him, and the next one makes more mistakes. If you think that it is worth 20,000 more, put it into the calculation. Then the answer is three months. It is better to write down a rough number than to say "people are important" and then calculate without them.</p>
@@ -80,6 +85,7 @@ $$\frac{20{,}000 + 12{,}800\,k}{160\,k} = 80 + \frac{125}{k}$$
   { id: 'drill2', lens: 'math', title: 'Practice: break-even', html: R`<div data-drills="5-9"></div>` },
   /* ================= Part 3 ================= */
   { id: 'chase', lens: 'sc', title: 'Plan A: follow the demand', html: R`
+<p>With these rules you could already build a good plan. But first study the two extreme ones. They are easy to calculate, and every real plan lies between them.</p>
 <p>In December the factory has ${W0} workers and ${I0} hours of finished work in the warehouse. The same ${I0} should be there at the end of the year: a safety stock for surprises (S7).</p>
 <p>The first pure plan is the [[chase strategy::Production follows the demand every month. The stock stays constant, the number of people changes]]. In every month, make exactly what is sold. You read the number of workers from the table in Part 1: ${CHASE.join(', ')}.</p>
 <p>Now count the changes. From ${W0} in December to 20 in January: nothing. To 15: 5 dismissals. To 20: 5 hired. And so on. Over the year ${pC.hire} are hired and ${pC.fire} are dismissed. (${W0} + ${pC.hire} − ${pC.fire} = 16, the number in December. Always make this check.)</p>
@@ -95,18 +101,21 @@ ${tab(['Until', 'Demand so far', 'Minus 800, per month', 'Workers'], [4, 6, 7, 8
 <p>The hardest moment is not August, the month with the highest demand. It is <b>September</b>. The high months have eaten the stock, and September is still above the average. You need ${fmt(Math.max(...RATE) / H, 1)} workers, so 27.</p>
 <p>The cost: wages ${m1(pL.c[0])}, seven people hired ${pL.c[2]}, stock ${m1(pL.c[4])}. Together ${m1(pL.total)}, that is <b>${m1(pL.over)}</b> above the wages of the work itself. And at the end of the year ${fmt(pL.I[11])} hours lie in the warehouse, much more than the ${I0} that you wanted.</p>
 <div data-ask="7"></div>
+<p>You could have found the wrong answer, 25, with a correct average. The year has twelve conditions, and the average knows only one of them.</p>
 <div data-run="1"></div>` },
   { id: 'cum', lens: 'math', title: 'The whole year in one picture', html: R`
 <p>There is a picture that every production planner should have in his head. Draw the <b>sum</b> of the demand since January. Draw the sum of the production, together with the stock from last year. The vertical distance between both curves is the stock. If the production curve goes below the demand curve, a customer is waiting.</p>
+<p>Set the workers to 25 in the figure and look for the first month in which a customer waits. Then add people until it works.</p>
 <div data-fig="cum"></div>
 <p>The slope of the demand curve is the demand of the month: flat in February, steep in August. The slope of the production curve is the number of workers. A chase plan copies the demand curve, a little above it. A level plan is a straight line. So the question "level plan with the fewest people" becomes: what is the flattest line from the point ${I0} that stays above the curve? Imagine a stretched rope. It touches the curve at one point, in September. This is the maximum in the box above, as a picture.</p>
 <p>Now you also see what every other plan is: a line with some bends that stays above the demand. Each bend costs hiring or dismissal. Each piece of distance costs storage. A planner looks for a line with few bends that stays close to the curve.</p>
 <div data-ask="8"></div>` },
   { id: 'duel', lens: 'sc', title: 'Line by line', html: R`
+<p>Two plans, two characters. Which one is better? Let the costs speak first.</p>
 ${tab(['Million VND', 'Chase', 'Level, 27 workers', 'Level, 26 and overtime'], [['Wages', ...[pC, pL, L26].map(p => m1(p.c[0]))], ['Overtime', ...[pC, pL, L26].map(p => m1(p.c[1]))], ['Hiring and dismissal', ...[pC, pL, L26].map(p => m1(p.c[2] + p.c[3]))], ['Stock', ...[pC, pL, L26].map(p => m1(p.c[4]))], ['<b>Above the work itself</b>', ...[pC, pL, L26].map(p => `<b>${m1(p.over)}</b>`)], ['Highest stock, hours', ...[pC, pL, L26].map(p => fmt(Math.max(...p.I)))]])}
 <p>In the last column, one worker less stays all year, and the missing 320 hours in September are made with overtime. This is 12 hours for each person, and it saves ${fmt(pL.total - L26.total)} million. The strict level plan pays a whole year of wages for a problem of one month.</p>
 <p>Chase or level? With these prices, chase is better than the strict level plan and about the same as the clever one. But it is a close race, and small changes turn it around. If hiring and dismissal were free, chase would win clearly. If storage were free, level would. What do you know about real companies? Buxey visited 42 factories with seasonal sales. Most of them used a form of chase. Their reason was not a calculation with five prices. They wanted to work "just in time", and a warehouse full of finished goods was a risk that they did not want. {{bu1}} {{bu2}}</p>
-<p>That is a good reason, and our table does not contain it. A desk that is made in March for August is a bet. An unsold desk in October costs much more than 12 a month. Keep this in mind until Part 7.</p>
+<p>Was this a mistake of 42 managers? No. They had a good reason, and our table does not contain it. A desk that is made in March for August is a bet. An unsold desk in October costs much more than 12 a month. Keep this in mind until Part 7.</p>
 <div data-ask="9"></div>
 <div data-run="2"></div>` },
   { id: 'drill3', lens: 'math', title: 'Practice: chase and level', html: R`<div data-drills="10-14"></div>` },
@@ -127,13 +136,15 @@ ${tab(['', ...MON.slice(6)], [['Workers', ...TWO.slice(6)], ['Production', ...TW
 <div data-ask="11"></div>` },
   { id: 'local', lens: 'math', title: 'Why it becomes difficult', html: R`
 <p>You have probably noticed two things. The first improvements are easy. Then it becomes strange: every single change makes the plan worse, although you know that it is not the best one yet.</p>
-<p>The reason is that good changes come in <b>pairs or groups</b>. Take the plan with two seasons. One worker less in April saves 12.8 million. Alone it is forbidden, because then 160 hours are missing at the end of December. You must add 160 hours of overtime in December at the same time. Now the calculation is: −12.8 for the wage, +19.2 for the overtime, and −${fmt(8 * 160 * .012, 2)} because 160 hours less lie in the warehouse for 8 months. Together −${fmt(12.8 + 15.36 - 19.2, 2)}: a small win. You would not find it by changing one number at a time.</p>
+<p>Is it your fault?</p>
+<p>No. The reason is that good changes come in <b>pairs or groups</b>. Take the plan with two seasons. One worker less in April saves 12.8 million. Alone it is forbidden, because then 160 hours are missing at the end of December. You must add 160 hours of overtime in December at the same time. Now the calculation is: −12.8 for the wage, +19.2 for the overtime, and −${fmt(8 * 160 * .012, 2)} because 160 hours less lie in the warehouse for 8 months. Together −${fmt(12.8 + 15.36 - 19.2, 2)}: a small win. You would not find it by changing one number at a time.</p>
 <p>How many plans are there? If you choose between 15 and 40 workers in every month, $26^{12}$, which is about $10^{17}$, and that is without overtime. In R0 you learned what this means: a computer that tests a billion plans per second needs ${fmt(26 ** 12 / 1e9 / 86400 / 365, 0)} years.</p>
 <p>People have used simple tables and good rules for this problem for decades, and they often get close. But "close" remains a feeling, until you can compare with the best. To find the best, you must describe the problem so exactly that a machine can search for you. Notice that you have already done half of this work. You know the decisions, the costs and the limits. In R1 you will only write them down.</p>
 <div data-ask="12"></div>` },
   { id: 'drill4', lens: 'math', title: 'Practice: change a plan', html: R`<div data-drills="15-19"></div>` },
   /* ================= Part 5 ================= */
   { id: 'square', lens: 'math', title: 'Changes cost by their square', html: R`
+<p>You have found by trying that a calm plan with a few bends is cheap.</p>
 <p>Is there a deeper reason why calm production is cheap? Take a factory in which an hour becomes more expensive, the more you want from it. First the normal hours, then overtime, then night work, then mistakes of tired people. The cost of a month is then a curve that bends upwards. The simplest one is $c \cdot P^2$ for a production $P$.</p>
 <p>Two months with together 200 units: twice 100 costs $c(100^2 + 100^2) = 20{,}000c$. The same amount as 60 and 140 costs $c(3{,}600 + 19{,}600) = 23{,}200c$. The difference is $3{,}200c = 2 \cdot 40^2 c$, two times the square of the distance from the mean. This is no accident. Write each month as mean plus distance, $P_t = \bar P + d_t$. The distances add up to 0. So</p>
 $$\sum_{t=1}^n P_t^2 = \sum_t (\bar P + d_t)^2 = n\bar P^2 + 2\bar P \underbrace{\sum_t d_t}_{0} + \sum_t d_t^2$$
@@ -149,12 +160,13 @@ $$2a(P - P_0) + 2b(S_0 + P - F - S^*) = 0 \quad\Rightarrow\quad P = \frac{a}{a+b
 <p>Read it slowly. The second bracket is what a pure chase plan would make: the sales, plus what is missing on the shelf. The first is what the calm plan would make: the same as last month. The best is a <b>weighted average</b> of both. With $w = \frac{b}{a+b}$:</p>
 $$\boxed{\;P = (1 - w) \cdot \text{last month} + w \cdot \text{chase}\;}$$
 <p>If changes are expensive, $w$ is small. If stock is expensive, $w$ is near 1. You have seen this form before: it is exponential smoothing (S6), now for the production. And S9 used it against the bullwhip.</p>
-<p>Holt, Modigliani and Simon did this in 1955 for a paint factory, with two decisions (production and people) and with forecasts for many months. {{hms}} The result was a line of numbers for the wall: multiply the forecast of next month by this, the stock by that, add up, done. No computer was needed. Such a formula is called a <b>linear decision rule</b>. Modigliani and Simon later received Nobel Prizes, for other work.</p>
+<p>Holt, Modigliani and Simon did this in 1955 for a paint factory, with two decisions (production and people) and with forecasts for many months. {{hms}} The result was a line of numbers for the wall: multiply the forecast of next month by this, the stock by that, add up, done. No computer was needed. Such a formula is called a <b>linear decision rule</b>. Modigliani and Simon later received Nobel Prizes, for other work. You will see in a moment what became of it.</p>
 <div data-ask="14"></div>` },
   { id: 'horizon', lens: 'data', title: 'Test it with real sales', html: R`
 <p>Theory is cheap. Here are five years of real monthly sales of a plastics manufacturer. {{fma}} They grow, and every summer is about ${fmt(Math.max(...year(2)) / Math.min(...year(2)), 1)} times as high as the winter. We play the last three years. In each month the forecast is simple: the same month of last year, times the growth of the last twelve months. Its error is about 6%.</p>
 <p>First the rule from above, which looks only at the next month:</p>
 ${tab(['$w$', 'Average change of production', 'Lowest stock', 'Highest stock'], [1, .5, .3].map(w => { const r = near(w); return [w === 1 ? '1 (chase)' : fmt(w, 1), fmt(r.d), fmt(r.lo), fmt(r.hi)]; }))}
+<p>You expect that a small $w$ makes the production calm. Look at the first column again.</p>
 <p>A disappointment. The "calm" rule with $w = 0.3$ changes the production <b>more</b> than chase, and the stock swings wildly as well. What has gone wrong? In spring the demand rises, and the rule follows too slowly. The stock falls. Then it must produce more than the demand to fill the shelf again, just when the season ends. It is always late, and then it overshoots. This is the bullwhip of S9, made at home.</p>
 <p>The mistake is not the smoothing. The mistake is to look only one month ahead, although we <b>know</b> that summer will come. So let the rule look $k$ months ahead: take the forecast of the next $k$ months, add what is missing on the shelf, and divide by $k$.</p>
 $$P = \frac{F_1 + F_2 + \dots + F_k + S^* - S_0}{k}$$
@@ -175,6 +187,7 @@ ${tab(['Looks ahead', 'Average change', 'Lowest stock', 'Highest stock', 'Averag
   { id: 'drill5', lens: 'math', title: 'Practice: squares and rules', html: R`<div data-drills="20-24"></div>` },
   /* ================= Part 6 ================= */
   { id: 'rooms', lens: 'sc', title: 'Four rooms, four plans', html: R`
+<p>The calculation is finished. If companies consisted of one person, the lesson could end here.</p>
 <p>So far, one person had all numbers. In a real company they sit in different rooms. In January you visit all of them.</p>
 <ul><li><b>Sales</b>: "We plan 10% more than last year." You find out that the bonus depends on the target, and that the true expectation is 4%. In the autumn they will say "at least 10%, please make sure that we have enough".</li><li><b>Production</b>: "We plan with 5% less than sales says. They always exaggerate." They are proud of the output per hour and love long runs of the same desk.</li><li><b>Purchasing</b> ordered wood in December, for the plan of October.</li><li><b>Finance</b> has a budget from last August. In it, the stock at the end of June is half of what you need for a level plan.</li></ul>
 <p>Nobody is stupid, and nobody lies very much. Each room optimizes its own number. But the company now has four plans, and the customer gets the smallest of them. In S9 you saw what happens in a chain of companies in which everybody looks only at the next one. It happens inside one company, too.</p>
@@ -182,12 +195,14 @@ ${tab(['Looks ahead', 'Average change', 'Lowest stock', 'Highest stock', 'Averag
 <div data-ask="17"></div>` },
   { id: 'views', lens: 'sc', title: 'The same plan in four languages', html: R`
 <p>You cannot convince anybody with "above the work itself: ${m1(pT.over)}". Each department must see what the plan means for its own work. So translate it. For our factory, one hour of finished work is worth about 200 thousand VND in the books and needs 0.15 m² of space.</p>
+<p>Go through the four plans in the figure. For each plan, find the person who will say no.</p>
 <div data-fig="views"></div>
 <p>The strict level plan puts ${fmt(Math.max(...pL.I))} hours of work into the warehouse in May. That is ${fmt(Math.max(...pL.I) * .2)} million VND and ${fmt(Math.max(...pL.I) * .15)} m². The factory has 500 m². So this plan does not exist, whatever it costs! In our calculation the space was only a price for each hour. A real warehouse has walls. A wall is not a price, it is a <b>limit</b>. A good meeting finds exactly such things, because somebody who knows the warehouse sits at the table.</p>
 <p>And the plan with two seasons? ${fmt(Math.max(...pT.I) * .15)} m² at the peak. This is slightly too much as well. Rent some space for two months, or change the plan a little. Now there is something concrete to talk about.</p>
 <div data-ask="18"></div>
 <div data-essay="1"></div>` },
   { id: 'steps', lens: 'sc', title: 'A month in five steps', html: R`
+<p>How does one plan come out of four rooms every month? It needs an order, because each question depends on the answer to the one before.</p>
 <p>Researchers have compared many descriptions of S&OP. The details differ, but the order is nearly always the same. {{the}}</p>
 ${tab(['Step', 'Who', 'What comes out'], [['1. Collect the data', 'Planner', 'Sales, stock and production of last month. Where were we wrong?'], ['2. Demand review', 'Sales, marketing, planner', 'One forecast without a limit: what would customers buy? With the reasons written down'], ['3. Supply review', 'Production, purchasing, logistics', 'What can we make and buy? Where is the bottleneck? Two or three plans with their costs'], ['4. Preparation meeting', 'All, with finance', 'Solve what can be solved. Make a list of the open decisions, each with options and prices'], ['5. Decision meeting', 'The managers', 'One plan. Decisions, names and dates. One page']])}
 <p>Some rules that make the difference between a meeting and a decision:</p>
@@ -202,6 +217,7 @@ ${tab(['Step', 'Who', 'What comes out'], [['1. Collect the data', 'Planner', 'Sa
   { id: 'drill6', lens: 'math', title: 'Practice: numbers for the meeting', html: R`<div data-drills="25-28"></div>` },
   /* ================= Part 7 ================= */
   { id: 'wrong', lens: 'data', title: 'The fifth year', html: R`
+<p>You have a plan, and everybody has agreed. Now the year begins, and it has not read the plan.</p>
 <p>Back to the real plastics factory. You stand at the end of year 4. Sales have grown by about 10% each year: ${YS.slice(0, 4).map(v => fmt(v)).join(', ')}. So you take year 4 and multiply every month by ${fmt(G5, 2)}. The forecast for year 5 is ${fmt(sum(F5))}. Nobody could say that this is stupid.</p>
 <p>You decide for a level plan: ${fmt(M5)} every month. Your calculation says that the highest stock will be ${fmt(Math.max(...planS))}, in ${MON[planS.indexOf(Math.max(...planS))]}, and that at the end of the year nearly nothing is left. Now watch what really happened.</p>
 <div data-fig="roll"></div>
@@ -223,9 +239,10 @@ ${tab(['Months ahead', 'What may still change'], [['1 to 2', 'Nothing, except in
 <p>The last point is not decoration. In our case the plan that treats people better was also the cheaper one, because change is expensive. This is often so. But not always, and then somebody must decide. The model can show the price of being decent: "this plan costs 30 million more and keeps ten people". With such a sentence, a manager can decide. With "it is not possible" he cannot.</p>
 <div data-ask="23"></div>` },
   { id: 'report', lens: 'sc', title: 'One page for the owner', html: R`
-<p>The owner has ten minutes. The page needs four things: what you propose, what it costs compared with the alternatives, what he must decide today, and what could go wrong. The method belongs into the appendix.</p>
+<p>The owner has ten minutes. The page needs four things: what you propose, what it costs compared with the alternatives, what he must decide today, and what could go wrong. The method belongs into the appendix. Go back to the choice that you made in the first section. Is it in your plan? And which number has changed your mind?</p>
 <div data-essay="2"></div>` },
   { id: 'drill7', lens: 'math', title: 'Practice: plan again', html: R`<div data-drills="29-32"></div>` }],
+  mine: [[R`Explain it`, R`Explain to the owner why 25 people are enough for the whole year and still too few. Use the picture of the rope, and no formula.`], [R`Use it`, R`Take a job of yours with a peak, such as the weeks before exams. What would chase, level and two seasons mean for your hours? Which cost makes each of them unpleasant?`], [R`Doubt it`, R`A company says that its new planning method saves 29%. Which three questions from the paint factory would you ask before you believe it?`]],
   asks: [
     { q: 'A company decides in July how many people will work in July. What goes wrong?', opts: [['Hiring and training take weeks, so the decision comes too late', 'The lead time of a worker is often longer than the lead time of the wood.'], ['Nothing. In July the demand is known best', 'It is known best, and nothing can be changed any more.'], ['The strategy of the company changes too often', 'The number of people for one summer is not a strategy.']] },
     { q: 'In May, 900 desks, 1,400 shelves and 300 cabinets are planned. How many workers are needed? One decimal.', num: (1800 + 1400 + 900) / 160, tol: .06, hint: '$2 \\cdot 900 + 1{,}400 + 3 \\cdot 300$, divided by 160.', why: '4,100 hours, divided by 160: 25.6 workers.' },

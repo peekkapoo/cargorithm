@@ -31,6 +31,7 @@ Lessons.r1 = { code: 'R1', title: 'Building an optimization model', cpim: null, 
   sections: [
   /* ================= Part 1 ================= */
   { id: 'order', lens: 'sc', title: 'A Monday with four voices', html: R`
+<p>In S10 you fought for a good plan, and a bar told you that a better one exists. You could not find it, because the good changes come in groups. Today you learn to describe a problem so exactly that a machine can search for you. We begin with a small one.</p>
 <p>It is Monday in the furniture factory. You want to plan the week. Four people tell you what they know:</p>
 <ul><li><b>Production</b>: "We have 25 people this week, so 1,000 hours. A desk takes 2 hours, a shelf 1, a cabinet 3."</li><li><b>Purchasing</b>: "1,900 boards have arrived. You know the parts list: 2 for a desk, 4 for a shelf, 5 for a cabinet."</li><li><b>Sales</b>: "A hotel has ordered 30 cabinets. We signed it. Everything else that you make, I can sell."</li><li><b>Finance</b>: "After the material, a desk brings 2,157 thousand VND, a shelf 1,248, a cabinet 2,555."</li></ul>
 <p>From R0 you know the three questions. What can I decide? What do I want? What stops me? There is a fourth one, and professionals ask it first: <b>which numbers are given</b>, and by whom? Write them in a list of their own, with a unit and a name. When the plan looks strange on Thursday, you will want to know who said "1,900".</p>
@@ -38,19 +39,23 @@ ${tab(['Question', 'Answer', 'Words'], [['Given', 'Hours, boards, contract, marg
 <p>In R0 you had two decisions, and a ruler was enough. Now there are three, soon there will be sixty. So this lesson is not about how to find the best plan. The computer does it. It is about the step before: turning what people say into a model that means the same. If this step is wrong, the computer finds the perfect answer to another question.</p>
 <div data-ask="0"></div>` },
   { id: 'sentence', lens: 'math', title: 'A small dictionary', html: R`
+<p>How do sentences become formulas? You do not need inspiration for this. You need a dictionary and some practice.</p>
 <p>Most limits in companies come in about eight forms. Learn to hear them.</p>
 ${tab(['Somebody says', 'You write', 'Think of'], [['"We have only 1,000 hours."', '$2d + s + 3k \\le 1000$', 'At most: $\\le$'], ['"The hotel gets 30 cabinets."', '$k \\ge 30$', 'At least: $\\ge$. (Is exactly 30 meant, or may you make more?)'], ['"All shelves of the old stock must go: 60 pieces."', '$s = 60$', 'Exactly: $=$'], ['"For each desk we also need a chair."', '$h \\ge d$', 'Chairs $h$. More chairs than desks are fine'], ['"Twice as many shelves as desks."', '$s = 2d$', 'Test it with numbers!'], ['"At least 30% of the pieces must be desks."', '$d \\ge 0.3\\,(d + s + k)$', 'A share of a total'], ['"Not more than 50 pieces of difference between desks and shelves."', '$d - s \\le 50$ and $s - d \\le 50$', 'A distance needs two rules'], ['"What comes in must go out."', 'in $=$ out', 'A balance. The most important form of all']])}
 <p>Look at the sixth line. As a fraction it would be $\frac{d}{d + s + k} \ge 0.3$. This is not linear, because decisions stand under the line. Multiply by the total, which is positive, and it becomes linear (T1). Put everything on one side: $0.7d - 0.3s - 0.3k \ge 0$. Now it is an ordinary row of numbers.</p>
 <p>And look at the word "gets" in the second line. Does it mean at least, or exactly? People do not speak in $\ge$ and $=$. Asking is part of the job. In general, $\ge$ is safer than $=$, because it leaves more freedom. If more cabinets are bad, the solver will not make more.</p>
 <div data-ask="1"></div>` },
   { id: 'reverse', lens: 'math', title: 'Six times as many students', html: R`
+<p>The dictionary looks harmless. One line in it has made better people than us stumble, and it is the shortest one.</p>
 <p>"There are six times as many students as professors at this university. Write this as an equation with $S$ and $P$." Do it before you read on.</p>
 <p>In a famous study, 150 students of calculus, most of them future engineers, got this question. 37% were wrong, and most of them wrote $6S = P$. {{cle}} It is the order of the words: six, students, professors. But put in numbers. With 10 professors there are 60 students. $6 \cdot 60 = 10$? No. The right equation is $S = 6P$.</p>
 <p>This is not a mistake of stupid people. The eye reads from left to right, and it wants to write from left to right. In a model with two hundred rows, such a row does not look wrong. The computer accepts it, and the plan contains far too many or far too few.</p>
+<p>Choose the three sentences in the figure, and look for an example that catches the wrong formula. Not every example does. With 0 desks and 0 shelves, both formulas look right.</p>
 <div data-fig="trans"></div>
 <p>The protection is always the same, and it takes ten seconds: <b>invent a small example that is true, and put it into your formula. Then one that is false.</b> The first must fit, and the second must not. "Twice as many shelves as desks": 10 desks and 20 shelves. $s = 2d$: 20 = 20, fine. $2s = d$: 40 = 10, wrong.</p>
 <div data-ask="2"></div>` },
   { id: 'unit', lens: 'math', title: 'Every row has a unit', html: R`
+<p>A small example tests the logic of a row. It does not find every mistake. The most expensive ones are often only a wrong unit.</p>
 <p>The second test you know from R0: units. In each row, all parts must have the same unit, also the right side.</p>
 <p>Take the storage cost of S10: 12 thousand VND per hour of work and month. The wage: 12.8 million VND per person and month. If you write $12.8\,W + 12\,S$, you have added millions and thousands. The model will believe that storing one hour of work costs as much as a worker, and it will never store anything. Choose <b>one</b> unit for money at the beginning, write it at the top, and convert everything before it enters the model: $12.8\,W + 0.012\,S$.</p>
 <p>The same with time. "The machine makes 12 pieces per hour" is not hours per piece. In a row of hours you need $\frac{1}{12}$ hour for each piece. And "2% scrap" means: for 100 good pieces you must start $\frac{100}{0.98} = 102.04$, and not 102.</p>
@@ -59,6 +64,7 @@ ${tab(['Somebody says', 'You write', 'Think of'], [['"We have only 1,000 hours."
   { id: 'drill1', lens: 'math', title: 'Practice: translate', html: R`<div data-drills="0-4"></div>` },
   /* ================= Part 2 ================= */
   { id: 'shape', lens: 'math', title: 'The form that the machine wants', html: R`
+<p>You have a list of sentences that are now formulas. A computer cannot read a list of ideas. It wants a table, and you know this table already.</p>
 <p>With T12 you can write the whole week in three lines. Put the decisions into a vector $x = (d, s, k)$. (Now you see why the cabinets got the letter $k$: $c$ is needed.) The margins are a vector $c$, the use of hours and boards is a matrix $A$, the limits are a vector $b$:</p>
 $$\max\; c^T x \quad\text{with}\quad A x \le b,\; x \ge l \qquad c = \begin{pmatrix} 2157 \\ 1248 \\ 2555 \end{pmatrix},\; A = \begin{pmatrix} 2 & 1 & 3 \\ 2 & 4 & 5 \end{pmatrix},\; b = \begin{pmatrix} 1000 \\ 1900 \end{pmatrix},\; l = \begin{pmatrix} 0 \\ 0 \\ 30 \end{pmatrix}$$
 <p>Each <b>row</b> of $A$ is one limit. Each <b>column</b> is one decision: everything that one desk uses. That is all. Every linear model in the world, from a bakery to an airline, is such a $c$, $A$ and $b$. The airline only has a few million rows.</p>
@@ -68,9 +74,10 @@ $$\max\; c^T x \quad\text{with}\quad A x \le b,\; x \ge l \qquad c = \begin{pmat
   { id: 'solver', lens: 'tech', title: 'Call the solver', html: R`
 <p>A program that finds the best plan of such a model is called a [[solver::A program that takes c, A and b and finds the best x, with a proof that nothing is better]]. There are expensive ones and free ones. We use HiGHS from the University of Edinburgh, one of the best free solvers. {{hgh}} It is built into the Python library scipy, and it also runs here on this page, inside your browser. The first time, it needs a moment to load.</p>
 <div data-run="0"></div>
-<p>The answer comes at once: 315 desks, 280 shelves and 30 cabinets, for ${fmt(1105545)} thousand VND. Test it with your hands, as you would test the work of a new colleague. Hours: $2 \cdot 315 + 280 + 3 \cdot 30 = 1000$. Boards: $2 \cdot 315 + 4 \cdot 280 + 5 \cdot 30 = 1900$. Both are completely used. That fits with R0: the best plan lies in a corner. With three decisions, three limits hold it: hours, boards, and the contract.</p>
+<p>The answer comes at once: 315 desks, 280 shelves and 30 cabinets, for ${fmt(1105545)} thousand VND. Test it with your hands, as you would test the work of a new colleague. Hours: $2 \cdot 315 + 280 + 3 \cdot 30 = 1000$. Boards: $2 \cdot 315 + 4 \cdot 280 + 5 \cdot 30 = 1900$. Both are completely used. That fits with R0: the best plan lies in a corner. With three decisions, three limits hold it: hours, boards, and the contract. Count this always: as many limits that hold as decisions. If there are fewer, there is some freedom left, and other plans are equally good.</p>
 <div data-ask="5"></div>` },
   { id: 'answer', lens: 'math', title: 'It tells you more than the plan', html: R`
+<p>Most beginners copy the plan and close the program. They leave the best part behind.</p>
 <p>Always read four things, in this order.</p>
 <p><b>1. The status.</b> "Optimal" means: found and proved. "Infeasible": no plan meets all limits. "Unbounded": the profit can grow forever, so a limit is missing. If you print <code>x</code> without looking at the status, one day you will send an empty plan to the workshop.</p>
 <p><b>2. The value</b> of the objective. Does the order of magnitude make sense? A thousand hours, and an hour of work brings about a thousand thousand VND. Yes.</p>
@@ -83,6 +90,7 @@ ${tab(['Limit', 'Shadow price', 'In words'], [['Hours', '1,022', 'One more hour 
   { id: 'drill2', lens: 'math', title: 'Practice: read the machine', html: R`<div data-drills="5-9"></div>` },
   /* ================= Part 3 ================= */
   { id: 'time', lens: 'sc', title: 'Twelve months are not one large month', html: R`
+<p>The week was a warm-up, small enough to check by hand. The question of this lesson is the year.</p>
 <p>Back to the year of S10. Demand for twelve months, ${fmt(sum(D))} hours together. 20 people today, 800 hours in stock. What is different from the week?</p>
 <p>The months hang together. What you do in May changes what is possible in August. If you made twelve small models, one for each month, nobody would ever build stock, because in its own month it only costs money. So all months must be in <b>one</b> model, and something must connect them.</p>
 <p>First the decisions. In each month $t$ you decide five things:</p>
@@ -95,6 +103,7 @@ $$S_{t-1} + 160\,W_t + O_t - D_t = S_t \qquad (S_0 = 800)$$
 <p>And for the people:</p>
 $$W_{t-1} + H_t - F_t = W_t \qquad (W_0 = 20)$$
 <p>Such a row is called a [[balance equation::What was there plus what comes in minus what goes out is what is there now]]. If you have it, you have half of the model. Stock, people, money, pallets, trucks at a depot: the form never changes. You will meet it again in S11, S12, S16, R5 and R10.</p>
+<p>Test the first row with January. $800 + 160 \cdot 20 + 0 - 3{,}200 = 800$. The stock is the same as before, and this is what S10 found.</p>
 <p>Three more rules are missing:</p>
 $$O_t \le 40\,W_t \qquad\qquad S_{12} \ge 800 \qquad\qquad \text{all variables} \ge 0$$
 <p>Look at the first one. On the right side stands a decision, not a number. That is allowed. Bring it to the left, $O_t - 40W_t \le 0$, and it is an ordinary row. And do not forget the innocent one at the end. $S_t \ge 0$ says that nobody waits. Without it, the solver would deliver desks in August that do not exist, and "store" minus 5,000 hours, for a negative cost.</p>
@@ -106,7 +115,9 @@ $$\boxed{\begin{aligned} \min \quad & \sum_{t=1}^{12} \big(12.8\,W_t + 8\,H_t + 
 <p>Whenever you want to add a rule, ask first: would the best plan break it at all? A rule that nobody wants to break only makes the model longer. But be careful: the argument needs that both cost money. If dismissals were free, the solver could do silly things, and it would even be right.</p>
 <div data-ask="9"></div>` },
   { id: 'count', lens: 'data', title: 'What does it look like inside?', html: R`
+<p>Will such a model still work for a real company? This depends on its size, and also on something that you can see better than calculate.</p>
 <p>Count. 5 variables for each of 12 months: 60 columns. Rows: 12 for the people, 12 for the stock, 12 for the overtime, 1 for the end: 37. So $A$ has $37 \cdot 60 = 2{,}220$ places. How many are not zero?</p>
+<p>Choose some rows in the figure, and say which sentence each of them is.</p>
 <div data-fig="matrix"></div>
 <p>Only 119, or 5%. Each row speaks only about one month and its neighbor. The two diagonals side by side are the connection: the stock of March is in the row of March and in the row of April. This staircase is the typical picture of planning over time.</p>
 <p>It is good news. A plan for 500 products, 52 weeks and 10 machines has perhaps 80,000 columns, and a table of billions of places. But nearly all are empty, and a good solver stores and touches only the others, as you saw in T12. That is why such models can be solved in seconds on a normal computer.</p>
@@ -117,10 +128,11 @@ $$\boxed{\begin{aligned} \min \quad & \sum_{t=1}^{12} \big(12.8\,W_t + 8\,H_t + 
 <p>The solver wants $c$, $A$ and $b$. Nobody types 2,220 numbers. A program fills the table, row by row, in a loop over the months. The only difficulty is to know the column of each variable. Give every kind of variable a block of 12 columns: $W$ gets 0 to 11, $H$ 12 to 23, and so on. Then $S$ of month $t$ stands in column $48 + t$.</p>
 <div data-run="1"></div>
 <p>${fmt(LPV, 2)} million VND. Your plan with two seasons in S10 cost ${fmt(pT.total, 2)}. And now you know something that you could never know by hand: <b>there is no better plan</b>. Not one of $10^{17}$. This is the difference between a good rule and an optimization.</p>
-<p>And yet the difference is only ${fmt(pT.total - LPV, 1)} million, or ${pc(pT.total / LPV - 1, 1)}. Is this disappointing? No. The wages of 3,840 are in both plans. In the part that you can really influence, ${m1(pT.over)} against ${m1(LPV - 3840)}, it is ${pc(1 - (LPV - 3840) / pT.over)}.</p>
+<p>And yet the difference is only ${fmt(pT.total - LPV, 1)} million, or ${pc(pT.total / LPV - 1, 1)}. Is this disappointing? No. The wages of 3,840 are in both plans. In the part that you can really influence, ${m1(pT.over)} against ${m1(LPV - 3840)}, it is ${pc(1 - (LPV - 3840) / pT.over)}. In R0 you learned to divide by the right number. Here it changes 1.3% into something worth talking about.</p>
 <div data-ask="11"></div>` },
   { id: 'why', lens: 'sc', title: 'Do not believe it. Understand it', html: R`
 <p>A plan that nobody understands will not be used, and rightly so. Geoffrion, who planned distribution networks for large companies, wrote a sentence in 1976 that every modeler knows: "The purpose of mathematical programming is insight, not numbers." {{gef}} So ask why the plan looks like this.</p>
+<p>Switch between your plan and the plan of the solver. Try to give a reason for each difference before you read mine.</p>
 <div data-fig="plan"></div>
 <p>With the rules of thumb from S10 you can explain nearly everything:</p>
 <ul><li><b>Ten new people in May, and not in April.</b> From May on, work for August lies in the warehouse for at most 3 months. You calculated: up to 3 months early is cheaper than overtime, 4 months is not.</li><li><b>They stay five months.</b> A contract pays from four months on.</li><li><b>${fmt(960)} hours of overtime in August.</b> The peak that remains is one month long. For one month, overtime is the cheapest way.</li><li><b>The stock is 0 in August, September and October.</b> Every hour that lies there after the peak only costs money.</li><li><b>23, 21, 20 in autumn.</b> Then the demand goes down step by step, and nobody will be needed again soon.</li></ul>
@@ -128,6 +140,7 @@ $$\boxed{\begin{aligned} \min \quad & \sum_{t=1}^{12} \big(12.8\,W_t + 8\,H_t + 
 <p>If you find a line in a solution that you cannot explain, you have found either a mistake in the model or something new about your company. Both are worth the time.</p>
 <div data-ask="12"></div>` },
   { id: 'price', lens: 'math', title: 'What does an hour cost in August?', html: R`
+<p>The plan is only one half of the answer. You remember from the small week that the solver also knows prices. For a year they are much more interesting.</p>
 <p>Sales has a new customer. He would take 100 desks, 200 hours of work. In which month do you offer him the best price? Read the shadow prices of the 12 stock rows: what does the whole plan cost more, if the demand of this month grows by one hour?</p>
 ${tab(['', ...MON.slice(0, 6)], [['Thousand VND per hour', ...MC.slice(0, 6).map(v => fmt(v, v % 1 ? 1 : 0))]])}
 ${tab(['', ...MON.slice(6)], [['Thousand VND per hour', ...MC.slice(6).map(v => fmt(v, v % 1 ? 1 : 0))]])}
@@ -144,6 +157,7 @@ ${tab(['', ...MON.slice(6)], [['Thousand VND per hour', ...MC.slice(6).map(v => 
   { id: 'drill4', lens: 'math', title: 'Practice: understand a solution', html: R`<div data-drills="15-19"></div>` },
   /* ================= Part 5 ================= */
   { id: 'layer', lens: 'tech', title: 'A program that you can read', html: R`
+<p>You can build and read a model now. But a model lives longer than one afternoon, and other people will have to change it.</p>
 <p>The program of Part 4 works. But read it again after a month. What was column 48? If somebody wants a new rule on Friday, you must find the right columns, and a wrong one gives no error, only a wrong plan. So nobody writes large models like this. People use a [[modeling language::A tool in which you write variables, goal and rules almost as on paper. It builds c, A and b for the solver]]: PuLP, Pyomo, or the ones of the commercial solvers. They look very similar. For this course there is a small one with the name <code>model</code>, about 200 lines long. You may read it: <code>print(open("model.py").read())</code>.</p>
 <pre><code>m = Model("week")
 desks  = m.var("desks")                    # from 0 to infinity
@@ -156,6 +170,7 @@ print(m.solve(), m.value, desks.value, m.price("hours"))</code></pre>
 <div data-run="2"></div>` },
   { id: 'rules', lens: 'sc', title: 'The price of a wish', html: R`
 <p>Now the model is a machine for questions. Personnel says: "We cannot train ten people in one month. Three at most." One new line: <code>m.add(H[t] &lt;= 3)</code>. Solve again. The new plan costs ${m1(SCEN[2].over - SCEN[0].over)} million more. That is the price of this wish. Nobody has to argue about whether it is "possible".</p>
+<p>Now play the personnel office. Choose one additional rule after the other, and guess its price first.</p>
 <div data-fig="scen"></div>
 ${tab(['Additional rule', 'Above the work itself', 'Price of the rule'], SCEN.map((s, i) => [s.n, m1(s.over), i ? m1(s.over - SCEN[0].over) : '']))}
 <p>Look at the wishes about people. In our best plan, ten people leave in autumn. If at most two may leave in a month, it costs ${m1(SCEN[3].over - SCEN[0].over)} million. If nobody is ever dismissed, it costs ${m1(SCEN[5].over - SCEN[0].over)}. In a company with ${fmt(4205)} million of cost, this is ${pc((SCEN[5].over - SCEN[0].over) / 4205, 1)}. But in any factory some people go by themselves, perhaps one or two a month. Then a plan in which nobody is sent away costs only between ${pc((SCEN[3].over - SCEN[0].over) / 4205, 1)} and ${pc((SCEN[4].over - SCEN[0].over) / 4205, 1)} more, <b>if</b> you make it in January and not in September.</p>
@@ -163,6 +178,7 @@ ${tab(['Additional rule', 'Above the work itself', 'Price of the rule'], SCEN.ma
 <p>And the order of the prices teaches something as well. "No overtime at all" costs only ${m1(SCEN[1].over - SCEN[0].over)}. So overtime is not important in this factory. If you have only one day to improve something, do not spend it on overtime.</p>
 <div data-ask="15"></div>` },
   { id: 'flat', lens: 'math', title: 'The top is flat', html: R`
+<p>All these rules made the plan more expensive, but some of them only very little. Is there a reason for this?</p>
 <p>Finance wants less stock. The peak of the best plan is ${fmt(1920)} hours, in May and June. How much does it cost to lower it? Here is a trick that experienced modelers use all the time: <b>let the goal and a limit change places</b>. {{brs}} So far: the lowest cost, whatever the stock. Now: the lowest peak, if the cost may be at most a little higher than the best.</p>
 ${tab(['The plan may cost', 'Lowest possible peak', 'Real cost of this plan'], [['the minimum', PEAK[0]], ['0.2% more', PEAK[1]], ['0.5% more', PEAK[2]], ['1% more', PEAK[3]]].map(([n, p]) => [n, fmt(Math.max(...p.I)) + ' hours', fmt(p.total, 1)]))}
 <p>For less than half a percent, the peak falls to a <b>half</b>. The mathematics is the same as with the EOQ in S5: around the best point, the cost is flat. There are many plans that are nearly equally good, and they can be very different from each other. The solver shows you only one of them, and it is silent about the others.</p>
@@ -172,6 +188,7 @@ ${tab(['The plan may cost', 'Lowest possible peak', 'Real cost of this plan'], [
   { id: 'drill5', lens: 'math', title: 'Practice: the price of a rule', html: R`<div data-drills="20-23"></div>` },
   /* ================= Part 6 ================= */
   { id: 'bend', lens: 'math', title: 'A line with a corner', html: R`
+<p>Our model had straight lines everywhere. You may think that this is a serious limit for the whole method. It is, and it is smaller than you think. This part shows how much of the crooked world you can still describe.</p>
 <p>The solver accepts only straight lines. But the world has corners. Overtime: the first 40 hours of a person cost 120, the next 20 (Sundays) 160. The cost curve has a corner. Cut it into two pieces, with one variable for each:</p>
 $$O = A + B,\quad 0 \le A \le 40W,\quad 0 \le B \le 20W,\quad \text{cost } 0.12A + 0.16B$$
 <p>Must you say "first use up $A$, then $B$"? No. $A$ is cheaper, so the solver takes it first by itself. The goal does the work again.</p>
@@ -207,8 +224,10 @@ ${tab(['Hour', ...HRS.map(h => h)], [['Orders, mean', ...AVG.map(v => fmt(v, 1))
   { id: 'drill6', lens: 'math', title: 'Practice: tricks', html: R`<div data-drills="24-28"></div>` },
   /* ================= Part 7 ================= */
   { id: 'empty', lens: 'math', title: 'Two rules fight each other', html: R`
+<p>Everything so far went well. In your own work, the first answer will usually be a strange one. There are two kinds: no answer at all, and an answer that is too good. Begin with the first kind.</p>
 <p>On Thursday the model says "infeasible". Forty rows, and no plan can meet all of them. The solver does not say which ones are wrong, because no single one is wrong. They only do not fit <b>together</b>. How do you find them?</p>
 <p>Method 1: remove rules one after the other. Take a rule out and solve again. Still infeasible? Then this rule was not needed for the fight. Leave it out. Now feasible? Then it is a part of the fight. Put it back. When you have tested all of them once, only a small group is left that cannot live together, and every one of them is needed for the fight. It is called an [[irreducible infeasible set::A small group of rules that cannot all be true, but if you take away any one of them, the others can. Short: IIS]], and this way to find it a deletion filter. {{chk}} Professional solvers do it with one command.</p>
+<p>Go through the steps in the figure. Before each step, guess whether the rule belongs to the fight.</p>
 <div data-fig="fight"></div>
 <p>Method 2: make all rules soft, with the same price, and solve. The solver then breaks as little as possible, and you see where it hurts. This works also if there are several fights at once.</p>
 <p>An infeasible model is not a failure. It is often the most valuable message of the whole project: "The contract for 420 cabinets, the holidays in February and the rule about overtime do not fit together." The company would have found that out in March, with angry customers. Now it is January.</p>
@@ -221,15 +240,18 @@ ${tab(['What you see', 'What is probably missing'], [['The stock at the end of t
 <div data-ask="22"></div>
 <div data-run="4"></div>` },
   { id: 'trust', lens: 'data', title: 'Five tests before you show it', html: R`
+<p>The model gives a sensible plan now. Do you dare to show it? A bridge is tested before the first truck drives over it. For a model there are five loads.</p>
 <ol><li><b>Judge it with another program.</b> Put the plan of the solver into the function <code>cost</code> of S10. If both give the same cost and the same stock, the model means what you meant. This is the strongest test of all, and it takes a minute.</li><li><b>Let it judge an old plan.</b> Fix the variables at what the company really did last year. Is it infeasible? Then a rule in your model is stricter than reality, or a rule was broken last year. Both are interesting.</li><li><b>Extreme numbers.</b> No demand: is the cost only the wages of the people who are there? Free storage: does it become a level plan? Free hiring: a chase plan? You know the answers from S10.</li><li><b>Change the data a little.</b> All costs plus or minus 20%, one after the other. If the plan stays similar, good. If it jumps, tell the owner on which number it depends.</li><li><b>Change only what must change.</b> If you solve again next month, small changes in the data can turn the plan upside down, for a gain of 0.1%. The workshop will hate you. Add a price for differences from the last plan. {{brs}} It is an absolute value, and you know how to write it.</li></ol>
 <p>The same authors warn about the shadow prices, too. They are exact, but only for a tiny change in one number. If the owner asks "what if the demand is 10% higher?", do not multiply. Solve it again with the new demand. {{brs}} It takes a second. (The answer: ${fmt(4614.9, 1)} million, 33 people in summer.)</p>
 <div data-ask="23"></div>` },
   { id: 'report', lens: 'sc', title: 'Say it without the word "constraint"', html: R`
 <p>The owner will not read your model. He must trust it anyway. What helps?</p>
 <ul><li>Show the plan in the form that he already uses: the same table as last year, the same units.</li><li>Explain it with two or three <b>reasons</b>, not with the method: "The ten people come in May, because everything that we build earlier lies too long."</li><li>Show what one of his own rules costs. Then he sees that the model listens to him.</li><li>Say where the model knows nothing. "It does not know that Mr. Binh retires in June."</li><li>Offer a choice between two good plans.</li></ul>
+<p>Compare this with the first morning of the lesson. Four people told you four different things. The model has not replaced any of them. It has made their sentences precise enough to live together in one plan.</p>
 <div data-essay="1"></div>
 <div data-essay="2"></div>` },
   { id: 'drill7', lens: 'math', title: 'Practice: find the mistake', html: R`<div data-drills="29-32"></div>` }],
+  mine: [[R`Explain it`, R`Explain to a friend what a model for planning is, with the shifts of a small café as the example. He should be able to name the decisions, the goal and the limits himself at the end.`], [R`Use it`, R`Write down one week of your own life as a model: what you decide, what you want, and three limits. Turn each limit into a formula and test it with one true and one false example.`], [R`Doubt it`, R`Someone shows you "the optimal plan" with a cost that is 0.3% below the plan of last year. Which questions would you ask about the model, and what would you do with the freedom that lies in this 0.3%?`]],
   asks: [
     { q: 'Which of these is <b>data</b> in the model of the week, and not a decision?', opts: [['The number of boards that have arrived', 'Somebody else has decided it already.'], ['The number of desks', 'This is what you choose.'], ['The number of unused hours', 'It follows from your decision.']] },
     { q: 'How do you write "at most 20% of the pieces may be cabinets", with $d$, $s$, $k$?', opts: [['$k \\le 0.2\\,(d + s + k)$', 'The share refers to all pieces, also to the cabinets themselves.'], ['$k \\le 0.2\\,(d + s)$', 'This is 20% of the others. With 100 others you could make 20 cabinets, and these are only 16.7% of all.'], ['$0.2k \\le d + s + k$', 'This is always true and forbids nothing.']] },
