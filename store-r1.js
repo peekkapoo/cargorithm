@@ -144,14 +144,16 @@ class Model:
         s = np.array([rule.sign for rule in self.rules])
         return c, A, np.where(s == "<=", -np.inf, b), np.where(s == ">=", np.inf, b)
 
-    def solve(self):
+    def solve(self, gap=None, seconds=None):
+        """gap=0.01: stop when the plan is at most 1% away from the best. seconds: stop after this time. m.bound is what no plan can beat"""
         c, A, low, high = self.matrix()
         lb, ub = np.array([v.low for v in self.vars_], float), np.array([v.high for v in self.vars_], float)
         whole = np.array([v.whole for v in self.vars_])
         self._price = {}
         if whole.any():
             r = milp(self.sense * c, constraints=LinearConstraint(A, low, high) if self.rules else None,
-                     bounds=Bounds(lb, ub), integrality=whole.astype(int))
+                     bounds=Bounds(lb, ub), integrality=whole.astype(int),
+                     options={k: v for k, v in (("mip_rel_gap", gap), ("time_limit", seconds)) if v is not None})
         else:
             eq, le, ge = low == high, np.isneginf(low), np.isposinf(high)
             Au = vstack([A[le], -A[ge]]) if (le | ge).any() else None
@@ -159,7 +161,8 @@ class Model:
                         A_eq=A[eq] if eq.any() else None, b_eq=low[eq] if eq.any() else None,
                         bounds=np.c_[lb, ub], method="highs")
         self.status = {0: "optimal", 1: "stopped early", 2: "infeasible", 3: "unbounded"}.get(r.status, "infeasible or unbounded")
-        if self.status != "optimal":
+        self.bound = None
+        if r.x is None or self.status not in ("optimal", "stopped early"):
             self.value = None
             for v in self.vars_:
                 v._x = None
@@ -167,6 +170,8 @@ class Model:
         for v, x in zip(self.vars_, r.x):
             v._x = float(round(x)) if v.whole or abs(x - round(x)) < 1e-9 else float(x)
         self.value = float(c @ r.x + self.goal.const)
+        bound = getattr(r, "mip_dual_bound", None) if whole.any() else None
+        self.bound = self.value if bound is None else float(self.sense * bound + self.goal.const)
         if not whole.any():
             names = [q.name for q in self.rules]
             if Au is not None:

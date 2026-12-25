@@ -235,3 +235,18 @@ article>pre,section>pre,.body pre{overflow-x:auto;max-width:100%}
 .gh text{fill:var(--ink)}
 .gh svg{display:block;margin-top:6px;overflow:hidden}
 @media (max-width:760px){.gs{grid-template-columns:minmax(0,1fr)}.gout{height:200px}.gt{padding:12px 14px}}
+
+/* Project 3: the board of a plan, bags by weeks */
+.wbox .scroll{margin-top:14px}
+.wb{border-collapse:separate;border-spacing:3px;min-width:800px;table-layout:fixed;width:100%;font-size:14px;font-variant-numeric:tabular-nums;margin:0}
+.wb thead th:first-child{width:136px}.wb th{font-weight:600;vertical-align:middle;text-align:center;padding:4px 2px;border:0;font-size:13px;color:var(--soft)}
+.wb tbody th,.wb tfoot th,.wb thead th:first-child{text-align:left;position:sticky;left:0;background:var(--mist);z-index:1;padding-right:10px;white-space:nowrap;color:var(--ink)}
+.wb tbody td{padding:0;border:0;height:46px;background:light-dark(#fff,#0a2634);border-radius:8px;text-align:center;vertical-align:middle;line-height:1.15}
+.wb td b,.wb td i{display:block;font-style:normal}.wb td b{font-size:14px;min-height:16px}.wb td i{font-size:12px;color:var(--soft)}
+.wb td button{all:unset;box-sizing:border-box;display:block;width:100%;height:46px;padding:7px 0;border-radius:8px;cursor:pointer;text-align:center}
+.wb td button:hover{box-shadow:inset 0 0 0 2px var(--teal)}.wb td button:focus-visible{outline:3px solid var(--teal);outline-offset:1px}
+.wb .lot{background:color-mix(in srgb,var(--teal) 24%,light-dark(#fff,#0a2634))}
+.wb .miss i{color:var(--hot);font-weight:700}.wb .none i{color:var(--ink);font-weight:700;text-decoration:underline}
+.wb tfoot td{height:58px;padding:0;border:0;vertical-align:bottom;text-align:center;font-size:12.500px;color:var(--ink)}.wb tfoot u{display:block;background:var(--navy);border-radius:5px 5px 0 0;opacity:.75;margin:0 18% 2px}.wb tfoot .over u{background:var(--hot);opacity:1}
+.talk blockquote{margin:0 0 16px;padding:0;border:0;font-size:20px;line-height:1.4;font-weight:600;color:var(--ink)}
+@media (max-width:560px){.wb{min-width:700px}.wb thead th:first-child{width:112px}.wb tbody th,.wb tfoot th{font-size:12px;padding-right:4px}}

@@ -56,7 +56,7 @@ order_report_final_2_new_MAI.py`)}
 ${tab(['Content', 'ID'], [['<code>version 1</code>', '<code>' + gitId('blob', utf8('version 1\n')) + '</code>'], ['<code>version 2</code>', '<code>' + gitId('blob', utf8('version 2\n')) + '</code>']])}
 <p>Three things follow:</p>
 <ul><li><b>Same content, same ID.</b> If a file did not change between two photos, Git stores it only once. So 200 photos of a large folder need little space. {{pgt}}</li><li><b>Every change is visible.</b> One comma more, and the ID is different.</li><li><b>You cannot rewrite history secretly.</b> The ID of a commit contains the IDs of all files, the message, <b>and the ID of the commit before</b>. If you change something old, all IDs after it change.</li></ul>
-<p>Could two different files have the same ID by accident? With $N$ possible IDs and $n$ files there are about $n^2/2$ pairs, and each pair is equal with the probability $1/N$. (This is the birthday problem of T4.)</p>
+<p>Could two different files have the same ID by accident? With $N$ possible IDs and $n$ files there are about $n^2/2$ pairs, and each pair is equal with the probability $1/N$. (This is the birthday problem: among 23 people, two share a birthday with more than 50%.)</p>
 $$P(\text{two equal}) \approx 1 - e^{-n^2/(2N)}$$
 <p>With $N = 2^{160}$ and a thousand million files, this is about $3 \cdot 10^{-31}$. Forget it. But people use only the first 7 signs. Then $N = 16^7 = 268{,}435{,}456$, and with 10,000 commits the probability is already 17%. This is why Git shows longer IDs in large projects.</p>
 <div data-ask="2"></div>
@@ -67,7 +67,7 @@ $$P(\text{two equal}) \approx 1 - e^{-n^2/(2N)}$$
 <p><code>git diff</code> shows old lines with a minus and new lines with a plus. It looks simple, but how does a program find the changes? It only has two texts. It does not know what you did.</p>
 <p>The idea: find the longest list of lines that stand in both texts <b>in the same order</b>. These lines stayed. Everything else was deleted or is new. Let $L(i, j)$ be the length of this list for the first $i$ lines of the old text and the first $j$ lines of the new one:</p>
 $$L(i, j) = \begin{cases} L(i-1, j-1) + 1 & \text{if line } i = \text{line } j \\ \max\big(L(i-1, j),\ L(i, j-1)\big) & \text{else} \end{cases}$$
-<p>In words: if the last lines are equal, keep them, and go on with the rest. If not, one of the two last lines is not in the list, so try both. You fill a table, line by line, and each cell needs only its neighbours. This way of thinking, a large problem made of its own smaller copies, is called <b>dynamic programming</b>. You will plan orders with it in R3. Git uses a faster version of the same idea, by Eugene Myers. {{mye}}</p>
+<p>In words: if the last lines are equal, keep them, and go on with the rest. If not, one of the two last lines is not in the list, so try both. You fill a table, line by line, and each cell needs only its neighbours. This way of thinking, a large problem made of its own smaller copies, is called <b>dynamic programming</b>. In S5 it found the cheapest weeks to order. Git uses a faster version of the same idea, by Eugene Myers. {{mye}}</p>
 <div data-ask="3"></div>
 <div data-run="1"></div>` },
   { id: 'undo', lens: 'tech', title: 'Three ways back', html: R`
@@ -80,7 +80,7 @@ ${tab(['You want to', 'Command', 'What happens'], [['Forget what you typed since
   { id: 'bisect', lens: 'math', title: 'Ten tests for a thousand versions', html: R`
 <p>With four commits, you can read them all. What if there are 1,000? Do not read. <b>Test the one in the middle.</b> If it is good, the mistake came later. If it is bad, it came earlier, or it is this one. Each test cuts the rest in half:</p>
 $$\text{number of tests} = \lceil \log_2 n \rceil \qquad\qquad \log_2 1000 \approx 10$$
-<p>You know this from D1 (the telephone book) and D3 (the index). Here it finds the day on which a program broke. Git has a command for it, <code>git bisect</code>. Try it yourself: exactly one of these 64 commits broke the report, and all after it are broken too.</p>
+<p>You know this from the index in D3: it finds one of a million rows in 20 steps. Here it finds the day on which a program broke. Git has a command for it, <code>git bisect</code>. Try it yourself: exactly one of these 64 commits broke the report, and all after it are broken too.</p>
 <div data-fig="hunt"></div>
 <p>There are two conditions. Every commit must run, so commit only what works. And you need a quick test that says "good" or "bad". Part 6 is about such tests.</p>
 <div data-ask="5"></div>` },

@@ -13,7 +13,8 @@ An interactive self-study course that leads from basic algebra to operations res
 | 0. Warm-up | T1 algebra, T2 functions, S1 supply chain overview, D1 Python, D2 tables, S2 measuring a chain, project | Ready |
 | 1. Describe and doubt | T3 statistics, T4 probability, S3 demand management, D3 SQL, T5 random variables, D4 cleaning and charts, S4 inventory, T6 distributions, R0 first optimization, and the project with 500 products | Ready |
 | 2. First decisions | T7 derivatives, T8 finding the best point, S5 order quantities, S6 forecasting, T9 integrals, T10 confidence intervals, S17 queues, S7 safety stock, S8 newsvendor, T11 tests, S9 bullwhip, D7 dashboards, and the project with 50 products and a budget | Ready |
-| 3 to 7 | 40 more lessons and 5 projects | Planned in `course.js` |
+| 3. Plan the plant | T12 vectors and matrices, T13 linear equations, S10 S&OP, R1 building a model, R2 linear programming, S11 master scheduling, S12 MRP, S13 capacity and schedules, T14 many variables, K1 regression, K2 judging a model, D5 SQL part 2, D6 work that others can repeat, S14 quality and technology, and the project with a 12-week plan for a workshop | Ready |
+| 4 to 7 | 26 more lessons and 4 projects | Planned in `course.js` |
 
 ## Run it
 
@@ -34,14 +35,17 @@ Then open <http://localhost:8000>.
 | `core.js` | Saving, formulas, charts, questions, drills, code editor |
 | `motion.js` | Sliding charts, step-by-step players, the parcel, keyboard answers |
 | `pages.js` | Home, sources, entry test, review, routing |
-| `study.js` | Practice (736 kinds of problems, free Python and SQL) and progress |
+| `study.js` | Practice (1,189 kinds of problems, free Python and SQL) and progress |
 | `exam.js` | The exam of each stage (new numbers each time) and the portfolio with its export |
-| `handbook.js` | Terms taken from the lessons, 234 formulas with examples, and the search |
+| `handbook.js` | Terms taken from the lessons, 304 formulas with examples, and the search |
 | `lesson.js` | The lesson page: one part at a time, contents list, progress, feedback |
 | `lesson-*.js` | One lesson per file |
 | `entry.js` | The 25 questions of the entry test |
 | `store.js`, `store-d2.js`, `store-t3.js`, `store-s3.js`, `store-d4.js`, `store-t6.js`, `store-s8.js`, `store-d7.js`, `model.js` | Invented data from fixed seeds, real flights, real demand per day and week, customers and promotions, and the maths behind the figures |
 | `store-p2.js` | The Python module `planner.py` of project 2, and the product names. Needs `store-s3.js` |
+| `store-r1.js`, `store-r2.js`, `store-s10.js`, `store-t13.js`, `store-s14.js` | The modelling layer `model.py` over HiGHS, the diet data, monthly sales of a plastics maker, an input-output table, and measured piston rings |
+| `store-git.js` | A small Git for the page, with real object IDs |
+| `store-p3.js` | The Python module `workshop.py` of project 3, its data and the plans of the solver. Needs `store-s3.js` and `store-r1.js` |
 | `sources.js` | Every source, with what was really read |
 | `py/` | Python 3.12 in the browser. `run.js` is ours, the rest is Pyodide |
 | `py/pkg/` | numpy 2.0 and pandas 2.2 for the browser, 36 MB. Loaded only when a program imports them |
