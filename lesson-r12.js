@@ -118,8 +118,8 @@ ${tab(['Neighbours', '1', '5', '20', '100', '500', '2,000'], [['Bill, 1,000 poun
 $$\text{too low: } -\tau \qquad\qquad \text{too high: } 1 - \tau$$
 <p>"Up" or "down". Not a word about how far. So how large should the step be? LightGBM helps itself in two stages. First it builds the tree with these slopes. Then it goes into each leaf again, looks at the errors in it, and takes their <b>$\tau$ quantile</b> as the value of the leaf. This is the proof from Part 2, once for each leaf.</p>
 <p>You write one word: <code>objective="quantile"</code>, and <code>alpha=0.8</code>. All the rest stays as in K6. But two warnings:</p>
-<ul><li><b>The scale.</b> Our trees learn the ratio "sales divided by usual sales", so that large and small products fit into one table (K6). For the average, we gave more weight to large products. With the pinball loss, very different weights make the trees of LightGBM run away. We tried it, and the forecasts exploded. So here every case has the same weight.</li>
-<li><b>Few examples above.</b> For the 80% quantile, one fifth of the examples show the way. For 99% it is one in a hundred. High quantiles need much more data.</li></ul>
+<p>The first is about <b>the scale</b>. Our trees learn the ratio "sales divided by usual sales", so that large and small products fit into one table (K6). For the average, we gave more weight to large products. With the pinball loss, very different weights make the trees of LightGBM run away. We tried it, and the forecasts exploded. So here every case has the same weight.</p>
+<p>The second is about <b>few examples above</b>. For the 80% quantile, one fifth of the examples show the way. For 99% it is one in a hundred. High quantiles need much more data.</p>
 <div data-run="6"></div>
 <div data-ask="9"></div>` },
     { id: 'ladder', lens: 'sc', title: 'Which step saves how much?', html: R`

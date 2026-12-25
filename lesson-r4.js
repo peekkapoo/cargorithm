@@ -82,7 +82,7 @@ ${tab(['Project', 'Costs', 'Brings a year', 'Per million'], PROJ.map(([n, w, v])
 <p>You may stop with a box for three reasons, and only for these:</p>
 <ol><li><b>It is empty.</b> The projects that you fixed are already too expensive.</li><li><b>Its easy answer is whole.</b> Then it is the best plan of this box. Remember it, if it beats your record.</li><li><b>Its limit is not better than your record.</b> Whatever is in there, you do not need it.</li></ol>
 <p>The third reason does nearly all the work. And it works better, the better your record is and the lower the limits are. So there are two ways to make a solver fast:</p>
-<ul><li>Find a good plan <b>early</b>. That is the reason for all the rules of thumb in S13.</li><li>Make the limits <b>low</b>. This is Part 4 and Part 5, and it is where the modeler can do most.</li></ul>
+<p>The first is to find a good plan <b>early</b>. That is the reason for all the rules of thumb in S13. They prove nothing, but they give the proof a high record to work with. The second is to make the limits <b>low</b>. This is Part 4 and Part 5, and it is where the modeler can do most.</p>
 <p>During the search you always know two numbers: the best plan so far, and the highest limit of all open boxes. The truth lies between them. The distance is the [[gap::The distance between the best plan found and the bound, mostly in percent of the plan. If it is 0, the plan is proved to be the best]]. If they meet, you are finished.</p>
 <div data-ask="3"></div>
 <div data-run="1"></div>` },
@@ -213,13 +213,14 @@ ${tab(['Color', ...Array.from({ length: 8 }, (_, t) => 'W' + (t + 1))], COLOR.ma
 <p>The relaxation sees it differently: $5 \cdot 51 / 100 = 2.55$ trucks. So it could be 3. Our simple program begins to divide: box 1 in truck 1 or not, box 2 in truck 1 or not... It needs 1,495 cases to find out that 5 is right. With 4 boxes it was 204, with 3 it was 36.</p>
 <p>There are two reasons. The bound is bad, and all trucks are <b>twins</b>. If you exchange truck 1 and truck 2, you get the same plan with other names. With five trucks, each plan exists in $5! = 120$ copies, and the solver has to throw out each copy separately.</p>
 <p>What helps?</p>
-<ul><li><b>A row that knows more.</b> "At most one of these boxes per truck." Then our program needs one case, not 1,495. This is a cut from Part 5.</li><li><b>An order for the twins.</b> "Truck 2 is used only if truck 1 is used", $y_2 \le y_1$, and so on. It changes nothing for the company, and it removes most copies.</li></ul>
+<p>Against the bad bound, a row helps that knows more: "At most one of these boxes per truck." With it our program needs one case, and not 1,495. It is a cut from Part 5. Against the twins, an order helps: "Truck 2 is used only if truck 1 is used", $y_2 \le y_1$, and so on. This changes nothing for the company, and it removes most copies.</p>
 <div data-ask="16"></div>
 <p>If a model is slow, ask in this order: Is each $M$ as small as possible? Is there a model with a better relaxation? Are there twins? Do I know a rule about the business that I have not told? Only then ask for more time.</p>` },
   { id: 'price', lens: 'math', title: 'And the prices?', html: R`
 <p>In R3 you learned that a model with whole numbers has no shadow prices. One more hour in week 7 changes nothing, and one more changes the whole plan. The staircase has become a cliff.</p>
 <p>But the paint shop asks: "What is an hour in week 7 worth?" There are two honest ways to answer:</p>
-<ul><li><b>Solve again</b> with 111 or 120 hours, and compare. This is always right, and it is the only answer for large changes.</li><li><b>Hold the yes and no fixed.</b> Put the 17 runs of the best plan into the model as given. What is left is a linear program, and it has prices. They tell what an hour is worth <b>as long as the runs stay as they are</b>.</li></ul>
+<p>The first way is to <b>solve again</b> with 111 or 120 hours, and compare. This is always right, and for large changes it is the only answer.</p>
+<p>The second is to <b>hold the yes and no fixed</b>. Put the 17 runs of the best plan into the model as given. What is left is a linear program, and it has prices. They tell what an hour is worth <b>as long as the runs stay as they are</b>. So say this condition aloud whenever you use such a price.</p>
 <p>And beware of small changes in the other direction. If the demand for red changes by one hour, a new plan may have quite different runs and cost only 2 less. The people at the line will hate you. So planners add a cost for each change against the last plan. In S11 you did the same with a frozen zone.</p>
 <div data-ask="17"></div>` },
   { id: 'report', lens: 'sc', title: 'What do you tell them?', html: R`

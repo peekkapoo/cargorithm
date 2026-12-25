@@ -130,8 +130,7 @@ $$N = I + Q + Q^2 + \dots = (I - Q)^{-1} = \begin{pmatrix} 0.30 & -0.25 \\ -0.20
 <p>In each active month, a customer brings 20 euros of margin. So an active customer is worth $5 \cdot 20 = 100$ euros, and a sleeping one $2 \cdot 20 = 40$. This is the [[customer lifetime value::The margin that a customer will still bring until he is gone, on average]], calculated with one small table.</p>
 <p>Now you can price decisions. Waking up a customer turns 40 into 100: it is worth <b>60 euros</b>. So a coupon for 10 euros pays, if it wakes at least one of six sleepers <b>who would not wake up by themselves</b>. (You remember K8: 20% of them come back anyway. Without a coin, you will count them as your success.)</p>
 <p>And what is the best place to improve? Suppose you can change one number of the table by 5 points:</p>
-<ul><li>Fewer active customers fall asleep (0.25 → 0.20, the rest stays active): worth 118 in place of 100.</li>
-<li>More sleepers wake up (0.20 → 0.25, fewer sleep on): 107 in place of 100.</li></ul>
+<p>If fewer active customers fall asleep (0.25 → 0.20, the rest stays active), a customer is worth 118 in place of 100. If more sleepers wake up (0.20 → 0.25, fewer sleep on), he is worth 107.</p>
 <p>Keeping is better than winning back, in this shop. It is one line of code to test each arrow. The arrow with the largest effect deserves your attention.</p>
 <div data-run="5"></div>
 <div data-ask="11"></div>` },

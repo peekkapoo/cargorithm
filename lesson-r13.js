@@ -44,9 +44,7 @@ Lessons.r13 = { code: 'R13', title: 'Solving large problems', cpim: null,
     { id: 'big', lens: 'tech', title: 'When the solver does not come back', html: R`
 <p>Until now, your problems were kind. The warehouses of R6 needed a second. The tour of R7 needed four extra rules. But the world is larger. An airline plans 5,000 flights. A paper mill cuts 40 widths from its rolls. A parcel company has 400 stops in one city.</p>
 <p>Such problems break your solver in three different ways:</p>
-<ul><li><b>Too many combinations.</b> The model fits into memory, but the tree of R4 grows and grows. The gap stays at 30%.</li>
-<li><b>Too many columns.</b> The good model has a variable for each possible trip or each possible pattern, and there are millions of them. You cannot even write it down.</li>
-<li><b>One decision ties everything together.</b> Without it, the problem would fall into 100 small ones.</li></ul>
+<p>The first is <b>too many combinations</b>. The model fits into memory, but the tree of R4 grows and grows, and the gap stays at 30%. The second is <b>too many columns</b>. The good model has a variable for each possible trip or each possible pattern, and there are millions of them. You cannot even write it down. In the third, <b>one decision ties everything together</b>. Without it, the problem would fall into 100 small ones. Keep these three apart, because each needs another medicine, and each has its own part in this lesson.</p>
 <p>A faster computer does not help. If each new customer doubles the work, a computer that is 1,000 times as fast solves a problem with 10 more customers. You need another idea.</p>
 <p>All ideas of this lesson follow one rule: <b>find the easy problem that hides inside the hard one.</b> Solve the easy one again and again, and let it teach you something each time.</p>
 <div data-ask="0"></div>` },
@@ -93,7 +91,7 @@ $$t = \theta \cdot \frac{\text{ceiling} - \text{floor now}}{\sum_c (\text{mistak
 <p>Now something that looks like magic. In R7, the cheapest tree through Berlin was a weak floor: 6,078, against a tour of 7,542. Add one more road, so that one place is on a circle. This is still easy to calculate, and the floor is 6,172.</p>
 <p>What is wrong with this tree? In a tour, each place has exactly <b>two</b> roads. In the tree, some places have four roads, and others only one. So give each place a price $\pi_i$. Whoever uses a road from $i$ to $j$ pays $d_{ij} + \pi_i + \pi_j$.</p>
 <p>For a tour, this changes nothing: each place is used twice, so every tour becomes longer by the same amount, $2\sum \pi_i$. We subtract it at the end. But for the tree it changes everything:</p>
-<ul><li>A place with four roads was too cheap. Its price rises, and roads avoid it.</li><li>A place with one road was too expensive. Its price falls.</li></ul>
+<p>A place with four roads was too cheap. Its price rises, and roads avoid it. A place with one road was too expensive, so its price falls, and it becomes attractive. It is the same learning as with the 25 cities: ask who has too much and who has too little, and move the price.</p>
 <div data-fig="tree"></div>
 <p>After 44 rounds, each place has two roads. The cheapest tree <b>is a tour</b>. Its length is 7,542, and it is a floor for all tours. So it is the best one. Compare this with R7: no linear program, no rules, no solver. Only the greedy method for trees, 44 times.</p>
 <p>Held and Karp wrote in 1971 that they had solved every problem that they had been given in this way, with up to 64 cities. {{hk2}} Their floor is still inside many programs for tours today.</p>
@@ -104,9 +102,8 @@ $$t = \theta \cdot \frac{\text{ceiling} - \text{floor now}}{\sum_c (\text{mistak
 $$L(u) = 3u - 2\max(0,\ 2u - 10)$$
 <p>The best price is $u = 5$, and the floor is 15. But every real plan needs both trucks and costs 20. No price can help. Below 5 nobody comes, and above 5 both come. The truth lies in a step between two prices, as you saw in T15.</p>
 <p>What do you do with the rest?</p>
-<ul><li><b>Report it.</b> "Our plan costs 57.6 and nobody can go below 56.3" is often enough.</li>
-<li><b>Divide.</b> Use the floor inside the tree of R4, instead of the linear program.</li>
-<li><b>Choose another rule to sell.</b> What stays inside the easy problem is solved with whole numbers. The more it contains, the better the floor. If the easy problem is so easy that whole numbers come for free, the floor is the same as the one of the linear program.</li></ul>
+<p>Often it is enough to <b>report it</b>: "Our plan costs 57.6, and nobody can go below 56.3." If you need the proof, <b>divide</b>, and use this floor inside the tree of R4, in place of the linear program.</p>
+<p>Or go back one step and <b>choose another rule to sell</b>. What stays inside the easy problem is solved with whole numbers. The more it contains, the better the floor. But if the easy problem is so easy that whole numbers come for free, the floor is only the same as the one of the linear program. So there is no free floor. A better one costs a harder "easy problem".</p>
 <p>And always take the <b>free gift</b>. In each round, the easy problem says which places to open. Usually this is not a real plan, but it is almost one. Repair it: keep these places, and send each city to the nearest. This is how the ceiling in the figure fell from 87.2 to 56.33. A repaired plan that comes from good prices is usually very good.</p>
 <div data-ask="5"></div>` },
     { id: 'drill2', lens: 'math', title: 'Practice: prices', html: '<div data-drills="5-9"></div>' },

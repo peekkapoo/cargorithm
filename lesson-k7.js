@@ -61,9 +61,7 @@ ${tab(['', 'value', 'orders', 'products', 'price', 'lot', 'rest'], [['Component 
     { id: 'lines', lens: 'math', title: 'Not a regression', html: R`
 <p>Two columns, value and products. The first component is a line through the cloud. But K1 also gave you a line through a cloud. Is it the same one? No:</p>
 <div data-fig="lines"></div>
-<ul><li><b>Regression</b> wants to forecast $y$ from $x$. It makes the <b>vertical</b> distances small.</li>
-<li>Turn the question around, $x$ from $y$, and you get <b>another</b> line. It makes the horizontal distances small.</li>
-<li><b>PCA</b> has no question. No column is the answer. It makes the distances at a <b>right angle</b> to the line small.</li></ul>
+<p><b>Regression</b> wants to forecast $y$ from $x$, so it makes the <b>vertical</b> distances small. Turn the question around, $x$ from $y$, and you get <b>another</b> line, because now the horizontal distances count. <b>PCA</b> has no question. No column is the answer, so no direction is special, and it makes the distances at a <b>right angle</b> to the line small.</p>
 <p>Karl Pearson described this line in 1901, with the title "On lines and planes of closest fit". {{prs}} The proof is the one of T16: the largest shadows are the smallest distances.</p>
 <p>Move the correlation to its ends. At 1, all points lie on one line, and all three methods find it. Near 0, the regression from $x$ is flat, the one from $y$ stands upright, and PCA still says 1, although there is no line to find. A method without a question always gives an answer.</p>
 <p>For two standardised columns with the correlation $r$, the slopes are $r$, $1/r$, and always exactly 1 for PCA. The eigenvalues are $1 + r$ and $1 - r$. With $r = 0.71$, the first component holds $\frac{1.71}{2} = 85\%$.</p>
@@ -158,8 +156,7 @@ $$\underbrace{\sum_i \lVert x_i - \bar x \rVert^2}_{\text{all}} = \underbrace{\s
 <div data-run="7"></div>
 <p>Again 22 standard errors, in 400 of 400 trials. From nothing! What went wrong? The test of T11 asks: "Two groups were made <b>without looking at x</b>. Could the difference in $x$ be luck?" But k-means has made the groups <b>by</b> $x$. It put the high ones here and the low ones there. Of course they are different. It is as if you divide children by height, and then discover with surprise that one group is taller.</p>
 <p>Lucy Gao, Jacob Bien and Daniela Witten have shown how bad this is, and that a second, fresh data set does <b>not</b> help if you sort it with the same centres. {{gbw}} They also found a correct test, but it is difficult. For us, two simple rules:</p>
-<ul><li>Never test groups with the columns that made them.</li>
-<li>Test them with something that they have <b>not</b> seen: another column, or the future.</li></ul>
+<p>Never test groups with the columns that made them. Test them with something that they have <b>not</b> seen: another column, or the future.</p>
 <div data-ask="15"></div>` },
     { id: 'shapes', lens: 'math', title: 'What k-means believes', html: R`
 <p>Each method has a picture of the world in its head. The one of k-means: groups are <b>round balls of about the same width</b>. The border between two centres is always a straight line in the middle. If the world is different, it gives wrong answers without any warning.</p>

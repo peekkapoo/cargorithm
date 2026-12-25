@@ -58,9 +58,9 @@ ${tab(['', 'Cost', 'Chance of a shortage', 'z', 'Pieces missing per week'], [['C
 <div data-ask="1"></div>` },
     { id: 'count', lens: 'sc', title: 'What do you count?', html: R`
 <p>Before you change all numbers in your system, stop. The rule depends on one word: <b>pieces</b>. We said that a missing candle is as bad as a missing chair. Is it?</p>
-<ul><li><b>If you count money.</b> A missing chair costs 40 of sales, a candle 1. Then each piece gets the weight $c_i$, and the balance is $c_i(1 - \Phi(z_i)) = \lambda c_i$. Now $c_i$ disappears, too, and $z$ is the <b>same for all</b>. So "95% for everybody" is the right rule, if you want to deliver as much <b>value</b> as possible.</li>
-<li><b>If you count orders.</b> A customer orders 15 different things and wants one parcel. If one is missing, the parcel is not complete, and it does not matter which one. Then a cheap candle can spoil an order as well as a chair, and the candles deserve a lot of protection.</li>
-<li><b>If you count lost profit.</b> Then the weight is the profit of a piece plus what an angry customer costs. In general:</li></ul>
+<p><b>If you count money</b>, a missing chair costs 40 of sales, a candle 1. Then each piece gets the weight $c_i$, and the balance is $c_i(1 - \Phi(z_i)) = \lambda c_i$. Now $c_i$ disappears, too, and $z$ is the <b>same for all</b>. So "95% for everybody" is the right rule, if you want to deliver as much <b>value</b> as possible. The old field in the system was not stupid. It answered a question that nobody had asked aloud.</p>
+<p><b>If you count orders</b>, look at a customer who orders 15 different things and wants one parcel. If one is missing, the parcel is not complete, and it does not matter which one. Then a cheap candle can spoil an order as well as a chair, and the candles deserve a lot of protection.</p>
+<p><b>If you count lost profit</b>, the weight is the profit of a piece plus what an angry customer costs. This is the general case, and the others are contained in it:</p>
 $$P(\text{shortage of } i) = \lambda \cdot \frac{\text{cost of a piece}}{\text{harm of a missing piece}}$$
 <p class="key">First decide what a missing piece costs you. Then one price does the rest.</p>
 <p>And there are pieces for which no formula counts: the medicine without which somebody dies, the screw without which the factory stands still. Take them out of the budget. They get their own promise.</p>
@@ -68,9 +68,7 @@ $$P(\text{shortage of } i) = \lambda \cdot \frac{\text{cost of a piece}}{\text{h
     { id: 'drill1', lens: 'math', title: 'Practice: one price', html: '<div data-drills="0-4"></div>' },
     { id: 'real', lens: 'data', title: 'Does it work with real sales?', html: R`
 <p>In S7 you tested the textbook formula on 500 products of the British shop, and it broke its promise. So be careful, and test this rule, too. {{ret}}</p>
-<ul><li>The shop orders once a week, and goods need two weeks. So the stock must protect three weeks.</li>
-<li>We learn the errors of the forecast from weeks 1 to 24. Then we play weeks 25 to 48, which nobody has seen.</li>
-<li>Both rules get the same money for their safety stock.</li></ul>
+<p>The shop orders once a week, and goods need two weeks. So the stock must protect three weeks. We learn the errors of the forecast from weeks 1 to 24. Then we play weeks 25 to 48, which nobody has seen. And to make it fair, both rules get the same money for their safety stock.</p>
 ${tab(['Money for safety stock', 'z = 1 for all', 'Price rule', 'z = 1.645 for all', 'Price rule', 'z = 2.33 for all', 'Price rule'], [['Pieces delivered at once', ...[1, 1.645, 2.33].flatMap(z => [pc(same(z).fill, 1), `<b>${pc(rule(z).fill, 1)}</b>`])]])}
 <p>The rule wins every time. But look at the size. In theory, the missing pieces fall from 824 to 510 a week, by 38%. In reality, they fall from 19.2% to 16.2%, by <b>16%</b>. Real sales have jumps that no bell knows (T9), and they hit both rules in the same way.</p>
 <p>Turn the question around: how much money do you need for the same service? With one $z$ for all, you need $z = 2.01$ to deliver 83.8%. That is 172 thousand pounds on the shelf, against 145 thousand. So the price rule gives the <b>same service for 16% less money</b>. It costs one line of code.</p>
@@ -142,8 +140,7 @@ $$\frac{\text{one place}}{\text{n places}} = \sqrt{\frac{1 + (n - 1)\rho}{n}}$$
     { id: 'twolevel', lens: 'sc', title: 'Twenty pieces for five regions', html: R`
 <p>Until now it was all or nothing: everything in the center, or everything in the regions. Most companies have both. How do you divide the stock?</p>
 <p>A spare part is needed 0.5 times a week in each of five regions. A region gets it from the center in 1 week. The center gets new ones from the factory in 6 weeks. You own 20 pieces.</p>
-<ul><li><b>All in the regions</b>, 4 each. The center has nothing. So each order of a region waits until a piece comes from the factory: 7 weeks. On average 2.6 people wait.</li>
-<li><b>All in the center.</b> Now the center always has something, but nobody has anything near. Each customer waits at least one week. On average 2.7 people wait.</li></ul>
+<p>Try the two ends first. Put <b>all pieces into the regions</b>, 4 each. Then the center has nothing, and each order of a region waits until a piece comes from the factory: 7 weeks. On average 2.6 people wait. Now leave <b>all pieces in the center</b>. It always has something, but nobody has anything near, and each customer waits at least one week. On average 2.7 people wait.</p>
 <p>Both are bad. What is in between?</p>
 <div data-fig="two"></div>
 <div data-ask="12"></div>` },
@@ -198,9 +195,9 @@ ${tab(['Plan', 'Money for the whole stock, thousand pounds', 'Pieces delivered a
 <div data-ask="18"></div>` },
     { id: 'rules', lens: 'tech', title: 'Three fences around the formula', html: R`
 <p>A formula that runs alone over 500 products needs fences:</p>
-<ul><li><b>A lower limit.</b> For expensive things, $\lambda c$ can be 0.8 or even larger than 1. Then the formula says "no safety stock, or even less". In our test we stopped at $z = 0$. Three products hit this fence. Perhaps you should not have them on the shelf at all: order them when somebody wants one.</li>
-<li><b>An upper limit.</b> A pencil for 6 pence would get $z = 3.1$. Fine. But for almost free things, the formula fills the hall with them. Space also has a price (S19, T15), and 4 is a good fence.</li>
-<li><b>Fresh numbers.</b> $\sigma$ must be the error of your forecast over the <b>whole</b> waiting time, measured and not calculated with a square root (S7). You saw there how much of the broken promise came from this one step.</li></ul>
+<p>The first fence is a <b>lower limit</b>. For expensive things, $\lambda c$ can be 0.8 or even larger than 1. Then the formula says "no safety stock, or even less". In our test we stopped at $z = 0$, and three products hit this fence. Perhaps you should not have them on the shelf at all, but order them when somebody wants one.</p>
+<p>The second is an <b>upper limit</b>. A pencil for 6 pence would get $z = 3.1$. Fine. But for almost free things, the formula fills the hall with them, because it does not know that space also has a price (S19, T15). So 4 is a good fence.</p>
+<p>The third is no number but a habit: <b>fresh data</b>. $\sigma$ must be the error of your forecast over the <b>whole</b> waiting time, measured and not calculated with a square root (S7). You saw there how much of the broken promise came from this one step.</p>
 <p>And measure every month if the promise is kept. If reality is worse for a group of products, do not turn the dial for all. Look at this group.</p>
 <div data-ask="19"></div>` },
     { id: 'report', lens: 'sc', title: 'Three people do not agree', html: R`

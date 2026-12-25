@@ -162,9 +162,7 @@ $$\text{additional way} = d_{iu} + d_{uj} - d_{ij}$$
     { id: 'windows', lens: 'sc', title: 'A promise is expensive', html: R`
 <p>Every opening hour is a wall in your tour. A few of them do no harm. Many of them, and short ones, decide everything. The planner then has no choice left, and the trucks drive through the city three times a day.</p>
 <p>So before you optimize, look at where the windows come from:</p>
-<ul><li>Some are real: a school, a market, a road that is closed for trucks from 7 to 9.</li>
-<li>Some are old: "They wanted it before 10, in 2015."</li>
-<li>Some are gifts from sales: "Between 14:00 and 14:30, of course, no problem."</li></ul>
+<p>Some are real: a school, a market, a road that is closed for trucks from 7 to 9. Some are only old: "They wanted it before 10, in 2015." And some are gifts from sales: "Between 14:00 and 14:30, of course, no problem." In the computer, all three look the same.</p>
 <p>A window that nobody needs costs you money every day. The cheapest optimization is often a telephone call: "Would 9 to 12 also be possible?" In Part 6 you will calculate what such a gift costs.</p>
 <div data-ask="13"></div>` },
     { id: 'drill5', lens: 'sc', title: 'Practice: the clock', html: '<div data-drills="19-23"></div>' },

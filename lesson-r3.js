@@ -59,7 +59,7 @@ ${tab(['', 'Daypack', 'Travel bag', 'Hours'], [['Cutting', '1', '3', '<b>90</b>'
 <p>Read the table <b>across</b>, and you get your limits: $x + 3y \le 90$. Read it <b>down</b>, and you get his rules: $a + 2b \ge 400$. The hours on the right side of your problem are the prices in his goal, and your money is the right side of his rules.</p>
 <p>With the matrices of T12, two lines are enough:</p>
 $$\max\; c^\top x \quad Ax \le b,\; x \ge 0 \qquad\longleftrightarrow\qquad \min\; b^\top y \quad A^\top y \ge c,\; y \ge 0$$
-<ul><li>One <b>limit</b> of the primal, one <b>variable</b> of the dual. It is the price of this limit.</li><li>One <b>variable</b> of the primal, one <b>rule</b> of the dual. It says that this activity may not be worth more than its ingredients.</li><li>The largest becomes the smallest, $\le$ becomes $\ge$, and the table is turned.</li></ul>
+<p>Go through this slowly. Each <b>limit</b> of the primal becomes a <b>variable</b> of the dual, because a limit needs a price. Each <b>variable</b> of the primal becomes a <b>rule</b> of the dual, because no activity may be worth more than its ingredients. And since the other person sits on the other side of the table, the largest becomes the smallest, $\le$ becomes $\ge$, and the table is turned.</p>
 <p>If you make 5 products with 200 limits, the dual has 200 unknowns and 5 rules. Sometimes the mirror is much easier to solve than the original, and a solver may choose which one it takes.</p>
 <p>Units help you to see if you have turned it correctly. $y$ must be "money per hour", because $b^\top y$ is hours times something, and the result is money.</p>
 <div data-ask="2"></div>` },
@@ -162,7 +162,7 @@ $$b + 2c = 6 \qquad 2a + 2b = 16 \qquad a + b + c = 10$$
 <p>One more hour of cutting brings 100. Then 1,000 more hours bring 100,000? Of course not. At some point you have more cutting than you can sew. Change the hours of cutting and watch both pictures:</p>
 <div data-fig="stairs"></div>
 <p>The first picture shows the best money for each number of hours. It is made of straight pieces, and it bends only downwards. The second one shows the price of the next hour. It is a staircase that goes down: 400, then 100, then 0.</p>
-<ul><li>Below 50 hours, cutting is the only bottleneck. Every hour makes a daypack.</li><li>Between 50 and 150, both machines are full. One more hour of cutting changes half a daypack into half a travel bag and brings 100.</li><li>Above 150, sewing alone is full. More cutting is free, and worth nothing.</li></ul>
+<p>Each step has its reason. Below 50 hours, cutting is the only bottleneck, so every hour makes a daypack. Between 50 and 150, both machines are full. Now one more hour of cutting can only change half a daypack into half a travel bag, and this brings 100. Above 150, sewing alone is full, and more cutting is worth nothing.</p>
 <p>So a shadow price is the <b>slope</b> of this curve (T7), and it is valid until the next bend. The report of a solver shows these ends as "allowable increase" and "allowable decrease".</p>
 <div data-ask="13"></div>` },
   { id: 'bend', lens: 'math', title: 'Why the stairs only go down', html: R`
@@ -211,7 +211,9 @@ ${tab(['', 'First hours', 'Then', 'After that'], [['Department A', '40 hours, 25
 <div data-ask="18"></div>` },
   { id: 'buy', lens: 'sc', title: 'Make it, buy it, or wait', html: R`
 <p>Shadow prices also decide about offers from outside. The sewing hours in our workshop are worth 150. Three offers lie on the table:</p>
-<ul><li>A woman in the next street sews for 120 per hour. <b>Yes</b>, as long as the price of 150 is valid. For how long? Up to 180 hours of sewing (you can find it like the 150 for cutting). So at most 80 hours from her.</li><li>A second-hand sewing machine for 9,000, for 100 more hours a week. The first 80 hours bring $80 \cdot 150 = 12{,}000$ a week, the rest nothing. It is paid after one week. But only if you find people for it.</li><li>A customer wants a repair, 3 hours of sewing for 400. Your 3 hours are worth 450. <b>No</b>, except if you like the customer.</li></ul>
+<p>A woman in the next street sews for 120 per hour. The answer is <b>yes</b>, as long as the price of 150 is valid. For how long is that? Up to 180 hours of sewing (you can find it like the 150 for cutting), so take at most 80 hours from her.</p>
+<p>The second offer is a used sewing machine for 9,000, with 100 more hours a week. The first 80 hours bring $80 \cdot 150 = 12{,}000$ a week, the rest nothing. So it is paid after one week, but only if you find people for it.</p>
+<p>The third is a customer who wants a repair, 3 hours of sewing for 400. In the bags, your 3 hours are worth 450. So <b>no</b>, except if you like the customer.</p>
 <p>Now compare with the accountant. He knows that an hour of sewing costs 60 in wages. With his number the repair looks like a gain of 220, and the offer for 120 looks expensive. He is not stupid. His number answers another question: what did the hour cost us? The shadow price says: <b>what could the hour do for us?</b></p>
 <p>For a decision about scarce things, only the second one counts. And for things that are not scarce, the price is 0, whatever the invoice says.</p>
 <div data-ask="19"></div>
@@ -227,7 +229,7 @@ $$z(b + \Delta) \;\le\; y^\top (b + \Delta) = z(b) + y^\top \Delta$$
 <div data-ask="20"></div>` },
   { id: 'whole', lens: 'math', title: 'No prices for whole things', html: R`
 <p>In R1 you told the solver that people must be whole numbers, and the prices disappeared. This is not a missing feature. Look at a truck with room for 10 tons and three machines of 4 tons, each worth 100. Two of them fit: 200.</p>
-<ul><li>One more ton of room: still two machines. Worth 0.</li><li>Two more tons: three machines. Worth 100.</li></ul>
+<p>With one more ton of room, there are still two machines, so this ton is worth 0. With two more tons, there are three machines, and the two tons together are worth 100. The first ton alone is worth nothing, and still the second one needs it.</p>
 <p>The value is a staircase with <b>steps</b>, and not a line with bends. At most places the slope is 0, and at some it jumps. "What is one more ton worth?" has no good answer. "What are two more tons worth?" has one, but you must solve again.</p>
 <p>In practice, people solve the model without the rule "whole", read the prices there, and use them as a hint. If the numbers are large, the hint is good. If you decide about one warehouse, throw the prices away. R4 will show what lives in the gap between the two models.</p>
 <div data-ask="21"></div>` },

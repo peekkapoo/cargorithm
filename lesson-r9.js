@@ -111,12 +111,9 @@ ${tab(['Plan', 'Minutes in the yard', 'Waiting for a door', 'Waiting for a forkl
 <div data-ask="7"></div>` },
     { id: 'read', lens: 'data', title: 'What do you measure?', html: R`
 <p>A simulation can measure everything. So you must decide <b>before</b> you start what matters. Two kinds of averages are often confused:</p>
-<ul><li>An average <b>over trucks</b>: how long did they wait? Every truck counts once.</li>
-<li>An average <b>over time</b>: how many forklifts were busy? Every minute counts once. Here you must weight each value with how long it lasted, as with the area of R8.</li></ul>
+<p>An average <b>over trucks</b> asks: how long did they wait? Every truck counts once. An average <b>over time</b> asks: how many forklifts were busy? Every minute counts once. Here you must weight each value with how long it lasted, as with the area of R8.</p>
 <p>And averages are not enough. Three numbers that people really ask for:</p>
-<ul><li>How many trucks stay longer than 90 minutes? <b>6%</b>.</li>
-<li>When can the people go home? The last truck leaves at 14:23 on average. But on 9 of 100 days, it is after 15:00.</li>
-<li>How bad is a bad day? In 100 days, the worst average is over 100 minutes.</li></ul>
+<p>How many trucks stay longer than 90 minutes? <b>6%</b>. When can the people go home? The last truck leaves at 14:23 on average, but on 9 of 100 days, it is after 15:00. And how bad is a bad day? In 100 days, the worst average is over 100 minutes.</p>
 <p>No formula gives you the second and the third one. This is why simulation has not died, although there are so many beautiful formulas.</p>
 <div data-ask="8"></div>` },
     { id: 'drill3', lens: 'data', title: 'Practice: read a simulation', html: '<div data-drills="10-14"></div>' },
@@ -197,9 +194,7 @@ ${tab(['Doors', '4 forklifts', '5', '6', '7'], [[6, '8,414', '7,829', '7,968', '
     { id: 'right', lens: 'data', title: 'The right model?', html: R`
 <p>Your program has no mistakes, and you have played 10,000 days. The interval is ±0.2 minutes. Is the result true? Only if the real warehouse works like your model. Do drivers really go to the first free door? Does a forklift never break down? Do two trucks of the same company never come together?</p>
 <p>This question is called [[validation::Is the model good enough for its purpose? Compare it with reality]]. Robert Sargent, who has written about it for decades, adds one thing that people forget: a model is not "valid" in general. It is good enough <b>for a certain question</b>. {{sgt}} Three tests:</p>
-<ul><li><b>Show it to people who work there.</b> Let them watch some days, and ask what looks wrong. They find in ten minutes what you do not find in ten days.</li>
-<li><b>Feed it with the past.</b> Give it the real arrivals of March, and compare its waits with the real waits of March.</li>
-<li><b>Show real and simulated days mixed.</b> If the team leader can tell which is which, ask him how.</li></ul>
+<p><b>Show it to people who work there.</b> Let them watch some days, and ask what looks wrong. They find in ten minutes what you do not find in ten days. <b>Feed it with the past.</b> Give it the real arrivals of March, and compare its waits with the real waits of March. And if you want to be strict, <b>show real and simulated days mixed</b>. If the team leader can tell which is which, ask him how. His answer is the next thing that you build in.</p>
 <p>And if there is no data about the waits, as at our snack bar? Then say so. A simulation that was never compared with reality is an opinion with decimals.</p>
 <div data-ask="18"></div>` },
     { id: 'input', lens: 'data', title: 'The error that no computer removes', html: R`

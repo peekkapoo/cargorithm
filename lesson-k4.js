@@ -146,10 +146,9 @@ ${tab(['Learning rate', 'Best number of trees', 'Log loss there', 'After 600 tre
 <div data-ask="10"></div>` },
     { id: 'fast', lens: 'tech', title: 'Why it is so fast', html: R`
 <p>Your twelve lines need some seconds. A company has 300 million rows. LightGBM (2017) and its brothers XGBoost and CatBoost use a few tricks, and you can understand them all:</p>
-<ul><li><b>Bins.</b> Put each column into 255 boxes once at the beginning. Then a cut is only searched between boxes. 254 cuts, and not millions.</li>
-<li><b>Grow where it helps.</b> Do not make all branches equally deep. Always divide the leaf with the largest gain.</li>
-<li><b>Look at the mistakes.</b> Flights that the model already knows well have small wishes. Keep all large ones and only a sample of the small ones.</li>
-<li><b>Share a box.</b> Columns that are almost never used together, such as our dummies for airlines, are packed into one.</li></ul>
+<p>The largest gain comes from <b>bins</b>. Put each column into 255 boxes once at the beginning. Then a cut is only searched between boxes: 254 cuts, and not millions.</p>
+<p>The next two save work where nothing can be learned. LightGBM <b>grows where it helps</b>: it does not make all branches equally deep, but always divides the leaf with the largest gain. And it <b>looks at the mistakes</b>. Flights that the model already knows well have small wishes, so it keeps all large ones and only a sample of the small ones.</p>
+<p>The last one saves space. Columns that are almost never used together, such as our dummies for airlines, <b>share one box</b>.</p>
 <p>In the paper, the authors report up to 20 times the speed of a normal program, with almost the same quality. {{lgb}} One more present: a missing value is no problem. The tree tries both sides and sends the empty ones where they fit better.</p>
 <div data-ask="11"></div>` },
     { id: 'drill4', lens: 'math', title: 'Practice: small steps', html: '<div data-drills="15-19"></div>' },
@@ -216,9 +215,7 @@ ${tab(['Order', 'Evening', 'Rain', 'Yesterday'], [['ERY', '10', '33', '13'], ['E
 <div data-ask="18"></div>` },
     { id: 'why', lens: 'sc', title: 'What an explanation is not', html: R`
 <p>Such pictures are convincing. That is their danger. They explain the <b>model</b>, and not the world.</p>
-<ul><li>"Airline EV adds 0.5." If you book another airline, does the chance fall by this amount? Perhaps not. EV flies the short routes that are cancelled first. It is a sign, and not a cause.</li>
-<li>"Yesterday was good, minus 1.16." Nobody can make a yesterday good.</li>
-<li>Two columns that move together divide the guilt between them, and how they do it depends on small things in the trees.</li></ul>
+<p>"Airline EV adds 0.5." If you book another airline, does the chance fall by this amount? Perhaps not. EV flies the short routes that are cancelled first. It is a sign, and not a cause. "Yesterday was good, minus 1.16." Nobody can make a yesterday good. And if two columns move together, they divide the guilt between them, and how they do it depends on small things in the trees.</p>
 <p>So use an explanation for three things: to find mistakes, to help the planner decide if she should trust the number today, and to talk with a customer. Do not use it to decide what to <b>change</b>. For this you need another kind of question: "what happens if I do it?" This is K8, the last lesson of this stage.</p>
 <div data-ask="19"></div>` },
     { id: 'drill6', lens: 'math', title: 'Practice: ask the model', html: '<div data-drills="24-28"></div>' },

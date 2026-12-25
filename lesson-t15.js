@@ -97,8 +97,7 @@ $$\min \sum_i \Big(\frac{K d_i}{q_i} + \frac{h_i q_i}{2}\Big) + \lambda\Big(\sum
 <div data-ask="6"></div>` },
     { id: 'kkt', lens: 'math', title: 'Four conditions', html: R`
 <p>And if the room has 300? Then the best lots fit, and the rule does nothing. It sleeps. With the equation "space = 300" you would force the shop to buy pillows only to fill the room. So a rule with $\le$ has two possible states:</p>
-<ul><li>It is <b>tight</b>. Then it has a price, and the price is not negative.</li>
-<li>It is <b>loose</b>. Then its price is zero, and you may forget it.</li></ul>
+<p>Either it is <b>tight</b>. Then it has a price, and the price is not negative. Or it is <b>loose</b>. Then its price is zero, and you may forget it.</p>
 <p>In one line: $\lambda \cdot (\text{what is free}) = 0$. You know it from R3 as complementary slackness. Now put everything together. For $\max f(x)$ with rules $g_j(x) \le b_j$, a best plan obeys these four conditions:</p>
 ${tab(['Condition', 'In symbols', 'In words'], [['Balance', R`$\nabla f = \sum_j \lambda_j \nabla g_j$`, 'What a step brings, the prices take away'], ['Allowed', R`$g_j(x) \le b_j$`, 'The plan keeps all rules'], ['Sign', R`$\lambda_j \ge 0$`, 'More space is never bad'], ['Sleep', R`$\lambda_j\,(b_j - g_j(x)) = 0$`, 'Only tight rules cost something']])}
 <p>They are called the [[KKT conditions::Balance, allowed, sign, sleep: four conditions that every best plan of a smooth problem obeys, if its rules are not pathological]], after Kuhn and Tucker, who published them in 1951. {{kta}} Many years later people found out that a student named William Karush had proved them in his master's thesis in 1939. He never published it. Nobody was interested in rules with $\le$ at that time. So now his K stands first.</p>
@@ -123,16 +122,13 @@ $$f\big(t\,a + (1 - t)\,b\big) \ \le\ t\,f(a) + (1 - t)\,f(b) \qquad 0 \le t \le
 <p>Three curves are waiting. For each one, try to find two points whose connection runs below the curve. If you find a single pair, the curve is no bowl.</p>
 <div data-fig="bowl"></div>
 <p>How do you see it quickly?</p>
-<ul><li>One variable: the second derivative is never negative. $x^2$, $e^x$, $\frac{1}{x}$ for $x > 0$, and all straight lines.</li>
-<li>Many variables: the matrix of second derivatives has no direction in which it bends down (T14).</li>
-<li>Building blocks: a sum of bowls is a bowl. A bowl times a positive number is a bowl. The larger one of two bowls is a bowl.</li></ul>
+<p>With one variable, look at the second derivative. If it is never negative, you have a bowl: $x^2$, $e^x$, $\frac{1}{x}$ for $x > 0$, and all straight lines. With many variables, look at the matrix of second derivatives. It may have no direction in which it bends down (T14).</p>
+<p>Mostly you do not have to calculate at all, because bowls can be built from bowls. A sum of bowls is a bowl. A bowl times a positive number is a bowl. The larger one of two bowls is a bowl.</p>
 <p>So the cost of S5, $\frac{Kd}{q} + \frac{hq}{2}$, is a bowl. The newsvendor cost of S8 is one. The squared error of K1 is one. For a maximum you need the opposite, a hill: $\sqrt{x}$ and $\ln x$ are hills, and $-$hill is a bowl.</p>
 <div data-ask="9"></div>` },
     { id: 'sets', lens: 'math', title: 'Rooms without corners that hide', html: R`
 <p>The rules must be good, too. A set of plans is a [[convex set::A set that contains the straight line between any two of its points]] if you can walk straight from any plan to any other one without leaving it. A disk is convex, a banana is not. A room with a pillar in the middle is not.</p>
-<ul><li>A linear rule cuts the world into two halves. Each half is convex.</li>
-<li>If you put several convex rules together, what remains is convex. (The straight line lies in each of them, so it lies in all.)</li>
-<li>If $g$ is a bowl, then $\{x : g(x) \le b\}$ is convex.</li></ul>
+<p>Which rules give such sets? A linear rule cuts the world into two halves, and each half is convex. If $g$ is a bowl, then $\{x : g(x) \le b\}$ is convex, too. And if you put several convex rules together, what remains is convex, because the straight line lies in each of them, so it lies in all.</p>
 <p>So every linear program lives in a convex set. This is one reason for its success.</p>
 <p>And who is <b>not</b> convex? You have met them all:</p>
 ${tab(['Not convex', 'Why', 'Where'], [['Whole numbers', 'Between 2 and 3 there is nothing', 'R4'], ['"Nothing, or at least 50"', 'Two separate pieces', 'S15, minimum orders'], ['Fixed costs', 'A jump at zero', 'R6'], ['Discounts', 'Each additional piece is cheaper: a hill in a cost', 'S15, S20'], ['Tours', 'The middle of two tours is no tour', 'R7']])}
@@ -210,9 +206,7 @@ $$\boxed{\,w_i = \frac{1/\sigma_i^2}{\sum_j 1/\sigma_j^2}\,}$$
 <p>Two tests. If all three suppliers are equally good, each gets a third, and the standard deviation is $\sigma / \sqrt{3}$, the rule of T5. If one of them is perfect, $\sigma = 0$, he gets everything. Between these two ends, the formula says how much trust a noisy source deserves: never none, but the less, the more it varies.</p>
 <div data-fig="mix"></div>
 <p>You have just derived three famous results at once:</p>
-<ul><li><b>Combined forecasts.</b> In S6 you had several methods. Mix them with these weights, and the mixture is usually better than the best single one.</li>
-<li><b>Portfolios.</b> Harry Markowitz did this for shares in 1952 and got a Nobel prize for it. {{mkz}} His version also wants a certain profit, which is one more rule with one more price.</li>
-<li><b>Meta-analysis.</b> Doctors combine studies with exactly this formula.</li></ul>
+<p>The first is about <b>forecasts</b>. In S6 you had several methods. Mix them with these weights, and the mixture is usually better than the best single one. The second is about <b>money</b>. Harry Markowitz did this for shares in 1952 and got a Nobel prize for it. {{mkz}} His version also wants a certain profit, which is one more rule with one more price. The third is about <b>medicine</b>: doctors combine studies with exactly this formula. Three sciences, and one Lagrange multiplier.</p>
 <p>Be careful with "independent". If all three suppliers use the same port, a storm hits all of them (S15). Then the formula needs the whole covariance matrix, and the mixture helps much less.</p>
 <div data-run="5"></div>
 <div data-ask="18"></div>` },

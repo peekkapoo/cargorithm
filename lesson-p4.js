@@ -134,10 +134,9 @@ ${tab(['Closed road', 'More per week: today', 'Two', 'Three'], [['Vinh – Dong 
 <div data-run="12"></div>
 <div data-fig="future"></div>
 <p>Read it line by line:</p>
-<ul><li><b>Ninh Binh and HCMC is cheaper than today in every future</b>, by ${fmt(Math.min(...Object.values(Net.future).map(f => f.Today - f.Two)))} to ${fmt(Math.max(...Object.values(Net.future).map(f => f.Today - f.Two)))} million a week. You do not have to know the future to make this decision.</li>
-<li><b>Three warehouses</b> are the best or nearly the best in five futures. In the sixth, if sales fall by half, the third rent hurts: 43 million a week.</li>
-<li><b>Five centers</b> are the worst in every future.</li>
-<li>If the ship stops one day, the trucks still know the way. The decision for the ship can be taken back within a week. A lease cannot. So start with the ship.</li></ul>
+<p>Begin with the safest sentence. <b>Ninh Binh and HCMC is cheaper than today in every future</b>, by ${fmt(Math.min(...Object.values(Net.future).map(f => f.Today - f.Two)))} to ${fmt(Math.max(...Object.values(Net.future).map(f => f.Today - f.Two)))} million a week. You do not have to know the future to make this decision.</p>
+<p><b>Three warehouses</b> are the best or nearly the best in five futures. In the sixth, if sales fall by half, the third rent hurts: 43 million a week. So this decision does depend on something that you do not know. <b>Five centers</b> are the worst in every future, and need no further discussion.</p>
+<p>And the ship? If it stops one day, the trucks still know the way. The decision for the ship can be taken back within a week. A lease cannot. So start with the ship.</p>
 <p class="key">First do what is good in every future and can be taken back. Then do what is good in every future. Buy a test for the rest.</p>
 <div data-ask="15"></div>` },
   { id: 'talk', lens: 'sc', title: '16. Mr. Binh answers', html: R`

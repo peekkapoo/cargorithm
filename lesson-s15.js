@@ -37,7 +37,7 @@ Lessons.s15 = { code: 'S15', title: 'External supply', cpim: 3, lead: 'More than
   { id: 'make', lens: 'math', title: 'Make or buy', html: R`
 <p>The factory could also make the slides itself. The accountant calculates: steel 14, wages 9, machines 12, together 35. "Buying for 34 is cheaper," he says. Is he right?</p>
 <p>You know the trap from R3. Ask for each number: <b>does it change with this decision?</b></p>
-<ul><li>Steel, 14: yes, you buy it only if you make the slides.</li><li>Wages, 9: only if you must pay more people or more hours.</li><li>Machines, 12: this is a part of the price of machines that you already have. It is paid in any case.</li></ul>
+<p>Steel, 14: yes, you buy it only if you make the slides. Wages, 9: only if you must pay more people or more hours. Machines, 12: no. This is a part of the price of machines that you already have, and it is paid in any case. So of the 35 in the calculation, between 14 and 23 have to do with the question.</p>
 <p>So if the press has free hours and the people are there, making costs 14, and buying for 34 would be crazy. But if the press is full, each pair takes time away from something else. A pair needs 0.05 hours of the press. If one hour of the press is worth 500 (its shadow price), the pair costs $14 + 9 + 0.05 \cdot 500 = 48$. Then you should buy.</p>
 <p>So the same part can be a "make" in February and a "buy" in August. The invoice does not decide it. The bottleneck does.</p>
 <p>There is a second question, and it is not about this year. Who makes a part learns something about it. If you give away the only thing that you can do better than others, the calculation is right this year and wrong for the next ten. A rule that helps: buy what others can do as well, and make what customers choose you for.</p>
@@ -161,7 +161,7 @@ $$\min \sum_i \big(c_i x_i + 15{,}000\, y_i\big) \qquad \sum_i x_i = 52{,}000 \q
   { id: 'ask', lens: 'sc', title: '"Why did I lose?"', html: R`
 <p>The seller North calls. He got nothing, and he wants to know what he must do next year. A bad buyer says "the price". A good buyer has a number.</p>
 <p>In the plan without the discount, the most expensive pair that you buy costs ${fmt(COST.Coast, 2)} (from Coast). North costs ${fmt(COST.North, 2)}. So he must become cheaper by at least ${fmt(COST.North - COST.Coast, 2)} per pair. In R3 this was called the reduced cost. And because you have his seven parts, you can tell him <b>where</b>:</p>
-<ul><li>0.52 less in the price, or</li><li>bad pairs down from 1.0% to about ${fmt((1.2 - (COST.North - COST.Coast)) / 1.2, 1)}%, which costs him perhaps only a better check at the end of his line, or</li><li>a mixture of both.</li></ul>
+<p>He can take 0.52 off the price. Or he can bring the bad pairs down from 1.0% to about ${fmt((1.2 - (COST.North - COST.Coast)) / 1.2, 1)}%, which costs him perhaps only a better check at the end of his line. Or he mixes both. For you, all of these are worth the same. For him, one of them is probably much cheaper than the others, and only he knows which.</p>
 <p>He will be surprised, because nobody has ever told him that his bad pairs cost you 1.20 each time you buy one. This is the best moment in the work of a buyer: both sides look at the same sheet and search for money that nobody earns. A better drawer slide makes both richer. A lower price only moves money from one pocket to the other.</p>
 <div data-ask="15"></div>
 <div data-essay="1"></div>` },
@@ -211,7 +211,7 @@ ${tab(['Contract', 'Coats', 'Chain', 'Shop', 'Factory'], [['900, nothing back', 
 <div data-ask="20"></div>` },
   { id: 'rhythm', lens: 'math', title: 'Often and short, or rare and long', html: R`
 <p>Island is cheap. Suppose that 98% of the time it delivers, and 2% of the time it does not. Is this enough to decide? No. Two suppliers can have the same 98%:</p>
-<ul><li><b>The nervous one</b>: every two years or so it stops for 2 weeks. A strike, a broken machine.</li><li><b>The unlucky one</b>: for 24 years nothing happens. Then it stops for 26 weeks. A fire, a flood, a new law.</li></ul>
+<p>Think of a <b>nervous</b> supplier. Every two years or so he stops for 2 weeks: a strike, a broken machine. And think of an <b>unlucky</b> one. For 24 years nothing happens. Then he stops for 26 weeks: a fire, a flood, a new law.</p>
 <p>You need 1,000 pairs a week, and a missing pair costs you 100 (the desk cannot be sold, the customer is angry). If you do nothing, both cost the same on average: $0.02 \cdot 1{,}000 \cdot 100 = 2{,}000$ a week.</p>
 <p>Now keep a stock for $k$ weeks. It helps as long as the stop is shorter than $k$. If the length of a stop has the mean $m$ and no memory (T6), a week more of waiting is needed with the chance $1 - \frac1m$. So after the stock is empty, the expected loss has shrunk to</p>
 $$2{,}000 \cdot \Big(1 - \frac1m\Big)^k$$

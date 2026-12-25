@@ -55,8 +55,7 @@ $$\hat y_i = \frac{n}{n + \lambda}\,\bar y_i + \frac{\lambda}{n + \lambda}\,\bar
     { id: 'drill1', lens: 'math', title: 'Practice: alone or together', html: '<div data-drills="0-4"></div>' },
     { id: 'slide', lens: 'tech', title: 'Slide a window over the past', html: R`
 <p>How do you teach trees something about time? They only know tables (K4). So make one. Stand at a week $t$ in the past, and look in both directions:</p>
-<ul><li><b>Back:</b> all that was known at that time. These are the columns.</li>
-<li><b>Forward:</b> the next four weeks. This is the answer.</li></ul>
+<p><b>Back</b> lies all that was known at that time. These are the columns. <b>Forward</b> lie the next four weeks. This is the answer.</p>
 <p>Then go one week further, and do the same. Each product gives one example for each week:</p>
 <div data-fig="slide"></div>
 <p>One line is dangerous, and nearly everybody makes the mistake once. Today is after week 80. Which examples may you use? The one of week 80 has no answer yet. The ones of 77, 78 and 79 also not: their four weeks are not over. <b>The last complete example is from week 76.</b> If you take the others, you teach the model with weeks that it must forecast later. That is a leak (K2).</p>
@@ -175,10 +174,8 @@ $$\tilde y = S\,\big(S^{\mathsf T} W^{-1} S\big)^{-1} S^{\mathsf T} W^{-1}\,\hat
     { id: 'trips', lens: 'data', title: 'Tourists in Australia', html: R`
 <p>Does it help in real life? Researchers like to test this with the trips of Australians in their own country: 76 regions, 8 states and territories, 4 reasons to travel (holiday, visiting, business, other). With all sums, 421 series, 80 quarters. We forecast each one with season and smoothing, eight times one year:</p>
 <div data-fig="trips"></div>
-<ul><li><b>Each alone:</b> good, but the numbers do not add up.</li>
-<li><b>From the bottom:</b> 6.2% at the top, where the total alone has 3.9%.</li>
-<li><b>From the top:</b> 20.9% at the bottom, instead of 17.6%.</li>
-<li><b>Agreed, with correlations:</b> it adds up, and at the three lower levels it is <b>better than each forecast alone</b>. The calm total teaches the noisy regions something about the season.</li></ul>
+<p>Read the figure from the simplest way to the best one. <b>Each alone</b> is good, but the numbers do not add up. <b>From the bottom</b> they do, but the total is wrong by 6.2%, where the total alone has 3.9%. <b>From the top</b>, it is the other way round: 20.9% at the bottom, and not 17.6%. So each of the two old ways pays at one end.</p>
+<p><b>Agreed, with correlations</b>, the numbers add up, and at the three lower levels they are <b>better than each forecast alone</b>. The calm total teaches the noisy regions something about the season.</p>
 <p>The price is small: at the top 4.6% and not 3.9%. The noisy ones pull a little at the calm one.</p>
 <div data-run="7"></div>
 <div data-ask="17"></div>` },
@@ -209,11 +206,7 @@ ${tab(['Product', 'Smoothing', 'Trees', 'Really sold'], [['Vintage blue kitchen 
 <div data-ask="20"></div>` },
     { id: 'm5', lens: 'sc', title: 'What the largest competition teaches', html: R`
 <p>In S6 you read about the M5 competition: 42,840 series of Walmart, 5,507 teams. The winner was 22% better than the best simple benchmark. Now you can understand <b>how</b>. {{m5,fwt}}</p>
-<ul><li><b>Global models.</b> The best teams trained few models on thousands of products together, and not one for each.</li>
-<li><b>Trees.</b> Most of the winning methods used gradient boosting, mainly LightGBM. Researchers of Amazon wrote that this surprised them. They had expected neural networks.</li>
-<li><b>A loss for counts.</b> The winner used a relative of the Poisson loss.</li>
-<li><b>Means.</b> The winner took the mean of several models that saw the data in different groups: by store, by department.</li>
-<li><b>Prices and holidays.</b> Things that are known in advance were given as columns.</li></ul>
+<p>The best teams trained few models on thousands of products together, and not one for each. These were <b>global models</b>. Most of them used <b>trees</b> with gradient boosting, mainly LightGBM. Researchers of Amazon wrote that this surprised them, because they had expected neural networks. The winner taught them with <b>a loss for counts</b>, a relative of the Poisson loss. He took the <b>mean</b> of several models that saw the data in different groups: by store, by department. And things that are known in advance, such as <b>prices and holidays</b>, were given as columns.</p>
 <p>You have used all five in this lesson. And a sixth one from the same paper: the win was large at the top and small at the bottom. For single products in single stores, it was only a few percent. You found the same with 1,000 products of a gift shop.</p>
 <p>Why were they 22% better, and we only 4% at the product level? They had five years, 3,049 products in ten stores, prices and holidays. And their judge looked at all 12 heights at once.</p>
 <div data-ask="21"></div>` },

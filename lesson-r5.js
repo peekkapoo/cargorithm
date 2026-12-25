@@ -45,9 +45,8 @@ Lessons.r5 = { code: 'R5', title: 'Network problems', cpim: null,
 <p>S16 asked how much goes from the center to each region. This lesson asks on which way it goes. In S19 the shelves left you few choices. On a road map you have many. Look at a map of Vietnam: rivers, mountains, colors, names. To plan a trip you need almost nothing of it. Only this: which places are connected, and how long is each road?</p>
 <p>A [[network::Points and connections between them. Also called a graph]] has [[nodes::The points of a network: cities, warehouses, moments in time]] and [[arcs::The connections of a network. An arc has a direction, and often a length, a cost or a capacity. Without a direction it is also called an edge]]. Ours has 25 cities and 33 roads. A road that can be used in both directions is two arcs.</p>
 <p>Three small facts, before we calculate:</p>
-<ul><li>25 cities could have $\frac{25 \cdot 24}{2} = 300$ direct roads. There are 33. Real networks are almost empty. All fast methods live from this.</li>
-<li>If you count the roads at each city and add up, you get $2 \cdot 33 = 66$. Every road is counted at both ends.</li>
-<li>To connect 25 cities, 24 roads are enough. Such a network without any circle is a [[tree::A connected network without circles. With n nodes it has n − 1 connections, and between two nodes there is exactly one way]]. We have 9 more. They are the reason why there is something to decide.</li></ul>
+<p>First, 25 cities could have $\frac{25 \cdot 24}{2} = 300$ direct roads, and there are 33. Real networks are almost empty, and all fast methods live from this. Second, if you count the roads at each city and add up, you get $2 \cdot 33 = 66$, because every road is counted at both ends.</p>
+<p>The third fact is the most useful one. To connect 25 cities, 24 roads are enough. Such a network without any circle is a [[tree::A connected network without circles. With n nodes it has n − 1 connections, and between two nodes there is exactly one way]]. We have 9 roads more. They are the reason why there is something to decide.</p>
 <div data-ask="0"></div>` },
     { id: 'write', lens: 'tech', title: 'Three ways to write it down', html: R`
 <p>A computer has no eyes. So how do you give it a map?</p>
@@ -216,10 +215,7 @@ ${tab(['From', 'To', 'Containers per hour'], GATE.map(a => [a[0], a[1], a[2]]))}
 <p>Now the union has a wish: all tours together must not have more than 113 hours. It is one small rule. The solver says 409.3, and four numbers in the plan are broken. With whole numbers it is 416, and now it needs the tree of R4.</p>
 <p>Why? The proof sent something around a circle and said "everything still adds up". The new rule does not live in one node. It connects <b>all</b> arcs, and going around the circle changes the hours.</p>
 <p>The most common ways to lose the gift:</p>
-<ul><li>One budget for money, hours or CO₂ over all arcs.</li>
-<li>Several goods that share the capacity of a road. Then a ton of rice and a ton of steel are not the same, and one balance per node is not enough.</li>
-<li>Fixed costs: "If we use this road at all, we pay 200." This is R6.</li>
-<li>Amounts that change on the way: 2% break, or one crate becomes 12 boxes.</li></ul>
+<p>The first is one budget for money, hours or CO₂ over all arcs, as here. The second is several goods that share the capacity of a road. Then a ton of rice and a ton of steel are not the same, and one balance per node is not enough. The third is fixed costs: "If we use this road at all, we pay 200." This is R6. And the last one is amounts that change on the way: 2% break, or one crate becomes 12 boxes. In each case, look for the step of the proof that fails. Either the circle breaks a rule that is not at a node, or what arrives is not what was sent.</p>
 <p>So ask early: is it a pure network? If yes, it is easy, also with a million arcs. If it is <b>almost</b> one, the few rules that disturb deserve a special trick. In R13 you will learn the trick: put a price on them and take them out.</p>
 <div data-run="6"></div>
 <div data-ask="19"></div>` },

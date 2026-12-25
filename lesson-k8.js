@@ -116,9 +116,9 @@ $$\text{weight} = \frac{1}{p} \ \text{ with a mail}, \qquad \frac{1}{1-p} \ \tex
 <p>We came from 11.4 to 7.7 because we knew <b>which three columns</b> the manager had used. A real manager also uses the telephone call of yesterday and his feeling. These are not in your table. Then all three methods give a wrong number, all three nearly the same one, with a small standard error. Nothing blinks red.</p>
 <p>How bad is it in practice? Four researchers had the rare chance to check it at Facebook: 15 large advertising experiments with 500 million observations. {{gzb}} They took the real experiments, threw the coin away, and tried to find the effects again with the best methods and very many columns. Often they did not.</p>
 <p>So what can you do?</p>
-<ul><li>Ask the person who decided: "How did you choose?" This conversation is worth more than any algorithm.</li>
-<li>Ask how strong a hidden column would have to be to explain everything. If "twice as strong as the months" is needed, you can sleep better.</li>
-<li>Look for a small coin. Leave out 5% of the customers by chance in each campaign. It costs almost nothing, and you know the truth for ever.</li></ul>
+<p>First, ask the person who decided: "How did you choose?" This conversation is worth more than any algorithm, because it tells you which column is missing.</p>
+<p>If you cannot get the column, ask how strong it would have to be to explain everything. If "twice as strong as the months" is needed, you can sleep better.</p>
+<p>And for the next time, look for a small coin. Leave out 5% of the customers by chance in each campaign. It costs almost nothing, and you know the truth for ever.</p>
 <div data-ask="11"></div>` },
     { id: 'drill4', lens: 'math', title: 'Practice: repair a comparison', html: '<div data-drills="15-19"></div>' },
     { id: 'cause', lens: 'math', title: 'The common cause', html: R`
@@ -166,9 +166,7 @@ $$\text{effect} = \underbrace{(84.9 - 130.1)}_{-45.2} - \underbrace{(146.6 - 134
 <div data-ask="17"></div>` },
     { id: 'parallel', lens: 'data', title: 'May I do this?', html: R`
 <p>The whole proof stands on one sentence: <b>without the action, both groups would have changed in the same way.</b> These are the "parallel trends". You can never prove it, because it is about the world that nobody saw. But you can look for signs.</p>
-<ul><li><b>Look back.</b> Did both groups move in the same way in the years before? If they did not, stop.</li>
-<li><b>Try a false date.</b> Do as if the action had happened a year earlier. The "effect" must be zero. This is a <b>placebo</b> test.</li>
-<li><b>Try a false result.</b> The new water should not change the number of broken legs.</li></ul>
+<p>The first sign lies in the past. Did both groups move in the same way in the years before? If they did not, stop. The second is a <b>false date</b>. Do as if the action had happened a year earlier. The "effect" must be zero. This is a <b>placebo</b> test. The third is a <b>false result</b>. The new water should not change the number of broken legs. In all three, you look for an effect at a place where there cannot be one. If you find it, your method makes effects from nothing.</p>
 <p>Snow had only two years. That is thin. So he went from house to house, and found out which company brought the water to each home where somebody had died. His neighbours in the same street, with the same air, had different pipes. That was even better than the table.</p>
 <p>One more warning, about the standard error. Marianne Bertrand, Esther Duflo and Sendhil Mullainathan invented false laws at random dates, and tested them in the usual way. Up to 45% of these false laws had a "significant effect". {{bdm}} The reason: this year is like the last year (K5), so 20 years of one country are not 20 independent facts. With two groups, you have two facts, no matter how many people live there.</p>
 <div data-ask="18"></div>` },

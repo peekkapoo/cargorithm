@@ -151,14 +151,13 @@ $$\text{AUC} = P\big(\text{chance of a late flight} > \text{chance of an on-time
 <p>This is called [[calibration::Among all cases with a chance of about 30%, about 30% really happen]]. Our model does it well for small chances. For the higher ones it says too much: 23% where 17% were late, 51% where 43% were late. On average it says 17.2%, and the truth was 14.7%. Autumn was better than the first nine months. You will see more of this in Part 7.</p>
 <div data-run="5"></div>
 <p>Two different qualities, and you need to know which one you want:</p>
-<ul><li>You have <b>five</b> people and want to call the five most difficult customers. Then only the <b>order</b> counts: AUC.</li>
-<li>You compare a chance with <b>money</b>. Then the number itself must be true: calibration.</li></ul>
+<p>Suppose you have <b>five</b> people and want to call the five most difficult customers. Then only the <b>order</b> counts, and the AUC is the right judge. But if you compare a chance with <b>money</b>, the number itself must be true, and you need calibration.</p>
 <p>The log loss tests both at the same time. It is 0.373 for our model, 0.413 with only the hour, and 0.426 if you always say the average of the first nine months.</p>
 <div data-ask="14"></div>` },
     { id: 'drill5', lens: 'math', title: 'Practice: order and honesty', html: '<div data-drills="18-22"></div>' },
     { id: 'cut', lens: 'math', title: 'Not at 50%', html: R`
 <p>Now the decision. A flight has a chance $p$ of being late. Two choices:</p>
-<ul><li>With plan B you pay 60 dollars, whatever happens.</li><li>Without it, you pay 400 dollars with the chance $p$. On average $400\,p$.</li></ul>
+<p>With plan B you pay 60 dollars, whatever happens. Without it, you pay 400 dollars with the chance $p$, so on average $400\,p$.</p>
 <p>Plan B is better if $60 < 400\,p$, so if $p > 0.15$. In general, with the cost $A$ of acting and the damage $D$ that it prevents:</p>
 $$\boxed{\ \text{act if } \ p > \frac{A}{D}\ }$$
 <p>Read the rule at its ends. If acting costs nothing, $A = 0$, you always act. If acting costs as much as the damage, $A = D$, you act only when you are certain. If it costs more, you never act, and you do not need a model at all. So the money alone tells you whether a project like this can be worth anything, before anybody has collected data.</p>

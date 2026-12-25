@@ -93,9 +93,7 @@ ${tab(['Limit h', 'Weeks until a false alarm', 'Weeks to find a change of 0.5', 
 <div data-ask="7"></div>` },
     { id: 'price', lens: 'sc', title: 'Watch the decision, not only the error', html: R`
 <p>Which number should the alarm watch? You know the answer from R12. The error in pieces is one candidate. But for the shop, these are better:</p>
-<ul><li><b>The bill</b>: missing and left-over goods in pounds, each week, compared with the simple rule on the same data.</li>
-<li><b>The promise</b>: 80% were promised. How many products really had enough?</li>
-<li><b>The direction</b>: the sum of all orders minus the sum of all sales.</li></ul>
+<p>Watch <b>the bill</b>: missing and left-over goods in pounds, each week, compared with the simple rule on the same data. Watch <b>the promise</b>: 80% were promised, so how many products really had enough? And watch <b>the direction</b>: the sum of all orders minus the sum of all sales.</p>
 <p>The comparison with the <b>simple rule</b> is the most important one. In November, every bill rises, because everything is larger and wilder. A chart of the bill alone would shout. But if the simple rule suffers in the same way, the model is not sick. It is only winter.</p>
 <p>And remember that the truth comes late. If the order is for four weeks, you know its quality after four weeks. In R12's words: the outcome has a delivery time, too. So the guard at the door (today) and the alarm (in four weeks) do different jobs. You need both.</p>
 <div data-ask="8"></div>` },

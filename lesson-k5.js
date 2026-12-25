@@ -53,9 +53,7 @@ $$r_k = \frac{\sum_{t=k+1}^{n} (y_t - \bar y)(y_{t-k} - \bar y)}{\sum_{t=1}^{n} 
 <p>What does a series look like that <b>cannot</b> be forecast? Throw a coin each week. Then no lag has an echo. Such a series is called [[white noise::A series without any memory. All autocorrelations are zero, apart from chance]].</p>
 <p>But even with coins, the bars are not exactly zero. By chance alone, an $r_k$ from $n$ values has a standard error of about $\frac{1}{\sqrt n}$. So with 60 months, everything between −0.26 and +0.26 may be luck: $\pm \frac{2}{\sqrt{60}}$. That is the band in the figure. (And if you look at 14 bars, one of 20 leaves the band by chance. You know this from T11.)</p>
 <p>This gives you the best test for any forecasting method. Do not look at the sales. Look at the <b>errors</b> that the method made, and calculate <b>their</b> autocorrelations:</p>
-<ul><li>All bars are inside the band: the errors are noise. The method has taken out everything that the past knows. Stop here.</li>
-<li>The bar at lag 1 is high: after a mistake upwards comes another one. The method learns too slowly.</li>
-<li>The bar at lag 12 is high: it has not understood the season.</li></ul>
+<p>If all bars are inside the band, the errors are noise. The method has taken out everything that the past knows, and you can stop. If the bar at lag 1 is high, a mistake upwards is followed by another one, so the method learns too slowly. If the bar at lag 12 is high, it has not understood the season. So the picture does not only say that something is wrong. It says what.</p>
 <p class="key">A good forecast does not have small errors. It has errors without an echo.</p>
 <p>(The first is luck, the second is skill. A series of pure noise has large errors for everybody.)</p>
 <div data-ask="2"></div>` },
@@ -87,9 +85,7 @@ $$\begin{aligned} \ell_t &= \alpha\,\frac{y_t}{s_{t-12}} + (1-\alpha)(\ell_{t-1}
 <p>Now forecast the fifth year, all twelve months at once:</p>
 <div data-fig="wheel"></div>
 <p>The error is <b>244 tons</b>. The free rule "the same month as last year" has 161. What happened?</p>
-<ul><li>The method learned to be right <b>one</b> month ahead. With $\alpha = 0.79$ it jumps after the last value. That is good for tomorrow, and dangerous for next August.</li>
-<li>In the last months of year 4, sales were strong. The level jumped up. In year 5 the growth ended, and nobody could know this.</li>
-<li>$\gamma = 0.99$ means: only the last year counts for the season. It believes each accident of that year.</li></ul>
+<p>The method learned to be right <b>one</b> month ahead. With $\alpha = 0.79$ it jumps after the last value. That is good for tomorrow, and dangerous for next August. And it jumped at a bad moment. In the last months of year 4, sales were strong, so the level went up. In year 5 the growth ended, and nobody could know this. The season has the same weakness. $\gamma = 0.99$ means that only the last year counts, so the method believes each accident of that year.</p>
 <p>So this is overfitting (K2) with only three numbers. The repairs: choose the numbers by the errors at the <b>distance that you need</b> (12 months, not 1), keep $\beta$ and $\gamma$ small, and let the trend fade (S6).</p>
 <p>But careful. This is <b>one</b> product and <b>one</b> year. An anecdote. In Part 7, 531 series will tell us what is usual.</p>
 <div data-run="2"></div>
@@ -187,9 +183,7 @@ $$\boxed{\ \text{Var}_h = \sigma^2\,\big(1 + (h-1)\,\alpha^2\big)\ }$$
 <div data-ask="15"></div>` },
     { id: 'honest', lens: 'data', title: 'Why too narrow, and how to repair it', html: R`
 <p>Nearly every method gives ranges that are too narrow. The reasons are always the same:</p>
-<ul><li>The formula believes that the model is <b>true</b>. It only counts the surprises, and not the chance that the world changes its rules.</li>
-<li>It believes that $\alpha$, the season and $\sigma$ are known exactly. They are estimates.</li>
-<li>It believes in the bell curve. Real surprises have thicker ends (T6): a strike, a new competitor, a pandemic.</li></ul>
+<p>The formula believes that the model is <b>true</b>. It only counts the surprises, and not the chance that the world changes its rules. It believes that $\alpha$, the season and $\sigma$ are known exactly, but they are estimates. And it believes in the bell curve, while real surprises have thicker ends (T6): a strike, a new competitor, a pandemic. All three mistakes go in the same direction. Each one makes the range too narrow, and none makes it too wide.</p>
 <p>The repair does not need a better formula. It needs honesty. Go back one year and do as if you did not know it. Forecast it, and measure for each series and month: how many standard deviations was the truth away? Then take the number that 95% of the cases did not exceed. For our data it is not 1.96, but <b>2.59</b>.</p>
 <p>Use this number for the next year. Now <b>95.2%</b> are inside. The promise is true.</p>
 <p class="key">Do not calculate how wrong you should be. Measure how wrong you were, at the same distance.</p>

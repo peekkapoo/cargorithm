@@ -113,8 +113,7 @@ ${tab(['Skills', 'Cost per week', 'Share of the full benefit'], [['None', '5,552
 <p>We used 52 weeks. What if you have only 5? Let us test it: draw 5 weeks by chance, find the best plan for them, and note what the model <b>promises</b>. Then calculate what this plan really costs, over all 52 weeks. Repeat many times.</p>
 <div data-fig="sample"></div>
 <p>With 5 futures, the model promises 4,950 pounds, and the plan really costs <b>5,900</b>. With 40 futures, 5,460 and 5,630. (The best possible is 5,552.) Two things are always true:</p>
-<ul><li>The promise is <b>too low</b>. The model knows exactly these 5 weeks, and fits its plan to them. It is the training error of K2.</li>
-<li>The plan itself is worse than the best one. With more futures, both sides meet in the middle.</li></ul>
+<p>The promise is <b>too low</b>. The model knows exactly these 5 weeks, and fits its plan to them. It is the training error of K2. And the plan itself is worse than the best one, because it was made for 5 weeks that will not come again. With more futures, both sides meet in the middle.</p>
 <p>In theory it goes like this. Let $\hat v_n$ be the optimal value with $n$ random futures. The best plan $x^*$ has, on average over samples, its true cost $v^*$. But in each sample, the optimizer finds something that looks at least as good. So $E(\hat v_n) \le v^*$. This method, "draw futures, then optimize", is called [[sample average approximation::Draw n random futures and solve the model with them. Its promise is too good on average, and the error shrinks with n]]. {{kls}} Its rule for practice is the same as in machine learning: <b>never believe the value of the model. Test the plan with new futures.</b></p>
 <div data-run="5"></div>
 <div data-ask="9"></div>` },
@@ -139,8 +138,8 @@ ${tab(['', 'Futures as a tree', 'Bellman'], [['Large decisions with many rules (
     { id: 'tail', lens: 'math', title: 'How bad is a bad week?', html: R`
 <p>The best plan costs 5,552 pounds <b>on average</b>. But the worst week costs 15,590. The finance manager does not sleep well. "I would rather pay a little more every week, and be safe before Christmas."</p>
 <p>How do you measure "bad weeks" with one number? Two proposals:</p>
-<ul><li><b>The 90% quantile</b>: 9 of 10 weeks are cheaper. Its weakness: it does not look any further. If the bad weeks become twice as bad, it does not move.</li>
-<li><b>The average of the worst 10%.</b> This is the [[conditional value at risk::The average cost of the worst cases, for example of the worst 10%. Short: CVaR]], CVaR for short. It asks: "If it goes wrong, how wrong is it on average?"</li></ul>
+<p>The first is <b>the 90% quantile</b>: 9 of 10 weeks are cheaper. Its weakness is that it does not look any further. If the bad weeks become twice as bad, it does not move.</p>
+<p>The second is <b>the average of the worst 10%.</b> This is the [[conditional value at risk::The average cost of the worst cases, for example of the worst 10%. Short: CVaR]], CVaR for short. It asks: "If it goes wrong, how wrong is it on average?"</p>
 <div data-fig="tail"></div>
 <p>For our plan, the CVaR of the worst tenth is <b>13,035 pounds</b>. With more places, the average rises, but the bad weeks become much better. So there is not one best plan. It depends on how much a quiet sleep is worth.</p>
 <p>Many people say "risk" and mean the variance. But the variance also punishes weeks that are <b>surprisingly cheap</b>. Nobody is afraid of these.</p>

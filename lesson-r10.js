@@ -80,8 +80,7 @@ ${tab(['Weeks left', '1', '2', '3', '4', '5'], [['Do nothing: $G_n(0)$', '<b>12.
     { id: 'scarf', lens: 'math', title: 'Two numbers: (s, S)', html: R`
 <p>With a fixed cost, the picture looks like this. $S$ is the bottom of the valley. An order pays only if you win more than $K$ by going there. So walk up the left wall until you are $K$ above the bottom. This place is $s$.</p>
 <div data-fig="shape"></div>
-<ul><li>At $s$ or below: the bottom is more than $K$ lower. Order, up to $S$.</li>
-<li>Above $s$: the trip is not worth $K$. Wait.</li></ul>
+<p>At $s$ or below, the bottom of the valley is more than $K$ lower, so you order, up to $S$. Above $s$, the trip is not worth $K$, and you wait.</p>
 <p>Move the cost of an order in the figure. If the trip is nearly free, the band is thin, and $s$ climbs almost up to $S$: you order every week, and one number is enough again. If the trip is expensive, the band is high, and you wait until it really hurts. So the base-stock rule of the last section is only a special case, with $K = 0$.</p>
 <p>This is the (s, S) rule from S7 and T17. There we have only <b>assumed</b> it. Is it really the best of all rules, also of all the complicated ones? For years nobody could prove it. The difficulty: with the fixed cost, $V_n$ is no longer convex. It has a kink, and $G_{n+1}$ can have small bumps. What if there is a second valley, behind a hill?</p>
 <p>In 1960, Herbert Scarf found the right word. The curves are not convex, but [[K-convex::A curve that may have bumps, but none of them higher than the fixed cost K. It is enough to make (s, S) rules optimal]]: they may have bumps, but no bump is higher than $K$. {{igh}} And a hill lower than $K$ never makes you change the rule: to cross it, you would have to pay $K$ and win less. He showed that this property survives each step backwards, as convexity did. So (s, S) is optimal in every week. Iglehart then showed the same for the problem without an end.</p>
@@ -168,9 +167,7 @@ ${tab(['Jacket number', '1', '2', '3', '4', '5', '6', '7', '8', '9', '10'], [['$
 <p>But two products that share a truck? Then the state holds both: $3{,}375^2 = 11$ million rows. Ten products: $10^{35}$. This is more than any computer in the world can store. Bellman himself called it the [[curse of dimensionality::Each additional number in the state multiplies the number of states, until no computer can hold the table]].</p>
 ${tab(['Problem', 'States'], [['One product, delivery at once', '15'], ['Delivery in 3 weeks', '3,375'], ['Two such products', '11 million'], ['Ten such products', '$1.9 \\cdot 10^{35}$']])}
 <p>What do people do?</p>
-<ul><li><b>Cut the problem into pieces.</b> One product at a time, and a price for what they share (R13).</li>
-<li><b>Use a simple rule</b>, with one or two numbers, and find the best numbers by simulation (R9).</li>
-<li><b>Guess the value function</b> with a formula or a neural network, and learn it from many simulated weeks.</li></ul>
+<p>Some <b>cut the problem into pieces</b>: one product at a time, and a price for what they share (R13). Some <b>use a simple rule</b> with one or two numbers, and find the best numbers by simulation (R9). And some <b>guess the value function</b> with a formula or a neural network, and learn it from many simulated weeks.</p>
 <p>The first two are used every day in thousands of companies. The third one is in the news.</p>
 <div data-ask="15"></div>` },
     { id: 'pipeline', lens: 'sc', title: 'How good is a simple rule?', html: R`
