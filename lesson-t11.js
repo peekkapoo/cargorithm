@@ -22,98 +22,97 @@ Lessons.t11 = { code: 'T11', title: 'Hypothesis tests', cpim: null, lead: 'The n
   { id: 'pack', lens: 'sc', title: 'Thirty broken parcels less', html: R`
 <p>A web shop sends glasses and plates. Its packaging team has a new idea: a paper frame in place of plastic foam. Last month they tried it. 2,000 parcels went out in the old packaging, and 2,000 in the new one:</p>
 ${tab(['', 'Parcels', 'Damaged', 'Share'], [['Old', '2,000', '120', '6.0%'], ['New', '2,000', '90', '4.5%']])}
-<p>"A quarter less damage!" says the team. "Order the paper frames for the whole year." The head of finance is not so sure: "Every month is different. Perhaps you were just lucky."</p>
+<p>"A quarter less damage!" says the team. "Order the paper frames for the whole year." The head of finance is not so sure: "Every month is different. Perhaps you were just lucky." Who is right? Decide with your feeling first, and remember your answer.</p>
 <p>Both may be right. From T10 you know that a share from 2,000 cases has an error of its own. Even if you compared the old packaging with <b>itself</b>, you would never get 120 and 120. So the question is not "are the numbers different?" They always are. The question is: <b>is the difference larger than what luck does anyway?</b></p>
-<p>We need a way to see what luck alone does. There is a wonderfully simple one.</p>
+<p>This tells us what we need. We must see what luck alone does, when nothing else is at work. It sounds impossible, because the real world never switches everything else off. But there is a wonderfully simple way.</p>
 <div data-ask="0"></div>` },
   { id: 'shuffle', lens: 'math', title: 'Mix the labels', html: R`
 <p>Take a smaller example. A warehouse tests a new way to load a truck. Four trucks in the old way: 52, 47, 55, 50 minutes. Four in the new way: 45, 49, 43, 46. The averages are 51 and 45.75, so the new way was <b>5.25 minutes</b> faster.</p>
-<p>Now play the skeptic. "The new way changes nothing. These eight trucks would have needed the same eight times in any case. It was chance which four of them were called <i>new</i>." This assumption is the [[null hypothesis::The assumption that there is no effect at all, and that the difference comes only from chance]].</p>
+<p>Now play the skeptic. "The new way changes nothing. These eight trucks would have needed the same eight times in any case. It was chance which four of them were called <i>new</i>." This assumption is the [[null hypothesis::The assumption that there is no effect at all, and that the difference comes only from chance]]. It is not our opinion. We take it seriously for a moment, to see where it leads.</p>
 <p>If the skeptic is right, then every other way to give out the labels was just as possible. How many ways are there to choose 4 of 8 trucks? $\binom{8}{4} = 70$ (T4). Write down all 70, and calculate the difference for each. The two largest are 6.25 and 5.25. All others are smaller.</p>
 <p>So in only 2 of 70 cases, luck alone gives a difference as large as ours or larger: $\frac{2}{70} = 2.9\%$. If you also count the cases in which the <b>old</b> way looks 5.25 minutes better, there are 4 of 70, or 5.7%. This number is the [[p-value::The chance to see a difference at least as large as the observed one, if there is no effect at all]].</p>
-<p>We needed no bell and no formula. Only the lot that had decided which truck was loaded in which way. This is called a <b>permutation test</b>.</p>
+<p>We needed no bell and no formula. Only the lot that had decided which truck was loaded in which way. This is called a <b>permutation test</b>. Everything else in this lesson is a faster way to do the same thing, or a warning about its misuse.</p>
 <div data-ask="1"></div>` },
   { id: 'real', lens: 'data', title: 'American against United, 740 times', html: R`
-<p>In T10 you compared two airlines from New York to Chicago. {{nyc}} United was ${fmt(OBS, 1)} minutes later on average. For 740 flights nobody can write down all ways to give out the names. But you can take some thousands of them by lot.</p>
+<p>In T10 you compared two airlines from New York to Chicago. {{nyc}} United was ${fmt(OBS, 1)} minutes later on average. For 740 flights nobody can write down all ways to give out the names. But you can take some thousands of them by lot. Press "Once" a few times, and look at the numbers that luck produces. Then mix 1,000 times.</p>
 <div data-fig="perm"></div>
 <p>Each new round mixes the names "United" and "American" among the 740 delays, and calculates the difference again. The hill shows what luck alone can do: mostly between −9 and +9 minutes. The real ${fmt(OBS, 0)} lies far outside. In 100,000 rounds, luck reached it once.</p>
 <p>So the skeptic has a problem. If the name of the airline meant nothing, we would have seen something that happens once in 100,000 tries. That is hard to believe. We <b>reject</b> the null hypothesis.</p>
-<p>Notice the logic. We have not proved that United is worse. We have shown that "the name means nothing" does not fit the data. Perhaps United flies more often in the evening, or uses another terminal. Part 6 comes back to this.</p>
+<p>Notice the logic, because it is unusual. We have not proved that United is worse. We have shown that "the name means nothing" does not fit the data. Perhaps United flies more often in the evening, or uses another terminal. Then the name does mean something, but not what you think. Part 6 comes back to this.</p>
 <div data-ask="2"></div>
 <div data-run="0"></div>` },
   { id: 'drill1', lens: 'math', title: 'Practice: mix the labels', html: R`<div data-drills="0-4"></div>` },
   /* ================= Part 2 ================= */
   { id: 'formula', lens: 'math', title: 'The hill has a formula', html: R`
-<p>Look at the hill of mixed differences. It is a bell around 0, because it is made of averages (T10). If you know its width, you do not need to mix. And you know the width: it is the standard error of a difference.</p>
+<p>Mixing works, but it needs a computer, and it does not tell you why the hill has this width. Look at the hill of mixed differences. It is a bell around 0, because it is made of averages (T10). If you know its width, you do not need to mix. And you know the width: it is the standard error of a difference.</p>
 $$z = \frac{\text{observed difference}}{\text{standard error, if there is no effect}}$$
-<p>For the parcels: if the packaging does not matter, there is only <b>one</b> share of damages for all 4,000 parcels, $\hat{p} = \frac{210}{4{,}000} = 5.25\%$. So</p>
+<p>So $z$ counts how many typical steps of luck you would need. Now the parcels. If the packaging does not matter, there is only <b>one</b> share of damages for all 4,000 parcels, $\hat{p} = \frac{210}{4{,}000} = 5.25\%$. So</p>
 $$SE_0 = \sqrt{\hat{p}\,(1 - \hat{p})\Big(\frac{1}{n_1} + \frac{1}{n_2}\Big)} = \sqrt{0.0525 \cdot 0.9475 \cdot \frac{2}{2{,}000}} = 0.71\%$$
 <p>The difference is 1.5 points, so $z = \frac{1.5}{0.705} = 2.13$. How often is a standard normal number further from 0 than 2.13, on either side? $2 \cdot (1 - \Phi(2.13)) = 3.3\%$. This is the p-value.</p>
 ${tab(['$|z|$', '1.0', '1.28', '1.645', '1.96', '2.33', '2.58', '3.3'], [['p-value, both sides', '32%', '20%', '10%', '5%', '2%', '1%', '0.1%']])}
-<p>By tradition, a result with $p &lt; 5\%$ is called [[statistically significant::The p-value is below a limit that was fixed before, usually 5%. It does not mean large or important]]. There is no law of nature behind the 5%. It is a habit, about a hundred years old.</p>
+<p>By tradition, a result with $p &lt; 5\%$ is called [[statistically significant::The p-value is below a limit that was fixed before, usually 5%. It does not mean large or important]]. There is no law of nature behind the 5%. It is a habit, about a hundred years old. A result with 4.9% and a result with 5.1% tell you the same thing.</p>
 <div data-ask="3"></div>` },
   { id: 'meaning', lens: 'sc', title: 'What you must not say', html: R`
-<p>$p = 3.3\%$. Which sentence is right?</p>
+<p>$p = 3.3\%$. The calculation is over in a minute, and now the difficult part begins: saying what it means. Which sentence is right?</p>
 <ol><li>"The chance that the new packaging is <b>not</b> better is 3.3%."</li><li>"With 96.7%, the new packaging is better."</li><li>"If the packaging made no difference, we would see such a large difference in only 3.3% of all tests."</li></ol>
-<p>Only the third. The first two turn a conditional probability around, and you know from T4 how dangerous that is. $P(\text{data} \mid \text{no effect})$ is not $P(\text{no effect} \mid \text{data})$. For the second one you would also have to know how often new packaging ideas are good at all. If only one in ten is good, a p-value of 3.3% is weak evidence. Part 3 calculates it.</p>
+<p>Only the third. The first two turn a conditional probability around, and you know from T4 how dangerous that is. $P(\text{data} \mid \text{no effect})$ is not $P(\text{no effect} \mid \text{data})$. Most people who are ill have a fever, and most people who have a fever are not seriously ill. For the second sentence you would also have to know how often new packaging ideas are good at all. If only one in ten is good, a p-value of 3.3% is weak evidence. Part 3 calculates it.</p>
 <p>The misuse became so common that the American Statistical Association published an official statement in 2016. It had never before taken a position on such a question of practice. Among its principles: a p-value does not measure the probability that a hypothesis is true. It does not measure the size or the importance of an effect. And decisions in business or politics should not depend only on whether p is below a limit. {{asa}}</p>
 <div class="key"><p>A p-value measures how badly the data fit to "no effect". Nothing else.</p></div>
 <div data-ask="4"></div>` },
   { id: 'both', lens: 'math', title: 'The interval says more', html: R`
-<p>There is a better way to report the same thing. Use the confidence interval of the difference from T10, with the two separate shares:</p>
+<p>If the p-value says so little, what should you report? There is a better way to say the same thing. Use the confidence interval of the difference from T10, with the two separate shares:</p>
 $$1.5 \pm 1.96 \cdot \sqrt{\frac{6.0 \cdot 94.0}{2{,}000} + \frac{4.5 \cdot 95.5}{2{,}000}} = 1.5 \pm 1.4 \text{ points}$$
-<p>So the new packaging avoids between <b>0.1 and 2.9</b> damages per 100 parcels. Zero is not in the range. This is the same message as $p &lt; 5\%$, because both compare the difference with the same standard error.</p>
+<p>So the new packaging avoids between <b>0.1 and 2.9</b> damages per 100 parcels. Zero is not in the range. This is the same message as $p &lt; 5\%$, because both compare the difference with nearly the same standard error.</p>
 <p>But the interval says two things more. It shows the <b>size</b>: perhaps 3 points, perhaps almost nothing. And it is in the unit of the problem. Nobody can put "$p = 0.033$" into a budget. "Between 0.1 and 2.9 damages less" can be multiplied by money, and in Part 7 you will do it.</p>
-<p>A second example shows the difference even better. Suppose a test of 20 parcels gives a range from −15 to +18 points, and a test of 20,000 gives −0.2 to +0.3. Both are "not significant". The first one says: we know nothing. The second one says: whatever the effect is, it is tiny. The p-value alone hides this.</p>
+<p>A second example shows the difference even better. Suppose a test of 20 parcels gives a range from −15 to +18 points, and a test of 20,000 gives −0.2 to +0.3. Both are "not significant". The first one says: we know nothing. The second one says: whatever the effect is, it is tiny. These are opposite messages, and the p-value alone hides this.</p>
 <div data-ask="5"></div>` },
   { id: 'drill2', lens: 'math', title: 'Practice: z and p', html: R`<div data-drills="4-8"></div>` },
   /* ================= Part 3 ================= */
   { id: 'court', lens: 'sc', title: 'The innocent and the guilty', html: R`
-<p>A test is like a court. The packaging is "innocent" (it does nothing) until the evidence is strong enough. A court can make two mistakes, and so can you:</p>
+<p>So far we have looked back at a test that is over. Now step back and look at testing itself, as a machine that produces decisions. How often is the machine wrong? A test is like a court. The packaging is "innocent" (it does nothing) until the evidence is strong enough. A court can make two mistakes, and so can you:</p>
 ${tab(['', 'In truth: no effect', 'In truth: a real effect'], [['You say "there is an effect"', '<b>False alarm</b> (type 1). Its chance is $\\alpha$, the limit that you have chosen', 'Right. Its chance is the <b>power</b>'], ['You say "no evidence"', 'Right', '<b>Missed</b> (type 2). Its chance is $\\beta = 1 - $ power']])}
 <p>The first mistake is under your control. With a limit of 5%, one of 20 useless ideas passes your test. If you want fewer false alarms, take 1%. But then you miss more good ideas. With the same data, you can only move the mistakes from one box to the other.</p>
 <p>Which one is worse? It depends, like the two costs in S8. A new medicine that does nothing but is sold to millions: a false alarm is terrible. A small change of a website that can be undone tomorrow: a missed improvement hurts more. The 5% are a habit, not an answer.</p>
-<p>And now the box that most people forget: the [[power::The chance that a test finds an effect that is really there]]. How likely was it that our test would find anything at all?</p>
+<p>And now the box that most people forget: the [[power::The chance that a test finds an effect that is really there]]. The team has asked "was it luck?" Nobody has asked how likely it was that this test would find anything at all.</p>
 <div data-ask="6"></div>` },
   { id: 'power', lens: 'math', title: 'Calculate the power', html: R`
-<p>Suppose that the new packaging really saves $\delta = 1.5$ points. Then the observed difference is a bell around 1.5, not around 0. Its width is again $SE_0 = 0.705$. We say "significant" if the difference is larger than $1.96 \cdot SE_0 = 1.38$. So the power is the part of the second bell above this limit:</p>
+<p>We can calculate it. Suppose that the new packaging really saves $\delta = 1.5$ points. Then the observed difference is a bell around 1.5, not around 0. Its width is again $SE_0 = 0.705$. We say "significant" if the difference is larger than $1.96 \cdot SE_0 = 1.38$. So the power is the part of the second bell above this limit:</p>
 $$\boxed{\;\text{power} = 1 - \Phi\Big(1.96 - \frac{\delta}{SE_0}\Big)\;} = 1 - \Phi(1.96 - 2.13) = 57\%$$
-<p>(We leave out the tiny chance of a significant result in the wrong direction.)</p>
+<p>(We leave out the tiny chance of a significant result in the wrong direction.) Test the edges of the formula. With $\delta = 0$ the power is about 2.5%, only luck in the right direction. With a very large $\delta$ it goes to 1. Both make sense.</p>
 <div data-fig="power"></div>
 <p>57%! The team had planned a test that would miss a real improvement of a quarter in almost half of all cases. It is like tossing a coin. They were lucky, and nobody noticed. Usual is a power of at least 80%.</p>
 <p>Play with the sliders. A larger effect moves the second bell to the right. More parcels make both bells narrower. Both help. What does <b>not</b> help is to hope.</p>
 <div data-ask="7"></div>` },
   { id: 'weak', lens: 'data', title: 'Weak tests tell tall stories', html: R`
-<p>"But if a small test finds something, it must be a strong effect!" This sounds logical, and it is wrong. Here is what happens if the true effect is 1.5 points, and you look only at the tests that became significant (400,000 simulated tests):</p>
+<p>"But if a small test finds something, it must be a strong effect!" This objection sounds logical, and it is wrong. Here is what happens if the true effect is 1.5 points, and you look only at the tests that became significant (400,000 simulated tests):</p>
 ${tab(['Parcels per group', 'Power', 'Average effect in the significant tests'], [['500', '18%', '<b>3.5 points</b>, more than twice the truth'], ['2,000', '57%', '2.0 points'], ['3,500', '80%', '1.7 points']])}
 <p>In a small test, only a very large difference can pass the limit. So whoever passes has either a real effect plus good luck, or only luck. Next month, the "miracle" shrinks. This is called the [[winner's curse::Results that were selected because they were large are on average too large]]. It is the same effect as in S6, where the best of ten forecasts was worse in the next year.</p>
-<p>And how many of the winners are real? Take 100 ideas, and 10 of them really work. With a power of 57% you find about 6 of these. Of the 90 useless ones, 5% pass by luck: 4.5. So of 10 "significant" ideas, <b>4 are nothing</b>. With a power of 18%, it is 7 of 10. Bayes (T4) is behind this: a positive test means little if the thing is rare.</p>
-<p>And the other way round: "not significant" does not mean "no effect". With 500 parcels per group, you miss a real improvement of 1.5 points in 82% of the cases.</p>
+<p>And how many of the winners are real? Take 100 ideas, and 10 of them really work. With a power of 57% you find about 6 of these. Of the 90 useless ones, 5% pass by luck: 4.5. So of 10 "significant" ideas, <b>4 are nothing</b>. With a power of 18%, it is 7 of 10. Bayes (T4) is behind this: a positive test means little if the thing is rare. Now you can see what was wrong with "with 96.7%, the new packaging is better".</p>
+<p>And the other way round: "not significant" does not mean "no effect". With 500 parcels per group, you miss a real improvement of 1.5 points in 82% of the cases. A weak test cannot say yes honestly, and it cannot say no honestly either.</p>
 <div data-ask="8"></div>` },
   { id: 'drill3', lens: 'math', title: 'Practice: errors and power', html: R`<div data-drills="8-12"></div>` },
   /* ================= Part 4 ================= */
   { id: 'size', lens: 'math', title: 'Before the first parcel', html: R`
 <p>So decide <b>before</b> the test how many cases you need. You want two things at the same time. No effect: a false alarm in at most 5% of the cases. A real effect $\delta$: found with 80%.</p>
-<p>The limit lies 1.96 standard errors above 0. And it must lie 0.84 standard errors below $\delta$, because $\Phi(0.84) = 80\%$. So the way from 0 to $\delta$ has the length</p>
+<p>Think of the two bells. The limit lies 1.96 standard errors above 0. And it must lie 0.84 standard errors below $\delta$, because $\Phi(0.84) = 80\%$. So the way from 0 to $\delta$ has the length</p>
 $$\delta = (1.96 + 0.84)\,SE = 2.8\,SE$$
 <p>For two groups with $n$ cases each, $SE = \sigma\sqrt{\frac{2}{n}}$. Solve for $n$:</p>
 $$\boxed{\;n = \frac{2 \cdot 2.8^2 \cdot \sigma^2}{\delta^2} \approx \frac{16\,\sigma^2}{\delta^2} \text{ per group}\;}$$
 <p>For a share, $\sigma^2 = p(1 - p)$. For the parcels: $\frac{15.7 \cdot 0.0525 \cdot 0.9475}{0.015^2} = 3{,}471$ in each group. The team had 2,000.</p>
 <p>The number 16 is worth remembering. "Sixteen times the variance, divided by the square of the effect." You can calculate it in a meeting, before anybody has bought one paper frame.</p>
-<p>And which $\delta$ do you put in? Not the one that you hope for. Take the <b>smallest effect that would still be interesting</b>. If a saving of 1 point pays for the frames, then a test that can only see 3 points is useless.</p>
+<p>And which $\delta$ do you put in? You do not know the effect. This is why you test. Do not take the one that you hope for. Take the <b>smallest effect that would still be interesting</b>. If a saving of 1 point pays for the frames, then a test that can only see 3 points is useless. So the size of a test is not a question for statisticians. It is a question about money, and only then a calculation.</p>
 <div data-ask="9"></div>` },
   { id: 'cheap', lens: 'math', title: 'Smaller effect, much larger test', html: R`
 <p>$\delta$ is in the denominator, and squared. Half the effect needs four times the cases:</p>
 ${tab(['Improvement from 6% to', 'Effect', 'Parcels per group', 'Weeks, with 1,000 parcels a week'], [3, 4, 4.5, 5, 5.5].map(q => { const p = (6 + q) / 200, d = (6 - q) / 100, n = 2 * 7.849 * p * (1 - p) / d / d; return [q + '%', fmt(6 - q, 1) + ' points', fmt(n), Math.ceil(2 * n / 1000)]; }))}
 <p>To see half a point, you need more than a year. So a small shop can <b>never</b> test such small things. This is not a failure of statistics. It is useful to know it before you start.</p>
-<p>What can you do if you do not have so many cases? You cannot change $\delta$. But look at the other factor, $\sigma^2$. Everything that makes the cases more similar makes the test cheaper:</p>
-<ul><li><b>Measure something that varies less.</b> "Damaged, yes or no" is a poor measure. "Number of broken pieces of 12" tells you more per parcel.</li><li><b>Use the past.</b> Compare each shop with its own last month, and not with other shops.</li><li><b>Compare in pairs.</b> Part 6 shows how much this brings.</li><li><b>Make the test harder.</b> Drop each parcel from 80 cm. Then many break, and the difference is visible after 50.</li></ul>
+<p>Must you give up then? You cannot change $\delta$. But look at the other factor, $\sigma^2$. Everything that makes the cases more similar makes the test cheaper. <b>Measure something that varies less.</b> "Damaged, yes or no" is a poor measure, and "number of broken pieces of 12" tells you more per parcel. <b>Use the past.</b> Compare each shop with its own last month, and not with other shops. <b>Compare in pairs</b>, and Part 6 shows how much this brings. Or <b>make the test harder</b>. Drop each parcel from 80 cm. Then many break, and the difference is visible after 50.</p>
+<p>The last idea has a price. A parcel that falls from 80 cm is not a parcel on a truck. You have exchanged a doubt about luck for a doubt about the world.</p>
 <div data-ask="10"></div>` },
   { id: 'time', lens: 'sc', title: 'Fixed in advance', html: R`
-<p>Write the plan down before the start: how many cases, how long, which measure, which limit. It feels like paperwork. It is the most important step of all, because later you will not be able to resist.</p>
-<p>Let the test run for <b>whole weeks</b>, even if you reach the number on a Wednesday. Mondays are different from Fridays (you saw it in S8), and half a week counts some days twice.</p>
-<p>Be careful also with the first days. People work better when they are watched, and customers click on everything that is new. Some teams throw away the first week, but this must be in the plan, too, and not decided when the first week turns out badly.</p>
-<p>And think of the end. What will you do if the result is not significant? "Then we test for another month" is not a plan. Part 5 shows why.</p>
+<p>You have the number of cases. Write it down before the start, together with how long, which measure and which limit. It feels like paperwork. It is the most important step of all, because later you will not be able to resist.</p>
+<p>Let the test run for <b>whole weeks</b>, even if you reach the number on a Wednesday. Mondays are different from Fridays (you saw it in S8), and half a week counts some days twice. Be careful also with the first days. People work better when they are watched, and customers click on everything that is new. Some teams throw away the first week, but this must be in the plan, too, and not decided when the first week turns out badly.</p>
+<p>And think of the end. What will you do if the result is not significant? "Then we test for another month" is not a plan. Why not? It sounds so reasonable. The next part shows it.</p>
 <div data-ask="11"></div>
 <div data-run="1"></div>` },
   { id: 'drill4', lens: 'math', title: 'Practice: the number of cases', html: R`<div data-drills="12-17"></div>` },
@@ -122,70 +121,72 @@ ${tab(['Improvement from 6% to', 'Effect', 'Parcels per group', 'Weeks, with 1,0
 <p>A manager compares the new packaging with the old one for 20 different customers' cities. In Da Nang it is significantly better, $p = 3\%$! "There must be something special about Da Nang."</p>
 <p>Suppose that the packaging does nothing at all. For one city, the chance of a false alarm is 5%. For 20 cities, the chance of <b>at least one</b> is (T4)</p>
 $$1 - 0.95^{20} = 64\%$$
-<p>So it would be strange if he had found nothing. Two repairs:</p>
-<ul><li><b>Bonferroni.</b> Divide the limit by the number of tests: $\frac{5\%}{20} = 0.25\%$ for each city. The proof takes one line: the chance that at least one of 20 events happens is at most the sum of their chances, $20 \cdot 0.25\% = 5\%$. Simple, safe, and strict.</li><li><b>One question first.</b> Write down <b>before</b> the test which comparison counts. All others are ideas for the next test, no results.</li></ul>
 <div data-fig="twenty"></div>
+<p>Press "Another month" a few times. In most months a city wins, and it is always another one. So it would be strange if the manager had found nothing. He asked twenty questions and told us about one.</p>
+<p>There are two repairs. The first one is to <b>divide the limit by the number of tests</b>, here $\frac{5\%}{20} = 0.25\%$ for each city. It is named after Bonferroni, and its proof takes one line: the chance that at least one of 20 events happens is at most the sum of their chances, $20 \cdot 0.25\% = 5\%$. Simple, safe, and strict. The second one is to ask <b>one question first</b>. Write down before the test which comparison counts. All others are ideas for the next test, no results.</p>
 <p>The problem is not limited to tests. You met it in T5 with correlations, in S6 with forecasting methods. Whenever you look at many things and report the best one, you report luck.</p>
 <div data-ask="12"></div>` },
   { id: 'peek', lens: 'data', title: 'Only a short look', html: R`
-<p>The test should run until 5,000 parcels per group. But the numbers are on the screen, live. On Tuesday $p = 4\%$. "It is significant! Stop the test, we have won."</p>
-<p>What is wrong? With no effect at all, $z$ moves up and down by chance. At a <b>fixed</b> moment, it is beyond 1.96 in only 5% of the cases. But you do not look at a fixed moment. You wait until it is there. We simulated 20,000 tests without any effect:</p>
-${tab(['Looks during the test', '1', '2', '5', '10', '20', '50'], [['False alarms', '5%', '8%', '13%', '19%', '24%', '31%']])}
+<p>The manager looked at many cities. You can make the same mistake with one city, by looking many times. The test should run until 5,000 parcels per group. But the numbers are on the screen, live. On Tuesday $p = 4\%$. "It is significant! Stop the test, we have won."</p>
+<p>What is wrong? With no effect at all, $z$ moves up and down by chance. Look at eight tests in which nothing is real, and count the red ones.</p>
 <div data-fig="peek"></div>
-<p>With 50 looks, almost one of three useless ideas "wins". Johari and colleagues, who built the statistics of a large commercial platform for such tests, say that the usual p-values are wholly unreliable if users watch them and stop when they like the result. {{joh}}</p>
+<p>At a <b>fixed</b> moment, $z$ is beyond 1.96 in only 5% of the cases. But you do not look at a fixed moment. You wait until it is there. We simulated 20,000 tests without any effect:</p>
+${tab(['Looks during the test', '1', '2', '5', '10', '20', '50'], [['False alarms', '5%', '8%', '13%', '19%', '24%', '31%']])}
+<p>With 50 looks, almost one of three useless ideas "wins". Johari and colleagues, who built the statistics of a large commercial platform for such tests, say that the usual p-values are wholly unreliable if users watch them and stop when they like the result. {{joh}} Now you see why "we test for another month" is not a plan. It gives luck a second chance, and it never gives a second chance to a result that you like.</p>
 <p>What can you do? Do not look. Or look, but do not stop. Or, if you really must stop early (because the new packaging may hurt somebody), plan the looks before, and use a stricter limit at each one. There are methods for this, and Johari's group developed one that allows you to look at any time.</p>
 <div data-ask="13"></div>` },
   { id: 'paths', lens: 'sc', title: 'The garden of small decisions', html: R`
-<p>The third way is the most dangerous one, because nobody lies. The test is over, $p = 11\%$. Then somebody says:</p>
+<p>The third way is the most dangerous one, because nobody lies and nobody notices. The test is over, $p = 11\%$. Then somebody says:</p>
 <ul><li>"The first week was strange, there was a strike. Let us leave it out." $p = 9\%$.</li><li>"Large parcels are something else. Look only at the small ones." $p = 7\%$.</li><li>"A scratch is not a real damage. Count only broken glass." $p = 4\%$. <b>Significant!</b></li></ul>
-<p>Each step has a good reason. But would they have looked for reasons, if the first result had been 3%? Simmons, Nelson and Simonsohn showed with simulations how quickly a few such free decisions lead to false alarms: with four of them together, the rate rises from 5% to about 61%. {{sim}}</p>
+<p>Each step has a good reason. But would they have looked for reasons, if the first result had been 3%? This is the test for your own honesty: a rule that you apply only when you dislike the result is not a rule.</p>
+<p>Simmons, Nelson and Simonsohn showed with simulations how quickly a few such free decisions lead to false alarms: with four of them together, the rate rises from 5% to about 61%. {{sim}}</p>
 <p>The medicine is the plan from Part 4. If "leave out weeks with a strike" is written there, then do it. If not, report the result with <b>all</b> data, and then say: "Without the first week it would be 9%. We did not plan this."</p>
-<p>And you are not only the person who tests. More often you will be the person who <b>reads</b>. When a consultant shows you a surprising result, ask three questions. How many things did you test? When did you decide to stop? What did you leave out?</p>
+<p>And you are not only the person who tests. More often you will be the person who <b>reads</b>. When a consultant shows you a surprising result, ask three questions. How many things did you test? When did you decide to stop? What did you leave out? They are the three sections of this part.</p>
 <div data-ask="14"></div>` },
   { id: 'drill5', lens: 'math', title: 'Practice: too many tests', html: R`<div data-drills="17-21"></div>` },
   /* ================= Part 6 ================= */
   { id: 'lot', lens: 'sc', title: 'Who decides who gets what?', html: R`
-<p>How were the 4,000 parcels divided? "The new packaging was used in the afternoon," says the team, "because in the morning we were still preparing it." Then the test is worth nothing. In the afternoon, another carrier picks up the parcels. If fewer are damaged, is it the paper frame or the carrier? Nobody can know. All 4,000 parcels are useless.</p>
-<p>The solution is so simple that people do not believe in its power: <b>let the lot decide</b>. A coin for each parcel. Then both groups contain equally many large ones, heavy ones, afternoon ones, and also equally many of everything that you have <b>not</b> thought of. The only systematic difference is the packaging. This is called [[randomization::Chance decides which case gets which treatment, so that both groups are alike in everything else, known and unknown]].</p>
+<p>All dangers so far were about luck. There is a worse one, and no p-value can see it. How were the 4,000 parcels divided? "The new packaging was used in the afternoon," says the team, "because in the morning we were still preparing it." Then the test is worth nothing. In the afternoon, another carrier picks up the parcels. If fewer are damaged, is it the paper frame or the carrier? Nobody can know. All 4,000 parcels are useless.</p>
+<p>You could try to correct it: compare only parcels of the same carrier, the same size, the same weight. But you can correct only what you have thought of. The solution is so simple that people do not believe in its power: <b>let the lot decide</b>. A coin for each parcel. Then both groups contain equally many large ones, heavy ones, afternoon ones, and also equally many of everything that you have <b>not</b> thought of, apart from luck. And luck is exactly what the test can measure. This is called [[randomization::Chance decides which case gets which treatment, so that both groups are alike in everything else, known and unknown]].</p>
 <p>It also gives the p-value its meaning. In Part 1 we said: "every other way to give out the labels was just as possible". This is true only if a lot has given them out.</p>
 <p>That is the difference to our flights. Nobody drew lots about who flies with United. So the test shows that the name of the airline and the delay go together. It does not show <b>why</b>. For data without a lot you need the tools of K8.</p>
 <div data-ask="15"></div>` },
   { id: 'pairs', lens: 'data', title: 'The same storm for both', html: R`
-<p>You can do even better than a simple lot. The largest noise in the flight data is the day: on a stormy day, everybody is late. So do not compare all flights with all flights. Compare <b>within each day</b>:</p>
+<p>You can do even better than a simple lot. In Part 4 you learned that a smaller $\sigma$ makes a test cheaper. Where does the noise in the flight data come from? Mostly from the day: on a stormy day, everybody is late. So do not compare all flights with all flights. Compare <b>within each day</b>. Look at both airlines first, and then switch to the differences.</p>
 <div data-fig="pairs"></div>
 <p>Each day gives one difference, United minus American. The storm is in both numbers, and it falls out. The average of the 30 differences is ${fmt(DM, 1)} minutes, with the standard deviation ${fmt(sd(DD), 1)}, so</p>
 $$z = \frac{${fmt(DM, 1)}}{${fmt(sd(DD), 1)} / \sqrt{30}} = \frac{${fmt(DM, 1)}}{${fmt(DSE, 1)}} = ${fmt(DM / DSE, 1)}$$
-<p>This is also more honest than the test with 740 flights, because the days are independent, and the flights of one day are not (T10). It is called a <b>paired test</b>.</p>
-<p>How much does pairing bring in general? For the difference of two measurements with the correlation $\rho$, T5 gives $\text{Var}(X - Y) = 2\sigma^2(1 - \rho)$. Without pairs it is $2\sigma^2$. So you need only the share $1 - \rho$ of the cases. If the two halves of a pair have $\rho = 0.75$, a quarter is enough.</p>
+<p>This is also more honest than the test with 740 flights, because the days are independent, and the flights of one day are not (T10). It is called a <b>paired test</b>. The $z$ is smaller than before, and it is the right one.</p>
+<p>How much does pairing bring in general? For the difference of two measurements with the correlation $\rho$, T5 gives $\text{Var}(X - Y) = 2\sigma^2(1 - \rho)$. Without pairs it is $2\sigma^2$. So you need only the share $1 - \rho$ of the cases. If the two halves of a pair have $\rho = 0.75$, a quarter is enough. If they have nothing in common, $\rho = 0$, and pairing brings nothing.</p>
 <p>In a warehouse: load two trucks of the same type on the same day, one in the old way, one in the new way, and toss a coin which one is first.</p>
 <div data-ask="16"></div>` },
   { id: 'unit', lens: 'data', title: 'Count what was drawn', html: R`
-<p>A chain wants to test a new shelf layout. It takes 10 shops with the new layout and 10 without. After a month there are 80,000 customers. "What a huge test!"</p>
+<p>A chain wants to test a new shelf layout. It takes 10 shops with the new layout and 10 without. After a month there are 80,000 customers. "What a huge test!" Is it?</p>
 <p>What did the lot decide about? <b>Shops</b>, not customers. All customers of a shop share its street, its staff and its weather. So this is a test with 20 cases. From T10 you know the effective sample size. If the customers of one shop have the correlation $\rho$ with each other, then $m$ customers per shop are worth only</p>
 $$n_{\text{eff}} = \frac{n}{1 + (m - 1)\,\rho}$$
 <p>With $m = 4{,}000$ and a tiny $\rho = 0.01$: $\frac{80{,}000}{41} = 1{,}951$. The simple formula would give a standard error that is six times too small, and nearly everything would be "significant".</p>
-<p>The formula comes from T5. The sum of $m$ values with the correlation $\rho$ has the variance $m\sigma^2\,(1 + (m - 1)\rho)$, and the bracket is the factor that you lose.</p>
+<p>The formula comes from T5. The sum of $m$ values with the correlation $\rho$ has the variance $m\sigma^2\,(1 + (m - 1)\rho)$, and the bracket is the factor that you lose. Test it: with $\rho = 0$ you lose nothing, and with $\rho = 1$ the 80,000 customers are worth 20.</p>
 <p>So more customers per shop hardly help. More <b>shops</b> do. And best of all: change the layout every week in every shop, with a lot for each week. Then every shop is compared with itself.</p>
 <div data-ask="17"></div>
 <h3>The plan on one page</h3>
+<p>You have now met every question that a good plan must answer. Put them on one page, and write the answers before the test begins:</p>
 <ol><li>Which decision depends on the test? What do we do in each case?</li><li>What do we change, and what do we measure? One main measure.</li><li>What does the lot decide about? Parcels, trucks, days, shops?</li><li>Which is the smallest effect that interests us? How many cases do we need?</li><li>When does it end? Who looks at the numbers before that? Best answer: nobody.</li><li>What will we leave out, and why? Written down today.</li></ol>` },
   { id: 'drill6', lens: 'math', title: 'Practice: design', html: R`<div data-drills="21-25"></div>` },
   /* ================= Part 7 ================= */
   { id: 'matters', lens: 'sc', title: 'Significant is not important', html: R`
-<p>A large web shop tests a new blue for its button, with 10 million visitors in each group. 5.00% buy with the old blue, 5.03% with the new one. $z = 3.1$, $p = 0.2\%$. Highly significant! And it means three more buyers among 10,000 visitors.</p>
-<p>With enough data, <b>every</b> difference becomes significant, because no two things in the world are exactly equal. So "is there an effect?" is often the wrong question. The answer is always yes. Ask: "<b>How large is it, and is it worth the effort?</b>"</p>
-<p>For the large shop, three buyers among 10,000 may be worth millions, and changing a color costs nothing. Do it. For a small shop, the same effect is not worth a meeting.</p>
-<p>The opposite happens too. A small test of a new route planning gives "8% less fuel, not significant, $p = 12\%$". Should you forget it? No. The best estimate is still 8%. The range may go from −2% to 18%. This is a promising idea with too few data. Test it with more trucks.</p>
+<p>Suppose that the plan was good, the lot was fair and the result is significant. Now you may celebrate? A large web shop tests a new blue for its button, with 10 million visitors in each group. 5.00% buy with the old blue, 5.03% with the new one. $z = 3.1$, $p = 0.2\%$. Highly significant! And it means three more buyers among 10,000 visitors.</p>
+<p>With enough data, <b>every</b> difference becomes significant, because no two things in the world are exactly equal. So "is there an effect?" is often the wrong question. The answer is always yes. Ask: "<b>How large is it, and is it worth the effort?</b>" For the large shop, three buyers among 10,000 may be worth millions, and changing a color costs nothing. Do it. For a small shop, the same effect is not worth a meeting.</p>
+<p>The opposite happens too. A small test of a new route planning gives "8% less fuel, not significant, $p = 12\%$". Should you forget it? No. The best estimate is still 8%. The range may go from −2% to 18%. This is a promising idea with too few data. Test it with more trucks. So there are two questions, and they give four cases:</p>
 ${tab(['', 'Large effect', 'Small effect'], [['<b>Significant</b>', 'Good news. Do it, but expect a bit less', 'Real, but is it worth it?'], ['<b>Not significant</b>', 'Promising. Test with more cases', 'Forget it']])}
 <div data-ask="18"></div>` },
   { id: 'money', lens: 'math', title: 'Now with money', html: R`
-<p>Back to the paper frames. A frame costs 3 thousand VND more than the foam. A damaged parcel costs 300 thousand: a new product, a second delivery, an angry customer. So the frame pays if it avoids more than</p>
+<p>Now return to the paper frames and finish the job. A frame costs 3 thousand VND more than the foam. A damaged parcel costs 300 thousand: a new product, a second delivery, an angry customer. So the frame pays if it avoids more than</p>
 $$\frac{3}{300} = 1 \text{ damage per 100 parcels}$$
-<p>This is the only limit that matters. Not 0. The test found 1.5 points, with a range from 0.1 to 2.9. Look at it with this limit:</p>
+<p>This is the only limit that matters. Not 0. We have compared with 0 for six parts of this lesson, because the skeptic did. The budget does not care about 0. The test found 1.5 points, with a range from 0.1 to 2.9. Look at it with the right limit:</p>
 ${tab(['If the truth is', 'Damage avoided per parcel', 'Minus the frame', 'With 50,000 parcels a year'], [[.1, 'the low end'], [1.5, 'the best estimate'], [2.9, 'the high end']].map(([d, n]) => [`${d} points, ${n}`, fmt(d * 3, 1) + ' thousand', fmt(d * 3 - 3, 1) + ' thousand', `<b>${fmt((d * 3 - 3) * 50)} million</b>`]))}
 <p>So the result is significant, and it is still <b>not clear</b> that the frame pays! In the other direction: the expected gain is positive, 75 million. What do you do?</p>
 <p>Think like in S8. What does each mistake cost? If you introduce the frames and the truth is the low end, you lose money, but only until you notice it. You keep counting damages anyway. If you do not introduce them and the truth is 1.5, you lose 75 million every year and never find out. So: introduce them, keep a small group with foam (5% of the parcels, by lot), and look again after three months.</p>
-<p>A good test does not end the thinking. It gives your decision better numbers.</p>
+<p>Both people from the first section were partly right. The team had found something, and the head of finance was right to doubt how much. A good test does not end the thinking. It gives your decision better numbers.</p>
 <div data-ask="19"></div>` },
   { id: 'report', lens: 'sc', title: 'Four sentences', html: R`
 <p>A report about a test needs four sentences, in this order:</p>
@@ -194,6 +195,7 @@ ${tab(['If the truth is', 'Damage avoided per parcel', 'Minus the frame', 'With 
 <div data-essay="0"></div>
 <div data-essay="1"></div>` },
   { id: 'drill7', lens: 'math', title: 'Practice: decisions', html: R`<div data-drills="25-30"></div>` }],
+  mine: [[R`Explain it`, R`Explain to a friend how mixing the labels of eight trucks can tell you something about luck. Use cards or coins, and avoid the words "p-value" and "significant".`], [R`Use it`, R`Plan a small test of a habit of yours, for example studying with and without music. What do you measure, what does the coin decide about, how many days do you need, and what will you do with each result?`], [R`Doubt it`, R`An article says "scientists prove that X works, p = 0.04". Write four questions that you would ask before you change anything in your life or your company.`]],
   asks: [
     { q: 'You send 2,000 parcels in the old packaging twice, in two halves of the month. The damages are 118 and 131. What does this show?', opts: [['Luck alone can make such a difference', 'It is the same packaging. This is the measure for every comparison.'], ['The packaging got worse', 'It is the same one.'], ['Somebody has counted wrongly', 'Possible, but not necessary. Chance is enough.']] },
     { q: 'Three parcels in the old way, three in the new way. How many ways are there to give out the labels?', num: 20, tol: .01, hint: '$\\binom{6}{3}$', why: '20. So the smallest possible p-value (one side) is $1/20 = 5\\%$. With six cases, hardly anything can be shown.' },

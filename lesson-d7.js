@@ -26,69 +26,66 @@ Lessons.d7 = { code: 'D7', title: 'Dashboards and the story behind the numbers',
   { id: 'monday', lens: 'sc', title: 'Forty numbers and no answer', html: R`
 <p>You know the export manager from D3. She sells gifts from England to 36 countries. Every Monday at 8:30 she meets her team. The IT department has built a dashboard for her: 40 numbers, 12 charts, 6 of them as pies, many colors, updated every minute.</p>
 <p>She opens it for ten seconds and then asks: "So, how are we doing?" Nobody can say it. One number is green and up, another is red and down. Somebody says "credits are up 300%", and the team spends 20 minutes on it. In the end it was one parcel.</p>
-<p>This happens in most companies. Making a dashboard is easy today, so there are too many of them. A [[dashboard::One page that shows the most important numbers for a job, so that the reader sees at a glance whether something must be done]] is not a collection of everything that can be measured. It is an answer to a question that comes back every week.</p>
+<p>All 40 numbers were correct. So what is wrong with the page? This happens in most companies. Making a dashboard is easy today, so there are too many of them. A [[dashboard::One page that shows the most important numbers for a job, so that the reader sees at a glance whether something must be done]] is not a collection of everything that can be measured. It is an answer to a question that comes back every week. The IT department has started with the data and never asked for the question.</p>
 <p>Researchers who studied many real dashboards found very different things under this one name: some support daily decisions, some are for planning, some only want to inform or to convince. {{sar}} So the first question is not "which chart?" but "<b>for whom, and for which decision?</b>"</p>
 <div data-ask="0"></div>` },
   { id: 'decide', lens: 'sc', title: 'Go backwards', html: R`
-<p>Do not start with the data. Start with what the manager can <b>do</b> on a Monday, and go backwards:</p>
+<p>How do you find the right numbers? Do not start with the data. Start with what the manager can <b>do</b> on a Monday, and go backwards. Read this table from the left to the right, as you would build it:</p>
 ${tab(['She can...', 'if she knows...', 'so she needs'], [['call customers who have stopped buying', 'whether fewer customers order', 'Customers who bought this week'], ['ask the warehouse for more people', 'whether there is more work', 'Orders'], ['tell the directors whether the year is on plan', 'how much was sold', 'Goods sold'], ['talk to the freight company, or set a minimum order', 'whether freight eats the margin', 'Freight, in percent of goods'], ['stop a product or change the packaging', 'whether customers are unhappy with the goods', 'Credits, in percent of goods']])}
 <p>Now take the 40 old numbers and ask for each one: "If this number doubled, what would you do differently today?" For 30 of them, the answer is "nothing". They may be interesting. Put them into another place, for the day when somebody asks.</p>
-<p>This test is called the <b>"so what?" test</b>. It is unfriendly, and it works.</p>
+<p>This is called the <b>"so what?" test</b>. It is unfriendly, and it works. It is also an old thought of this course. In T10 you measured until the answer could not change the decision any more. In S8 you asked what information is worth. A number that changes no decision is worth nothing, however exact it is.</p>
 <div data-ask="1"></div>` },
   { id: 'five', lens: 'sc', title: 'Why only five?', html: R`
-<p>A person can hold only a few things in the head at the same time. Five numbers can be read, compared and remembered. With forty, each reader picks the one that he likes. Reviews of the research say the same: a dashboard helps if it does not overload the reader, and if he can go deeper when he wants to. {{yig}}</p>
-<p>Look at the five as a <b>team</b>. They pull against each other (S2):</p>
-<ul><li>If somebody pushes sales with many small orders, <b>orders</b> go up, but so does the <b>freight share</b>.</li><li>If somebody sends out goods too fast, <b>goods sold</b> goes up, and two weeks later the <b>credits</b>.</li><li>If one giant customer hides the loss of ten small ones, <b>goods sold</b> looks fine, but <b>customers</b> falls.</li></ul>
-<p>With only one number, a clever person can make it look good. With five that belong together, he cannot.</p>
+<p>You may object: why not show all ten useful numbers, or twenty? Space on a screen costs nothing. But attention does. A person can hold only a few things in the head at the same time. Five numbers can be read, compared and remembered. With forty, each reader picks the one that he likes. Reviews of the research say the same: a dashboard helps if it does not overload the reader, and if he can go deeper when he wants to. {{yig}}</p>
+<p>So which five? Look at them as a <b>team</b>. They pull against each other, like the measures in S2. If somebody pushes sales with many small orders, <b>orders</b> go up, but so does the <b>freight share</b>. If somebody sends out goods too fast, <b>goods sold</b> goes up, and two weeks later the <b>credits</b>. If one giant customer hides the loss of ten small ones, <b>goods sold</b> looks fine, but <b>customers</b> falls. With only one number, a clever person can make it look good. With five that belong together, he cannot.</p>
 <p>Also mix two kinds of numbers. "Goods sold" tells you what <b>has happened</b>. "Customers who bought" tells you a little about what <b>will happen</b>: a customer who stops today is missing in the sales of the next months.</p>
 <div data-ask="2"></div>` },
   { id: 'drill1', lens: 'math', title: 'Practice: from decisions to numbers', html: R`<div data-drills="0-4"></div>` },
   /* ================= Part 2 ================= */
   { id: 'four', lens: 'data', title: 'How many orders came in week 46?', html: R`
-<p>An easy question for the real database. {{ret}} The week from 14 to 20 November 2011. Four people count:</p>
+<p>You have chosen "orders" as one of the five. Now an easy question for the real database. {{ret}} How many orders came in the week from 14 to 20 November 2011? Four people count:</p>
 ${tab(['Who', 'What was counted', 'Answer'], [['IT', 'Rows in the table <code>orders</code>', `<b>${NOV.docs}</b>`], ['Warehouse', 'Orders with goods to pack', `<b>${NOV.orders}</b>`], ['Sales', 'Customers who bought something', `<b>${NOV.customers}</b>`], ['Accounting', 'Documents that are credits, corrections or only postage', `<b>${NOV.docs - NOV.orders}</b>, which IT has counted as orders`]])}
-<p>Nobody made a mistake. Each one answered another question. If two of these numbers appear on two dashboards under the same name "Orders", you will lose the first half hour of every meeting. And after the third time, nobody believes any number any more.</p>
+<p>Who is wrong? Nobody. Each one answered another question. If two of these numbers appear on two dashboards under the same name "Orders", you will lose the first half hour of every meeting. And after the third time, nobody believes any number any more.</p>
 <p>So repair this first. The colors can wait.</p>
 <div data-ask="3"></div>
 <div data-run="0"></div>` },
   { id: 'sheet', lens: 'tech', title: 'The definition sheet', html: R`
-<p>Write one short sheet for each number. Seven lines are enough:</p>
+<p>The four people do not need a better computer. They need one page of paper. Write a short sheet for each number. Seven lines are enough:</p>
 ${tab(['Line', 'Example: freight share'], [['Name', 'Freight, percent of goods'], ['Question', 'How much of our sales do we pay for transport?'], ['Formula', 'Freight of all orders of the week, divided by the value of their goods'], ['Counted', 'Orders with at least one line of goods with a positive quantity'], ['Not counted', 'Postage lines and credits. The freight is missing for countries without a zone, 1% of the orders'], ['Time', 'Monday to Sunday, by the day of the invoice'], ['Owner', 'Export office. Changes are written here with their date']])}
-<p>The line "not counted" is the most important one. Everybody agrees on the formula in one minute. The fight is always about the borders: What about cancelled orders? Orders that were paid but not sent? Samples for free?</p>
+<p>The line "not counted" is the most important one. Everybody agrees on the formula in one minute. The fight is always about the borders: What about cancelled orders? Orders that were paid but not sent? Samples for free? It is better to have this fight once, on paper, than every Monday.</p>
 <p>Then program each definition <b>once</b>, in one place, for example as a view in the database (D3). All reports read from there. If the warehouse needs another border, it gets another <b>name</b>: "documents" and not "orders".</p>
 <div data-ask="4"></div>` },
   { id: 'sums', lens: 'math', title: 'First add, then divide', html: R`
-<p>What is the credit share of the whole year? Two analysts, two ways:</p>
-<ul><li>All credits of the year, divided by all goods of the year: <b>${pc(CR[0], 2)}</b>.</li><li>The credit share of each week, and then the average of the 51 weeks: <b>${pc(CR[1], 2)}</b>.</li></ul>
+<p>Even with a perfect definition, two people can get two results. What is the credit share of the whole year? One analyst divides all credits of the year by all goods of the year and gets <b>${pc(CR[0], 2)}</b>. The other one calculates the credit share of each week, takes the average of the 51 weeks, and gets <b>${pc(CR[1], 2)}</b>.</p>
 <p>The difference is a fifth. Why? The second way gives each week the same weight, a week with 5,000 pounds and a week with 68,000. Write it down. With the goods $g_i$ and the share $r_i$ of week $i$, the true share is</p>
 $$\frac{\sum r_i\,g_i}{\sum g_i} \qquad \text{and not} \qquad \frac{1}{n}\sum r_i$$
-<p>The first one is a weighted average (T1). Both are equal only if all weeks are equally large, or if the share has nothing to do with the size. Here it has: in small weeks, one returned box makes a huge percentage.</p>
+<p>The first one is a weighted average (T1). Both are equal only if all weeks are equally large, or if the share has nothing to do with the size. Here it has: in small weeks, one returned box makes a huge percentage. You have met this mistake in D1 and with the WAPE in S6. It comes back because it is so convenient.</p>
 <div class="key"><p>Never average percentages. Go back to the two sums, add, and divide at the end.</p></div>
 <p>So the table behind a dashboard must store <b>both sums</b>, credits and goods, and never the finished percentage. Then you can calculate it for a week, a month, a country, and it is always right.</p>
 <div data-ask="5"></div>` },
   { id: 'drill2', lens: 'math', title: 'Practice: definitions', html: R`<div data-drills="4-8"></div>` },
   /* ================= Part 3 ================= */
   { id: 'arrows', lens: 'data', title: 'Green arrow, red arrow', html: R`
-<p>Every dashboard has them. "Orders: 42, ▲ 31% to last week." Next week: "20, ▼ 52%." The team is happy, then it is worried. Look at the real 51 weeks:</p>
+<p>The numbers are defined now. What do you write next to them? Every dashboard has the same answer. "Orders: 42, ▲ 31% to last week." Next week: "20, ▼ 52%." The team is happy, then it is worried. Look at the real 51 weeks, and then press "Pure noise". Can you see the difference?</p>
 <div data-fig="arrows"></div>
 <p>In ${BIG} of 50 weeks, the number of orders changed by more than 10%. If something important happens in almost every week, then nothing is important.</p>
 <p>And there is a pattern. After a rise, there is usually a fall, and after a fall a rise: ${TURN} of 49 times, or ${pc(TURN / 49)}. "We reacted, and it got better!" But this happens with pure noise as well. Take three independent random numbers. All 6 orders of small, middle and large are equally likely. The direction turns if the one in the middle of the row is the largest or the smallest. This is so in 4 of the 6 orders:</p>
 $$P(\text{the direction turns}) = \frac{4}{6} = 67\%$$
-<p>So the arrows of this shop behave exactly like a dice. If you praise your team after each green arrow and shout after each red one, you will "learn" something interesting: after praise it gets worse, and after shouting it gets better. In truth, nothing has happened at all.</p>
+<p>So the arrows of this shop behave exactly like dice. If you praise your team after each green arrow and shout after each red one, you will "learn" something interesting: after praise it gets worse, and after shouting it gets better. In truth, nothing has happened at all. Many managers have learned to shout in this way.</p>
 <div data-ask="6"></div>` },
   { id: 'band', lens: 'math', title: 'A band for normal weeks', html: R`
-<p>So compare a week not with <b>one</b> other week, but with all normal weeks. How far do they usually lie from their average? You could take the standard deviation. But if the level has changed during the year, it becomes too large and hides the news. There is a better way, almost a hundred years old: look at the steps from one week to the next.</p>
+<p>What went wrong with the arrow? It compares a week with <b>one</b> other week, and that one was noise too. So compare with all normal weeks. How far do they usually lie from their average? You could take the standard deviation. But if the level has changed during the year, it becomes too large and hides the news. There is a better way, almost a hundred years old: look at the steps from one week to the next.</p>
 <p>The [[moving range::The distance between two values that follow each other, without its sign]] $|x_i - x_{i-1}|$ contains only the short noise. How is it connected with $\sigma$? The difference of two independent normal values has the standard deviation $\sigma\sqrt{2}$. The average distance of a normal value from its mean is $\sqrt{2/\pi}$ of its standard deviation (S7). Together:</p>
 $$E|x_i - x_{i-1}| = \sigma\sqrt{2} \cdot \sqrt{\frac{2}{\pi}} = \frac{2\sigma}{\sqrt{\pi}} = 1.128\,\sigma$$
 <p>Three standard deviations are therefore $\frac{3}{1.128} = 2.66$ average moving ranges:</p>
 $$\boxed{\;\text{limits} = \bar{x} \pm 2.66 \cdot \overline{MR}\;}$$
 <p>This is Shewhart's [[control chart::A line of values with an average and two limits. Points inside the limits are normal variation, points outside are a signal]] for single values. {{nst}} For the orders, from the first ${BASE} weeks: average ${fmt(LO.m, 1)}, average moving range ${fmt(LO.r, 1)}, so the band goes from ${fmt(LO.lo, 0)} to ${fmt(LO.hi, 0)}.</p>
 <div data-fig="band"></div>
-<p>42 orders after 32? Normal. 20 after 42? Normal. No meeting is needed. But 64 in the week of 19 September is outside. <b>That</b> is news.</p>
+<p>42 orders after 32? Normal. 20 after 42? Normal. No meeting is needed. But 64 in the week of 19 September is outside. <b>That</b> is news. The arrow shouted in almost every week. The band is silent for forty weeks, and then it speaks.</p>
 <div data-ask="7"></div>` },
   { id: 'react', lens: 'sc', title: 'Two rules, and what to do', html: R`
-<p>A band with three standard deviations gives a false alarm in 0.3% of the weeks if the values are normal. For five numbers and 52 weeks this is $260 \cdot 0.0027 = 0.7$ false alarms a year. With the arrows, you had one almost every week.</p>
-<p>The price: a small but lasting change stays inside the band. So add a second rule: <b>eight weeks in a row on the same side of the average</b> are a signal, too. By chance, this has the probability $2 \cdot \left(\frac{1}{2}\right)^8 = 0.8\%$.</p>
+<p>How often will the band shout for nothing? With three standard deviations, a false alarm comes in 0.3% of the weeks if the values are normal. For five numbers and 52 weeks this is $260 \cdot 0.0027 = 0.7$ false alarms a year. With the arrows, you had one almost every week.</p>
+<p>You know from T11 that this has a price. Whoever has few false alarms misses more. A small but lasting change stays inside the band. So add a second rule: <b>eight weeks in a row on the same side of the average</b> are a signal, too. By chance, this has the probability $2 \cdot \left(\frac{1}{2}\right)^8 = 0.8\%$.</p>
 <p>What do you do with a signal, and what without one?</p>
 ${tab(['', 'Wrong', 'Right'], [['Inside the band', 'Ask "why was last week lower?" People will always find a reason', 'Do nothing about the single week. If the whole level is not good enough, change the <b>system</b>'], ['Outside the band', 'Say "it is only noise"', 'Look for the special reason, <b>today</b>, while people still remember it'], ['Eight in a row', 'Wait for a point outside', 'The level has changed. Find out what is new, and calculate a new band']])}
 <p>In the shop, the first rule fires again and again in autumn. From 19 September on, all weeks lie above the old average, so from 7 November the second rule fires as well. Christmas has started. So the band of summer is no longer the right one, and from October on you compare with October. In S6 you would say: this product needs a season.</p>
@@ -98,7 +95,7 @@ ${tab(['', 'Wrong', 'Right'], [['Inside the band', 'Ask "why was last week lower
   { id: 'drill3', lens: 'math', title: 'Practice: limits', html: R`<div data-drills="8-13"></div>` },
   /* ================= Part 4 ================= */
   { id: 'tree', lens: 'math', title: 'Take the change apart', html: R`
-<p>In the 13 weeks of autumn, the shop sold goods for £${fmt(B.goods)}. In the 13 weeks of spring it was £${fmt(A.goods)}. That is ${pc(GR - 1)} more. "Why?" asks the manager. A dashboard that only shows the number has no answer. Sales are a product of three things:</p>
+<p>The band says <b>that</b> something has changed. The manager asks at once: "Why?" In the 13 weeks of autumn, the shop sold goods for £${fmt(B.goods)}. In the 13 weeks of spring it was £${fmt(A.goods)}. That is ${pc(GR - 1)} more. A dashboard that only shows the number has no answer. But sales are a product of three things, and each of them belongs to other people:</p>
 $$\text{goods} = \text{customers} \times \frac{\text{orders}}{\text{customer}} \times \frac{\text{goods}}{\text{order}}$$
 <p>(A customer counts once for each week in which he buys.) This is a [[driver tree::A number written as a product or a sum of its causes, so that a change can be followed down to the cause]]. Compare each factor:</p>
 ${tab(['', 'Spring', 'Autumn', 'Factor', 'Share of the growth'], [['Customers', fmt(A.customers), fmt(B.customers), fmt(F3[0], 3), `<b>${pc(LN(F3[0]) / LN(GR))}</b>`], ['Orders per customer', fmt(A.orders / A.customers, 2), fmt(B.orders / B.customers, 2), fmt(F3[1], 3), `<b>${pc(LN(F3[1]) / LN(GR))}</b>`], ['Goods per order', '£' + fmt(A.goods / A.orders), '£' + fmt(B.goods / B.orders), fmt(F3[2], 3), `<b>${pc(LN(F3[2]) / LN(GR))}</b>`], ['Goods', '£' + fmt(A.goods), '£' + fmt(B.goods), fmt(GR, 3), '100%']])}
@@ -106,82 +103,80 @@ ${tab(['', 'Spring', 'Autumn', 'Factor', 'Share of the growth'], [['Customers', 
 <p>The message: the growth is almost completely <b>more customers</b>. They buy a little more often, and each order is a bit smaller. So praise the people who win new customers, and not the price list.</p>
 <div data-ask="9"></div>` },
   { id: 'mix', lens: 'data', title: 'Everything rises, and the average falls', html: R`
-<p>The value per order fell from £${fmt(VA)} to £${fmt(VB)}. "Our customers buy smaller orders," writes the report. Look at the four freight zones, from near (1) to far (4). (A few countries have no zone and are left out here, so the averages differ a little from the tree above.)</p>
+<p>One line of the tree looks bad. The value per order fell from £${fmt(VA)} to £${fmt(VB)}. "Our customers buy smaller orders," writes the report. It sounds like the same sentence in other words. Is it? Look at the four freight zones, from near (1) to far (4). (A few countries have no zone and are left out here, so the averages differ a little from the tree above.)</p>
 <div data-fig="mix"></div>
 ${tab(['Zone', 'Value per order, spring', 'Autumn', 'Share of orders, spring', 'Autumn'], ZA.map((v, i) => [i + 1, '£' + fmt(v), '£' + fmt(ZB[i]), pc(SA[i], 1), pc(SB[i], 1)]))}
-<p>In the zones 1, 2 and 3, with 95% of all orders, the value per order went <b>up</b>. Only zone 4 fell. And there are fewer orders from zone 4, where the large ones are. How much does each reason explain? Let $s_i$ be the share of zone $i$ and $v_i$ its value per order. The average is $\sum s_i v_i$. For each zone, the change of a product can be split without a rest:</p>
+<p>In the zones 1, 2 and 3, with 95% of all orders, the value per order went <b>up</b>. Only zone 4 fell. And there are fewer orders from zone 4, where the large ones are. So for most customers, the sentence in the report is simply false. How much does each reason explain? Let $s_i$ be the share of zone $i$ and $v_i$ its value per order. The average is $\sum s_i v_i$. For each zone, the change of a product can be split without a rest:</p>
 $$s'v' - s\,v = \frac{s + s'}{2}\,(v' - v) \;+\; \frac{v + v'}{2}\,(s' - s)$$
 <p>Multiply the right side out, and you will see that it is true. The first part is the [[rate effect::The part of a change that comes from the values inside the groups]], the second one the [[mix effect::The part of a change that comes from a different share of the groups]]. Added over all zones: rate <b>${fmt(RATE, 1)}</b>, mix <b>${fmt(MIX, 1)}</b>, together ${fmt(VB - VA, 1)} pounds.</p>
-<p>So more than half of the fall has nothing to do with smaller orders. There are only fewer of the far customers. And the rate effect is negative only because of zone 4, with ${B.o[3]} orders. An average over different groups can move although no group has changed. Always look one level deeper before you explain an average.</p>
+<p>So more than half of the fall has nothing to do with smaller orders. There are only fewer of the far customers. And the rate effect is negative only because of zone 4, with ${B.o[3]} orders. An average over different groups can move although no group has changed. It is the paradox of the two suppliers from D1, now over time. Always look one level deeper before you explain an average.</p>
 <div data-ask="10"></div>` },
   { id: 'sure', lens: 'sc', title: 'A split is not a cause', html: R`
 <p>You can now say <b>where</b> the change sits. Do not say more than that. "The growth comes from more customers" is a calculation. "The growth comes from our new catalogue" is a claim about a cause, and the tree cannot prove it. Christmas, a competitor who closed, or luck would give the same tree.</p>
-<p>So a good dashboard has three levels:</p>
+<p>So a good dashboard has levels, and each level has its own question:</p>
 <ol><li><b>Is something different?</b> Five numbers with their bands. Ten seconds.</li><li><b>Where is it?</b> The driver tree, by customer, country, product. One click and one minute.</li><li><b>Why?</b> This is not on the page. It needs a person who picks up the phone, or a test (T11).</li></ol>
 <p>Many companies try to put the third level on the screen, with a hundred filters. Then everybody finds "reasons" for everything, because with enough filters something always looks strange. You know this game from T11: 20 comparisons, one false alarm.</p>
 <div data-ask="11"></div>` },
   { id: 'drill4', lens: 'math', title: 'Practice: take it apart', html: R`<div data-drills="13-18"></div>` },
   /* ================= Part 5 ================= */
   { id: 'bad', lens: 'tech', title: 'Two pages, the same week', html: R`
-<p>Look at page A for five seconds. Then cover it and say: is there a problem, and where? Then do the same with page B.</p>
+<p>You have the right numbers, with a definition, a band and a tree. Now they must become a page. Look at page A for five seconds. Then cover it and say: is there a problem, and where? Then do the same with page B.</p>
 <div data-fig="page"></div>
-<p>Page A is not a caricature. Everything on it is in the menus of the usual programs. What makes it so hard to read?</p>
-<ul><li><b>Gauges</b> look like a car, need a lot of space, and show one single number without its history.</li><li><b>The pie</b> asks you to compare angles. The eye is bad at it (D4).</li><li><b>Everything is colored,</b> so no color means anything.</li><li><b>No comparison.</b> 36,723 pounds. Is this much?</li><li><b>No sentence.</b> The page leaves the thinking to the reader.</li></ul>
+<p>Page A is not a caricature. Everything on it is in the menus of the usual programs. The numbers are the same as on page B. So why is it so hard to read? Go through it with one question: what work does each thing leave to the reader?</p>
+<p><b>Gauges</b> look like a car, need a lot of space, and show one single number without its history. The reader must remember the last weeks himself. <b>The pie</b> asks him to compare angles, and the eye is bad at it (D4). <b>Everything is colored,</b> so no color means anything, and he must decide what matters. There is <b>no comparison</b>. 20,565 pounds: is this much? And there is <b>no sentence</b>. The page has done the drawing and left the thinking to forty readers.</p>
 <div data-ask="12"></div>` },
   { id: 'rows', lens: 'tech', title: 'Four things around each number', html: R`
-<p>A number alone is not information. On page B, each one has the same four companions:</p>
+<p>Now look at what page B has done with the same five numbers. A number alone is not information. Each one has four companions, and each companion answers a question that the reader would otherwise ask:</p>
 <ol><li><b>The value,</b> large, with its unit, and rounded. £36,700 and not £36,722.86.</li><li><b>What is normal:</b> the average of the normal weeks.</li><li><b>The path:</b> a small line of the last weeks, with the band. Such a [[sparkline::A very small line chart without axes, next to a word or a number]] needs no axis. It shows the shape: calm, rising, one peak.</li><li><b>A judgment in words:</b> "normal", "above the usual range", "eight weeks above average". The rules from Part 3 write it, not a person with a good or a bad day.</li></ol>
 <p>All five have the same form and stand one below the other. So the eye learns the form once and then only looks for the difference. The most important number stands at the top left, because people begin to read there.</p>
-<p>And above everything stands <b>one sentence</b>. It is the only thing that everybody will read. Write it like the headline of a newspaper: "More orders than usual, and freight is under control." If you cannot write this sentence, then you do not know yet what the week means.</p>
+<p>And above everything stands <b>one sentence</b>. It is the only thing that everybody will read. Write it like the headline of a newspaper: "More orders than usual, and freight is under control." If you cannot write this sentence, then you do not know yet what the week means. Then the page is not finished, however nice it looks.</p>
 <div data-ask="13"></div>` },
   { id: 'color', lens: 'tech', title: 'Color is a shout', html: R`
-<p>On page B, almost everything is gray and dark blue. Only a signal has a color. In a normal week there is <b>no</b> color at all, and the reader knows in one second: nothing to do. This is a great message, and most dashboards cannot say it.</p>
-<p>Some rules that go with it:</p>
-<ul><li>Never use red and green alone. About one man in twelve cannot separate them (D4). Add a word or a sign.</li><li>"Red" must mean "do something". If a number is red for three months and nobody does anything, the color is dead, and the next real alarm too.</li><li>Do not mark everything below <b>target</b> in red. A target is a wish. The band is what the system can do. If the target lies outside the band, shouting at people does not help. The system must change.</li><li>Leave empty space. It costs nothing and shows what belongs together.</li></ul>
+<p>On page B, almost everything is gray and dark blue. Only a signal has a color. In a normal week there is <b>no</b> color at all, and the reader knows in one second: nothing to do. This is a great message, and most dashboards cannot say it. A color is a shout. If everybody shouts all the time, nobody listens.</p>
+<p>From this one idea follow the rules. "Red" must mean "do something". If a number is red for three months and nobody does anything, the color is dead, and the next real alarm too. Do not mark everything below <b>target</b> in red either. A target is a wish. The band is what the system can do. If the target lies outside the band, shouting at people does not help. The system must change. Never use red and green alone, because about one man in twelve cannot separate them (D4). Add a word or a sign. And leave empty space. It costs nothing and shows what belongs together.</p>
 <p>Reviews of the research name two things that help: little decoration around the data, and a way to go deeper. {{yig}} Everything else depends on the reader and the task. So test it, as in Part 6.</p>
 <div data-ask="14"></div>` },
   { id: 'drill5', lens: 'math', title: 'Practice: numbers on a page', html: R`<div data-drills="18-22"></div>` },
   /* ================= Part 6 ================= */
   { id: 'code', lens: 'tech', title: 'Five rows in Python', html: R`
-<p>You have the table of the weeks, the band and the rules. Now draw. <code>plt.subplots(5, 1)</code> gives five small charts, one below the other. The same function draws each row, so all rows look alike, and a sixth one would cost one line.</p>
+<p>You have the table of the weeks, the band and the rules. Now draw. <code>plt.subplots(5, 1)</code> gives five small charts, one below the other. The same function draws each row, so all rows look alike, and a sixth one would cost one line. Notice how the rule "the same form for all" makes the program shorter, too.</p>
 <div data-run="2"></div>
 <p>In a company you will probably use a tool such as Power BI or Tableau. The thinking stays exactly the same. The tool gives you gauges and pies on the first page of its menu. You now know why you scroll on.</p>
 <div data-ask="15"></div>` },
   { id: 'fresh', lens: 'tech', title: 'The dashboard that lies quietly', html: R`
-<p>One night the import fails. On Monday, the page shows the numbers of the <b>old</b> week. They look perfectly normal. Nobody notices it for three weeks.</p>
-<p>A page that shows nothing is annoying. A page that shows something wrong is dangerous. So build in four guards (D4):</p>
-<ul><li><b>The date of the data,</b> large, on the page: "Orders until Sunday, 11 September, 18:04". Not the time at which the page was opened.</li><li><b>A check of completeness.</b> Are there orders on each working day? Is the number of rows within its band? Yes, the control chart can watch the data as well.</li><li><b>A second way.</b> The sum of all countries must be the total of accounting. If not, show no number at all, but the sentence "Data are being checked".</li><li><b>A person.</b> There is a name on the page. Somebody gets a message if a check fails.</li></ul>
-<p>And ask how fresh the data must be. "Every minute!" says everybody. But if the decision falls on Monday at 8:30, then once a week is enough. Live numbers cost a lot of money, and they invite people to look at noise all day long.</p>
+<p>The page is beautiful, and the team begins to trust it. Now it becomes dangerous. One night the import fails. On Monday, the page shows the numbers of the <b>old</b> week. They look perfectly normal. Nobody notices it for three weeks.</p>
+<p>A page that shows nothing is annoying. A page that shows something wrong is dangerous, because people act on it. So the page must be able to doubt itself (D4). Put <b>the date of the data</b> on it, large: "Orders until Sunday, 11 September, 18:04". Not the time at which the page was opened. Add <b>a check of completeness</b>. Are there orders on each working day? Is the number of rows within its band? Yes, the control chart can watch the data as well. Add <b>a second way</b> to the same number. The sum of all countries must be the total of accounting. If not, show no number at all, but the sentence "Data are being checked". And put <b>a person</b> on the page, with a name, who gets a message if a check fails.</p>
+<p>Then ask how fresh the data must be. "Every minute!" says everybody. But if the decision falls on Monday at 8:30, then once a week is enough. Live numbers cost a lot of money, and they invite people to look at noise all day long. T11 has shown you what happens to people who look too often.</p>
 <div data-ask="16"></div>` },
   { id: 'ask', lens: 'data', title: 'Test it with one reader', html: R`
-<p>You know your page too well. So give it to somebody who will use it, say nothing, and ask three questions:</p>
+<p>You know your page too well. You cannot see it with new eyes any more. So give it to somebody who will use it, say nothing, and ask three questions:</p>
 <ol><li>After <b>5 seconds</b>: "Is this a normal week?"</li><li>After <b>30 seconds</b>: "Which number needs attention, and why?"</li><li>After <b>2 minutes</b>: "What would you do now?"</li></ol>
-<p>If the first answer is "I don't know", the page has no headline. If the second one is wrong, something is louder than it should be. If the third one is "nothing", the numbers do not belong to a decision.</p>
+<p>If the first answer is "I don't know", the page has no headline. If the second one is wrong, something is louder than it should be. If the third one is "nothing", the numbers do not belong to a decision. So each wrong answer points back to one part of this lesson.</p>
 <p>Three readers find most of the problems. Do not defend yourself while they read. If you must explain something, then the page has failed there, and you have found your next task. Each explanation that you give in this hour, you would otherwise give every Monday.</p>
 <div data-ask="17"></div>` },
   { id: 'drill6', lens: 'math', title: 'Practice: checks', html: R`<div data-drills="22-26"></div>` },
   /* ================= Part 7 ================= */
   { id: 'sentence', lens: 'sc', title: 'From a number to a sentence', html: R`
-<p>Three ways to say the same thing about the week of 19 September:</p>
+<p>The most difficult thing on the page is the shortest one: the headline. Compare three ways to talk about the week of 19 September:</p>
 <ol><li>"Orders: 64. Customers: 51. Goods: £57,725."</li><li>"Orders rose by 220% to last week."</li><li>"The Christmas season has started: 64 orders, more than in any week of this year. The warehouse needs two more people from Monday on."</li></ol>
 <p>The first one is data. The second one is noise with a percent sign, because the week before was unusually quiet. The third one is a <b>story</b>. It has three parts, and you can learn it as a pattern:</p>
 <div class="key"><p><b>What is new, compared with what is normal. What it means. What we should do.</b></p></div>
 <p>Be careful with words that sound like causes. "Because of the new catalogue" needs a proof. "At the same time as the new catalogue" is honest. And use numbers that people can imagine: "one of 50 pounds goes back" is better than "a credit share of 2.16%".</p>
 <div data-ask="18"></div>` },
   { id: 'minute', lens: 'sc', title: 'One minute on Monday', html: R`
-<p>You present the page. Not "on the top left you see...". People can read. Instead:</p>
+<p>Now you stand in front of the team. Do not say "on the top left you see...". People can read. Say what the page cannot say, in this order:</p>
 <ol><li><b>The sentence.</b> "A normal week, with one exception."</li><li><b>The exception.</b> "Credits are at 20%. The usual maximum is 12."</li><li><b>Where it is.</b> "It is one customer in zone 2, with one large return. All others are normal."</li><li><b>The question.</b> "Shall we call him today, or wait for the inspection of the goods?"</li></ol>
 <p>Then be quiet. The meeting now talks about a decision, and not about the correctness of a number.</p>
-<p>If nothing is outside its band, say: "A normal week. Nothing to decide. We save 20 minutes." You will be surprised how much people like you for this.</p>
+<p>If nothing is outside its band, say: "A normal week. Nothing to decide. We save 20 minutes." You will be surprised how much people like you for this. It needs some courage, because you have worked on the page for days, and now it says "nothing".</p>
 <div data-essay="0"></div>` },
   { id: 'die', lens: 'sc', title: 'Switch it off', html: R`
 <p>Dashboards are born easily and never die. A large company has thousands, and most of them are never opened. But each one costs: somebody must repair it when a table changes, and somebody will one day find in it a number that does not agree with yours.</p>
-<p>So give each page a date of birth and a date of death. Three rules:</p>
-<ul><li>Count how often it is opened. If nobody opens it for 60 days, ask once, then switch it off.</li><li>Twice a year, go through the five numbers with the manager: "Which decision did this number change?" If there is none, replace it.</li><li>A new number comes in only if an old one goes out. Five stay five.</li></ul>
+<p>So give each page a date of birth and a date of death. Count how often it is opened. If nobody opens it for 60 days, ask once, then switch it off. Twice a year, go through the five numbers with the manager: "Which decision did this number change?" If there is none, replace it. And let a new number come in only if an old one goes out. Five stay five. Otherwise you will have 40 again in three years, and every single one will have been added for a good reason.</p>
 <p>And watch what a number does to people. As soon as it is connected with a bonus, they will improve the <b>number</b> (S2). Then change the pair, not the people.</p>
 <div data-essay="1"></div>
 <div data-ask="19"></div>` },
   { id: 'drill7', lens: 'math', title: 'Practice: say it right', html: R`<div data-drills="26-31"></div>` }],
+  mine: [[R`Explain it`, R`Explain to a manager why "up 31% to last week" is not news. Use the dice, and tell him what he should look at in place of the arrow.`], [R`Use it`, R`Choose one goal of yours, such as learning or money. Write down which decisions you make about it each week, and then the three numbers that these decisions need. Give each number a definition with a line "not counted".`], [R`Doubt it`, R`The average value per order falls, and a colleague explains it with "poorer customers". Which two tables do you ask for before you accept this, and which result would prove him wrong?`]],
   asks: [
     { q: 'What is the first question before you build a dashboard?', opts: [['Who reads it, and what will he decide with it?', 'All other choices follow from the answer.'], ['Which data do we have?', 'Then you build a page of everything that is easy to get.'], ['Which program do we use?', 'This is one of the last questions.']] },
     { q: 'A number on the page doubles, and nobody would do anything. What do you do with it?', opts: [['Take it off the page', 'It fails the "so what?" test. Keep it in another place.'], ['Make it larger, so that people react', 'They do not react because there is nothing to do.'], ['Show it in red', 'A shout without a message.']] },

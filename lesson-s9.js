@@ -24,89 +24,88 @@ Lessons.s9 = { code: 'S9', title: 'The bullwhip effect', cpim: 4, lead: 'Familie
   /* ================= Part 1 ================= */
   { id: 'quiet', lens: 'sc', title: 'The most boring product in the shop', html: R`
 <p>Juice for breakfast. No fashion, no season, no news. A family that drinks one bottle a week will drink one bottle next week. So a juice factory should have an easy life: the same amount every day.</p>
-<p>It has not. Last month it worked on two Sundays. This month half of the machines stand still. The manager is angry with "the customers, who cannot make up their minds". But if you look at the tills of the shops, you see a nearly flat line.</p>
+<p>It has not. Last month it worked on two Sundays. This month half of the machines stand still. The manager is angry with "the customers, who cannot make up their minds". But if you look at the tills of the shops, you see a nearly flat line. So where do the waves come from? The customers do not make them, and the factory does not want them.</p>
 <p>Between the family and the factory there are three companies: the shop, a wholesaler and a distributor. Each one orders from the next. The orders become more irregular with each step. This is called the [[bullwhip effect::Orders vary more and more, the further you go from the customer to the source]], after the whip of a cowboy: a small movement of the hand, a large one at the end.</p>
-<p>In S17 you learned what irregular orders cost: queues, overtime, stock and empty hours. So the question is worth money. And the surprising thing is: you can produce the whole effect with companies that all behave <b>carefully</b>.</p>
+<p>In S17 you learned what irregular orders cost: queues, overtime, stock and empty hours. So the question is worth money. The natural reaction is to look for the company that makes a mistake. In this lesson you will find none. The whole effect can be produced by companies that all behave <b>carefully</b>, and this makes it so difficult to cure.</p>
 <div data-ask="0"></div>` },
   { id: 'day10', lens: 'math', title: 'Day 10 at the shop', html: R`
-<p>The shop sells 100 bottles a day. Its order needs 2 days to arrive. It follows the rule from S7: keep the position at a target that covers the lead time. For the forecast it takes the average of the last 5 days. (We leave out the safety stock. It would not change the result.)</p>
-<p>On day 10 the customers buy 110. From now on they buy 110 every day. What does the shop order in the evening?</p>
+<p>Follow one small change with paper and pencil. The shop sells 100 bottles a day. Its order needs 2 days to arrive. It follows the rule from S7: keep the position at a target that covers the lead time. For the forecast it takes the average of the last 5 days, as you learned in S6. (We leave out the safety stock. It would not change the result.)</p>
+<p>On day 10 the customers buy 110. From now on they buy 110 every day. What does the shop order in the evening? Most people answer 110. Calculate it.</p>
 <ul><li>The 5-day average rises from 100 to $\frac{4 \cdot 100 + 110}{5} = 102$.</li><li>The target rises from $2 \cdot 100 = 200$ to $2 \cdot 102 = 204$.</li><li>So the shop orders the 110 that were sold, <b>plus 4</b> to fill up to the new target: <b>114</b>.</li></ul>
 <p>There is nothing wrong with it. If the demand has really grown, more stock is needed. But look at it from the wholesaler's side. He does not see 110 customers and 4 for the shelf. He sees one number: 114. "Growth of 14%!"</p>
 <p>And he does the same. His average rises to 102.8, his target to 205.6, and he orders $114 + 5.6 = 119.6$. The distributor sees 119.6 and orders 127.4. The factory gets 127.4 and wonders what is going on.</p>
-<p>10% at the till, 27% at the factory. And a week later everything falls, because the extra bottles for the shelves are ordered only <b>once</b>.</p>
+<p>10% at the till, 27% at the factory. And a week later everything falls, because the extra bottles for the shelves are ordered only <b>once</b>. Each company has told the next one the truth about its order, and nobody has told the truth about the customers.</p>
 <div data-ask="1"></div>` },
   { id: 'chain', lens: 'data', title: 'Watch the whole chain', html: R`
+<p>The paper shows one evening. Now watch what happens in the weeks after it. Follow the red line, the orders to the factory.</p>
 <div data-fig="step"></div>
-<p>Follow the red line. It jumps up, and then it falls <b>below</b> the new demand, before it becomes calm. The factory hires people and sends them home again. Nothing has happened except one small step at the till.</p>
-<p>Change the lead time and the number of days in the average. With a lead time of 4 days the wave is much larger. With an average over 15 days it is much smaller.</p>
-<p>In one step, the jump is multiplied by $1 + \frac{L}{p}$: once for the demand itself, and $\frac{L}{p}$ for the new target. With $L = 2$ and $p = 5$ this is 1.4. After three companies: $10 \cdot 1.4^3 = 27.4$. A factor that is applied again and again is the most dangerous thing in mathematics (T2).</p>
+<p>It jumps up, and then it falls <b>below</b> the new demand, before it becomes calm. The factory hires people and sends them home again. Nothing has happened except one small step at the till.</p>
+<p>Which numbers decide how high the wave is? Change the lead time and the number of days in the average. With a lead time of 4 days the wave is much larger. With an average over 15 days it is much smaller. You can see both in the calculation of day 10. In one step, the jump is multiplied by $1 + \frac{L}{p}$: once for the demand itself, and $\frac{L}{p}$ for the new target. With $L = 2$ and $p = 5$ this is 1.4. After three companies: $10 \cdot 1.4^3 = 27.4$. A factor that is applied again and again is the most dangerous thing in mathematics (T2).</p>
 <div data-ask="2"></div>` },
   { id: 'drill1', lens: 'math', title: 'Practice: the first jump', html: R`<div data-drills="0-4"></div>` },
   /* ================= Part 2 ================= */
   { id: 'order', lens: 'math', title: 'What is really in an order', html: R`
-<p>One jump is an example. Now we want a law for demand that goes up and down at random, like real demand.</p>
+<p>One jump is an example, and an example can be special. Now we want a law for demand that goes up and down at random, like real demand.</p>
 <p>Let $D_t$ be the demand of day $t$, and $F_t$ the forecast after this day. The target is $S_t = L\,F_t$. At the end of each day the company orders what was sold, plus the change of the target:</p>
 $$q_t = D_t + L\,(F_t - F_{t-1})$$
 <p>With an average over $p$ days, one new day comes in and the oldest one goes out: $F_t - F_{t-1} = \frac{D_t - D_{t-p}}{p}$. Put it in:</p>
 $$q_t = \Big(1 + \frac{L}{p}\Big) D_t - \frac{L}{p}\,D_{t-p}$$
-<p>Read this formula slowly. The order contains the demand of today, but <b>too much</b> of it. And it takes back a piece of a day that is long gone. With $L = 2$, $p = 5$: 1.4 times today, minus 0.4 times the day five days ago. The company is always correcting its own correction.</p>
+<p>Read this formula slowly. The order contains the demand of today, but <b>too much</b> of it. And it takes back a piece of a day that is long gone. With $L = 2$, $p = 5$: 1.4 times today, minus 0.4 times the day five days ago. The company is always correcting its own correction. The two factors add up to 1, so on average it orders what it sells. The average is honest. The variation is not.</p>
 <div data-ask="3"></div>` },
   { id: 'ratio', lens: 'math', title: 'The size of the wave', html: R`
-<p>If the days are independent with the variance $\sigma^2$, T5 gives the variance of the order at once. Each factor goes in with its square:</p>
+<p>How large is the variation? If the days are independent with the variance $\sigma^2$, T5 gives the variance of the order at once. Each factor goes in with its square, and the minus sign disappears:</p>
 $$\text{Var}(q) = \Big(1 + \frac{L}{p}\Big)^2\sigma^2 + \Big(\frac{L}{p}\Big)^2\sigma^2$$
 $$\boxed{\;\frac{\text{Var}(q)}{\text{Var}(D)} = 1 + \frac{2L}{p} + \frac{2L^2}{p^2}\;} \qquad\blacksquare$$
 <p>This number is the [[bullwhip ratio::Variance of the orders that a company sends, divided by the variance of the demand that it receives. Above 1: it makes the flow more irregular]]. Chen, Drezner, Ryan and Simchi-Levi proved it in a more general model, as a lower limit: with safety stock it can only be larger. {{c00}}</p>
 <div data-fig="ratio"></div>
-<p>Look at the formula: every term is positive. So for <b>every</b> lead time above 0 and every finite $p$, the ratio is above 1. There is no clever choice of $p$ that removes it. The only ways out are $L \to 0$ or $p \to \infty$.</p>
-<p>And $p \to \infty$ means: never change the forecast. If the demand is really only noise around 100, this is exactly right! The best forecast is 100, always, and then $q_t = D_t$. The wave comes from <b>believing in noise</b>. But if the demand has really changed, somebody who never changes his forecast runs out of juice. This is the old conflict from S6.</p>
+<p>Try to bring the dot below the dashed line. You cannot, and the formula says why. Every term is positive. So for <b>every</b> lead time above 0 and every finite $p$, the ratio is above 1. There is no clever choice of $p$ that removes it. The only ways out are $L \to 0$ or $p \to \infty$.</p>
+<p>And $p \to \infty$ means: never change the forecast. That sounds lazy. But if the demand is really only noise around 100, it is exactly right! The best forecast is 100, always, and then $q_t = D_t$. The wave comes from <b>believing in noise</b>. If the demand has really changed, however, somebody who never changes his forecast runs out of juice. This is the old conflict from S6, and now you know its price for the neighbor. In S6 the restless forecast only harmed the company itself. Here it shakes the whole chain.</p>
 <div data-ask="4"></div>` },
   { id: 'smooth0', lens: 'math', title: 'And with smoothing?', html: R`
-<p>Most systems use exponential smoothing, not a moving average. Is it better? Do the same with $F_t = F_{t-1} + \alpha(D_t - F_{t-1})$:</p>
+<p>Is the moving average to blame? Most systems use exponential smoothing. Do the same with $F_t = F_{t-1} + \alpha(D_t - F_{t-1})$:</p>
 $$q_t = D_t + L\alpha\,(D_t - F_{t-1}) = (1 + L\alpha)\,D_t - L\alpha\,F_{t-1}$$
 <p>$F_{t-1}$ was made from older days, so it is independent of $D_t$. In S6 you found its variance, $\frac{\alpha}{2 - \alpha}\,\sigma^2$. So</p>
 $$\frac{\text{Var}(q)}{\sigma^2} = (1 + L\alpha)^2 + L^2\alpha^2\,\frac{\alpha}{2 - \alpha} = \boxed{\;1 + 2L\alpha + \frac{2L^2\alpha^2}{2 - \alpha}\;}$$
 ${tab(['Lead time', 'α', 'Formula', 'Simulated, 2 million days'], [[2, .2, '1.98'], [4, .2, '3.31'], [2, .4, '3.40']].map(([L, a, s]) => [L + ' days', a, fmt(SES(L, a), 2), s]))}
-<p>The same picture. A fast forecast (large $\alpha$) and a long lead time make the wave. And both appear only as the product $L\alpha$. So a company with a long lead time <b>must</b> use a slower forecast, if it does not want to shake its suppliers. Nobody tells planners this.</p>
-<p>Dejonckheere and colleagues showed that this is no weakness of one method. In a rule that always fills up to a target, the effect is guaranteed, whatever forecast you use. {{dej}} In Part 6 we change the rule itself.</p>
+<p>The same picture. A fast forecast (large $\alpha$) and a long lead time make the wave, and they work together: the product $L\alpha$ decides most of it. So a company with a long lead time <b>must</b> use a slower forecast, if it does not want to shake its suppliers. Nobody tells planners this.</p>
+<p>Dejonckheere and colleagues showed that this is no weakness of one method. In a rule that always fills up to a target, the effect is guaranteed, whatever forecast you use. {{dej}} So do not look for a better forecast to cure it. In Part 6 we change the rule itself.</p>
 <div data-ask="5"></div>` },
   { id: 'drill2', lens: 'math', title: 'Practice: the ratio', html: R`<div data-drills="4-9"></div>` },
   /* ================= Part 3 ================= */
   { id: 'lots', lens: 'math', title: 'Everybody orders on Monday', html: R`
-<p>Lee, Padmanabhan and Whang described four causes of the effect. {{l97}} The forecast was the first one. The second are <b>lots</b>. A shop does not order every day. It waits until a truck is full, and orders once in 5 days.</p>
+<p>Suppose that a company does not forecast at all. It orders exactly what it has sold. Is its supplier safe now? Lee, Padmanabhan and Whang described four causes of the effect. {{l97}} The forecast was the first one. The second are <b>lots</b>. A shop does not order every day. It waits until a truck is full, and orders once in 5 days. You know from S5 why: an order has a fixed cost.</p>
 <p>Take one shop with the demand $\mu = 100$ and $\sigma = 20$ per day. On one day of five it orders the sum of 5 days, otherwise nothing. The average order per day is still 100. For the variance use $E(q^2) - \mu^2$ (T5). With $T$ days between orders:</p>
 $$E(q^2) = \frac{1}{T}\Big(T\sigma^2 + T^2\mu^2\Big) \quad\Rightarrow\quad \text{Var}(q) = \sigma^2 + (T - 1)\,\mu^2$$
-<p>Here $400 + 4 \cdot 10{,}000 = 40{,}400$, in place of 400. A hundred times as irregular, although the customers are perfectly calm.</p>
-<p>Now 5 shops. Two worlds:</p>
+<p>Here $400 + 4 \cdot 10{,}000 = 40{,}400$, in place of 400. A hundred times as irregular, although the customers are perfectly calm. But a supplier has many shops. Do their lots balance each other? This depends on something that is in no formula of S5. Compare two worlds with 5 shops:</p>
 ${tab(['', 'Variance of all orders per day', 'Standard deviation'], [['Customers of all 5 shops', '$5 \\cdot 400 = 2{,}000$', '45'], ['Each shop has its own weekday', '$2{,}000$', '45'], ['All shops order on Monday', '$2{,}000 + 25 \\cdot 40{,}000 = 1{,}002{,}000$', '<b>1,001</b>']])}
 <div data-fig="lots"></div>
-<p>The lots are the same in both worlds. What makes the difference is only <b>when</b>. If each shop has its own day, the wave disappears completely. This costs one phone call. But look around: planning runs on Friday night, orders go out on Monday morning, invoices at the end of the month. Whole industries breathe in the same rhythm.</p>
+<p>The lots are the same in both worlds. What makes the difference is only <b>when</b>. If each shop has its own day, the wave disappears completely. This costs one phone call. But look around: planning runs on Friday night, orders go out on Monday morning, invoices at the end of the month. Whole industries breathe in the same rhythm, and nobody has decided it.</p>
 <div data-ask="6"></div>` },
   { id: 'promo', lens: 'data', title: 'The wave that we order ourselves', html: R`
-<p>The third cause is the <b>price</b>. Here is real orange juice from a supermarket chain in Chicago, 16 weeks, cartons per week. {{dff}}</p>
+<p>The third cause is the <b>price</b>. This time the wave has an author, and he is even proud of it. Here is real orange juice from a supermarket chain in Chicago, 16 weeks, cartons per week. {{dff}}</p>
 <div data-fig="promo"></div>
 <p>Brand 7 sells ${fmt(mean(calm(JU[1])))} cartons in a normal week, and hardly changes: its coefficient of variation is ${fmt(cv(calm(JU[1])), 2)}. In the weeks with an advertisement and a low price it sells ${fmt(mean(promo(JU[1])))} on average, ${fmt(mean(promo(JU[1])) / mean(calm(JU[1])), 0)} times as much. With these weeks, the coefficient rises to ${fmt(cv(allw(JU[1])), 2)}. Nobody drinks eight times as much juice in one week. People fill their kitchens, or they leave another brand.</p>
-<p>The same happens between companies, where it is even stronger. A manufacturer gives 10% off at the end of the quarter. The wholesaler buys for three months. Then he buys nothing for three months. The manufacturer has overtime, then empty halls, and he has <b>paid</b> 10% for it. This is called [[forward buying::Buying much more than needed now, because the price is low now]].</p>
-<p>The cure is known: one stable price, every day. It is hard, because each sales manager is measured by his quarter.</p>
+<p>The same happens between companies, where it is even stronger. A manufacturer gives 10% off at the end of the quarter. By the rule of S5, a wholesaler with a holding rate of 25% should buy for $\frac{10}{25}$ of a year. So he buys for months, and then he buys nothing for months. The manufacturer has overtime, then empty halls, and he has <b>paid</b> 10% for it. This is called [[forward buying::Buying much more than needed now, because the price is low now]].</p>
+<p>The cure is known: one stable price, every day. It is hard, because each sales manager is measured by his quarter. The number on his report shows the peak, and not the valley after it.</p>
 <div data-ask="7"></div>` },
   { id: 'fear', lens: 'sc', title: 'Order two, get one', html: R`
 <p>The fourth cause is <b>fear</b>. A product becomes scarce. The factory has 150 pieces, and two shops need 100 each. It divides fairly: everybody gets 75% of his order.</p>
 <p>Now think like shop A. "If I order 100, I get 75. If I order 200 and B orders 100, then the factory gives $\frac{150}{300} = 50\%$, and I get 100." So A orders 200. B is not stupid and orders 200 too. Now both get 75 again, and the factory sees orders for <b>400</b> pieces where 200 are needed.</p>
 <p>What does the factory do? It believes the 400 and builds a second line. When the line is ready, the shops have enough, and they cancel the orders that they never needed. This is the [[rationing game::Buyers order more than they need, because they expect to get only a part]]. It happened with computer chips, with masks, with toilet paper.</p>
-<p>Notice that the information in the orders is now worthless. In the first three causes, the orders were a distorted picture of the demand. Here they are a <b>lie</b>, and the factory's own rule invited it.</p>
+<p>Notice that this cause is different from the others. In the first three, the orders were a distorted picture of the demand. You could, with some work, calculate back. Here they are a <b>lie</b>, and the factory's own rule invited it. The rule was meant to be fair.</p>
 <p>So change the rule. Divide the scarce goods by what each shop has <b>sold</b> in the past, not by what it orders now. Then a large order brings nothing, and the truth comes back.</p>
 <div data-ask="8"></div>` },
   { id: 'drill3', lens: 'math', title: 'Practice: lots, prices, shortages', html: R`<div data-drills="9-13"></div>` },
   /* ================= Part 4 ================= */
   { id: 'share', lens: 'tech', title: 'One table for everybody', html: R`
-<p>The wholesaler takes 114 for growth, because he sees only the order of the shop. So show him the till. Every evening the shop sends its <b>sales</b> to all companies of the chain. Each one still replaces what the next company orders, but it makes its <b>forecast</b> from the sales of the shop.</p>
+<p>All four causes have something in common. A company sees only an order, and must guess what stands behind it. The wholesaler takes 114 for growth, because he does not see the 110 customers. So show him the till. Every evening the shop sends its <b>sales</b> to all companies of the chain. Each one still replaces what the next company orders, but it makes its <b>forecast</b> from the sales of the shop. How much does this help? Guess, and switch the figure.</p>
 <div data-fig="share"></div>
 <p>With $L = 2$ and $p = 5$, the ratios after 1, 2, 3 and 4 companies:</p>
 ${tab(['Company', '1', '2', '3', '4'], [['Everybody sees only the orders', '2.1', '5.1', '13.5', '<b>37.6</b>'], ['Everybody sees the sales', '2.1', '3.9', '6.3', '<b>9.3</b>']])}
 <p>That is a huge difference, and it needs no new machine and no new truck. It needs a file every evening. How does it work in practice? By [[EDI::Electronic data interchange: fixed formats in which companies send orders, sales and invoices to each other automatically]] or a direct connection between the programs, with the same product codes and the same definition of a "day". This last sentence sounds easy, and it is where most projects get stuck. In D4 you saw why.</p>
 <div data-ask="9"></div>` },
   { id: 'kl', lens: 'math', title: 'From a product to a sum', html: R`
-<p>Why is it so much better? Write the first two companies with the shared forecast $F_t$:</p>
+<p>Why is it so much better? A good result without a reason is a rumor. Write the first two companies with the shared forecast $F_t$:</p>
 $$q^1_t = D_t + L\,(F_t - F_{t-1}) \qquad\qquad q^2_t = q^1_t + L\,(F_t - F_{t-1}) = D_t + 2L\,(F_t - F_{t-1})$$
 <p>The second company adds the <b>same</b> correction once more. After $k$ companies it is there $k$ times. So company $k$ behaves like <b>one single</b> company with the lead time $kL$, and the formula of Part 2 gives</p>
 $$\boxed{\;\frac{\text{Var}(q^k)}{\text{Var}(D)} = 1 + \frac{2kL}{p} + \frac{2k^2L^2}{p^2}\;}$$
@@ -115,45 +114,45 @@ $$\boxed{\;\frac{\text{Var}(q^k)}{\text{Var}(D)} = 1 + \frac{2kL}{p} + \frac{2k^
 <p>(Without sharing, the ratio is even larger than $2.12^k$. The orders of the first company are no longer independent from day to day, and the second one takes these patterns for trends as well.)</p>
 <div data-ask="10"></div>` },
   { id: 'stillnot', lens: 'sc', title: 'And why it is not 1', html: R`
-<p>Even with perfect data, the ratio is 9.3 and not 1. Many projects promised "with shared data, the bullwhip is gone", and then managers were disappointed. Chen and colleagues say it clearly: information reduces the effect, but does not remove it. {{c00}}</p>
-<p>The reason is in the formula: $kL$. Each company still has its own lead time, and it still fills its own shelf when the forecast changes. So after sharing data, there are two more steps:</p>
-<ul><li><b>Fewer companies.</b> If the factory delivers directly to the warehouse of the shop, $k$ falls from 4 to 2, and the ratio from 9.3 to 3.9.</li><li><b>Fewer decisions.</b> In [[vendor-managed inventory::The supplier sees the stock of the customer and decides himself when and how much to deliver]], the supplier decides about the shelf of the shop. The shop does not order any more. One company, one forecast, one decision less.</li></ul>
+<p>Look at the last row of the table again. Even with perfect data, the ratio is 9.3 and not 1. Many projects promised "with shared data, the bullwhip is gone", and then managers were disappointed. Chen and colleagues say it clearly: information reduces the effect, but does not remove it. {{c00}}</p>
+<p>The reason is in the formula: $kL$. Each company still has its own lead time, and it still fills its own shelf when the forecast changes. So the formula itself tells you what to do after sharing data: make $k$ or $L$ smaller.</p>
+<p><b>Fewer companies.</b> If the factory delivers directly to the warehouse of the shop, $k$ falls from 4 to 2, and the ratio from 9.3 to 3.9. <b>Fewer decisions.</b> In [[vendor-managed inventory::The supplier sees the stock of the customer and decides himself when and how much to deliver]], the supplier decides about the shelf of the shop. The shop does not order any more. One company, one forecast, one decision less.</p>
 <p>Both need trust. The supplier learns how much you sell. He could use it in the next price negotiation. This is why such projects usually fail because of people, and not because of computers. You saw the same with the contracts in S1.</p>
 <div data-ask="11"></div>` },
   { id: 'drill4', lens: 'math', title: 'Practice: shared data', html: R`<div data-drills="13-17"></div>` },
   /* ================= Part 5 ================= */
   { id: 'game', lens: 'sc', title: '24 weeks as a distributor', html: R`
-<p>Enough formulas. You are now the distributor. You sell to the wholesaler and buy from the factory. You see only what is on your own desk.</p>
-<ul><li>An order needs 1 week to reach the next company. The goods need 2 weeks to come back. So what you order today is on your shelf in <b>3 weeks</b>.</li><li>A case on your shelf costs 1 per week. A case that you owe to the wholesaler costs 2 per week.</li><li>The other three companies are played by the computer.</li></ul>
+<p>Enough formulas. In them, every company was perfectly calm. Are you? You are now the distributor. You sell to the wholesaler and buy from the factory. You see only what is on your own desk.</p>
+<p>An order needs 1 week to reach the next company. The goods need 2 weeks to come back. So what you order today is on your shelf in <b>3 weeks</b>. A case on your shelf costs 1 per week. A case that you owe to the wholesaler costs 2 per week. The other three companies are played by the computer.</p>
 <div data-fig="game"></div>
-<p>Play it to the end, and only then read on.</p>` },
+<p>Play it to the end, and only then read on. After the game, draw on a sheet of paper what you think the final customers bought in these 24 weeks.</p>` },
   { id: 'pipe', lens: 'data', title: 'What people forget', html: R`
 <p>This game is more than sixty years old. Students, managers and professors have played it in thousands of rounds, usually with paper and beer cases. The customers change their demand <b>once</b>. And nearly every time, large waves appear, first too little, then far too much.</p>
 <p>Sterman analysed such games and found a pattern. Players look at the empty shelf and order more. The next week the shelf is still empty, so they order more <b>again</b>. They forget the goods that are already on the way. {{ste}} When everything arrives, the shelf overflows.</p>
-<p>You can see it in the figure. All four companies follow the same rule: order the forecast, plus 30% of what is missing on the shelf. The slider says how much of the <b>goods on the way</b> they count.</p>
+<p>You can see it in the figure. All four companies follow the same rule: order the forecast, plus 30% of what is missing on the shelf. The slider says how much of the <b>goods on the way</b> they count. Move it slowly from 0% to 100%.</p>
 <div data-fig="pipe"></div>
-<p>With 0%, the factory jumps from 40 to 178, then to 0 for weeks, while the customers buy a steady 60. With 100%, the peak is 113. Do you recognize it? It is the [[inventory position::Stock on the shelf, plus everything ordered but not yet arrived, minus what is already promised to customers]] from S7. Everybody has learned it, and under pressure everybody forgets it.</p>
+<p>With 0%, the factory jumps from 40 to 178, then to 0 for weeks, while the customers buy a steady 60. With 100%, the peak is 113. The rule, the demand and the lead times are the same. Only the memory is different. Do you recognize it? It is the [[inventory position::Stock on the shelf, plus everything ordered but not yet arrived, minus what is already promised to customers]] from S7. Everybody has learned it, and under pressure everybody forgets it.</p>
 <div data-ask="12"></div>` },
   { id: 'fault', lens: 'sc', title: 'It was not my fault', html: R`
-<p>After the game, ask the players what the customers did. They draw a wild curve. "The demand was crazy!" Then you show them the truth: 40, and from week 5 on 60. There is usually a long silence.</p>
-<p>This is the second finding, and perhaps the more important one. Players see the wave and believe that it comes from <b>outside</b>. They do not notice that they have made it themselves, together. Everybody blames the neighbor.</p>
-<p>Are the four causes then not enough? Croson and Donohue took all of them away: a known, stable demand, no lots, no price changes, no shortage. The effect was still there. Players simply gave too little weight to the goods on the way. When everybody could see the stocks of all others, it became better, mostly for the companies far away from the customer. {{crd}}</p>
-<p>What does this mean for your company?</p>
-<ul><li>A system that always counts the goods on the way is worth a lot, even with a simple rule.</li><li>If a planner orders by hand after a shortage, look at the open orders first, together.</li><li>And before you say "the market is volatile", look at the till.</li></ul>
+<p>After the game, ask the players what the customers did. They draw a wild curve. "The demand was crazy!" Then you show them the truth: 40, and from week 5 on 60. There is usually a long silence. Look at your own drawing.</p>
+<p>This is the second finding, and perhaps the more important one. Players see the wave and believe that it comes from <b>outside</b>. They do not notice that they have made it themselves, together. Everybody blames the neighbor. It is the angry manager from the beginning of this lesson.</p>
+<p>But perhaps the players only reacted to the four causes? Croson and Donohue took all of them away: a known, stable demand, no lots, no price changes, no shortage. The effect was still there. Players simply gave too little weight to the goods on the way. When everybody could see the stocks of all others, it became better, mostly for the companies far away from the customer. {{crd}} So there is a fifth cause, and it sits in our heads.</p>
+<p>What does this mean for your company? A system that always counts the goods on the way is worth a lot, even with a simple rule. If a planner orders by hand after a shortage, look at the open orders first, together. And before you say "the market is volatile", look at the till.</p>
 <div data-ask="13"></div>` },
   { id: 'drill5', lens: 'math', title: 'Practice: goods on the way', html: R`<div data-drills="17-21"></div>` },
   /* ================= Part 6 ================= */
   { id: 'damp', lens: 'math', title: 'Do not close the whole gap', html: R`
-<p>Up to now, every company filled up to its target completely, every day. What if it closes only a <b>part</b> $\beta$ of the gap? If 30 bottles are missing, and $\beta = 0.3$, order the average demand plus 9. The rest comes in the next days, if it is still missing then.</p>
+<p>Part 2 ended with a hard sentence: whoever always fills up to the target makes a wave, with any forecast. So change the word "fills up". What if a company closes only a <b>part</b> $\beta$ of the gap? If 30 bottles are missing, and $\beta = 0.3$, order the average demand plus 9. The rest comes in the next days, if it is still missing then.</p>
 <p>Take a stable demand with the average $\mu$ and independent days. Let $x_t$ be the distance of the position from its target, after the order. Each day the demand opens the gap, and the order closes a part of it. With $e_t = D_t - \mu$:</p>
 $$x_t = (1 - \beta)\,(x_{t-1} - e_t) \qquad\qquad q_t = \mu - \beta\,(x_{t-1} - e_t)$$
 <p>You know this form: it is exponential smoothing. The gap before the order, $g_t = x_{t-1} - e_t$, follows $g_t = (1 - \beta)g_{t-1} - e_t$. In the long run its variance does not change any more, so $V = (1 - \beta)^2 V + \sigma^2$, and</p>
 $$V = \frac{\sigma^2}{1 - (1 - \beta)^2} = \frac{\sigma^2}{\beta(2 - \beta)} \quad\Rightarrow\quad \text{Var}(q) = \beta^2 V = \boxed{\;\frac{\beta}{2 - \beta}\,\sigma^2\;} \qquad\blacksquare$$
-<p>With $\beta = 1$ (close the whole gap) the ratio is 1. With $\beta = 0.3$ it is <b>0.18</b>. The orders are now much <b>calmer</b> than the demand. The company does not pass the wave on. It swallows it.</p>
+<p>Test it. With $\beta = 1$ (close the whole gap) the ratio is 1, and the company passes on exactly what it sees. With $\beta$ near 0 it is 0: it orders the same amount every day, whatever happens. With $\beta = 0.3$ it is <b>0.18</b>. The orders are now much <b>calmer</b> than the demand. The company does not pass the wave on. It swallows it.</p>
 <div data-ask="14"></div>` },
   { id: 'trade', lens: 'math', title: 'The price is on the shelf', html: R`
-<p>Nothing is free. If the orders do not follow the demand, the shelf must. Its stock now goes up and down more. With the lead time $L$, the stock after a delivery is the old gap minus the demand of $L + 1$ days. Both are independent, so</p>
+<p>Where does the wave go? It cannot disappear. If the orders do not follow the demand, the shelf must. (You know this from S17: variability always goes into a buffer.) The stock now goes up and down more. With the lead time $L$, the stock after a delivery is the old gap minus the demand of $L + 1$ days. Both are independent, so</p>
 $$\text{Var}(\text{stock}) = \sigma^2\Big(L + 1 + \frac{(1 - \beta)^2}{\beta(2 - \beta)}\Big)$$
+<p>Look at both curves in the figure, from the right to the left. Where would you stop?</p>
 <div data-fig="trade"></div>
 ${tab(['Part of the gap, β', 'Variance of the orders', 'Safety stock'], [1, .5, .3, .2, .1].map(b => [b, pc(SMO(b)), b === 1 ? '100%' : pc(STK(b))]))}
 <p>Read the third line. The orders vary with only 18% of the variance, so 42% of the standard deviation. And the safety stock grows by just <b>15%</b>. This is a very good deal: a little more stock in one place, and calm days for the supplier, the trucks and your own warehouse.</p>
@@ -161,39 +160,40 @@ ${tab(['Part of the gap, β', 'Variance of the orders', 'Safety stock'], [1, .5,
 <div data-ask="15"></div>
 <div data-run="0"></div>` },
   { id: 'cures', lens: 'sc', title: 'Which medicine for which cause?', html: R`
-<p>First find out which cause you have. A better forecast does nothing against Monday orders. A promotion calendar does nothing against fear.</p>
+<p>You know five causes and several medicines now. The danger is to take the medicine that you like best. A better forecast does nothing against Monday orders. A promotion calendar does nothing against fear. First find out which cause you have:</p>
 ${tab(['Cause', 'How you recognize it', 'What helps'], [['Forecast and target', 'Orders react to each small change of the sales', 'Shared sales data, slower forecasts, shorter lead times, close only a part of the gap'], ['Lots', 'Orders come on the same days, in full trucks', 'Own day for each customer, mixed trucks, cheaper orders (S5)'], ['Prices', 'Peaks at the end of the quarter, then nothing', 'Stable prices. Contracts over a year with delivery every week'], ['Shortage', 'Orders grow exactly when goods are scarce, and are cancelled later', 'Divide by past sales. Tell customers the truth about the capacity'], ['Forgotten goods on the way', 'New orders although a lot is already open', 'Let the system show the position, not the shelf']])}
 <p>Look at the data with two questions. <b>When</b> do the orders come? (Mondays, month-ends: lots and prices.) And do the peaks come <b>after</b> a change in sales, or without any change? If the sales are flat and the orders jump, the reason sits in your own house.</p>
 <div data-ask="16"></div>` },
   { id: 'drill6', lens: 'math', title: 'Practice: closing a part of the gap', html: R`<div data-drills="21-25"></div>` },
   /* ================= Part 7 ================= */
   { id: 'evidence', lens: 'data', title: 'What large studies found', html: R`
-<p>Up to now you saw a theory, a game and simulations. Does it also happen in the real economy? The honest answer is: often, but not always.</p>
-<ul><li>Cachon, Randall and Schmidt looked at whole industries in the USA. Wholesale industries showed the effect. Retail industries in general did not, and most manufacturing industries did not either. Industries with a strong season tend to make the demand <b>calmer</b>. {{ca07}}</li><li>Bray and Mendelson looked at single companies. 65% of them made the flow more irregular, 35% did not. {{b12}}</li></ul>
-<p>Why should a company be calmer than its customers? Think of a toy factory. Christmas is known. It would be crazy to make everything in November. So it produces from March on and puts the toys on the shelf. This is a wave that everybody can see coming, and to smooth it is good planning.</p>
-<p>The bullwhip effect is about the waves that nobody sees coming. So a study must first take out the season, or it finds nothing.</p>
+<p>Up to now you saw a theory, a game and simulations. A critical student should ask: does it also happen in the real economy? The honest answer is: often, but not always.</p>
+<p>Cachon, Randall and Schmidt looked at whole industries in the USA. Wholesale industries showed the effect. Retail industries in general did not, and most manufacturing industries did not either. Industries with a strong season tend to make the demand <b>calmer</b>. {{ca07}} Bray and Mendelson looked at single companies. 65% of them made the flow more irregular, 35% did not. {{b12}}</p>
+<p>Is our theory wrong, then? Why should a company be calmer than its customers? Think of a toy factory. Christmas is known. It would be crazy to make everything in November. So it produces from March on and puts the toys on the shelf. This is a wave that everybody can see coming, and to smooth it is good planning. You have just calculated such smoothing yourself.</p>
+<p>The bullwhip effect is about the waves that nobody sees coming. In real data both work against each other. So a study must first take out the season, or it finds nothing.</p>
 <div data-ask="17"></div>` },
   { id: 'gauge', lens: 'math', title: 'Three ways to measure it wrongly', html: R`
-<p>You want to measure the ratio in your own company: variance of the orders that you send, divided by variance of the orders that you receive. Three traps:</p>
-<p><b>1. Different units.</b> You receive bottles and order cases of 12. Then all numbers are 12 times smaller, and the variance 144 times. Use the squared coefficient of variation in place of the variance. It has no unit:</p>
+<p>So measure it in your own company: variance of the orders that you send, divided by variance of the orders that you receive. It sounds like one line of code. It is easy to get a wrong number, in either direction.</p>
+<p><b>The units are different.</b> You receive bottles and order cases of 12. Then all numbers are 12 times smaller, and the variance 144 times. Use the squared coefficient of variation in place of the variance. It has no unit:</p>
 $$\text{ratio} = \frac{c^2_{\text{orders}}}{c^2_{\text{demand}}}$$
-<p><b>2. Too large groups.</b> Add up 100 products, and the ups and downs balance each other (T5). In the sum, the forecast noise of each product disappears, and only the common part stays. This is one reason why industries look calmer than companies. Measure where the decision is made: <b>per product, per supplier</b>.</p>
-<p><b>3. The wrong period.</b> If you order once a week, then per <b>day</b> the orders look terribly wild, per <b>month</b> perfectly calm. Remember Part 3: on one day of five there is everything, and otherwise nothing. Choose the period that hurts the supplier. If he plans his people per day, measure per day.</p>
+<p><b>The groups are too large.</b> Add up 100 products, and the ups and downs balance each other (T5). In the sum, the forecast noise of each product disappears, and only the common part stays. This is one reason why industries look calmer than companies. Measure where the decision is made: <b>per product, per supplier</b>.</p>
+<p><b>The period is wrong.</b> If you order once a week, then per <b>day</b> the orders look terribly wild, per <b>month</b> perfectly calm. Remember Part 3: on one day of five there is everything, and otherwise nothing. Choose the period that hurts the supplier. If he plans his people per day, measure per day.</p>
 <p>So a sentence like "our bullwhip is 2.3" means nothing without three more words: for what, per what, and with or without the season.</p>
 <div data-ask="18"></div>
 <div data-run="1"></div>` },
   { id: 'who', lens: 'sc', title: 'Who pays, and who can stop it?', html: R`
-<p>Here is the difficult part. The factory pays: overtime, empty hours, stock. The shop, which starts the wave, pays almost nothing. It does not even know about it.</p>
+<p>You have measured the wave and you know its cause. Now comes the difficult part. The factory pays: overtime, empty hours, stock. The shop, which starts the wave, pays almost nothing. It does not even know about it. In S8 you met the same situation with the coats. Whoever decides does not feel the cost.</p>
 <p>So the factory must talk to the shop. And it has something to offer: "If you give me your sales every evening and take a delivery on a fixed day, I save 4% of my costs. You get 1.5% off." Now the shop has a reason. This is the idea of S1 again: first make the cake larger, then divide it.</p>
 <p>And you can start with yourself. Every company in the middle is a customer, too. Look at the orders that <b>you</b> send. Are they calmer than those that you receive? If not, begin there, tomorrow, with $\beta = 0.3$. Nobody has to agree.</p>
 <div data-ask="19"></div>` },
   { id: 'report', lens: 'sc', title: 'Explain it with one picture', html: R`
-<p>For a meeting, draw two lines over the same 52 weeks: what the customers bought, and what we ordered from our supplier. Same product, same scale. Say nothing for ten seconds. This picture is stronger than each formula of this lesson.</p>
+<p>For a meeting, draw two lines over the same 52 weeks: what the customers bought, and what we ordered from our supplier. Same product, same scale. Say nothing for ten seconds. This picture is stronger than each formula of this lesson, because it does to the listeners what the drawing after the game did to you.</p>
 <p>Then give the ratio, one cause that you can prove, and one step:</p>
 <ol><li>"Our customers vary by 9%, our orders by 31%."</li><li>"Two thirds of it comes from the full trucks on Monday. The order data show it."</li><li>"I propose fixed days for the four largest suppliers, as a test for three months."</li></ol>
 <div data-essay="0"></div>
 <div data-essay="1"></div>` },
   { id: 'drill7', lens: 'math', title: 'Practice: measure it', html: R`<div data-drills="25-30"></div>` }],
+  mine: [[R`Explain it`, R`Tell the story of day 10 to somebody who has never worked in a company. Show with small numbers how 110 becomes 127, and why nobody in the chain has done anything wrong.`], [R`Use it`, R`Find a small bullwhip near you: messages in a group, food in a shared fridge, a queue that empties and fills. Which of the five causes is at work, and what would "close only a part of the gap" mean there?`], [R`Doubt it`, R`A manager says: "We share all data with our suppliers now, so the bullwhip is solved." Use the formula with $kL$ to answer him politely, and name one measurement that would show who is right.`]],
   asks: [
     { q: 'What does the bullwhip effect mean?', opts: [['Orders vary more, the further you go from the customer to the factory', 'The amount may stay the same on average. The variation grows.'], ['Customers buy more and more', 'The average can be completely stable.'], ['Prices rise from step to step', 'It is about amounts.']] },
     { q: 'Demand rises from 200 to 220. $L = 3$ days, average over 10 days. What does the shop order on this day?', num: 226, tol: .01, hint: 'The average rises by 2, the target by $3 \\cdot 2$.', why: '$220 + 6 = 226$.' },
