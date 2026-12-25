@@ -21,59 +21,58 @@ Lessons.s17 = { code: 'S17', title: 'Variability and waiting', cpim: 5, lead: 'A
   sections: [
   /* ================= Part 1 ================= */
   { id: 'late', lens: 'sc', title: 'Four hours of work, ten days', html: R`
-<p>A workshop makes metal frames to order. Each order goes through four stations: cutting, welding, painting, packing. At each station it needs one hour on average. So there are four hours of work in an order.</p>
-<p>The workshop gets 0.95 orders per hour. Every station is busy 95% of the time. The owner is proud: "No machine stands still." But his customers are angry. An order takes <b>ten working days</b>.</p>
-<p>He has tried everything. He told the workers to hurry. He puts red stickers on urgent orders. Now half of all orders have a red sticker. Nothing helps, because he looks at the wrong thing. He looks at the machines. Look at one <b>order</b> instead, and follow it through the building.</p>
+<p>A workshop makes metal frames to order. Each order goes through four stations: cutting, welding, painting, packing. At each station it needs one hour on average. So there are four hours of work in an order. The workshop gets 0.95 orders per hour, and every station is busy 95% of the time. The owner is proud: "No machine stands still." But his customers are angry. An order takes <b>ten working days</b>.</p>
+<p>How can four hours become ten days? The owner has looked for a guilty person. He told the workers to hurry. He puts red stickers on urgent orders. Now half of all orders have a red sticker. Nothing helps, because he looks at the wrong thing. He looks at the machines, and from there everything seems perfect. Look at one <b>order</b> instead, and follow it through the building.</p>
+<p>Before you go on, write down your own explanation in one sentence. At the end of the lesson, compare.</p>
 <div data-ask="0"></div>` },
   { id: 'lead', lens: 'math', title: 'Where the ten days go', html: R`
-<p>In S2 you derived the waiting time in front of a dock. If gaps and times are completely random ($c_a = c_s = 1$), a job waits on average $\frac{\rho}{1 - \rho}\,t$. Add its own time $t$:</p>
+<p>What does the order do all day? In S2 you derived the waiting time in front of a dock. If gaps and times are completely random ($c_a = c_s = 1$), a job waits on average $\frac{\rho}{1 - \rho}\,t$. Add its own time $t$:</p>
 $$W = \frac{\rho}{1 - \rho}\,t + t = \frac{t}{1 - \rho}$$
 <p>For one station with $\rho = 0.95$ and $t = 1$ this is $\frac{1}{0.05} = 20$ hours. There are four stations, so 80 hours, or ten days of eight hours. (May we use the same formula for each station of the line? In this special case yes. Part 4 explains why.)</p>
-<p>So the order is worked on for 4 of 80 hours. It waits 95% of the time. And by Little's law there are $0.95 \cdot 80 = 76$ orders in the building. You see them everywhere, on the floor, between the machines, in the yard.</p>
-<p>Now you understand why "hurry up" does not help. If everybody works 10% faster during the hour of work, but nothing else changes in the plan, 3.6 hours in place of 4 are spent on the order. The 76 hours are the problem. And red stickers only change <b>who</b> waits. Every order that jumps the queue pushes all others back.</p>
+<p>The puzzle is solved. The order is worked on for 4 of 80 hours. It waits 95% of the time. And by Little's law there are $0.95 \cdot 80 = 76$ orders in the building. You see them everywhere, on the floor, between the machines, in the yard. Nobody is guilty. The formula predicts exactly this workshop.</p>
+<p>Now you also understand why "hurry up" does not help. If everybody saves 10% of the hour in which he works on an order, 3.6 hours in place of 4 are spent on it. (If the stations really become faster, their utilization falls too, and this helps a lot. But then it is the free time that helps, and not the hurry.) The 76 hours are the problem. And red stickers only change <b>who</b> waits. Every order that jumps the queue pushes all others back.</p>
 <div data-ask="1"></div>` },
   { id: 'percent', lens: 'math', title: 'The price of one more percent', html: R`
-<p>A sales person brings another customer. The utilization would rise from 95% to 96%. "It is only one percent!" How much longer will all orders take?</p>
+<p>A sales person brings another customer. The utilization would rise from 95% to 96%. "It is only one percent!" How much longer will all orders take? Guess first. Most people guess one percent.</p>
 <p>Ask the derivative (T7). With $f(\rho) = \frac{1}{1 - \rho}$ and the chain rule,</p>
 $$f'(\rho) = \frac{1}{(1 - \rho)^2}$$
 ${tab(['Busy', 'Total time per station', 'One more percent adds about', 'Orders in the building'], [.5, .7, .8, .85, .9, .95, .98].map(r => [pc(r), fmt(1 / (1 - r), 1) + ' hours', fmt(.01 / (1 - r) ** 2 * 60) + ' minutes', fmt(4 * r / (1 - r))]))}
-<p>At 50%, one more percent costs 2 minutes. At 95%, it costs 4 hours, and more exactly 5, because the curve bends upwards. For four stations that is 20 hours, or 2.5 days for <b>every</b> order. The sales person has sold one percent more and made all customers wait a quarter longer.</p>
-<p>Read the table in the other direction too. From 95% down to 85%, the time falls from 20 hours to 6.7. So a little free capacity is not waste. It is what makes an order fast.</p>
+<p>At 50%, one more percent costs 2 minutes. At 95%, it costs 4 hours, and more exactly 5, because the curve bends upwards. For four stations that is 20 hours, or 2.5 days for <b>every</b> order. The sales person has sold one percent more and made all customers wait a quarter longer. The same percent has a price of 2 minutes in one company and 5 hours in another. So nobody can say what a percent costs without knowing where you stand on this curve.</p>
 <div data-fig="curve"></div>
+<p>Move the slider from 95% down to 85%. The time falls from 20 hours to 6.7. So a little free capacity is not waste. It is what makes an order fast. Then change the variability with the buttons. The calm curve stays low much longer. This second lever is the subject of the next two parts.</p>
 <div data-ask="2"></div>` },
   { id: 'flights', lens: 'data', title: 'You can see it at an airport', html: R`
-<p>These are the real flights from New York to Chicago that you know from T3 and T10. {{nyc}} The bars show the average delay for each hour of the day in which the flight was planned to start.</p>
+<p>Is this only a story about a workshop? The same thing happens in a system that you know. These are the real flights from New York to Chicago from T3 and T10. {{nyc}} The bars show the average delay for each hour of the day in which the flight was planned to start. Which pattern do you expect?</p>
 <div data-fig="day"></div>
 <p>Before 10:00 the flights arrive ${fmt(-part(0, 9), 0)} minutes <b>early</b> on average. From 17:00 on they are ${fmt(part(17, 24), 0)} minutes late. The planes are the same, and so is the distance. What is different is what has happened before. A plane that lands late starts late again, and it takes the delay of the morning into the evening. During the night there is free capacity, the system becomes empty, and the next morning starts with zero.</p>
-<p>That is one part of the story. There is another one: summer storms often come in the afternoon. This data cannot say how much each part contributes. Say so, if somebody asks.</p>
-<p>What can you use from this? In a busy system without breaks, a delay does not disappear. It needs a <b>gap</b> to disappear in. A dock schedule that is full from 6:00 to 22:00 has no place where a delay of 6:30 can die. Put empty slots into the plan, for example one before the noon break.</p>
+<p>That is one part of the story. There is another one: summer storms often come in the afternoon. These data cannot say how much each part contributes. Say so, if somebody asks.</p>
+<p>What can you use from this? In a busy system without breaks, a delay does not disappear. It needs a <b>gap</b> to disappear in. A dock schedule that is full from 6:00 to 22:00 has no place where a delay of 6:30 can die. Put empty slots into the plan, for example one before the noon break. They look like waste on paper, and they are the night of your schedule.</p>
 <div data-ask="3"></div>` },
   { id: 'drill1', lens: 'math', title: 'Practice: busy stations', html: R`<div data-drills="0-5"></div>` },
   /* ================= Part 2 ================= */
   { id: 'balance', lens: 'math', title: 'Two orders, one after the other', html: R`
-<p>In S2 you derived the queue for one special case, with a lot of random counting. The general formula you had to believe. Now we prove the heart of it, for <b>any</b> shape of gaps and times. We need only averages and one trick.</p>
+<p>In S2 you derived the queue for one special case, with a lot of random counting. The general formula, with any variability, you had to believe. A formula that decides about machines and overtime should not rest on belief. Now we prove the heart of it, for <b>any</b> shape of gaps and times. We need only averages and one trick.</p>
 <p>Look at one station and two orders that follow each other. Four numbers:</p>
 <ul><li>$W$: how long the first order waits.</li><li>$S$: how long its work takes. Average $t$.</li><li>$A$: the time between the two arrivals. Average $a$.</li><li>$W'$: how long the second order waits.</li></ul>
 <p>The first order is finished $W + S$ after it came. The second one comes $A$ after the first one. If $W + S$ is larger than $A$, the second one waits for the difference. If it is smaller, the station has been empty for a moment. Call this empty time $I$ (idle). In both cases:</p>
 $$W' - I = W + S - A$$
-<p>And one more fact: $W'$ and $I$ are never both positive. Either the order waits for the station, or the station waits for the order. So $W' \cdot I = 0$, always.</p>
+<p>And one more fact: $W'$ and $I$ are never both positive. Either the order waits for the station, or the station waits for the order. So $W' \cdot I = 0$, always. Keep this small equation in mind. It looks harmless, and it carries the whole proof.</p>
 <p>Now take averages. In the long run all orders look alike, so the average of $W'$ is the average of $W$. They cancel, and $E(I) = a - t$. For the workshop, $a = 1/0.95 = 1.053$ hours, so each station has on average <b>3 minutes</b> of free time per order. Everything that goes wrong must fit into these 3 minutes.</p>
 <div data-ask="4"></div>` },
   { id: 'square', lens: 'math', title: 'Now square both sides', html: R`
-<p>Averages have told us nothing about $W$. It fell out. So use the squares. Write $X = S - A$. It has the average $-(a - t)$.</p>
+<p>The averages have told us something about the empty time, and nothing about the wait. $W$ fell out. What can you do when an unknown disappears from your equation? Look for another equation. Use the squares. Write $X = S - A$. It has the average $-(a - t)$.</p>
 $$(W' - I)^2 = (W + X)^2$$
 <p>On the left, the mixed term $2W'I$ is 0. That is the trick. So $W'^2 + I^2 = W^2 + 2WX + X^2$. Take averages. The squares of $W'$ and $W$ cancel again. And $W$ and $X$ are independent, because the wait of the first order depends only on the past:</p>
 $$E(I^2) = -2\,E(W)\,(a - t) + E(X^2)$$
 <p>This time $W$ has survived. Solve for it. Both squares are "variance plus average squared" (T3), and both averages have the same size $a - t$. So these parts cancel, and with $\text{Var}(X) = \sigma_a^2 + \sigma_s^2$:</p>
 $$E(W) = \frac{\sigma_a^2 + \sigma_s^2 - \text{Var}(I)}{2\,(a - t)} \;\le\; \boxed{\frac{\sigma_a^2 + \sigma_s^2}{2\,(a - t)}} \qquad\blacksquare$$
 <p>Kingman found this bound around 1960, and he also proved that it is nearly exact when the station is very busy. {{kin}} For our station: $\sigma_a = 1.053$ and $\sigma_s = 1$, so $W \le \frac{1.108 + 1}{2 \cdot 0.0526} = 20.0$ hours. The true value is 19.</p>
-<p>We used no bell, no Poisson, no exponential. We needed only that the gaps and times are independent, and that the station can do the work at all, $t &lt; a$.</p>
+<p>Look back at what we used: no bell, no Poisson, no exponential. We needed only that the gaps and times are independent, and that the station can do the work at all, $t &lt; a$. So the result holds for docks, for doctors and for data packets.</p>
 <div data-ask="5"></div>` },
   { id: 'read', lens: 'sc', title: 'Read the formula aloud', html: R`
-<p>On top there is only variability. Below there is only free time. Not the speed of the workers, not their motivation, not the number of red stickers.</p>
-<p><b>If nothing varies, nobody waits.</b> With $\sigma_a = \sigma_s = 0$ the bound is 0, even at 99% utilization. A perfect clock can be almost full. This is why a well-organized assembly line can be almost full: every step takes the same time, and nothing comes by surprise.</p>
-<p><b>If anything varies, a full station has endless queues.</b> With $t \to a$ the denominator goes to 0. No station in the real world can be 100% busy <b>and</b> have a finite queue.</p>
-<p><b>Gaps and work count the same.</b> An hour of standard deviation in the arrivals hurts as much as an hour in the work. So a customer who orders in large lumps costs you as much as a bad machine.</p>
+<p>A formula that you have proved deserves to be read slowly. On top there is only variability. Below there is only free time. Now look for what is <b>not</b> there: the speed of the workers, their motivation, the number of red stickers.</p>
+<p>Test the edges. <b>If nothing varies, nobody waits.</b> With $\sigma_a = \sigma_s = 0$ the bound is 0, even at 99% utilization. This is why a well-organized assembly line can be almost full: every step takes the same time, and nothing comes by surprise. So the owner's dream of full machines is possible, but only for a perfect clock. <b>If anything varies, a full station has endless queues.</b> With $t \to a$ the denominator goes to 0. No station in the real world can be 100% busy <b>and</b> have a finite queue.</p>
+<p>Then look at the plus sign on top. <b>Gaps and work count the same.</b> An hour of standard deviation in the arrivals hurts as much as an hour in the work. So a customer who orders in large lumps costs you as much as a bad machine. The machine appears in the maintenance report. The customer does not.</p>
 <p>In practice people use the form from S2, with the squared coefficients of variation. It is a little lower than the bound, and closer to the truth:</p>
 $$W_q \approx \frac{c_a^2 + c_s^2}{2} \cdot \frac{\rho}{1 - \rho} \cdot t$$
 <p>Three factors: <b>variability, utilization, time</b>. Learn it by heart. It is the most useful formula for everybody who plans capacity.</p>
@@ -81,58 +80,56 @@ $$W_q \approx \frac{c_a^2 + c_s^2}{2} \cdot \frac{\rho}{1 - \rho} \cdot t$$
   { id: 'drill2', lens: 'math', title: 'Practice: the waiting formula', html: R`<div data-drills="5-9"></div>` },
   /* ================= Part 3 ================= */
   { id: 'stops', lens: 'sc', title: 'Two presses with the same number', html: R`
-<p>Two presses do the same job, 20 minutes per order. Both break down sometimes.</p>
-<ul><li><b>Press A</b> runs 10 hours on average, then it stands still for 1 hour.</li><li><b>Press B</b> runs 100 hours on average, then it stands still for 10 hours.</li></ul>
-<p>The maintenance report shows one number for each, the [[availability::Share of time in which a machine could work: average running time, divided by running time plus repair time]]:</p>
+<p>The formula says that $c_s^2$ matters. Where does it come from? You could measure it with a stopwatch. But to improve something, you must know its source. Take the most common one. Two presses do the same job, 20 minutes per order. Both break down sometimes. <b>Press A</b> runs 10 hours on average, then it stands still for 1 hour. <b>Press B</b> runs 100 hours on average, then it stands still for 10 hours. The maintenance report shows one number for each, the [[availability::Share of time in which a machine could work: average running time, divided by running time plus repair time]]:</p>
 $$A = \frac{\text{running}}{\text{running} + \text{repair}} = \frac{10}{11} = \frac{100}{110} = 91\%$$
-<p>"Both are equal," says the report. The people who work behind Press B do not agree. Watch both for a while. Each block is an order, and the red parts are repairs.</p>
+<p>"Both are equal," says the report. The people who work behind Press B do not agree. Who is right? Watch both for a while. The red parts are repairs. Look at some other 200 hours too.</p>
 <div data-fig="stops"></div>
-<p>With Press A, a stop costs an hour, and a small stock behind the press covers it. With Press B, everything is fine for two weeks, and then for more than a day nothing comes. Meanwhile the orders pile up in front of the press.</p>
+<p>With Press A, a stop costs an hour, and a small stock behind the press covers it. With Press B, everything is fine for two weeks, and then for more than a day nothing comes. Meanwhile the orders pile up in front of the press. The average is the same, and the average is what the report shows. You know from T3 that this is not enough.</p>
 <div data-ask="7"></div>` },
   { id: 'random', lens: 'math', title: 'Put the breakdowns into the time', html: R`
-<p>From the view of the order, a breakdown is simply a longer working time. So calculate the average and the variance of this [[effective time::The time that an order blocks a station, including breakdowns and setups that happen to it]]. Let $t_0 = 20$ minutes be the pure work, $m_f$ the average running time between stops, and $m_r$ the average repair.</p>
+<p>How can we put this difference into a number? From the view of the order, a breakdown is simply a longer working time. The order does not care why it takes longer. So calculate the average and the variance of this [[effective time::The time that an order blocks a station, including breakdowns and setups that happen to it]]. Let $t_0 = 20$ minutes be the pure work, $m_f$ the average running time between stops, and $m_r$ the average repair.</p>
 <p>How many stops happen during one order? By T6 a Poisson number with the average $t_0/m_f$. Each costs $m_r$. So</p>
 $$t_e = t_0 + \frac{t_0}{m_f}\,m_r = t_0\,\frac{m_f + m_r}{m_f} = \frac{t_0}{A}$$
-<p>For both presses: $20/0.909 = 22$ minutes. Now the variance. For a sum with a Poisson number of terms it is "average number, times the average <b>square</b> of a term" (T6). With $E(\text{repair}^2) = m_r^2(1 + c_r^2)$:</p>
+<p>For both presses: $20/0.909 = 22$ minutes. So the report was right about the average. Now the variance. For a sum with a Poisson number of terms it is "average number, times the average <b>square</b> of a term" (T6). With $E(\text{repair}^2) = m_r^2(1 + c_r^2)$:</p>
 $$\sigma_e^2 = \frac{\sigma_0^2}{A^2} + \frac{t_0}{m_f}\, m_r^2\,(1 + c_r^2)$$
 <p>Divide by $t_e^2$, and use $A\,\frac{m_r}{m_f} = 1 - A$:</p>
 $$\boxed{\;c_e^2 = c_0^2 + (1 + c_r^2)\,A\,(1 - A)\,\frac{m_r}{t_0}\;}$$
 <p>$A$ is the same for both presses. But the last factor is the <b>length</b> of a repair, measured in orders. It is 3 for Press A and 30 for Press B. With $c_0 = 0.2$ and random repair times ($c_r = 1$):</p>
 ${tab(['', 'Press A', 'Press B'], [['Average time per order', '22 minutes', '22 minutes'], ['$c_e^2$', '$0.04 + 2 \\cdot 0.0826 \\cdot 3 = 0.54$', '$0.04 + 2 \\cdot 0.0826 \\cdot 30 = 5.0$'], ['Wait at 85% busy, random arrivals', fmt(WQ(.85, 1, .536, 22)) + ' minutes', fmt(WQ(.85, 1, 4.999, 22)) + ' minutes'], ['Measured in a simulation', '96 minutes', '374 minutes']])}
-<p>The same work, the same availability, and four times the waiting. So ask in the next meeting not only "how often is it available?" but "<b>how long is one stop?</b>" A technician in the building, a spare motor on the shelf, a second machine for emergencies: they make long stops short.</p>
+<p>The same work, the same availability, and four times the waiting. The people behind Press B were right, and now you can prove it. So ask in the next meeting not only "how often is it available?" but "<b>how long is one stop?</b>" A technician in the building, a spare motor on the shelf, a second machine for emergencies: they make long stops short.</p>
 <div data-ask="8"></div>` },
   { id: 'setup', lens: 'math', title: 'And the setups', html: R`
-<p>A setup is a stop that you plan. After $N_s$ orders the press needs $t_s$ minutes for the new tool. If you spread it over all orders, each one has the chance $\frac{1}{N_s}$ to be hit. By the rule for an indicator (D4):</p>
+<p>A breakdown comes from nature. Another kind of stop comes from your own plan. After $N_s$ orders the press needs $t_s$ minutes for the new tool. If you spread it over all orders, each one has the chance $\frac{1}{N_s}$ to be hit. By the rule for an indicator (D4):</p>
 $$t_e = t_0 + \frac{t_s}{N_s} \qquad\qquad \sigma_e^2 = \sigma_0^2 + t_s^2 \cdot \frac{1}{N_s}\Big(1 - \frac{1}{N_s}\Big)$$
-<p>Two ways to run the same press, with 20 minutes of work and $\sigma_0 = 4$:</p>
+<p>Compare two ways to run the same press, with 20 minutes of work and $\sigma_0 = 4$:</p>
 ${tab(['Setup', 'Every', '$t_e$', '$\\sigma_e^2$', '$c_e^2$'], [[60, 10], [12, 2]].map(([s, n]) => { const t = 20 + s / n, v = 16 + s * s / n * (1 - 1 / n); return [s + ' minutes', n + ' orders', fmt(t) + ' minutes', `$16 + ${fmt(v - 16)} = ${fmt(v)}$`, fmt(v / t / t, 2)]; }))}
-<p>Both lose 6 minutes per order. But the long setup makes the press six times as irregular. This is the second reason why short setups are so valuable, next to the smaller lots of S5. In S5 you calculated the stock. Here you see the waiting time.</p>
-<p>And there is a third effect. If the station works in lots of 10, the next station gets 10 orders at once and then nothing. For it, <b>your lot is a wave</b>.</p>
+<p>Both lose 6 minutes per order. An accountant sees no difference. But the long setup makes the press six times as irregular. This is the second reason why short setups are so valuable, next to the smaller lots of S5. In S5 you calculated the stock. Here you see the waiting time.</p>
+<p>And there is a third effect. If the station works in lots of 10, the next station gets 10 orders at once and then nothing. For it, <b>your lot is a wave</b>. This leads us from one station to the whole line.</p>
 <div data-ask="9"></div>
 <div data-run="0"></div>` },
   { id: 'drill3', lens: 'math', title: 'Practice: stops and setups', html: R`<div data-drills="9-14"></div>` },
   /* ================= Part 4 ================= */
   { id: 'out', lens: 'math', title: 'What comes out at the other end?', html: R`
-<p>The orders that leave welding are the orders that arrive at painting. So how irregular are the gaps between two finished orders?</p>
-<p>Think of the two extremes first. If the station is always busy, finished orders come one working time apart. Then the output is as irregular as the <b>work</b>. If the station is almost always empty, each order goes through at once. Then the output is as irregular as the <b>arrivals</b>. In between it must be a mixture. Let us derive it.</p>
-<p>The gap between two finished orders is the empty time $I$ plus the next working time $S$. They are independent, so $\text{Var}(D) = \text{Var}(I) + \sigma_s^2$. And $\text{Var}(I)$ is already in our proof in Part 2. Solve the exact formula there for it:</p>
+<p>The orders that leave welding are the orders that arrive at painting. So the variability of one station becomes the problem of the next one. How irregular are the gaps between two finished orders?</p>
+<p>Think of the two extremes first. If the station is always busy, finished orders come one working time apart. Then the output is as irregular as the <b>work</b>. If the station is almost always empty, each order goes through at once. Then the output is as irregular as the <b>arrivals</b>. In between it must be a mixture. We know the answer at both ends before we calculate, and this will be our test.</p>
+<p>The gap between two finished orders is the empty time $I$ plus the next working time $S$. They are independent, so $\text{Var}(D) = \text{Var}(I) + \sigma_s^2$. And $\text{Var}(I)$ is already in our proof in Part 2. There we threw it away, because we wanted a bound. Now we need it. Solve the exact formula for it:</p>
 $$\text{Var}(D) = \sigma_a^2 + 2\sigma_s^2 - 2W(a - t)$$
 <p>Divide by $a^2$. Remember $t = \rho a$ and $a - t = (1 - \rho)a$, and put in the waiting formula for $W$. Then $\frac{2W(a - t)}{a^2} = \rho^2(c_a^2 + c_s^2)$, and</p>
 $$c_d^2 = c_a^2 + 2\rho^2 c_s^2 - \rho^2(c_a^2 + c_s^2) \quad\Rightarrow\quad \boxed{\;c_d^2 = (1 - \rho^2)\,c_a^2 + \rho^2\,c_s^2\;}$$
-<p>A weighted average, exactly as we expected. The weight is $\rho^2$. For $\rho = 0.9$, 81% of the output is made by the station itself, and 19% comes through from before. Programs for whole networks of queues, such as the one that Whitt described at Bell Laboratories, are built on relations of this kind. {{whi}}</p>
+<p>A weighted average, exactly as we expected, and both ends fit. The weight is $\rho^2$. For $\rho = 0.9$, 81% of the output is made by the station itself, and 19% comes through from before. Programs for whole networks of queues, such as the one that Whitt described at Bell Laboratories, are built on relations of this kind. {{whi}}</p>
 <p>And if everything is completely random, $c_a = c_s = 1$, then also $c_d = 1$. This is why we could use the same formula for all four stations in Part 1.</p>
 <div data-ask="10"></div>` },
   { id: 'order', lens: 'data', title: 'The calm machine first, or last?', html: R`
-<p>Two stations stand in a line. Both need 54 minutes on average, and an order comes every 60 minutes at random. So both are 90% busy. One is regular ($c_s = 0.2$), the other one very irregular ($c_s = 1.5$). You may choose which one comes first. Does it matter?</p>
+<p>Put the formula to work on a question that surprises most engineers. Two stations stand in a line. Both need 54 minutes on average, and an order comes every 60 minutes at random. So both are 90% busy. One is regular ($c_s = 0.2$), the other one very irregular ($c_s = 1.5$). You may choose which one comes first. Does it matter? Decide, and then try both.</p>
 <div data-fig="line"></div>
 <p>The formula says yes:</p>
 ${tab(['', 'Irregular first', 'Regular first'], (() => { const a = WQ(.9, 1, 2.25, 54), d = .19 + .81 * 2.25, b = WQ(.9, d, .04, 54), c = WQ(.9, 1, .04, 54), e = .19 + .81 * .04, f = WQ(.9, e, 2.25, 54); return [['Wait at the first station', fmt(a) + ' minutes', fmt(c) + ' minutes'], ['Output of the first station, $c_d^2$', fmt(d, 2), fmt(e, 2)], ['Wait at the second station', fmt(b) + ' minutes', fmt(f) + ' minutes'], ['<b>Together</b>', `<b>${fmt(a + b)} minutes</b>`, `<b>${fmt(c + f)} minutes</b>`], ['Measured in a simulation', '1,237 minutes', '948 minutes']]; })())}
-<p>The same machines, the same orders, and five hours of difference per order. The formula is not exact: 4% too high in the first case, 10% too low in the second. The reason is that finished orders are not independent of each other. But it points in the right direction.</p>
+<p>The same machines, the same orders, and five hours of difference per order. The regular station does nothing wrong, and it has a long queue if the irregular one stands before it. The formula is not exact: 4% too high in the first case, 10% too low in the second. The reason is that finished orders are not independent of each other. But it points in the right direction.</p>
 <p>So unrest at the <b>beginning</b> of a line is the worst kind, because everybody behind it suffers. You usually cannot change the order of cutting and welding. But you can choose where to start improving. Between two equally irregular stations, calm the earlier one.</p>
 <div data-ask="11"></div>` },
   { id: 'cure', lens: 'sc', title: 'The irregular things that people do', html: R`
-<p>Where does most of the variability in a company come from? Often not from machines. It comes from decisions:</p>
-<ul><li><b>Orders are released in lumps.</b> The planner prints all orders of the week on Monday morning. So $c_a$ is large, on purpose.</li><li><b>Month-end.</b> Sales people get their bonus on the 31st, so half of the orders come in the last week.</li><li><b>One truck a week.</b> Transport is cheap, and the warehouse stands still for four days.</li><li><b>Everything urgent.</b> A red sticker stops a running job and needs an extra setup.</li><li><b>Large lots,</b> as you have just seen.</li></ul>
+<p>Then who is at the very beginning of the line? Not a machine. It is the planner's desk. Most of the variability in a company comes from decisions, and people are proud of some of them.</p>
+<p><b>Orders are released in lumps.</b> The planner prints all orders of the week on Monday morning. So $c_a$ is large, on purpose. <b>Month-end.</b> Sales people get their bonus on the 31st, so half of the orders come in the last week. <b>One truck a week.</b> Transport is cheap, and the warehouse stands still for four days. <b>Everything urgent.</b> A red sticker stops a running job and needs an extra setup. And <b>large lots</b>, as you have just seen. Behind each of them stands a reasonable local wish: less work with printing, a clear target, a cheap truck. None of them has the waiting time of the others in its calculation.</p>
 <p>These are good news. Nature makes machines break. But nobody forces you to print all orders on Monday. If the planner releases them one by one, $c_a^2$ falls from 4 or more to nearly 0, on the same day and for no money.</p>
 <p>Schmenner and Swink put it into a law for factories: the more random variability a process has, the less productive it is. They called their whole theory "swift, even flow". {{swi}} The two words name both factors of the waiting formula: short times and little variation.</p>
 <div data-ask="12"></div>
@@ -140,52 +137,51 @@ ${tab(['', 'Irregular first', 'Regular first'], (() => { const a = WQ(.9, 1, 2.2
   { id: 'drill4', lens: 'math', title: 'Practice: from station to station', html: R`<div data-drills="14-18"></div>` },
   /* ================= Part 5 ================= */
   { id: 'three', lens: 'sc', title: 'Stock, time or capacity', html: R`
-<p>Demand varies, and so does supply. They never fit exactly. What happens then? There are only three possibilities:</p>
-<ul><li>The goods wait for the customer. This is a buffer of <b>stock</b>.</li><li>The customer waits for the goods. This is a buffer of <b>time</b>.</li><li>Machines or people wait for the customer. This is a buffer of <b>capacity</b>.</li></ul>
-<p>A fourth one does not exist. If you have variability, you <b>will</b> have a mixture of these three, whether you have planned it or not. The only choice is which one. {{hop}}</p>
+<p>Suppose that you have removed what you can. Some variability remains, because customers are free people and machines break. Demand varies, and so does supply. They never fit exactly. What happens then? There are only three possibilities. The goods wait for the customer: a buffer of <b>stock</b>. The customer waits for the goods: a buffer of <b>time</b>. Or machines and people wait for the customer: a buffer of <b>capacity</b>.</p>
+<p>A fourth one does not exist. If you have variability, you <b>will</b> have a mixture of these three, whether you have planned it or not. The only choice is which one. {{hop}} Look at how different businesses have chosen, and ask each time what would happen with another choice:</p>
 ${tab(['Business', 'Main buffer', 'Why'], [['Supermarket', 'Stock', 'The customer waits not even one minute, and rice does not spoil'], ['Fire station', 'Capacity', 'You cannot store a rescue, and nobody may wait'], ['Shipyard, tailor', 'Time', 'Each piece is different, and the customer accepts it'], ['Hospital', 'Capacity for emergencies, time for a new knee', 'Two kinds of customers, two buffers'], ['Our workshop', 'Time, by accident', 'Nobody has decided it. It is what is left if you save the other two']])}
-<p>The last line is the important one. The owner cut the stock ("dead money") and the free capacity ("machines must run"). So the variability went into the only buffer that was left: the patience of his customers.</p>
+<p>The last line is the important one. The owner cut the stock ("dead money") and the free capacity ("machines must run"). Each decision looked like good management. So the variability went into the only buffer that was left: the patience of his customers.</p>
 <div class="key"><p>Whoever saves two buffers without reducing the variability has chosen the third one.</p></div>
 <div data-ask="13"></div>` },
   { id: 'price', lens: 'math', title: 'How much does a day cost?', html: R`
-<p>Compare the three for the workshop. The aim: an order should take 3 days in place of 10.</p>
+<p>So we should choose, and a choice needs prices. Compare the three for the workshop. The aim: an order should take 3 days in place of 10.</p>
 <p><b>Capacity.</b> With overtime the stations can do 12% more. Then the utilization is $0.95/1.12 = 0.848$, and an hour of work becomes 0.893 hours. The total time is $4 \cdot \frac{0.893}{1 - 0.848} = 23.5$ hours, so <b>2.9 days</b>. The price: 12% more wages for four stations.</p>
 <p><b>Less variability.</b> Which $V = \frac{c_a^2 + c_s^2}{2}$ do we need at 95%? Each station may take 6 hours, 1 for work and 5 for waiting: $19V = 5$, so $V = 0.26$. Now it is 1. This means: a quarter of the unrest. It needs regular releases, short repairs and short setups. It costs work for months, but then it is cheap forever.</p>
 <p><b>Stock.</b> Some frames are the same for many customers. Make these in advance. Then 60% of the orders can leave the same day, and only the special ones go through the shop. The price: money on the shelf, and the risk that nobody wants them (S7 and S8).</p>
-<p>In practice you do all three, in this order: first remove the variability that you make yourself. Then buy a little free capacity at the bottleneck. Then hold stock where products are standard.</p>
+<p>In practice you do all three, and the order matters. First remove the variability that you make yourself, because everything after it becomes cheaper. Then buy a little free capacity at the bottleneck. Then hold stock where products are standard.</p>
 <div data-ask="14"></div>` },
   { id: 'pool', lens: 'math', title: 'One queue for all', html: R`
 <p>There is a trick that makes all buffers smaller at once. A warehouse has two docks. Each has its own queue, and trucks are given to a dock when they arrive. Sometimes four trucks wait at dock 1, while dock 2 is empty. That is absurd, and it happens every day.</p>
 <p>Now make <b>one</b> queue for both docks. The next truck goes to the first free dock. For completely random gaps and times, one can prove that the wait for two docks is</p>
 $$W_q = \frac{\rho^2}{1 - \rho^2}\,t \qquad \text{in place of} \qquad \frac{\rho}{1 - \rho}\,t$$
-<p>At 80% that is $\frac{0.64}{0.36} = 1.8$ in place of 4 times the unloading time. Divide the two formulas: the ratio is $\frac{\rho}{1 + \rho}$. So it is always <b>less than half</b>, and this costs no money, only a different sign in the yard.</p>
+<p>At 80% that is $\frac{0.64}{0.36} = 1.8$ in place of 4 times the unloading time. Divide the two formulas: the ratio is $\frac{\rho}{1 + \rho}$. So it is always <b>less than half</b>, and this costs no money, only a different sign in the yard. Look in the figure at what a third and a fourth dock add.</p>
 <div data-fig="pool"></div>
-<p>This is [[pooling::Serve several flows from one common buffer or one common team. High and low demand balance each other]]. You know the reason from T5: if you add independent streams, the spread grows only with the root. The same idea makes one large warehouse need less safety stock than four small ones (S7), and one team that can weld <b>and</b> paint is better than two specialists.</p>
-<p>What is the price? Distances grow. People must learn more. And the group must really be able to do everything. A frozen truck cannot use a dry dock.</p>
+<p>The first step brings the most. This is [[pooling::Serve several flows from one common buffer or one common team. High and low demand balance each other]]. You know the reason from T5: if you add independent streams, the spread grows only with the root. The same idea makes one large warehouse need less safety stock than four small ones (S7), and one team that can weld <b>and</b> paint is better than two specialists.</p>
+<p>If it is so good, why does not everybody do it? Because it has a price. Distances grow. People must learn more. And the group must really be able to do everything. A frozen truck cannot use a dry dock. Since the second dock brings most of the gain, you rarely have to pool everything.</p>
 <div data-ask="15"></div>` },
   { id: 'drill5', lens: 'math', title: 'Practice: buffers and pooling', html: R`<div data-drills="18-22"></div>` },
   /* ================= Part 6 ================= */
   { id: 'push', lens: 'sc', title: 'The circle of being late', html: R`
-<p>Orders are late. What does a planner do? The most natural thing: he starts the next orders <b>earlier</b>. "If it takes ten days, I must release it eleven days before."</p>
+<p>Now return to the workshop and watch what happens on a normal Monday. Orders are late. What does a planner do? The most natural thing: he starts the next orders <b>earlier</b>. "If it takes ten days, I must release it eleven days before."</p>
 <p>So more orders enter the shop, but not more orders leave it, because the machines are already full. By Little's law, more orders inside at the same output means more time. Next month an order takes twelve days. The planner releases thirteen days before. And so on.</p>
 <p>Nobody has done anything stupid. Each step looked right. But the circle ends with a hall full of half-finished frames, and nobody finds anything.</p>
-<p>The planner treats the ten days like a fact of nature. They are not. They are the <b>result</b> of how many orders he lets in. You have proved this in S2: $W = L/\lambda$. If the output $\lambda$ is given by the bottleneck, then he who decides $L$ decides $W$.</p>
-<p>So turn the question around. Not "when must I start?" but "<b>how many orders do I need in the shop?</b>"</p>
+<p>Where is the mistake in his thinking? He treats the ten days like a fact of nature. They are not. They are the <b>result</b> of how many orders he lets in. You have proved this in S2: $W = L/\lambda$. If the output $\lambda$ is given by the bottleneck, then he who decides $L$ decides $W$. So turn the question around. Not "when must I start?" but "<b>how many orders do I need in the shop?</b>"</p>
 <div data-ask="16"></div>` },
   { id: 'ideal', lens: 'math', title: 'The perfect line', html: R`
-<p>First imagine that nothing varies. Four stations, exactly one hour each. Keep a fixed number $w$ of orders in the shop: as soon as one leaves, the next one enters.</p>
+<p>Begin with a world in which nothing varies. Four stations, exactly one hour each. Keep a fixed number $w$ of orders in the shop: as soon as one leaves, the next one enters.</p>
 <p>With $w = 1$, one order leaves every 4 hours. With $w = 2$, two in 4 hours. With $w = 4$, each station has exactly one order, all work all the time, and one order leaves every hour. This is the maximum. With $w = 5$ one order must wait, and nothing is gained.</p>
 <p>Two numbers describe the line: the rate of the bottleneck $r_b$, here 1 per hour, and the pure working time $T_0$, here 4 hours. The smallest amount of work that keeps the bottleneck busy is the [[critical WIP::The amount of work in process with which a line without variability reaches full output at the shortest time: bottleneck rate times pure working time]]:</p>
 $$W_0 = r_b \cdot T_0 = 1 \cdot 4 = 4 \text{ orders}$$
-<p>This is Little's law once more, for a line without waiting. Notice how small it is. The real workshop holds 76.</p>
+<p>This is Little's law once more, for a line without waiting. Notice how small it is. The real workshop holds 76. But the real workshop also varies, and so the comparison is not fair yet.</p>
 <div data-ask="17"></div>` },
   { id: 'real', lens: 'math', title: 'The random line', html: R`
 <p>Now the times are completely random ($c_s = 1$), again with $w$ orders in the shop. When an order arrives at a station, how many are already there? The other $w - 1$ orders are spread over 4 equal stations, so on average $\frac{w - 1}{4}$. (That an arriving order sees exactly this average is a theorem. We accept it here.) It waits for them and is then served itself:</p>
 $$T = 4 \cdot \Big(1 + \frac{w - 1}{4}\Big) \cdot t = (w + 3)\,t$$
 <p>With Little's law the output is $\frac{w}{T}$. For a line with the critical WIP $W_0$:</p>
 $$\boxed{\;\text{output} = \frac{w}{w + W_0 - 1}\cdot r_b\;}$$
+<p>Check it: with $w = 1$ the output is $\frac{1}{W_0}$ of the maximum, one order in four hours, as in the perfect line. With one order alone, there is nobody to wait for. Then increase the orders in the figure, and look at both charts at the same time.</p>
 <div data-fig="wip"></div>
-<p>Look at the two curves. The first orders bring a lot of output. After about 20 orders the output hardly rises any more, but the time rises with every order, exactly one hour each. With 12 orders the line reaches 80%. With 27 it is 90%, and with 57 it is 95%.</p>
+<p>The first orders bring a lot of output. After about 20 orders the output hardly rises any more, but the time rises with every order, exactly one hour each. With 12 orders the line reaches 80%. With 27 it is 90%, and with 57 it is 95%. The last 5% cost more orders than everything before.</p>
 <p>The real workshop lies between the perfect line and this one, if it is a decent one. Measure your output, your WIP and your time, and mark the point. If it is <b>below</b> the random line, something is really wrong: usually large lots, long breakdowns, or everybody waits for the same person.</p>
 <div data-ask="18"></div>` },
   { id: 'limit', lens: 'sc', title: 'A fixed number of cards', html: R`
@@ -193,38 +189,41 @@ $$\boxed{\;\text{output} = \frac{w}{w + W_0 - 1}\cdot r_b\;}$$
 <p>Compare both ways at the same output of 0.95 orders per hour:</p>
 ${tab(['', 'Release when the order comes', 'Limit of 57 cards'], [['Orders in the shop', '76 on average, sometimes 150', '57, always'], ['Time in the shop', '80 hours', '60 hours'], ['What is random?', 'The number of orders inside', 'The output of a single day']])}
 <p>Why does the limit need fewer orders? With free release, the shop is sometimes nearly empty and sometimes flooded. The limit cuts off both ends.</p>
-<p>Now be honest. If customers order more than usual, orders wait <b>in front of the door</b>. For the customer, the total time does not fall by a full 25%. So what is won? An order at the door is only a sheet of paper. It can still be changed, cancelled or overtaken. No metal has been cut. You can see the queue, and you can tell the customer the truth at once. And if the queue at the door grows, you know early that you need overtime.</p>
+<p>A critical student says now: "This is a trick. The orders wait in front of the door and not in the hall." She is partly right. If customers order more than usual, orders wait outside. For the customer, the total time does not fall by a full 25%. So what is won? An order at the door is only a sheet of paper. It can still be changed, cancelled or overtaken. No metal has been cut. You can see the queue, and you can tell the customer the truth at once. And if the queue at the door grows, you know early that you need overtime.</p>
 <p>How many cards? Start with what you have. Take away a few each week. If the output falls, stop, and ask which problem has now become visible.</p>
 <div data-ask="19"></div>` },
   { id: 'drill6', lens: 'math', title: 'Practice: work in process', html: R`<div data-drills="22-27"></div>` },
   /* ================= Part 7 ================= */
   { id: 'promise', lens: 'math', title: 'Ten days on average is not ten days', html: R`
-<p>The owner writes "delivery in 10 days" on his website, because 10 is the average. How often will he keep this promise? About half of the time.</p>
+<p>The customers do not see your cards. They see a date. The owner writes "delivery in 10 days" on his website, because 10 is the average. How often will he keep this promise? Only a little more than half of the time.</p>
 <p>For one busy random station, the total time (wait plus work) is again exponential, with the average $W$. One can prove this. So from T6: the chance to take longer than $x$ is $e^{-x/W}$. For a promise that holds in 95% of the cases:</p>
 $$e^{-x/W} = 0.05 \quad\Rightarrow\quad x = W \ln 20 = 3.0 \cdot W$$
 <p>Three times the average, for one station! For four stations in a row it is better, because high and low values balance (T5). The 95% value is then 1.94 times the average: <b>19 days</b>. So with 10 days on average, the owner must promise 19.</p>
-<p>And if he brings the utilization down to 85%? The average falls to 3.3 days and the promise to 6.5. The promise falls by <b>two weeks</b>. The customer never sees your average. He sees your promise, and this is where less variability and a little free capacity pay twice.</p>
+<p>And if he brings the utilization down to 85%? The average falls to 3.3 days and the promise to 6.5. The promise falls by <b>more than two weeks</b>. The customer never sees your average. He sees your promise, and this is where less variability and a little free capacity pay twice: they make the time shorter, and they make it more certain.</p>
 <div data-ask="20"></div>` },
   { id: 'measure', lens: 'data', title: 'Measure it, but carefully', html: R`
-<p>You need for each station: the average time between arrivals, the average working time, and both variances. A list with "arrived, started, finished" is enough. Four traps:</p>
-<ul><li><b>Waiting inside the work.</b> "Started 9:00, finished 14:00" may contain two hours of looking for the drawing. For the order it is all effective time. But write down the reasons, because they are your list of improvements.</li><li><b>Breaks and nights.</b> An order that starts at 16:30 and ends at 9:00 did not take 16 hours. Count working time.</li><li><b>Too few long stops.</b> A breakdown of 10 hours may not have happened during your two weeks. Then your $c_e^2$ is much too small. You know this problem from T10: small samples of crooked data are too optimistic.</li><li><b>People are not machines.</b> Kc and Terwiesch looked at hospitals. When there is more to do, people work <b>faster</b>, up to a point. After a long time of overload they become slower, and in heart surgery early discharge went together with slightly more deaths. {{kct}} So $t$ depends on $\rho$, and the formula does not know it.</li></ul>
+<p>To use all this in a real company, you need numbers for each station: the average time between arrivals, the average working time, and both variances. A list with "arrived, started, finished" is enough. It is also full of traps.</p>
+<p><b>Waiting hides inside the work.</b> "Started 9:00, finished 14:00" may contain two hours of looking for the drawing. For the order it is all effective time. But write down the reasons, because they are your list of improvements. <b>Breaks and nights</b> are not work. An order that starts at 16:30 and ends at 9:00 did not take 16 hours. Count working time.</p>
+<p>The third trap is the worst: <b>too few long stops</b>. A breakdown of 10 hours may not have happened during your two weeks. Then your $c_e^2$ is much too small. You know this problem from T10: small samples of crooked data are too optimistic.</p>
+<p>And <b>people are not machines</b>. Kc and Terwiesch looked at hospitals. When there is more to do, people work <b>faster</b>, up to a point. After a long time of overload they become slower, and in heart surgery early discharge went together with slightly more deaths. {{kct}} So $t$ depends on $\rho$, and the formula does not know it.</p>
 <p>The formula is for the long run, too. In S2 you saw that a dock that starts empty every morning never reaches the full queue. Use it to <b>compare</b> plans and to find the largest problem. For exact numbers, simulate.</p>
 <div data-ask="21"></div>` },
   { id: 'first', lens: 'sc', title: 'What do we repair first?', html: R`
-<p>Welding is the worst station of the workshop. The welding machine is busy 95% of the time, with $c_a^2 = 1.6$ (the planner releases in lumps) and $c_e^2 = 2.4$ (long repairs). An order waits there</p>
+<p>Now decide. Welding is the worst station of the workshop. The welding machine is busy 95% of the time, with $c_a^2 = 1.6$ (the planner releases in lumps) and $c_e^2 = 2.4$ (long repairs). An order waits there</p>
 $$\frac{1.6 + 2.4}{2} \cdot 19 \cdot 1 = 38 \text{ hours}$$
-<p>Three proposals are on the table:</p>
+<p>Three proposals are on the table. Which one would you choose, if you could have only one? Which one first, if you could have all?</p>
 ${tab(['Proposal', 'What changes', 'Wait in hours', 'Cost'], [['Release orders one by one', '$c_a^2$ from 1.6 to 0.4', fmt(WQ(.95, .4, 2.4), 1), 'Almost nothing'], ['Spare parts and a trained person in the building', '$c_e^2$ from 2.4 to 0.6', fmt(WQ(.95, 1.6, .6), 1), 'Small'], ['Overtime of 5% at welding', '$\\rho$ from 0.95 to 0.905', fmt(WQ(.95 / 1.05, 1.6, 2.4, 1 / 1.05), 1), '5% more wages for one station'], ['<b>All three</b>', '', '<b>' + fmt(WQ(.95 / 1.05, .4, .6, 1 / 1.05), 1) + '</b>', '']])}
-<p>Overtime alone brings the most. But look at the last line. The factors <b>multiply</b>. From 38 hours to less than 5, with three small steps. No new machine, and nobody has to hurry.</p>
+<p>Overtime alone brings the most, and it is the only one that costs real money every month. But look at the last line. The factors <b>multiply</b>. From 38 hours to less than 5, with three small steps. No new machine, and nobody has to hurry.</p>
 <p>Notice also where the overtime goes: only to welding. Extra hours at packing would not change the wait at welding at all. Capacity belongs to the bottleneck (R0).</p>
 <div data-ask="22"></div>` },
   { id: 'report', lens: 'sc', title: 'Explain it to the owner', html: R`
-<p>The hardest part is not the calculation. It is the sentence "Your machines should stand still sometimes." To the owner it sounds like waste. Three ways to explain it:</p>
+<p>The hardest part is not the calculation. It is the sentence "Your machines should stand still sometimes." To the owner it sounds like waste. If he does not believe you, your proof is worth nothing to the workshop. Three ways to explain it, for three kinds of people:</p>
 <ul><li><b>The road.</b> A motorway that is 100% full of cars is not used well. It is a parking lot.</li><li><b>The order.</b> "Follow one frame. It is worked on for 4 hours and waits for 76. We do not have a speed problem, we have a waiting problem."</li><li><b>The money.</b> "76 orders lie in the hall. Each has material for 2 million VND. That is 152 million that we have paid and not yet sold."</li></ul>
-<p>Then propose a test and not a revolution: one station, four weeks, one number that everybody can see.</p>
+<p>Then propose a test and not a revolution: one station, four weeks, one number that everybody can see. And compare your own explanation from the beginning. Did you look at the machines, or at the order?</p>
 <div data-essay="0"></div>
 <div data-essay="1"></div>` },
   { id: 'drill7', lens: 'math', title: 'Practice: promises and proposals', html: R`<div data-drills="27-32"></div>` }],
+  mine: [[R`Explain it`, R`Explain to the proud owner, in five sentences, why his orders take ten days although all machines work and nobody is lazy. He has never heard the word "variance".`], [R`Use it`, R`Look at your own week as a workshop. How busy is it in percent, what arrives in lumps, and where do you have gaps in which a delay can disappear? Change one thing and say which factor of the formula it touches.`], [R`Doubt it`, R`The waiting formula says that hurrying does not help. In which situation would it help after all, and what would the measurements in a hospital add to this?`]],
   asks: [
     { q: 'An order needs 4 hours of work and takes 80 working hours. Which share of the time is it worked on, in percent?', num: 5, tol: .01, hint: '$4/80$', why: '5%. The rest is waiting.' },
     { q: 'The owner puts red stickers on 20% of the orders, and they may go first everywhere. What happens to the average time of all orders?', opts: [['It stays about the same. The others wait longer', 'Another order of the queue does not create capacity. Each interruption even costs some.'], ['It falls by 20%', 'Only the red ones become faster.'], ['It falls, because urgent work is done faster', 'The work takes the same time.']] },

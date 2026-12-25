@@ -26,84 +26,84 @@ Lessons.s8 = { code: 'S8', title: 'One order for one period', cpim: 6, lead: 'Wi
   /* ================= Part 1 ================= */
   { id: 'coats', lens: 'sc', title: 'The coats come in one ship', html: R`
 <p>It is April. A fashion shop must order its winter coats now. The factory needs five months, so there will be no second ship. In October the season starts, and in February it is over. Then nobody wants a winter coat.</p>
-<p>A coat costs 900 thousand VND and sells for 1,500. What is left in February goes to a clearance shop for 600. For the last years, the demand for such a coat was about 500, with a standard deviation of 150. How many coats do you order?</p>
-<p>"500," say most people. "That is what we expect." You already have a bad feeling about this answer, because S7 has taught you that an average is not a safe number. But S7 does not help here. There, a lamp that is not sold today is sold next week. There is no "next week" for a winter coat.</p>
-<p>This is the [[newsvendor problem::One order for one selling period, placed before the demand is known. What is left has little value]], named after the man who buys his newspapers at 5 in the morning. The same question in other clothes: roses for Valentine's Day, food for a wedding, seats on a flight, nurses for tomorrow night, a vaccine for next winter.</p>
+<p>A coat costs 900 thousand VND and sells for 1,500. What is left in February goes to a clearance shop for 600. For the last years, the demand for such a coat was about 500, with a standard deviation of 150. How many coats do you order? Write your number down.</p>
+<p>"500," say most people. "That is what we expect." You already have a bad feeling about this answer, because S7 has taught you that an average is not a safe number. But can you use S7 here? There, a lamp that is not sold today is sold next week. Too much stock was only a question of some interest and some space. There is no "next week" for a winter coat.</p>
+<p>This is the [[newsvendor problem::One order for one selling period, placed before the demand is known. What is left has little value]], named after the man who buys his newspapers at 5 in the morning. The same question appears in other clothes: roses for Valentine's Day, food for a wedding, seats on a flight, nurses for tomorrow night, a vaccine for next winter. Whoever must decide once, before he knows, has this problem.</p>
 <div data-ask="0"></div>` },
   { id: 'mistakes', lens: 'sc', title: 'Two ways to be wrong', html: R`
-<p>You will be wrong, that is certain. Nobody sells exactly 500 coats. So do not ask "how can I be right?" but "<b>which mistake is cheaper?</b>"</p>
-<ul><li><b>One coat too few.</b> A customer leaves. You lose what you would have earned: $C_u = 1{,}500 - 900 = 600$. This is the [[underage cost::What you lose for each missing unit: usually price minus cost]].</li><li><b>One coat too many.</b> You paid 900 and get 600 back: $C_o = 900 - 600 = 300$. This is the [[overage cost::What you lose for each unit left over: cost minus what you still get for it]].</li></ul>
+<p>You will be wrong, that is certain. Nobody sells exactly 500 coats. So the question "how can I be right?" has no answer. Ask a question that has one: <b>which mistake is cheaper?</b></p>
+<p><b>One coat too few.</b> A customer leaves. You lose what you would have earned: $C_u = 1{,}500 - 900 = 600$. This is the [[underage cost::What you lose for each missing unit: usually price minus cost]]. <b>One coat too many.</b> You paid 900 and get 600 back: $C_o = 900 - 600 = 300$. This is the [[overage cost::What you lose for each unit left over: cost minus what you still get for it]].</p>
 <p>So a missing coat hurts twice as much as a coat that is left. The order should lean to the high side, above 500. How far? That is the question of this lesson.</p>
-<p>Look carefully at what is <b>not</b> in these numbers. The rent of the shop is not there, because you pay it anyway (R0). And for $C_u$ we have assumed that the customer simply goes home. Perhaps he buys another coat from you. Then $C_u$ is smaller. Perhaps he never comes back. Then it is larger. Part 7 returns to this.</p>
+<p>Look carefully at what is <b>not</b> in these numbers. The rent of the shop is not there, because you pay it anyway (R0). And for $C_u$ we have assumed that the customer simply goes home. Perhaps she buys another coat from you. Then $C_u$ is smaller. Perhaps she never comes back. Then it is larger. Part 7 returns to this.</p>
+<p>One more observation, about people. The coat that is left hangs in the shop in February, and everybody can see it. The coat that was missing leaves no trace. The cheaper mistake is visible, and the expensive one is not.</p>
 <div data-ask="1"></div>` },
   { id: 'roses', lens: 'math', title: 'Small enough to see everything', html: R`
-<p>Take a smaller case first. A student sells roses on one evening. A rose costs 20 and sells for 50. What is left is thrown away. So $C_u = 30$ and $C_o = 20$. From experience:</p>
+<p>Take a smaller case first, one in which you can see every possibility. A student sells roses on one evening. A rose costs 20 and sells for 50. What is left is thrown away. So $C_u = 30$ and $C_o = 20$. From experience:</p>
 ${tab(['Demand', '10', '20', '30', '40', '50'], [['Chance', '10%', '25%', '30%', '20%', '15%']])}
 <p>The average is 30.5. Try each amount. If he buys 40 and the demand is 20, he sells 20 and loses the money for the other 20: $20 \cdot 30 - 20 \cdot 20 = 200$. Do this for all cases and take the average:</p>
 ${tab(['He buys', 'Expected profit'], (() => { const D = [[10, .1], [20, .25], [30, .3], [40, .2], [50, .15]]; return [10, 20, 30, 40, 50].map(q => { const v = D.reduce((a, [d, p]) => a + p * (50 * Math.min(d, q) - 20 * q), 0); return [q, q === 30 ? `<b>${fmt(v)}</b>` : fmt(v)]; }); })())}
-<p>Now look at the steps between the lines. From 10 to 20 the profit grows by 250, from 20 to 30 by 125, and from 30 to 40 it <b>falls</b> by 25. Each step brings less than the one before. This is always so, and it is the key to the whole problem.</p>
+<p>You could stop here, because the best line is visible. But then you would learn something only about roses. Look at the steps between the lines. From 10 to 20 the profit grows by 250, from 20 to 30 by 125, and from 30 to 40 it <b>falls</b> by 25. Each step brings less than the one before. Why? The first roses are sold on every evening. The later ones are sold only on good evenings. This is always so, whatever you sell, and it is the key to the whole problem.</p>
 <div data-ask="2"></div>` },
   { id: 'drill1', lens: 'math', title: 'Practice: two mistakes', html: R`<div data-drills="0-4"></div>` },
   /* ================= Part 2 ================= */
   { id: 'step', lens: 'math', title: 'Proof one: just one more coat', html: R`
-<p>You have decided to order $q$ coats. Somebody asks: "Why not one more?" This last coat is sold only if the demand is <b>larger</b> than $q$. Let $F(q)$ be the chance that the demand is at most $q$.</p>
-<ul><li>With the chance $1 - F(q)$ it is sold and brings $C_u$.</li><li>With the chance $F(q)$ it stays and costs $C_o$.</li></ul>
-<p>So one more coat is a good idea as long as</p>
+<p>Now follow this thought with coats. You have decided to order $q$ coats. Somebody asks: "Why not one more?" This last coat is sold only if the demand is <b>larger</b> than $q$. Let $F(q)$ be the chance that the demand is at most $q$. With the chance $1 - F(q)$ the coat is sold and brings $C_u$. With the chance $F(q)$ it stays and costs $C_o$. So one more coat is a good idea as long as</p>
 $$C_u\,\big(1 - F(q)\big) \;>\; C_o\,F(q)$$
 <p>The left side falls when $q$ grows, and the right side rises. So they cross exactly once. Stop there. Solve $C_u - C_u F = C_o F$ for $F$:</p>
 $$\boxed{\;F(q^*) = \frac{C_u}{C_u + C_o}\;} \qquad\blacksquare$$
 <div data-fig="step"></div>
-<p>The number on the right is the [[critical ratio::The chance with which the best order is enough: underage cost divided by the sum of both costs]]. For the coats: $\frac{600}{900} = \frac{2}{3}$. Order so many coats that they are enough in two of three winters. With the bell, $z = 0.431$, so $q^* = 500 + 0.431 \cdot 150 = \mathbf{565}$.</p>
-<p>You have met this thought several times: the sheets in T3, the trucks that do not come in T6, the spare pumps, the delivery date in T9. It was always the same rule.</p>
+<p>In the figure, at 500 coats, the last coat still brings 300 and costs 150. So your first answer was too low, and you can see it without knowing the best one. Move to the right until both curves meet.</p>
+<p>The number on the right side of the formula is the [[critical ratio::The chance with which the best order is enough: underage cost divided by the sum of both costs]]. For the coats: $\frac{600}{900} = \frac{2}{3}$. Order so many coats that they are enough in two of three winters. With the bell, $z = 0.431$, so $q^* = 500 + 0.431 \cdot 150 = \mathbf{565}$.</p>
+<p>You have met this thought several times: the sheets in T3, the trucks that do not come in T6, the spare pumps, the delivery date in T9. It was always the same rule. Now it has a name.</p>
 <div data-ask="3"></div>` },
   { id: 'slope', lens: 'math', title: 'Proof two: with an integral', html: R`
-<p>The first proof is quick, but it shows only that you cannot improve by one single step. A second proof looks at the whole curve. The cost of both mistakes together is</p>
+<p>Is one proof not enough? The first one is quick, but it has a hole. It shows that you cannot improve by one single step. T8 has warned you that a small hill can stand next to a mountain. A second proof looks at the whole curve. The cost of both mistakes together is</p>
 $$C(q) = C_o\,E\big((q - D)^+\big) + C_u\,E\big((D - q)^+\big)$$
 <p>From T9 you know the expected shortage as an area: $E\big((D - q)^+\big) = \int_q^\infty (1 - F(x))\,dx$. In the same way, what is left is $\int_{-\infty}^q F(x)\,dx$. Now take the derivative. The derivative of an integral with respect to its limit is the function at this limit (T9):</p>
 $$C'(q) = C_o\,F(q) - C_u\,\big(1 - F(q)\big)$$
 <p>Set it to 0, and the same rule appears. And now the part that the first proof did not give. Take the derivative again, with the density $f = F'$:</p>
 $$C''(q) = (C_u + C_o)\,f(q) \;\ge\; 0$$
 <p>The curve bends upwards everywhere. So there is one valley, and its bottom is the best point of all (T8). $\blacksquare$</p>
-<p>The second derivative is useful also for another reason. It says how <b>steep</b> the valley is. We need it in Part 4, when we ask how much a wrong order costs.</p>
+<p>Notice that nothing here needed a bell. The rule is true for every demand. The second derivative is useful also for another reason. It says how <b>steep</b> the valley is. We need it in Part 4, when we ask how much a wrong order costs.</p>
 <div data-ask="4"></div>` },
   { id: 'read', lens: 'sc', title: 'What the ratio tells you', html: R`
-<p>Before you calculate a quantile, look at the ratio. It says in which direction to think:</p>
+<p>Before you calculate a quantile, look at the ratio. It says in which direction to think. Test its edges first. If a leftover piece costs nothing, the ratio is 1: order as much as you can. If a missing piece costs nothing, it is 0: order nothing. Real products lie between:</p>
 ${tab(['Product', '$C_u$', '$C_o$', 'Ratio', 'Meaning'], [['Coat', '600', '300', '0.67', 'Above the average. In one winter of three something is missing, on purpose'], ['Newspaper, sent back for free', '5', '0.1', '0.98', 'Order a mountain'], ['Fresh fish, small margin', '20', '80', '0.20', 'Far <b>below</b> the average. Empty by noon on most days'], ['Seat on a plane for a late business passenger', '300', '100', '0.75', 'Keep some seats free (S3)']])}
-<p>The third line is hard to accept. A fish shop that is empty at noon four days out of five looks badly managed. With these costs, it is managed perfectly.</p>
+<p>The third line is hard to accept. A fish shop that is empty at noon four days out of five looks badly managed. With these costs, it is managed perfectly. If you were its consultant, your first impression would be wrong, and only the two numbers could correct it.</p>
 <p>And note what is missing in the ratio: the demand. The costs decide <b>which chance</b> you want. The demand decides <b>how many pieces</b> this means. So two people can work separately. The finance department says "two thirds", and the analyst looks for the number that is enough in two thirds of all winters.</p>
 <div class="key"><p>The best order is a <b>quantile</b> of the demand. The average is right only by accident: when both mistakes cost the same and the demand is symmetric.</p></div>
 <div data-ask="5"></div>` },
   { id: 'drill2', lens: 'math', title: 'Practice: the critical ratio', html: R`<div data-drills="4-9"></div>` },
   /* ================= Part 3 ================= */
   { id: 'earn', lens: 'math', title: 'The profit that you can expect', html: R`
-<p>If you knew the demand in advance, you would order exactly $D$ and earn $C_u$ for each coat: $600 \cdot 500 = 300{,}000$ on average (thousand VND, so 300 million). Because you do not know it, you pay for mistakes. So</p>
+<p>You know how many coats to order. The owner of the shop has another question: "And what will I earn?" If you knew the demand in advance, you would order exactly $D$ and earn $C_u$ for each coat: $600 \cdot 500 = 300{,}000$ on average (thousand VND, so 300 million). Because you do not know it, you pay for mistakes. So</p>
 $$E(\text{profit}) = C_u\,\mu - C(q)$$
 <p>For a normal demand, C can be written with the loss function of T9. With $z = \frac{q - \mu}{\sigma}$: missing are $\sigma L(z)$ on average. What is left is $q - \mu$ plus the same amount, because (left) − (missing) = $q - D$. So</p>
 $$C(q) = C_o\,(q - \mu) + (C_u + C_o)\,\sigma\,L(z)$$
 <p>At the best point this becomes very short. Put in $L(z) = \varphi(z) - z(1 - \Phi(z))$ and $\Phi(z^*) = \frac{C_u}{C_u + C_o}$. Then $(C_u + C_o)(1 - \Phi) = C_o$, the terms with $z$ cancel, and</p>
 $$\boxed{\;C(q^*) = (C_u + C_o)\,\sigma\,\varphi(z^*)\;} \qquad\blacksquare$$
-<p>For the coats: $900 \cdot 150 \cdot 0.364 = 49{,}086$. So the best plan earns $300{,}000 - 49{,}086 = 250{,}914$. On average ${fmt(S * LOSS(ZQ))} coats are missing and ${fmt(QB - M + S * LOSS(ZQ))} are left.</p>
+<p>For the coats: $900 \cdot 150 \cdot 0.364 = 49{,}086$. So the best plan earns $300{,}000 - 49{,}086 = 250{,}914$. On average ${fmt(S * LOSS(ZQ))} coats are missing and ${fmt(QB - M + S * LOSS(ZQ))} are left. Tell the owner both numbers now, in April. The best possible plan leaves many coats on the rail.</p>
 <div data-ask="6"></div>` },
   { id: 'unknown', lens: 'sc', title: 'The price of not knowing', html: R`
-<p>Look at the short formula again: $(C_u + C_o)\,\sigma\,\varphi(z^*)$. The average demand is not in it. The cost of uncertainty is <b>proportional to $\sigma$</b>. If you halve the uncertainty, you halve this cost, 24.5 million a year for one coat.</p>
+<p>Look at the short formula again: $(C_u + C_o)\,\sigma\,\varphi(z^*)$. Which letter is missing? The average demand. A large shop and a small shop with the same $\sigma$ pay the same for uncertainty. The cost is <b>proportional to $\sigma$</b>. If you halve the uncertainty, you halve this cost, 24.5 million a year for one coat.</p>
 <p>Now you can answer a question that is usually answered by feeling: how much may a better forecast cost? A market test that brings $\sigma$ from 150 to 100 is worth a third of 49 million, so 16 million. If it costs 5, do it. If it costs 30, do not.</p>
 <p>This has a name: the [[value of information::How much the expected result improves if you know something before you decide]]. Perfect information would be worth 49 million. No information in the world can be worth more than that for this coat. Remember this upper limit when somebody sells you an artificial intelligence.</p>
-<p>And which product needs the best forecast? The one with the largest $(C_u + C_o)\,\sigma$. Not the one with the largest sales.</p>
+<p>And which product needs the best forecast? The one with the largest $(C_u + C_o)\,\sigma$. Not the one with the largest sales. In S6 you asked where <b>not</b> to spend your time. Here is the other half of the answer.</p>
 <div data-ask="7"></div>` },
   { id: 'flat', lens: 'math', title: 'How bad is 500?', html: R`
+<p>Was your first answer, 500, a bad one? Set it in the figure, and then try the fish.</p>
 <div data-fig="profit"></div>
 <p>With 500 coats, the plan earns ${fmt(PROFIT(500))}, with 565 it earns ${fmt(PROFIT(QB))}. The difference is less than 2%. As in S5, the top of the hill is flat. If the factory sells only in boxes of 50, take 550 and sleep well.</p>
-<p>So was all this work for nothing? No, for three reasons:</p>
-<ul><li>The coat has a ratio of 0.67, which is close to the middle. For the fish with 0.2, the average costs much more. Set it in the figure.</li><li>The flat top is good news for people, too. You can discuss 550 or 600 calmly, and you know that 800 is a real mistake: it loses 42 million.</li><li>2% of the <b>sales margin</b> is often the whole profit of a shop after rent and wages.</li></ul>
+<p>You may feel a little cheated. We have proved a rule twice, and it brings 2%. But the coat has a ratio of 0.67, close to the middle. For the fish with 0.2, the average costs much more, as you have seen. And 2% of the <b>sales margin</b> is often the whole profit of a shop after rent and wages. The flat top is also good news for people. You can discuss 550 or 600 calmly, and you know that 800 is a real mistake: it loses 42 million. The rule tells you what is worth a quarrel.</p>
 <div data-ask="8"></div>` },
   { id: 'drill3', lens: 'math', title: 'Practice: expected results', html: R`<div data-drills="9-13"></div>` },
   /* ================= Part 4 ================= */
   { id: 'data', lens: 'data', title: 'No bell, only days', html: R`
-<p>Where do $\mu = 500$ and $\sigma = 150$ come from? In real life nobody gives them to you. You have a list of numbers. Here is a real one: how many <b>order lines</b> the British online shop had to pick on each of ${Y.length} working days in 2011. {{ret}}</p>
+<p>All this began with $\mu = 500$ and $\sigma = 150$. Where do they come from? In real life nobody gives them to you. You have a list of numbers. Here is a real one: how many <b>order lines</b> the British online shop had to pick on each of ${Y.length} working days in 2011. {{ret}}</p>
 <p>Each evening the shop must decide how many lines the team can pick tomorrow. (The next numbers are invented.) If there are more lines than places, a temporary worker comes at night, and each line costs 40 pence more. Each unused place costs 10 pence of wages. What cannot be used tomorrow is lost: nobody can store an hour of work. It is a newsvendor problem without a product.</p>
-<p>The ratio is $\frac{40}{50} = 0.8$. Now you do not need any bell. Sort the days of the past, and take the value that 80% of them do not exceed. Is this only a rough trick? No. It is exactly the best order <b>for the days in your list</b>. Think of the cost as a function of $q$. If $k$ of $n$ days lie at or below $q$, then one more place costs $C_o$ on $k$ days and saves $C_u$ on the other $n - k$:</p>
+<p>The ratio is $\frac{40}{50} = 0.8$. A student who has learned S7 now fits a bell to the ${Y.length} days. You do not need one. Sort the days of the past, and take the value that 80% of them do not exceed. Is this only a rough trick? No. It is exactly the best order <b>for the days in your list</b>. Think of the cost as a function of $q$. If $k$ of $n$ days lie at or below $q$, then one more place costs $C_o$ on $k$ days and saves $C_u$ on the other $n - k$:</p>
 $$\text{slope} = \frac{k\,C_o - (n - k)\,C_u}{n}$$
-<p>It changes its sign when $\frac{k}{n}$ passes $\frac{C_u}{C_u + C_o}$. So the best $q$ is always one of your own data points: number $\lceil n \cdot \text{ratio} \rceil$ in the sorted list. $\blacksquare$</p>
+<p>It changes its sign when $\frac{k}{n}$ passes $\frac{C_u}{C_u + C_o}$. So the best $q$ is always one of your own data points: number $\lceil n \cdot \text{ratio} \rceil$ in the sorted list. $\blacksquare$ The rule of the last coat has become a rule for counting.</p>
 <div data-ask="9"></div>` },
   { id: 'few', lens: 'math', title: 'How many days are enough?', html: R`
 <p>But the days in your list are only a sample (T10). With another sample, another order. How much does this cost? Now the second derivative from Part 2 helps. Near the bottom, a valley looks like a parabola (T8). An order that is wrong by $\Delta$ costs</p>
@@ -112,11 +112,11 @@ $$\tfrac{1}{2}\,C''(q^*)\,\Delta^2 = \tfrac{1}{2}\,(C_u + C_o)\,f(q^*)\,\Delta^2
 $$\boxed{\;\text{extra cost} \approx \frac{(C_u + C_o)\,r\,(1 - r)}{2\,n\,f(q^*)}\;}$$
 <p>For the coats, compared with the unavoidable cost of 49,086:</p>
 ${tab(['Past winters', 'By the formula', 'Measured in 200,000 samples', 'If you simply order the average'], [[5, '16.8%', '14.4%', '20.2%'], [10, '8.4%', '7.9%', '15.0%'], [20, '4.2%', '4.0%', '12.4%'], [50, '1.7%', '1.7%', '10.8%'], [100, '0.8%', '0.8%', '10.3%']])}
-<p>Two lessons. The error falls with $\frac{1}{n}$, not with the root, because the valley is flat. So 20 observations are already quite good. And the last column does <b>not</b> go to 0. More data make you more sure about the wrong number.</p>
+<p>The error falls with $\frac{1}{n}$, not with the root as in T10, because the valley is flat. An order that is half as wrong costs a quarter. So 20 observations are already quite good. Now compare the last two columns downward. The last one does <b>not</b> go to 0. More data make you more sure about the wrong number. Five winters and the right question beat a hundred winters and the wrong one.</p>
 <p>That sampling works so well, for any shape of demand, was proved by Levi, Roundy and Shmoys. {{lev}}</p>
 <div data-ask="10"></div>` },
   { id: 'known', lens: 'tech', title: 'Use what you know this evening', html: R`
-<p>Now the real days. We learn from everything before a day and pay for the mistakes on this day, from 6 June to the end, ${Y.length - START} days:</p>
+<p>Now the real days. We learn from everything before a day and pay for the mistakes on this day, from 6 June to the end, ${Y.length - START} days. It is the rolling test of S6. Go through the five rules one after the other, and ask each time what the new rule knows that the old one did not.</p>
 <div data-fig="rules"></div>
 <p>With the average of all past days, the shop pays <b>£${fmt(TEST('mean', 40, 10).cost)}</b> per day for mistakes. With the critical ratio, £${fmt(TEST('all', 40, 10).cost)}. But look at the line of the orders: it runs far below the real days, because the shop is growing, and in autumn it doubles. A quantile of <b>old</b> days is an answer to an old question.</p>
 <p>So use what you know in the evening. How busy were the last 20 days? And what weekday is tomorrow? Mondays have ${fmt(mean(Daily.filter(d => d.weekday === 1).map(d => d.lines)))} lines on average, Sundays ${fmt(mean(Daily.filter(d => d.weekday === 0).map(d => d.lines)))}. Divide each past day by the level of its 20 days before. Take the 80% quantile of these ratios for the same weekday, and multiply by the level of today. Now it is <b>£${fmt(TEST('full', 40, 10).cost)}</b>. Most of this comes from the level. The weekday alone saves £4 of it.</p>
@@ -127,74 +127,75 @@ ${tab(['Past winters', 'By the formula', 'Measured in 200,000 samples', 'If you 
   { id: 'drill4', lens: 'math', title: 'Practice: orders from data', html: R`<div data-drills="13-18"></div>` },
   /* ================= Part 5 ================= */
   { id: 'play', lens: 'sc', title: 'Play ten rounds', html: R`
-<p>You know the theory. Now decide with your own hands. The demand is any number from 1 to 300, all with the same chance. You sell for 12. There are two products: one costs 3, the other 9. What is left is worth nothing.</p>
+<p>The mathematics is finished, and it is not even difficult. So why do companies still order wrongly? You can study the reason on yourself. Decide with your own hands. The demand is any number from 1 to 300, all with the same chance. You sell for 12. There are two products: one costs 3, the other 9. What is left is worth nothing.</p>
 <div data-fig="game"></div>
-<p>Play both products before you read on.</p>` },
+<p>Play both products before you read on. Do not calculate. Decide as you would on a normal working day, and note your ten orders.</p>` },
   { id: 'center', lens: 'data', title: 'Everybody goes to the middle', html: R`
-<p>For the cheap product, $C_u = 9$ and $C_o = 3$, so the ratio is 0.75 and the best order is 225. For the expensive one it is 0.25 and 75. In every round, whatever happened before.</p>
+<p>Now calculate. For the cheap product, $C_u = 9$ and $C_o = 3$, so the ratio is 0.75 and the best order is 225. For the expensive one it is 0.25 and 75. In every round, whatever happened before. Were your ten orders the same?</p>
 <p>Schweitzer and Cachon gave exactly this game to students of an operations management course. {{sc00}} The average orders:</p>
 ${tab(['Product', 'Best', 'Ordered on average', 'Expected profit lost'], [['High margin', '225', '177', '5%'], ['Low margin', '75', '134', '<b>62%</b>']])}
 <p>(The last column is our calculation: what it costs to order this amount in each round.) Both orders were pulled to the middle, 150. And the mistake is not equally bad. For the product with the small margin, ordering "a bit too much, to be sure" destroys more than half of the profit.</p>
 <p>Perhaps only students do this? Bolton, Ockenfels and Thonemann compared them with experienced purchasing managers. The managers showed the same bias. {{bok}}</p>
-<p>Why? Two explanations fit the data. People start from the average and do not go far enough from it. And people want to avoid the visible mistake. In round 4 you ordered 225, and only 60 came. It hurts. In round 5 you order less, although nothing has changed. The dice have no memory, but you do.</p>
+<p>Why? Two explanations fit the data. People start from the average and do not go far enough from it. And people want to avoid the mistake that they have just seen. In round 4 you ordered 225, and only 60 came. It hurts. In round 5 you order less, although nothing has changed. The dice have no memory, but you do.</p>
 <div data-ask="12"></div>` },
   { id: 'help', lens: 'sc', title: 'How to help a planner', html: R`
-<p>You will not cure this with a lecture. In the experiment, feedback and training did not help much either. What does help is to change the way in which the decision is made:</p>
-<ul><li><b>Separate the questions.</b> Let people estimate the demand, and only the demand. "In how many of 10 winters will we sell more than 600?" Then let the computer calculate the order from the costs.</li><li><b>Judge the rule, not the round.</b> After a bad season, do not ask "why did you order so many?" Ask: "Was the ratio right? Was the forecast honest?" A good decision can have a bad result.</li><li><b>Show the average of many products.</b> One coat fails, but of 40 coats, about 13 should be sold out and 27 not. If all 40 are left over, something is wrong.</li><li><b>Write the reason next to each change.</b> The planner may correct the computer. He may know that the competitor has closed. But "it feels like a lot" is no reason.</li></ul>
-<p>The third point gives you a very practical test for a whole company: <b>in what share of all cases were we sold out?</b> With a ratio of 0.8 it should be about 20%. If it is 60%, someone orders the average, or less.</p>
+<p>You will not cure this with a lecture, and that includes this one. In the experiment, feedback and training did not help much either. What does help is to change the way in which the decision is made.</p>
+<p><b>Separate the questions.</b> Let people estimate the demand, and only the demand. "In how many of 10 winters will we sell more than 600?" Then let the computer calculate the order from the costs. People are good at the first question and bad at the second one. <b>Judge the rule, not the round.</b> After a bad season, do not ask "why did you order so many?" Ask: "Was the ratio right? Was the forecast honest?" A good decision can have a bad result. And let the planner <b>write the reason next to each change</b>. She may know that the competitor has closed. But "it feels like a lot" is no reason.</p>
+<p><b>Show many products together.</b> One coat fails, but of 40 coats, about 13 should be sold out and 27 not. If all 40 are left over, something is wrong. This gives you a very practical test for a whole company: <b>in what share of all cases were we sold out?</b> With a ratio of 0.8 it should be about 20%. If it is 60%, someone orders the average, or less.</p>
 <div data-ask="13"></div>` },
   { id: 'drill5', lens: 'math', title: 'Practice: judge an order', html: R`<div data-drills="18-22"></div>` },
   /* ================= Part 6 ================= */
   { id: 'wait', lens: 'sc', title: 'The skiwear that waited', html: R`
-<p>Up to now you accepted the rules: one order, five months before the season. A good analyst asks: "Must it be so?"</p>
+<p>Up to now you accepted the rules: one order, five months before the season. In S5 you learned to ask of a setup cost "why does it cost so much?" Ask the same here: must it be so?</p>
 <p>A maker of ski clothes had this problem with hundreds of products. All had to be produced before the first customer had bought anything. Fisher and Raman proposed to split the production. Make the products whose demand is easy to guess <b>first</b>, in the quiet months. Keep free capacity for the difficult ones, and decide about them when the first orders of the shops are in.</p>
 <p>The result at the company: compared with its old, informal way of reacting, profits rose by 60%. Compared with no reaction at all, they would be about four times as high. {{fra}}</p>
 <p>The company did not learn to forecast better before the season. It arranged its work so that the important decisions fell <b>after</b> the first information. You know this thought already: S7 called it the lead time, S17 free capacity. Here you can calculate it.</p>
 <div data-ask="14"></div>` },
   { id: 'later', lens: 'math', title: 'Two orders for one coat', html: R`
 <p>Back to our coat. Suppose that a second factory, near the city, can deliver within the season. After three weeks of sales you know much more: the remaining uncertainty is $\sigma = 50$ in place of 150. But a coat from there costs 60 more.</p>
-<p>If you could order <b>everything</b> after three weeks for the normal price, the cost of uncertainty would fall to a third, from 49 to 16 million. But you need coats in October, and the second order is more expensive. So order a first part $Q_1$ now, and later fill up to the new best level, if needed. How large should $Q_1$ be?</p>
+<p>If you could order <b>everything</b> after three weeks for the normal price, the cost of uncertainty would fall to a third, from 49 to 16 million. But you need coats in October, and the second order is more expensive. So order a first part $Q_1$ now, and later fill up to the new best level, if needed. How large should $Q_1$ be? More than 565, because you can afford more risk now? Or less? Decide before you use the figure.</p>
 <div data-fig="two"></div>
 <p>The best first order is about 410 coats, <b>fewer</b> than without a second chance. The profit rises from 251 to 273 million, plus 9%, although the second factory is more expensive. The first order covers the part that is nearly certain. The second one covers the surprise.</p>
 ${tab(['Extra cost of a coat in the second order', 'Best first order', 'Profit, million', 'Better than one order'], [['0', '0', '284', '13%'], ['60', '410', '273', '9%'], ['100', '450', '268', '7%'], ['200', '500', '262', '4%']])}
-<p>Even with 200 more per coat it pays. So when a buyer says "the local factory is 20% more expensive", the right answer is: "More expensive per coat, or per season?"</p>
+<p>Read the first line as a test. If the second order costs nothing extra, order nothing now. That is right, because waiting is then free. Even with 200 more per coat it pays. So when a buyer says "the local factory is 20% more expensive", the right answer is: "More expensive per coat, or per season?"</p>
 <div data-ask="15"></div>
 <div data-run="1"></div>` },
   { id: 'share', lens: 'sc', title: 'Who carries the risk?', html: R`
-<p>Look at the coat from the view of the factory. It makes a coat for 700 and sells it to the shop for 900. The shop orders 565. How many coats would be best for <b>both together</b>? Together, a missing coat loses $1{,}500 - 700 = 800$, and a coat that is left loses only $700 - 600 = 100$. So the ratio is 0.89, and the best amount for the chain is 683 coats.</p>
-<p>The shop orders less because it pays 900 and carries the whole risk alone. It sees only its own part of the margin. So the chain earns less than it could, although everybody decides correctly. This is one of the oldest problems of supply chains.</p>
+<p>There is one more rule of the game that we have accepted: the shop carries all the risk. Look at the coat from the view of the factory. It makes a coat for 700 and sells it to the shop for 900. The shop orders 565. How many coats would be best for <b>both together</b>? Together, a missing coat loses $1{,}500 - 700 = 800$, and a coat that is left loses only $700 - 600 = 100$. So the ratio is 0.89, and the best amount for the chain is 683 coats.</p>
+<p>The shop orders less because it pays 900 and carries the whole risk alone. It sees only its own part of the margin. So the chain earns less than it could, although everybody decides correctly. This is one of the oldest problems of supply chains, and you know its pattern from the ship in T8 and the lamps in S5: the best point depends on whose costs you count.</p>
 <p>The repair is to share the risk. In a [[buyback contract::The supplier takes back unsold goods for an agreed price, so that the buyer orders more]] the factory takes back what is left, for example for 750. Then $C_o$ falls from 300 to 150, the ratio rises from 0.67 to 0.8, and the shop orders 626 coats. That is why newspapers are taken back everywhere, and books in many countries.</p>
 <p>Such contracts are a whole topic of their own, and S15 comes back to them. Take one thing with you today: before you blame a shop for its empty shelves, look at its contract.</p>
 <div data-ask="16"></div>` },
   { id: 'drill6', lens: 'math', title: 'Practice: later and together', html: R`<div data-drills="22-26"></div>` },
   /* ================= Part 7 ================= */
   { id: 'guess', lens: 'sc', title: 'What does an angry customer cost?', html: R`
-<p>$C_o$ is easy: look at the invoice and at the clearance price. $C_u$ is hard. The margin is only the beginning. What does it cost if the customer tells her friends? If she buys another coat from you, it costs almost nothing.</p>
-<p>So do not look for the exact number. Ask how much it matters:</p>
+<p>Now you want to use the rule in your company, and the first obstacle appears at once. $C_o$ is easy: look at the invoice and at the clearance price. $C_u$ is hard. The margin is only the beginning. What does it cost if the customer tells her friends? If she buys another coat from you, it costs almost nothing.</p>
+<p>Many projects end here, because nobody can say the exact number. So do not look for the exact number. Ask how much it matters:</p>
 ${tab(['If $C_u$ is', 'Ratio', 'Best order', 'Lost by ordering 565'], [300, 600, 900, 1500, 3000].map(c => { const q = M + S * Z(c / (c + CO)); return [fmt(c), fmt(c / (c + CO), 2), fmt(q), fmt(COST(QB, c) - COST(q, c)) + ` (${fmt((COST(QB, c) - COST(q, c)) / (c * M - COST(q, c)) * 100, 1)}%)`]; }))}
 <p>If you believe 600 and the truth is 900, you lose 0.5% of the profit. If the truth is 3,000, you lose 3.3%. So a rough answer to "is it more like 600 or more like 3,000?" is enough. This is a question that a shop manager can answer.</p>
-<p>And use the rule backwards. Look at an order that was made in the past. The shop ordered 700 coats, so 91% of the winters are covered. Then $\frac{C_u}{C_u + 300} = 0.91$, which means $C_u \approx 3{,}000$. "Do you really believe that a missing coat costs us 3 million?" This is called the [[implied cost::The cost that a person must believe in, if his decision is the best one]], and it turns a quarrel about feelings into a talk about numbers.</p>
+<p>And use the rule backwards. Look at an order that was made in the past. The shop ordered 700 coats, so 91% of the winters are covered. Then $\frac{C_u}{C_u + 300} = 0.91$, which means $C_u \approx 3{,}000$. "Do you really believe that a missing coat costs us 3 million?" This is called the [[implied cost::The cost that a person must believe in, if his decision is the best one]]. You met it at the exchange curve in S5. It turns a quarrel about feelings into a talk about numbers.</p>
 <div data-ask="17"></div>` },
   { id: 'spiral', lens: 'data', title: 'The history that eats itself', html: R`
-<p>The most dangerous trap is in your own computer. Where does the demand history come from? From sales. But in a winter with 565 coats, you can never see a demand of 700. You see 565, "sold out" (S3).</p>
-<p>Next year, the program takes the quantile of these numbers. The high values are missing, so the order becomes smaller. With a smaller order, it is sold out more often, and the next history is cut off even lower.</p>
+<p>The second obstacle is more dangerous, because nobody sees it. It is in your own computer. Where does the demand history come from? From sales. But in a winter with 565 coats, you can never see a demand of 700. You see 565, "sold out" (S3).</p>
+<p>Next year, the program takes the quantile of these numbers. The high values are missing, so the order becomes smaller. With a smaller order, it is sold out more often, and the next history is cut off even lower. Compare "Sales" with "True demand" in the figure, for several shops.</p>
 <div data-fig="spiral"></div>
 <p>The real demand never changes in this picture. But the order sinks, on average over 400 simulated shops from 551 to 461 coats in 40 winters. Each single step is calculated correctly, and the planner even has a good feeling: less and less is left over!</p>
-<p>Three ways out. Mark every period that was sold out, and never read it as demand. Write down <b>when</b> it was sold out: 565 coats by 10 January means that about 700 would have been sold by the end of February. And order more on purpose from time to time, to see how high the demand really is. How much may such an experiment cost? Compare it with the value of information from Part 3.</p>
+<p>What can you do? Mark every period that was sold out, and never read it as demand. Write down <b>when</b> it was sold out: 565 coats by 10 January means that about 700 would have been sold by the end of February. And order more on purpose from time to time, to see how high the demand really is. How much may such an experiment cost? Compare it with the value of information from Part 3. A company that never has anything left over has stopped learning about its customers.</p>
 <div data-ask="18"></div>` },
   { id: 'when', lens: 'sc', title: 'S7 or S8?', html: R`
-<p>Two lessons, two rules. Which one do you take?</p>
+<p>Two lessons, two rules. Which one do you take? Ask what happens to a piece that is not sold today.</p>
 ${tab(['Question', 'Safety stock (S7)', 'One period (S8)'], [['What happens to a piece that is left?', 'It is sold next week', 'It loses much of its value'], ['Overage cost', 'Holding cost of one period, small', 'Cost minus clearance price, large'], ['Can you order again?', 'Yes, always', 'No, or only once'], ['Typical', 'Lamps, screws, rice', 'Fashion, food, seats, work hours, electronics at the end of their life']])}
-<p>In truth they are the same rule. In S7 you found the accepted chance of a shortage $p = \frac{hQ}{bD}$. Call the cost of a missing piece $C_u = b$, and the cost of keeping one piece for one cycle $C_o = h\frac{Q}{D}$. Then $p = \frac{C_o}{C_u}$, which is nearly $\frac{C_o}{C_u + C_o}$ if $C_o$ is small. The critical ratio was hiding in S7 all the time.</p>
+<p>It is more satisfying to see that both are the same rule. In S7 you found the accepted chance of a shortage $p = \frac{hQ}{bD}$. Call the cost of a missing piece $C_u = b$, and the cost of keeping one piece for one cycle $C_o = h\frac{Q}{D}$. Then $p = \frac{C_o}{C_u}$, which is nearly $\frac{C_o}{C_u + C_o}$ if $C_o$ is small. The critical ratio was hiding in S7 all the time. The lamp is a coat whose clearance price is almost the full price.</p>
 <p>Between both are products that live for a few days or weeks: milk, bread for two days, medicine with a date. For them, neither rule is exact. Start with the critical ratio, then simulate.</p>
 <div data-ask="19"></div>` },
   { id: 'report', lens: 'sc', title: 'Why 565 and not 500?', html: R`
-<p>The buyer has to defend the order in front of the owner. The owner remembers last winter, when 120 coats were left. Prepare three sentences:</p>
+<p>The buyer has to defend the order in front of the owner. The owner remembers last winter, when 120 coats were left. He does not remember the customers who went home, because he has never seen them. Prepare three sentences:</p>
 <ol><li><b>The two mistakes.</b> "A missing coat costs us 600, a coat too many 300. So we should be wrong on the high side."</li><li><b>What to expect.</b> "In two of three winters, some coats will be left, about 98 on average. This is planned. In one of three we will be sold out."</li><li><b>What we do about it.</b> "The clearance shop takes them for 600. And we ask the local factory for a price for a second order."</li></ol>
 <p>The second sentence is the most important one. Say <b>before</b> the season what will probably happen. In February, nobody believes an explanation any more.</p>
 <div data-essay="0"></div>
 <div data-essay="1"></div>` },
   { id: 'drill7', lens: 'math', title: 'Practice: rough costs and hidden demand', html: R`<div data-drills="26-31"></div>` }],
+  mine: [[R`Explain it`, R`Explain to a baker why he should be sold out on some days on purpose, and why another baker with other costs should almost never be. Use one loaf, the last one, for your explanation.`], [R`Use it`, R`Find a decision of yours that you make once and before you know enough, such as food for guests or time for a trip to the airport. Give a rough price to both mistakes, calculate the ratio, and say what it changes.`], [R`Doubt it`, R`A program learns the best order from ten years of sales. Every year less is left over, and everybody is happy. What could be wrong, and which one column of data would you ask for?`]],
   asks: [
     { q: 'Which of these is a newsvendor problem?', opts: [['Bread for tomorrow', 'One period, and what is left is worth little.'], ['Screws for a repair shop', 'They can be used next year as well.'], ['Sugar for a restaurant', 'It is bought again every week and does not spoil.']] },
     { q: 'A calendar costs 40 and sells for 100. In January it is worth 10. How large is the overage cost?', num: 30, tol: .01, hint: 'Cost minus what you still get.', why: '$40 - 10 = 30$. And $C_u = 60$.' },

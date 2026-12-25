@@ -21,109 +21,119 @@ Lessons.t9 = { code: 'T9', title: 'Integrals', cpim: null, lead: 'A derivative t
   sections: [
   /* ================= Part 1 ================= */
   { id: 'door', lens: 'sc', title: 'How many pallets came through the door?', html: R`
-<p>A warehouse is open from 6:00 to 18:00. A sensor at the door does not count pallets. It shows a <b>speed</b>: how many pallets per hour are coming in at this moment. In the morning few trucks arrive, at noon many, in the evening few again. The speed $t$ hours after 6:00 is</p>
+<p>In T7 you had a stock and asked how fast it changes. Today we turn the question around. We know how fast something changes, and we want the total. A warehouse is open from 6:00 to 18:00. A sensor at the door does not count pallets. It shows a <b>speed</b>: how many pallets per hour are coming in at this moment. In the morning few trucks arrive, at noon many, in the evening few again. The speed $t$ hours after 6:00 is</p>
 $$r(t) = 12t - t^2 \quad\text{pallets per hour}$$
-<p>At 7:00 it is 11, at noon it is 36, at 18:00 it is 0. The question of the boss: how many pallets came in between 6:00 and 12:00?</p>
-<p>If the speed were always 36, the answer would be $36 \cdot 6 = 216$. Speed times time. In a chart with the time to the right and the speed upward, this is the <b>area of a rectangle</b>: 6 wide, 36 high. But here the speed changes all the time. So the answer must be the area <b>under the curve</b>. Only, there is no formula for the area of such a shape in your school book.</p>
+<p>At 7:00 it is 11, at noon it is 36, at 18:00 it is 0. The question of the boss: how many pallets came in between 6:00 and 12:00? Write down a guess before you go on.</p>
+<p>If the speed were always 36, the answer would be $36 \cdot 6 = 216$. Speed times time. In a chart with the time to the right and the speed upward, this is the <b>area of a rectangle</b>: 6 wide, 36 high. But here the speed changes all the time, and which speed should you multiply? The answer must be the area <b>under the curve</b>. Only, there is no formula for the area of such a shape in your school book. So we know what we are looking for, and we do not know how to calculate it. This is a good place to start a lesson.</p>
 <div data-ask="0"></div>` },
   { id: 'slices', lens: 'math', title: 'Cut it into slices', html: R`
 <p>Do what you did in T7: look closely. In a very short time, the speed hardly changes. So cut the six hours into slices, and pretend that the speed is constant in each slice.</p>
-<p>With slices of 2 hours, use the speed at the beginning of each slice: 0, 20 and 32. That gives $2 \cdot (0 + 20 + 32) = 104$ pallets. This is too little, because the speed rises. With the speed at the <b>end</b> of each slice it is $2 \cdot (20 + 32 + 36) = 176$. Too much. The truth lies between 104 and 176.</p>
+<p>With slices of 2 hours, use the speed at the beginning of each slice: 0, 20 and 32. That gives $2 \cdot (0 + 20 + 32) = 104$ pallets. This is too little, because the speed rises. With the speed at the <b>end</b> of each slice it is $2 \cdot (20 + 32 + 36) = 176$. Too much. We have not found the truth, but we have caught it between 104 and 176. Now close the trap. Raise the number of slices in the figure, and switch between beginning and end.</p>
 <div data-fig="slices"></div>
-<p>Make the slices thinner:</p>
 ${tab(['Slices', 'Speed at the beginning', 'Speed at the end', 'Distance'], [3, 6, 12, 60, 600].map(n => [n, fmt(rect(IN, 0, 6, n, 0), 2), fmt(rect(IN, 0, 6, n, 1), 2), fmt(rect(IN, 0, 6, n, 1) - rect(IN, 0, 6, n, 0), 2)]))}
-<p>Both columns run toward 144. Look at the distance between them. It is always the width of a slice times 36, because the two sums differ only in the first and the last rectangle. If you make the slices ten times thinner, the distance is ten times smaller. It can be made as small as you like. So there is exactly one number between all these pairs. This number is the area.</p>
+<p>Both columns run toward 144. But "it looks like 144" is not a proof. Look at the distance between them. It is always the width of a slice times 36, because the two sums differ only in the first and the last rectangle. If you make the slices ten times thinner, the distance is ten times smaller. It can be made as small as you like. So there is exactly one number between all these pairs. This number is the area.</p>
+<p>Notice how the argument works. No single sum is right. The truth is the only number that no pair can exclude.</p>
 <div data-ask="1"></div>` },
   { id: 'sign', lens: 'math', title: 'A long S', html: R`
 <p>The number that the sums approach is called the [[integral::The total that belongs to a changing speed. The area under the curve, reached by adding thinner and thinner slices]]. It is written with a sign that is simply a long S, for "sum":</p>
 $$\int_0^6 r(t)\,dt = 144$$
-<p>Read it piece by piece. $r(t)$ is the height of a slice. $dt$ is its width, a very small piece of time. Height times width is the area of one slice. $\int$ adds them all up, from $t = 0$ to $t = 6$. {{osi}}</p>
+<p>Many students are afraid of this sign. Read it piece by piece, as a sentence. $r(t)$ is the height of a slice. $dt$ is its width, a very small piece of time. Height times width is the area of one slice. $\int$ adds them all up, from $t = 0$ to $t = 6$. {{osi}} So it says: "add up speed times a little time, from 0 to 6". It is the sentence that you have just worked through with three slices.</p>
 <p>Check the unit, as always: pallets per hour, times hours, is pallets. The unit of an integral is the unit of the height times the unit of the width.</p>
-<p>Three rules you can see without any calculation:</p>
-<ul><li><b>Pieces.</b> From 0 to 6 and from 6 to 12 together make 0 to 12.</li><li><b>Sums and factors.</b> The area under $f + g$ is the area under $f$ plus the area under $g$. If all heights double, the area doubles.</li><li><b>Below the axis counts negative.</b> If the speed is negative, something goes out, and the total becomes smaller.</li></ul>
+<p>Some rules follow directly from the picture, without any calculation. The area from 0 to 6 and the area from 6 to 12 together make the area from 0 to 12. The area under $f + g$ is the area under $f$ plus the area under $g$, and if all heights double, the area doubles. And <b>an area below the axis counts negative</b>. If the speed is negative, something goes out, and the total becomes smaller. This last rule is not a definition that somebody invented. It is what a warehouse does.</p>
 <p>You have used integrals before without the name. The average stock in S4 was the area under the saw, divided by the time. Little's law in S2 compared two ways to calculate one area. The new thing is that the curve may now have any shape.</p>
 <div data-ask="2"></div>
 <div data-run="0"></div>` },
   { id: 'drill1', lens: 'math', title: 'Practice: slices and areas', html: R`<div data-drills="0-5"></div>` },
   /* ================= Part 2 ================= */
   { id: 'theorem', lens: 'math', title: 'Two roads that meet', html: R`
-<p>Must we really add up 600 slices each time? No. One of the most beautiful facts of mathematics saves us.</p>
-<p>Let $A(t)$ be the number of pallets that have come in <b>until</b> the time $t$: the area from 0 to $t$. If $t$ moves on, the area grows. How fast? This is a question about a derivative. Take a small step $h$:</p>
-$$A(t + h) - A(t) = \text{area of the slice from } t \text{ to } t + h$$
+<p>Must we really add up 600 slices each time? No. One of the most beautiful facts of mathematics saves us, and you can discover it with one question.</p>
+<p>Let $A(t)$ be the number of pallets that have come in <b>until</b> the time $t$: the area from 0 to $t$. If $t$ moves on, the area grows. How fast does it grow? Move the time in the figure, and compare the red height above with the red slope below.</p>
 <div data-fig="grow"></div>
+<p>The two numbers are always equal. Why? Take a small step $h$:</p>
+$$A(t + h) - A(t) = \text{area of the slice from } t \text{ to } t + h$$
 <p>This thin slice lies between two rectangles. If the speed rises, it is at least $h \cdot r(t)$ and at most $h \cdot r(t + h)$. Divide by $h$:</p>
 $$r(t) \;\le\; \frac{A(t + h) - A(t)}{h} \;\le\; r(t + h)$$
 <p>Now let $h$ become small. The right side comes as close to $r(t)$ as you like, because $r$ has no jump. The number in the middle has no choice. So</p>
 $$\boxed{\;A'(t) = r(t)\;} \qquad\blacksquare$$
-<p>(If the speed falls, the two signs turn around, and the result is the same.) In words: <b>the total grows exactly as fast as the flow at this moment.</b> You knew this from the warehouse in T7: the slope of the stock is what comes in. Now you have it in the other direction too. The integral undoes the derivative. This is the [[fundamental theorem of calculus::The area under a curve grows as fast as the curve is high. So an area can be found by going backwards from a derivative]]. {{osi}}</p>
+<p>(If the speed falls, the two signs turn around, and the result is the same.) In words: <b>the total grows exactly as fast as the flow at this moment.</b> Said like this, it is almost obvious. If 32 pallets an hour come through the door, then the number of pallets grows by 32 an hour.</p>
+<p>You knew one half of this from the warehouse in T7: the slope of the stock is what comes in. Now you have it in the other direction too. The integral undoes the derivative. This is the [[fundamental theorem of calculus::The area under a curve grows as fast as the curve is high. So an area can be found by going backwards from a derivative]]. {{osi}} Two questions that look quite different, "how steep?" and "how large?", are one question, read from two sides.</p>
 <div data-ask="3"></div>` },
   { id: 'back', lens: 'math', title: 'Derivatives backwards', html: R`
-<p>So to find the area, look for a function whose slope is $r$. It is called an [[antiderivative::A function whose derivative is the given one. For 2x it is x squared, or x squared plus any constant]]. For $r(t) = 12t - t^2$ ask: what has the slope $12t$? $6t^2$. What has the slope $t^2$? $\frac{1}{3}t^3$. So $F(t) = 6t^2 - \frac{1}{3}t^3$.</p>
-<p>Is this the only one? $F(t) + 5$ has the same slope, because a constant disappears. But for the area it does not matter. We need only the <b>difference</b> between the end and the beginning, and there the constant cancels out:</p>
+<p>What does the theorem give us in practice? A shortcut. To find the area, look for a function whose slope is $r$. It is called an [[antiderivative::A function whose derivative is the given one. For 2x it is x squared, or x squared plus any constant]]. For $r(t) = 12t - t^2$ ask: what has the slope $12t$? $6t^2$. What has the slope $t^2$? $\frac{1}{3}t^3$. So $F(t) = 6t^2 - \frac{1}{3}t^3$.</p>
+<p>Is this the only one? $F(t) + 5$ has the same slope, because a constant disappears. So a slope does not tell you where you started. But for the area this does not matter. We need only the <b>difference</b> between the end and the beginning, and there the constant cancels out:</p>
 $$\int_a^b f(t)\,dt = F(b) - F(a)$$
 $$\int_0^6 (12t - t^2)\,dt = \Big(6 \cdot 36 - \frac{216}{3}\Big) - 0 = 216 - 72 = 144$$
 <p>One line, and no slices. You get the table for free, if you read the rules of T7 from right to left:</p>
 ${tab(['Function', 'Antiderivative', 'Check: its slope'], [['$x^n$ (but not $n = -1$)', '$\\dfrac{x^{n+1}}{n+1}$', '$\\frac{(n+1)x^n}{n+1} = x^n$'], ['$\\dfrac{1}{x}$, for $x > 0$', '$\\ln x$', '$\\frac{1}{x}$'], ['$e^{kx}$', '$\\dfrac{1}{k}e^{kx}$', '$\\frac{1}{k} \\cdot k\\,e^{kx}$'], ['a number $c$', '$c\\,x$', '$c$'], ['$(x - a)^n$', '$\\dfrac{(x - a)^{n+1}}{n+1}$', 'chain rule, inner slope 1']])}
-<p>To take a derivative is a craft: the rules always work. To go backwards is an art: for some functions, there is no formula at all. The bell curve $e^{-x^2/2}$ is the most famous one. That is why $\Phi$ needs a table or a computer.</p>
-<div data-ask="4"></div><div data-ask="5"></div>` },
+<p>You do not have to trust such a table. Take the derivative of the right side, and you must get the left side. An answer that is hard to find is here easy to check.</p>
+<p>One warning. To take a derivative is a craft: the rules always work. To go backwards is an art: for some functions, there is no formula at all. The bell curve $e^{-x^2/2}$ is the most famous one. That is why $\Phi$ needs a table or a computer.</p>
+<div data-ask="4"></div>
+<div data-ask="5"></div>` },
   { id: 'reserve', lens: 'sc', title: 'How much must be there at 6:00?', html: R`
-<p>Now something useful. The factory next door takes 24 pallets every hour, all day long, also in the early morning when almost nothing comes in. The stock $t$ hours after 6:00 is the stock at the beginning, plus everything that came in, minus everything that went out:</p>
+<p>Now use the tool for a decision. The factory next door takes 24 pallets every hour, all day long, also in the early morning when almost nothing comes in. Over the whole day, 288 pallets come in and $12 \cdot 24 = 288$ go out. The balance is perfect. Will the factory run without a problem?</p>
+<p>The stock $t$ hours after 6:00 is the stock at the beginning, plus everything that came in, minus everything that went out:</p>
 $$S(t) = S_0 + \int_0^t \big(12s - s^2 - 24\big)\,ds = S_0 + 6t^2 - \frac{t^3}{3} - 24t$$
 <div data-fig="reserve"></div>
-<p>Over the whole day, 288 pallets come in and $12 \cdot 24 = 288$ go out. It looks perfect. But without a stock at 6:00, the factory stands still at 6:01. How large must $S_0$ be, so that the stock never falls below 0?</p>
+<p>Start with 0 pallets in the figure, and the factory stands still at 6:01. The balance of the day is right, and the morning is wrong. How large must $S_0$ be, so that the stock never falls below 0?</p>
 <p>Find the lowest point. The slope is $12t - t^2 - 24$, in minus out. It is 0 at $t^2 - 12t + 24 = 0$, so $t = 6 \pm \sqrt{12}$, that is 2.54 and 9.46. Until 8:32 more goes out than comes in, so there the stock is lowest:</p>
 $$6 \cdot 2.54^2 - \frac{2.54^3}{3} - 24 \cdot 2.54 = -27.7$$
-<p>So the day must begin with 28 pallets. At 15:28 the stock is highest, 28 above the beginning. The warehouse needs places for 56 pallets, although the balance of the day is zero. This is the decoupling stock of S4, now with an exact size. <b>A balance over the day says nothing about the hours inside it.</b></p>
+<p>So the day must begin with 28 pallets. At 15:28 the stock is highest, 28 above the beginning. The warehouse needs places for 56 pallets, although the balance of the day is zero. This is the decoupling stock of S4, now with an exact size. <b>A balance over the day says nothing about the hours inside it.</b> Remember this when somebody shows you a plan with one number per month.</p>
+<p>Look also at how the two halves of calculus worked together. The integral gave the stock, and the derivative found its worst moment.</p>
 <div data-ask="6"></div>` },
   { id: 'drill2', lens: 'math', title: 'Practice: exact areas', html: R`<div data-drills="5-10"></div>` },
   /* ================= Part 3 ================= */
   { id: 'exact', lens: 'math', title: 'Exactly 4 days, 0 hours, 0 minutes and 0 seconds', html: R`
-<p>In T5, a random variable had a list: 0 boxes 10%, 1 box 20%, and so on. A delivery time has no list. It can be 4 days, or 4.1, or 4.0937 days. What is the chance that it takes <b>exactly</b> 4 days, down to the last millionth of a second?</p>
-<p>Zero. There are endless many possible values, and none of them can have a share of its own. And yet the delivery will take some exact time. So a chance of zero does not mean "impossible" here.</p>
-<p>The question was wrong. Nobody asks for an exact value. You ask: how likely is a delivery <b>between</b> 3 and 4 days? This has a good answer. So for such numbers, chances belong to intervals and not to points. And you already know something that belongs to intervals: an area.</p>
+<p>Now to a question that seems to belong to another lesson. In T5, a random variable had a list: 0 boxes 10%, 1 box 20%, and so on. A delivery time has no list. It can be 4 days, or 4.1, or 4.0937 days. What is the chance that it takes <b>exactly</b> 4 days, down to the last millionth of a second?</p>
+<p>Zero. There are endlessly many possible values, and none of them can have a share of its own. And yet the delivery will take some exact time. So a chance of zero does not mean "impossible" here. This disturbs most students, and it should. When a correct calculation gives a strange answer, look at the question.</p>
+<p>Nobody asks for an exact value. You ask: how likely is a delivery <b>between</b> 3 and 4 days? This has a good answer. So for such numbers, chances belong to intervals and not to points. And you already know something that belongs to intervals: an area.</p>
 <p>Think of a pallet with rice. How much rice is exactly at one point? None. How much is in a certain box? That depends on the size of the box, and on how <b>densely</b> the rice lies there.</p>
 <div data-ask="7"></div>` },
   { id: 'density', lens: 'math', title: 'How dense is the chance here?', html: R`
-<p>A supplier delivers in 2 to 6 days. Longer times are more frequent. We describe this with a curve:</p>
+<p>So we need a curve that says how densely the chance lies. A supplier delivers in 2 to 6 days, and longer times are more frequent. We describe this with</p>
 $$f(t) = \frac{t - 2}{8} \quad\text{for } 2 \le t \le 6, \qquad \text{otherwise } 0$$
 <p>This is a [[density::A curve that shows how densely the chance lies. The chance of an interval is the area under the curve]]. The chance of an interval is the area under it:</p>
 $$P(a \le T \le b) = \int_a^b f(t)\,dt$$
 <div data-fig="density"></div>
+<p>Move the two ends. The interval from 2 to 3 and the interval from 5 to 6 have the same width and very different chances. If you push the two ends together, the chance goes to zero, as it must.</p>
 <p>Two conditions make a curve a density. It is never negative. And its whole area is 1, because something must happen:</p>
 $$\int_2^6 \frac{t - 2}{8}\,dt = \left[\frac{(t - 2)^2}{16}\right]_2^6 = \frac{16}{16} - 0 = 1 \;\checkmark$$
 <p>The chance of a delivery between 3 and 4 days is $\frac{4}{16} - \frac{1}{16} = 19\%$.</p>
-<p><b>The height is not a chance.</b> $f(6) = 0.5$ does not mean 50%. It has a unit: chance <b>per day</b>. A height can even be larger than 1. If a delivery always comes within a quarter of an hour, equally likely at each moment, the height is 4 per hour, and the area is still $4 \cdot \frac{1}{4} = 1$. In the bell curve of T6 you have used this all the time.</p>
-<div data-ask="8"></div><div data-ask="9"></div>` },
+<p>One mistake is so common that I name it here. <b>The height is not a chance.</b> $f(6) = 0.5$ does not mean 50%. It has a unit: chance <b>per day</b>. A height can even be larger than 1. If a delivery always comes within a quarter of an hour, equally likely at each moment, the height is 4 per hour, and the area is still $4 \cdot \frac{1}{4} = 1$. In the bell curve of T6 you have used this all the time.</p>
+<div data-ask="8"></div>
+<div data-ask="9"></div>` },
   { id: 'upto', lens: 'sc', title: 'Until when?', html: R`
-<p>The customer asks: "Will it be there in 5 days?" You need the area from the left end to 5. As a function of the end point, it is called the [[distribution function::The chance that the value is at most x. The area under the density from the left end to x]]:</p>
+<p>The customer does not ask about an interval. She asks: "Will it be there in 5 days?" You need the area from the left end to 5. As a function of the end point, it is called the [[distribution function::The chance that the value is at most x. The area under the density from the left end to x]]:</p>
 $$F(x) = P(T \le x) = \int_{-\infty}^{x} f(t)\,dt \qquad\text{here}\qquad F(x) = \frac{(x - 2)^2}{16}$$
 <p>$F(5) = \frac{9}{16} = 56\%$. By the theorem of Part 2, $F' = f$: the density is the slope of the distribution function. Where the density is high, $F$ climbs quickly.</p>
-<p>Now backwards. Which time can you promise, if you want to be right in 90% of the cases? Solve $F(x) = 0.9$:</p>
+<p>Now read the question from the other side, because this is what a shop needs. Which time can you promise, if you want to be right in 90% of the cases? Solve $F(x) = 0.9$:</p>
 $$(x - 2)^2 = 14.4 \quad\Rightarrow\quad x = 2 + \sqrt{14.4} = 5.79 \text{ days}$$
-<p>This is the 90% quantile. In T3 you counted it in a list, in T6 you took it from the bell. Here you get it from an equation. For half of the cases it is $2 + \sqrt{8} = 4.83$. So the "usual" delivery of 4.8 days fails every second time. A promise needs a day more.</p>
+<p>This is the 90% quantile. In T3 you counted it in a list, in T6 you took it from the bell. Here you get it from an equation. For half of the cases it is $2 + \sqrt{8} = 4.83$. So the "usual" delivery of 4.8 days fails every second time. A promise needs a day more. But is 90% the right number for a promise? We have only assumed it. Keep this question for Part 7.</p>
 <div data-ask="10"></div>` },
   { id: 'drill3', lens: 'math', title: 'Practice: densities', html: R`<div data-drills="10-15"></div>` },
   /* ================= Part 4 ================= */
   { id: 'mean', lens: 'math', title: 'The average of endless many values', html: R`
-<p>For a list, the average was $E(X) = \sum x \cdot P(X = x)$: each value times its chance. For a continuous number, cut the axis into thin slices. The slice at $x$ has the chance $f(x)\,dx$. So the sum becomes an integral:</p>
+<p>For a list, the average was $E(X) = \sum x \cdot P(X = x)$: each value times its chance. Now the values are endless and each one has the chance zero. Does the average disappear too? No. Cut the axis into thin slices. The slice at $x$ has the chance $f(x)\,dx$. So the sum becomes an integral:</p>
 $$E(X) = \int x\,f(x)\,dx \qquad\qquad E\big(g(X)\big) = \int g(x)\,f(x)\,dx$$
 <p>For the delivery:</p>
 $$E(T) = \int_2^6 t \cdot \frac{t - 2}{8}\,dt = \int_2^6 \frac{t^2 - 2t}{8}\,dt = \left[\frac{t^3}{24} - \frac{t^2}{8}\right]_2^6 = \frac{14}{3} = 4.67 \text{ days}$$
 <p>You can see the average in the picture of the density: cut the shape out of cardboard, and put it on your finger. It balances at 4.67. The median, 4.83, divides the <b>area</b> into two halves. It lies farther to the right, because the shape has its tail on the left. (In T3 the flights had their tail on the right, and the order was reversed.)</p>
-<p>All rules of T5 stay true, because sums have become integrals and integrals obey the same rules: $E(X + Y) = E(X) + E(Y)$, $E(aX + b) = aE(X) + b$, and $\text{Var}(X) = E(X^2) - E(X)^2$. You do not have to learn anything twice.</p>
+<p>All rules of T5 stay true, because sums have become integrals and integrals obey the same rules: $E(X + Y) = E(X) + E(Y)$, $E(aX + b) = aE(X) + b$, and $\text{Var}(X) = E(X^2) - E(X)^2$. You do not have to learn anything twice. This is the reward for having learned them as rules about sums, and not as formulas for boxes.</p>
 <div data-ask="11"></div>` },
   { id: 'flat', lens: 'math', title: 'All moments equally likely', html: R`
-<p>"The parcel comes between 8:00 and 12:00." No moment is more likely than another. The density is flat, a rectangle of the width $b - a$. Its area must be 1, so its height is $\frac{1}{b - a}$. This is the [[uniform distribution::All values between a and b are equally likely. The density is a rectangle]].</p>
+<p>Use the new average on the simplest density of all. "The parcel comes between 8:00 and 12:00." No moment is more likely than another. The density is flat, a rectangle of the width $b - a$. Its area must be 1, so its height is $\frac{1}{b - a}$. This is the [[uniform distribution::All values between a and b are equally likely. The density is a rectangle]].</p>
 <p>The average is the middle, $\frac{a + b}{2}$. For the variance, put the middle at 0 and let the half width be $w = \frac{b - a}{2}$:</p>
 $$\text{Var}(X) = \int_{-w}^{w} x^2 \cdot \frac{1}{2w}\,dx = \frac{1}{2w} \cdot \frac{2w^3}{3} = \frac{w^2}{3} = \frac{(b - a)^2}{12}$$
-<p>For the parcel: $\frac{16}{12} = 1.33$, so the standard deviation is 1.15 hours. You need this small formula more often than you think. A supplier says: "It takes 10 to 16 days." You know nothing more. Then take the flat distribution: average 13, $\sigma = \frac{6}{\sqrt{12}} = 1.73$ days. This is a better start than no number, and you can put it into the formula for random lead times of T5.</p>
+<p>For the parcel: $\frac{16}{12} = 1.33$, so the standard deviation is 1.15 hours. Is this plausible? No value is farther than 2 hours from the middle, and many are closer, so a typical distance of about 1.15 makes sense.</p>
+<p>You need this small formula more often than you think. A supplier says: "It takes 10 to 16 days." You know nothing more. Then take the flat distribution: average 13, $\sigma = \frac{6}{\sqrt{12}} = 1.73$ days. This is a better start than no number, and you can put it into the formula for random lead times of T5. It is an assumption, so write it down as one.</p>
 <p>The waiting time for a bus that comes every 20 minutes, if you arrive at a random moment, is flat between 0 and 20: average 10. It is also flat for the free space in the last truck, and for the rest on the last pallet.</p>
 <div data-ask="12"></div>` },
   { id: 'tail', lens: 'math', title: 'Average = area of the chances to be larger', html: R`
-<p>Here is a formula that few people know, and that makes hard problems easy. For a number that is never negative:</p>
+<p>Now comes a formula that few people know, and that makes hard problems easy. For a number that is never negative:</p>
 $$\boxed{\;E(X) = \int_0^\infty P(X > x)\,dx\;}$$
-<p><b>Proof.</b> A value $X$ is the length of a line from 0 to $X$. Cut this line into small pieces $dx$. The piece at the place $x$ belongs to the line exactly if $X > x$. So $X = \int_0^\infty [X > x]\,dx$, where $[\dots]$ is an indicator (T5): 1 if true, 0 if not. Now take the average on both sides. The average of a sum is the sum of the averages, and the average of an indicator is its chance. $\blacksquare$</p>
+<p>Look at the figure before the proof. The curve is the chance to take longer than $x$ days. The dashed rectangle has the height 1 and the width of the average. Both have the same area, for all three examples.</p>
 <div data-fig="tail"></div>
+<p><b>Proof.</b> A value $X$ is the length of a line from 0 to $X$. Cut this line into small pieces $dx$. The piece at the place $x$ belongs to the line exactly if $X > x$. So $X = \int_0^\infty [X > x]\,dx$, where $[\dots]$ is an indicator (T5): 1 if true, 0 if not. Now take the average on both sides. The average of a sum is the sum of the averages, and the average of an indicator is its chance. $\blacksquare$</p>
+<p>Think of a class in which everybody holds up a hand as long as the question "are you taller than $x$?" is answered with yes. Count the hands for each $x$, and you have added up all heights without measuring anybody.</p>
 <p>Try it with the waiting time of T6, which has $P(T > t) = e^{-\lambda t}$. In T6 you believed that its average is $\frac{1}{\lambda}$. Now it is one line:</p>
 $$E(T) = \int_0^\infty e^{-\lambda t}\,dt = \left[-\frac{1}{\lambda}e^{-\lambda t}\right]_0^\infty = 0 - \Big(-\frac{1}{\lambda}\Big) = \frac{1}{\lambda}$$
 <p>The upper end is $\infty$. This means: calculate up to a large number, and see what happens when it grows. Here $e^{-\lambda t}$ goes to 0, so the endless area is finite. That is not always so. The area under $\frac{1}{x}$ from 1 on grows without limit, although the curve becomes as low as you like. Such numbers exist in reality, for example sizes of disasters, and for them "the average" says little.</p>
@@ -132,67 +142,71 @@ $$E(T) = \int_0^\infty e^{-\lambda t}\,dt = \left[-\frac{1}{\lambda}e^{-\lambda 
   { id: 'drill4', lens: 'math', title: 'Practice: averages and spreads', html: R`<div data-drills="15-19"></div>` },
   /* ================= Part 5 ================= */
   { id: 'short', lens: 'sc', title: 'Often short, or short by a lot?', html: R`
-<p>Two shops have enough stock in 95% of the weeks. In the first one, 2 pieces are missing in a bad week. In the second one, 200. The service level is the same, and the damage is not. So "how often?" is not enough. You also want to know <b>how many</b>.</p>
+<p>Two shops have enough stock in 95% of the weeks. In the first one, 2 pieces are missing in a bad week. In the second one, 200. The service level is the same, and the damage is not. So "how often?" is not enough. You also want to know <b>how many</b>, and until today you had no tool for this.</p>
 <p>With the stock $Q$ and the random demand $D$, the missing amount is $D - Q$ if the demand is larger, and otherwise 0. In the notation of T2: $(D - Q)^+$. Its average is the [[expected shortage::The average number of pieces that will be missing, counting the good weeks with 0]]:</p>
 $$E\big((D - Q)^+\big) = \int_Q^\infty (x - Q)\,f(x)\,dx$$
-<p>Now use the formula of the tail. The missing amount is larger than $y$ exactly if $D > Q + y$. So</p>
+<p>This is a correct integral and an unpleasant one. Now use the formula of the tail. The missing amount is larger than $y$ exactly if $D > Q + y$. So</p>
 $$\boxed{\;E\big((D - Q)^+\big) = \int_Q^\infty P(D > x)\,dx\;}$$
-<p>Read it as a picture. Draw the chance that the demand is larger than $x$. It starts at 1 and falls to 0. The whole area is the average demand. The area to the <b>right</b> of $Q$ is what you will miss. The area to the left is what you will sell. Everything about a stock is in this one picture.</p>
+<p>Read it as a picture. Draw the chance that the demand is larger than $x$. It starts at 1 and falls to 0. The whole area is the average demand. The area to the <b>right</b> of $Q$ is what you will miss. The area to the left is what you will sell. And above the curve, left of $Q$, lies what will be left over. Everything about a stock is in this one picture. Move the stock, and watch how the three areas trade with each other.</p>
 <div data-fig="short"></div>
+<p>One more piece of stock moves the line by one step to the right. It takes a thin slice away from "missing". The height of this slice is the chance that the piece will be needed at all. At a high stock the slice is thin, so the last pieces help little. This one observation will solve the problem of Part 7.</p>
 <div data-ask="14"></div>` },
   { id: 'loss', lens: 'math', title: 'Two demands by hand', html: R`
+<p>Make it concrete, with two demands that you can calculate by hand.</p>
 <p><b>Flat demand</b> between $a$ and $b$. The chance to be larger than $x$ is $\frac{b - x}{b - a}$. So the shortage is</p>
 $$\int_Q^b \frac{b - x}{b - a}\,dx = \left[-\frac{(b - x)^2}{2(b - a)}\right]_Q^b = \frac{(b - Q)^2}{2(b - a)}$$
-<p>With a demand between 0 and 100: a stock of 50 misses 12.5 pieces on average, 80 misses 2, and 90 misses 0.5. The last 10 pieces of stock save only 1.5 pieces.</p>
+<p>Test the ends first. With $Q = b$ nothing is missing. With $Q = a = 0$ the formula gives $\frac{b}{2}$, the whole average demand. Both are right. With a demand between 0 and 100: a stock of 50 misses 12.5 pieces on average, 80 misses 2, and 90 misses 0.5. The last 10 pieces of stock save only 1.5 pieces.</p>
 <p><b>Exponential demand</b> with the average $m$, so $P(D > x) = e^{-x/m}$:</p>
 $$\int_Q^\infty e^{-x/m}\,dx = m\,e^{-Q/m}$$
-<p>With $m = 50$ and a stock of 100: $50 \cdot e^{-2} = 6.8$ pieces. To miss only 0.5 pieces, you need $Q = 50 \ln 100 = 230$. The long tail is expensive.</p>
+<p>With $m = 50$ and a stock of 100: $50 \cdot e^{-2} = 6.8$ pieces. To miss only 0.5 pieces, you need $Q = 50 \ln 100 = 230$. Both demands have the average 50. For the same promise, one needs 90 pieces and the other 230. The average does not decide how much stock you need. The tail does.</p>
 <p>And what is left over? You do not need a second integral. For every demand, stock minus demand equals what is left minus what is missing. Take the average:</p>
 $$E\big((Q - D)^+\big) = Q - E(D) + E\big((D - Q)^+\big)$$
 <p>With the flat demand and 80 pieces: $80 - 50 + 2 = 32$ pieces are left on average, for a shortage of 2. And the sales are $80 - 32 = 48$.</p>
-<div data-ask="15"></div><div data-ask="16"></div>` },
+<div data-ask="15"></div>
+<div data-ask="16"></div>` },
   { id: 'bell', lens: 'math', title: 'The shortage of the bell', html: R`
-<p>Most formulas for safety stock use the normal distribution. Work in standard units first, with the density $\varphi(x) = \frac{1}{\sqrt{2\pi}}e^{-x^2/2}$. We need</p>
+<p>Most formulas for safety stock use the normal distribution, and its density has no antiderivative. So you would expect that here we must give up. We do not. Work in standard units first, with the density $\varphi(x) = \frac{1}{\sqrt{2\pi}}e^{-x^2/2}$. We need</p>
 $$L(z) = \int_z^\infty (x - z)\,\varphi(x)\,dx = \int_z^\infty x\,\varphi(x)\,dx \;-\; z\int_z^\infty \varphi(x)\,dx$$
-<p>The second integral is $1 - \Phi(z)$. The first one looks hopeless, and it is easy. Take the slope of $\varphi$ with the chain rule: $\varphi'(x) = -x\,\varphi(x)$. So $x\varphi(x)$ has the antiderivative $-\varphi(x)$, and the first integral is $\varphi(z)$. Together:</p>
+<p>The second integral is $1 - \Phi(z)$, and the computer knows it. The first one looks hopeless, and it is easy. Take the slope of $\varphi$ with the chain rule: $\varphi'(x) = -x\,\varphi(x)$. So $x\varphi(x)$ has the antiderivative $-\varphi(x)$, and the first integral is $\varphi(z)$. The additional $x$, which seemed to make it harder, is exactly the piece that the chain rule needs. Together:</p>
 $$\boxed{\;L(z) = \varphi(z) - z\,\big(1 - \Phi(z)\big)\;} \qquad\qquad E\big((D - Q)^+\big) = \sigma \cdot L\Big(\frac{Q - \mu}{\sigma}\Big)$$
-<p>This is the [[standard loss function::The expected shortage of a normal demand in standard units. Multiply it by σ to get pieces]]. It is in every textbook of inventory theory, usually only as a table at the end.</p>
+<p>This is the [[standard loss function::The expected shortage of a normal demand in standard units. Multiply it by σ to get pieces]]. It is in every textbook of inventory theory, usually only as a table at the end. Now you know where the table comes from.</p>
 ${tab(['$z$', 'Enough in', 'L(z)', 'Missing, with σ = 40'], [0, .5, 1, 1.28, 1.645, 2, 2.33, 3].map(z => [z, pc(PHI(z), 1), LOSS(z).toFixed(4), fmt(40 * LOSS(z), 2)]))}
-<p>Take the shop of T6: 200 pieces a week, $\sigma = 40$, stock 266. It runs out in 5% of the weeks. How many pieces are missing? On average 0.83 per week, of 200. So <b>99.6% of the demand is served</b>, although 5% of the weeks go wrong. These are two different promises, and they are confused every day in contracts. S7 will separate them.</p>
+<p>Take the shop of T6: 200 pieces a week, $\sigma = 40$, stock 266. It runs out in 5% of the weeks. How many pieces are missing? On average 0.83 per week, of 200. So <b>99.6% of the demand is served</b>, although 5% of the weeks go wrong. These are two different promises, and they are confused every day in contracts. A customer who hears "99.6%" and a supplier who means "95%" can both be honest. S7 will separate them.</p>
 <div data-ask="17"></div>
 <div data-run="1"></div>` },
   { id: 'drill5', lens: 'math', title: 'Practice: shortages', html: R`<div data-drills="19-24"></div>` },
   /* ================= Part 6 ================= */
   { id: 'trapeze', lens: 'tech', title: 'Better slices', html: R`
-<p>For most real curves there is no antiderivative, or there is no formula at all, only data. Then you go back to slices. But not all slices are equally good.</p>
+<p>We were lucky with the bell. For most real curves there is no antiderivative, or there is no formula at all, only data. Then you go back to slices. But not all slices are equally good.</p>
 <p>In Part 1, the beginning of a slice gave too little and the end gave too much. Take the average of both. This is the same as putting a straight line on top of each slice, a [[trapezoid rule::Add slices with a straight top, from one point of the curve to the next. The error falls with the square of the width]]:</p>
 $$\text{slice} = \text{width} \cdot \frac{\text{left height} + \text{right height}}{2}$$
 ${tab(['Slices', 'Error with the left height', 'Error with straight tops'], [3, 6, 12, 60].map(n => [n, fmt(rect(IN, 0, 6, n, 0) - 144, 2), fmt(trap(IN, 0, 6, n) - 144, 3)]))}
-<p>Twice as many slices: the left height becomes 2 times better, the straight tops 4 times. This is no accident. By T7, a line misses the curve by about $\frac{1}{2}f''h^2$, and this error is much smaller than the $f'h$ of a flat top.</p>
-<p>In your work you will use this with <b>data</b>. A sensor writes the temperature of a cool truck every 10 minutes, or the power of a machine every second. The energy, the total, the average over the time: always the trapezoid rule. In numpy it is <code>np.trapezoid(values, times)</code>, and it also works if the measurements have different distances.</p>
+<p>You can see it in the first figure of this lesson: choose "Straight top". Twice as many slices: the left height becomes 2 times better, the straight tops 4 times. This is no accident. By T7, a line misses the curve by about $\frac{1}{2}f''h^2$, and this error is much smaller than the $f'h$ of a flat top. A better idea beats more work.</p>
+<p>In your job you will use this with <b>data</b>. A sensor writes the temperature of a cool truck every 10 minutes, or the power of a machine every second. The energy, the total, the average over the time: always the trapezoid rule. In numpy it is <code>np.trapezoid(values, times)</code>, and it also works if the measurements have different distances.</p>
 <div data-ask="18"></div>` },
   { id: 'random', lens: 'tech', title: 'Throw a million dice', html: R`
-<p>There is a completely different way. An integral of the form $\int g(x) f(x)\,dx$ is an average. So <b>draw random numbers and take their average</b>. This is the [[Monte Carlo method::Calculate an average or an area with random numbers. The error falls with the square root of their number]].</p>
-<p>For the shortage: draw 10,000 demands, calculate $\max(0, D - Q)$ for each, and take the mean. Three lines of Python, for every distribution, also for a demand that you have only as a list of old weeks.</p>
+<p>There is a completely different way, and it sounds like a joke. An integral of the form $\int g(x) f(x)\,dx$ is an average. An average can be estimated from a sample. So <b>draw random numbers and take their average</b>. This is the [[Monte Carlo method::Calculate an average or an area with random numbers. The error falls with the square root of their number]].</p>
+<p>For the shortage: draw 10,000 demands, calculate $\max(0, D - Q)$ for each, and take the mean. Three lines of Python, for every distribution, also for a demand that you have only as a list of old weeks. Draw new weeks several times in the figure, and look at how much the results differ.</p>
 <div data-fig="random"></div>
 <p>How exact is it? The mean of $n$ independent draws has the standard deviation $\frac{\sigma}{\sqrt{n}}$ (T5). So for one more correct digit you need <b>100 times</b> more draws. This is slow. With 60 trapezoids you had three correct digits. With random numbers you need about a million.</p>
-<p>So why does anybody do it? Because of the number of variables. For one uncertain number, use slices. But if a problem has 20 uncertain numbers, such as demand, lead time, damage and exchange rate, then 100 slices in each direction make $100^{20}$ boxes. No computer can do this. Random numbers do not care. The error is $\frac{\sigma}{\sqrt{n}}$ with 1 variable and with 1,000. That is why simulation is so important in operations research (R9).</p>
+<p>So why does anybody do it? Because of the number of variables. For one uncertain number, use slices. But if a problem has 20 uncertain numbers, such as demand, lead time, damage and exchange rate, then 100 slices in each direction make $100^{20}$ boxes. No computer can do this. Random numbers do not care. The error is $\frac{\sigma}{\sqrt{n}}$ with 1 variable and with 1,000. The method that is worst for easy problems is the only one for hard ones. That is why simulation is so important in operations research (R9).</p>
 <div data-ask="19"></div>
 <div data-run="2"></div>` },
   { id: 'which', lens: 'tech', title: 'Which way when?', html: R`
+<p>You have three ways to an area now: a formula, slices and random numbers. A beginner takes the one he learned last. Let the problem choose:</p>
 ${tab(['You have', 'Use', 'Because'], [['A simple formula', 'The antiderivative', 'Exact, and you see how the result depends on each letter'], ['A formula without an antiderivative, one variable', 'Trapezoids, or a ready function of scipy', 'Very exact in no time'], ['Measurements over time', 'Trapezoids', 'It needs only the points'], ['Many uncertain numbers, or a complicated process', 'Random numbers', 'Works always, slowly'], ['A normal distribution', 'Φ from the computer, and $L(z)$', 'Somebody has already done the work']])}
-<p>And test each result in two ways. If the formula says 0.83 and 100,000 random weeks say 0.82, you can sleep well. If they say 8.3, one of them is wrong, and it is usually the formula with the forgotten factor. In this course we have checked every program and every formula in this way. It costs three lines, and it has found many mistakes.</p>
-<p>One trap with random numbers: rare events. If something happens once in 10,000 weeks, then 10,000 draws contain it once, or not at all, or three times. The average of such a simulation means nothing. For rare events you need very many draws, or a formula.</p>
+<p>Whatever you choose, use a second one as a witness. If the formula says 0.83 and 100,000 random weeks say 0.82, you can sleep well. If they say 8.3, one of them is wrong, and it is usually the formula with the forgotten factor. In this course every program and every formula was checked in this way. It costs three lines, and it has found many mistakes.</p>
+<p>Random numbers have one trap: rare events. If something happens once in 10,000 weeks, then 10,000 draws contain it once, or not at all, or three times. The average of such a simulation means nothing. For rare events you need very many draws, or a formula.</p>
 <div data-ask="20"></div>` },
   { id: 'drill6', lens: 'math', title: 'Practice: approximate areas', html: R`<div data-drills="24-28"></div>` },
   /* ================= Part 7 ================= */
   { id: 'promise', lens: 'sc', title: 'Fast and wrong, or slow and right?', html: R`
-<p>A web shop shows a delivery date for each order. Its supplier needs 2 to 6 days, with the density of Part 3. Which number of days $p$ should the page show?</p>
-<ul><li>A short promise brings orders. For each day more on the page, some customers leave. This costs about 3 per order and day.</li><li>A late parcel costs calls, refunds and trust: about 12 per day of delay.</li></ul>
-<p>A cautious manager wants 6 days, and is never late. A brave one wants 4. Write the cost as a function of $p$. The delay is $(T - p)^+$, and you know its average as an integral:</p>
+<p>Now return to the open question of Part 3. A web shop shows a delivery date for each order. Its supplier needs 2 to 6 days, with the density of Part 3. Which number of days $p$ should the page show? There we took 90%, because it sounded good. Now we ask what is right.</p>
+<p>A short promise brings orders. For each day more on the page, some customers leave, and this costs about 3 per order and day. A late parcel costs calls, refunds and trust: about 12 per day of delay. A cautious manager wants 6 days, and is never late. A brave one wants 4. Each of them sees one of the two costs.</p>
+<p>Write the cost as a function of $p$. The delay is $(T - p)^+$, and you know its average as an integral:</p>
 $$C(p) = 3p + 12 \cdot E\big((T - p)^+\big) = 3p + 12\int_p^6 P(T > t)\,dt$$
 <div data-fig="promise"></div>
-<p>With $P(T > t) = 1 - \frac{(t - 2)^2}{16}$ you could calculate this integral. But for the best $p$ you do not need it. Look at what comes next.</p>
+<p>Look at the two parts. One rises in a straight line, the other falls and becomes flat. You know this pattern from S5 and T8. With $P(T > t) = 1 - \frac{(t - 2)^2}{16}$ you could calculate the integral. But for the best $p$ you do not need it. Look at what comes next.</p>
 <div data-ask="21"></div>` },
   { id: 'slope', lens: 'math', title: 'The integral disappears', html: R`
 <p>We look for the lowest cost, so we need the slope. What is the slope of an integral, if you move its <b>lower</b> end? By the theorem of Part 2, the area changes by the height at the end that moves. Here the area becomes <b>smaller</b> when $p$ moves to the right. So</p>
@@ -200,16 +214,18 @@ $$\frac{d}{dp}\int_p^6 P(T > t)\,dt = -P(T > p) \qquad\Rightarrow\qquad C'(p) = 
 <p>At the best point the slope is 0 (T8):</p>
 $$P(T > p^*) = \frac{3}{12} = 25\%$$
 <p>That is the whole answer, and no integral is left in it. Promise the date that is missed in 25% of the cases. From $\frac{(p - 2)^2}{16} = 0.75$ follows $p^* = 2 + \sqrt{12} = 5.46$ days. The page can show "5 to 6 days".</p>
-<p>Is it really the lowest point? $C''(p) = 12 f(p) \ge 0$, a density is never negative. So the cost is a bowl, and the flat point is the best of all.</p>
-<p>Look at the story in this equation. One day more on the page costs 3, always. It saves 12, but only in the cases that would be late. Go on as long as the saving is larger. You have met this thought with the milk in T3, the alarm in T4 and the pumps in T6. Now you know the reason for it: <b>the slope of an average shortage is a chance.</b> In S8 the same line gives the best order for one season, for every distribution.</p>
-<div data-ask="22"></div><div data-ask="23"></div>` },
+<p>Is it really the lowest point? $C''(p) = 12 f(p) \ge 0$, a density is never negative. So the cost is a bowl, and the flat point is the best of all. And test the edges. If a late day costs very much, the share $\frac{3}{12}$ goes to 0, and you promise 6 days. If it costs only 3, the share is 1, and you promise 2 days and do not care. Both are what a sensible person would do.</p>
+<p>Look at the story in this equation. One day more on the page costs 3, always. It saves 12, but only in the cases that would be late. Go on as long as the saving is larger. You have met this thought with the milk in T3, the alarm in T4 and the pumps in T6. Now you know the reason for it: <b>the slope of an average shortage is a chance.</b> It is the thin slice of Part 5. In S8 the same line gives the best order for one season, for every distribution.</p>
+<div data-ask="22"></div>
+<div data-ask="23"></div>` },
   { id: 'before', lens: 'sc', title: 'Before you change the web page', html: R`
-<p>What must be true so that 25% is right?</p>
-<ul><li><b>The cost per day is constant.</b> Is the second late day as bad as the first? Often the first day costs most, because the call comes on the first day. Then the function is another one.</li><li><b>Customers believe the date.</b> If one of four parcels is late, will they still believe it next year? This is a cost that nobody has written down.</li><li><b>The density is known.</b> Do not take it from the supplier. Take it from your last 200 deliveries.</li><li><b>One supplier, one season.</b> Before the holidays, all times change.</li></ul>
-<p>And there is a better idea than the best promise: a better delivery. If the supplier becomes more reliable, both costs fall at the same time. The envelope theorem of T8 tells you what it is worth. This is a pattern of the whole course. First you find the best answer in the given world. Then the calculation shows you which part of the world you should change.</p>
+<p>The equation is so short that it is easy to forget what stands behind it. Four things must be true so that 25% is right.</p>
+<p><b>The cost per day is constant.</b> Is the second late day as bad as the first? Often the first day costs most, because the call comes on the first day. Then the function is another one. <b>Customers believe the date.</b> If one of four parcels is late, will they still believe it next year? This is a cost that nobody has written down, and it speaks for a later date. <b>The density is known.</b> Do not take it from the supplier. Take it from your last 200 deliveries. And it is <b>one supplier in one season</b>. Before the holidays, all times change.</p>
+<p>There is also a better idea than the best promise: a better delivery. If the supplier becomes more reliable, both costs fall at the same time. The envelope theorem of T8 tells you what it is worth. This is a pattern of the whole course. First you find the best answer in the given world. Then the calculation shows you which part of the world you should change.</p>
 <div data-essay="0"></div>
 <div data-essay="1"></div>` },
   { id: 'drill7', lens: 'math', title: 'Practice: decide with areas', html: R`<div data-drills="28-32"></div>` }],
+  mine: [[R`Explain it`, R`Explain to a friend why a warehouse can run empty although the same number of pallets come in and go out every day. Draw two curves and show him the area that matters.`], [R`Use it`, R`Think of a promise that you often make, such as "I will be there at 8". Estimate the earliest, the usual and the latest time. What does it cost to be late, and what does it cost to promise too late? Which date or time should you name?`], [R`Doubt it`, R`A simulation with 1,000 draws gives an average damage of 0. Is the risk zero? Say what you would check before you believe it.`]],
   asks: [
     { q: 'Between 6:00 and 12:00 the speed is between 0 and 36 pallets per hour. Without any calculation: what is certain?', opts: [['Fewer than 216 pallets came in', 'This would need a speed of 36 all the time.'], ['Exactly 108 came in, half of 216', 'This would be right for a straight line from 0 to 36. Our curve lies above it.'], ['More than 216 came in', 'The speed is never above 36.']] },
     { q: 'A speed rises from 10 to 30 pieces per hour in 4 hours. You use 8 slices. How large is the distance between the sum with the left heights and the sum with the right heights?', num: 10, tol: .01, hint: 'Width of a slice, times the difference between the last and the first height.', why: '$0.5 \\cdot (30 - 10) = 10$. With 80 slices it would be 1.' },
