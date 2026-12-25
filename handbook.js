@@ -283,6 +283,14 @@ const R_ = String.raw, Formulas = [
     ['How far to pull', R_`c = \frac{\tau^2}{\tau^2 + \sigma^2/n}`, 'Few data for each of many products', R_`$\tau^2$: true differences, $\sigma^2/n$: noise of the mean`, R_`$2.04/(2.04 + 0.32) = 0.87$`, 'k2-pull'],
     ['Ridge regression', R_`(X^T X + \lambda I)\,\beta = X^T y`, 'Many columns or twins', R_`One column: slope times $S/(S + \lambda)$`, R_`$60/(20 + 10) = 2$`, 'k2-ridge'],
     ['Tests, step by step', R_`T - a - h + 1`, 'How many honest tests do the data give?', '$a$: end of the first training, $h$: weeks ahead', R_`$48 - 30 - 4 + 1 = 15$`, 'k2-ahead']]],
+  ['SQL windows and loads', [
+    ['Share of the total', R_`\text{100.0 * value / sum(value) OVER ()}`, 'A detail and its total in one row', 'PARTITION BY: only the rows of the same group', '120 of 400: 30%', 'd5-part'],
+    ['Piece from running totals', R_`x_a + \dots + x_b = S_b - S_{a-1}`, 'Sales or movements between two days', '$S_n$: running total', '730 − 480 = 250', 'd5-running'],
+    ['Number of the island', R_`w - r`, 'Series of days or weeks without a break', '$w$: calendar number, $r$: row_number()', 'Weeks 6 and 7 in rows 4 and 5: both 2', 'd5-stairs'],
+    ['Two periods overlap', R_`a_1 < b_2 \;\text{ and }\; a_2 < b_1`, 'Double bookings, prices with dates', R_`Half-open periods $[a, b)$`, '[9, 11) and [11, 12): no', 'd5-half'],
+    ['Idempotent', R_`f(f(x)) = f(x)`, 'May I start this step again?', '"Set to 40" yes, "add 3" no', 'Delete and write, or upsert', 'd5-twice'],
+    ['Longest way', R_`\text{finish}(v) = \text{duration}(v) + \max_{u \to v} \text{finish}(u)`, 'When is a chain of steps ready?', R_`$u \to v$: v needs u`, '10 + 8 + 5 + 20 + 4 = 47 minutes', 'd5-chain'],
+    ['All steps work', R_`p^n \quad \text{or, with a second try,}\quad (1 - (1 - p)^2)^n`, 'How often does a chain work?', '$p$: chance of one step, independent', R_`$0.99^{20} = 82\%$, $0.9999^{20} = 99.8\%$`, 'd5-chain']]],
   ['Linear programming', [
     ['Slack', R_`a^T x + s = b, \quad s \ge 0`, 'Turn a limit into an equation', '$s$: what is left', R_`$x + 3y \le 90$ at $(20, 10)$: $s = 40$`, 'r2-left'],
     ['Number of corners, at most', R_`\binom{n + m}{m}`, 'Why testing all corners is hopeless', '$n$ decisions, $m$ limits', '2 and 2: 6', 'r2-zeros'],
