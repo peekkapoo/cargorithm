@@ -14,7 +14,8 @@ An interactive self-study course that leads from basic algebra to operations res
 | 1. Describe and doubt | T3 statistics, T4 probability, S3 demand management, D3 SQL, T5 random variables, D4 cleaning and charts, S4 inventory, T6 distributions, R0 first optimization, and the project with 500 products | Ready |
 | 2. First decisions | T7 derivatives, T8 finding the best point, S5 order quantities, S6 forecasting, T9 integrals, T10 confidence intervals, S17 queues, S7 safety stock, S8 newsvendor, T11 tests, S9 bullwhip, D7 dashboards, and the project with 50 products and a budget | Ready |
 | 3. Plan the plant | T12 vectors and matrices, T13 linear equations, S10 S&OP, R1 building a model, R2 linear programming, S11 master scheduling, S12 MRP, S13 capacity and schedules, T14 many variables, K1 regression, K2 judging a model, D5 SQL part 2, D6 work that others can repeat, S14 quality and technology, and the project with a 12-week plan for a workshop | Ready |
-| 4 to 7 | 26 more lessons and 4 projects | Planned in `course.js` |
+| 4. The core of operations research | R3 duality and sensitivity, S15 suppliers, R4 whole numbers, S16 distribution and returns, S20 transport, S19 warehouses, R5 networks, R6 locations, R7 vehicle routing, T15 optimization with rules, S18 stock for many products and places, R13 large problems, and the project with a network of warehouses and trucks | Ready |
+| 5 to 7 | 14 more lessons and 3 projects | Planned in `course.js` |
 
 ## Run it
 
