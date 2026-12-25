@@ -432,6 +432,19 @@ const R_ = String.raw, Formulas = [
     ['Nothing seen', R_`p \lt 3/n`, 'How sure is "never"?', '95%, n independent runs without the event', '100 days: below 3%', 'r9-howmany'],
     ['Neighbours in a long run', R_`n_{\text{eff}} = n\,\frac{1 - \varphi}{1 + \varphi}`, 'What are dependent values worth?', '$\\varphi$: correlation with the neighbour, fading like powers', '3,000 with φ = 0.5: 1,000', 'r9-chain'],
     ['The same luck for both plans', R_`\text{Var}(X - Y) = \sigma_X^2 + \sigma_Y^2 - 2\,\text{Cov}(X, Y)`, 'How exact is a comparison?', 'Common random numbers make the covariance large', '15.1 falls to 1.0 minutes', 'r9-same']]],
+  ['Markov chains', [
+    ['Several steps', R_`P(i \to j \text{ in } n \text{ steps}) = (P^n)_{ij}`, 'Where will it be in n days?', 'Rows: today. Columns: later. Shares stand on the left: $p\\,P^n$', 'P² for two days', 't17-table'],
+    ['The long run', R_`\pi = \pi P, \qquad \sum \pi_i = 1`, 'Which share of the time in each state?', 'Every state can be reached, and the chain does not swing', 'Leave with a, come back with b: a/(a+b)', 't17-balance'],
+    ['How fast it forgets', R_`\text{rest} \approx \lambda_2^{\,n}, \qquad \lambda_2 = 1 - a - b \text{ (two states)}`, 'After how many steps does the beginning not matter?', '$\\lambda_2$: second eigenvalue of P', '0.685 after 12 days: 1%', 't17-speed'],
+    ['Time until …', R_`m = \mathbf 1 + Q\,m, \qquad \text{back to } j: 1/\pi_j`, 'How many steps until the first breakdown?', 'Q: the part of P without the goal', 'Leave with 20% a day: 5 days', 't17-first'],
+    ['Visits before the end', R_`N = (I - Q)^{-1}`, 'How many months will a customer still be active?', 'Q: the states that are not final', '5 active months at 20 euros: 100', 't17-ends'],
+    ['Cost in the long run', R_`\bar c = \sum_x \pi_x\, c(x)`, 'What does a rule cost per week?', '$c(x)$: average cost of a week that begins in x', '(1, 4): 17.46 euros', 't17-price']]],
+  ['Dynamic programming', [
+    ['Bellman, with an end', R_`V_n(x) = \min_a \{ c(x, a) + E[V_{n-1}(x')] \}`, 'What is the best sequence of decisions?', 'Begin with the last step', 'Two weeks left, empty shelf: 13.23', 'r10-bellman'],
+    ['Bellman, without an end', R_`V(x) = \min_a \{ c(x, a) + \gamma\, E[V(x')] \}`, 'And for ever?', '$\\gamma$: value of one euro one step later', 'γ = 0.99: 12.84 becomes about 1,300', 'r10-forever'],
+    ['Rounds of value iteration', R_`n \ge \frac{\ln(\text{factor})}{-\ln \gamma}`, 'How long until the error is small?', 'Each round shrinks the error at least by γ', 'Factor 1,000, γ = 0.99: 688', 'r10-squeeze'],
+    ['When to order', R_`\text{order if } G(x) > K + \min_{y > x} G(y)`, 'Is the trip worth its money?', '$K$: fixed cost of an order. The result is an (s, S) rule', 'G = 50, bottom 41, K = 12: wait', 'r10-fixed'],
+    ['Value of one more piece', R_`\Delta = V(k) - V(k-1)`, 'What do I give away if I sell one today?', 'Say yes only if the price is above it', '636 with ten, 609 with nine: 27', 'r10-worth']]],
   ['Many variables', [
     ['Prediction with two slopes', R_`f(p + s) \approx f(p) + \nabla f \cdot s`, 'What happens if several knobs turn a little?', R_`$\nabla f$: all partial derivatives, $s$: the step`, R_`$675 + 70 \cdot 1 + 20 \cdot 1 = 765$ (true: 756)`, 't14-arrow'],
     ['With the bend', R_`f(p + s) \approx f(p) + \nabla f \cdot s + \tfrac12 s^T H s`, 'Taylor in many variables', '$H$: the matrix of all second derivatives', '765 − 9 = 756', 't14-bend'],
