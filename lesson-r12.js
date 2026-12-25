@@ -17,7 +17,7 @@
   PURSE = [[0, 258398, 560014], [.05, 224594, 563067], [.1, 200918, 584612], [.15, 181771, 615460], [.2, 164603, 655876], [.25, 149815, 703545], [.3, 135046, 761672], [.35, 120422, 829389], [.4, 105942, 905918], [.45, 91397, 991750], [.5, 74873, 1100937], [.55, 53695, 1258680], [.6, 30683, 1445643]],
   /* 250 days: ships, minutes on the harbour road (bridge.csv) */
   DAYS = () => Store.files['bridge.csv'].trim().split('\n').slice(1).map(l => l.split(',').map(Number));
-Lessons.r12 = { code: 'R12', title: 'From forecast to decision', cpim: 'S&OP and forecasting: from the forecast to the order',
+Lessons.r12 = { code: 'R12', title: 'From forecast to decision', cpim: 6,
   lead: 'A company improves its forecast, and the shelves do not get better. How is this possible? In this lesson you order 1,000 real products of an online shop. You will see a forecast with a smaller error that costs 142,000 pounds a year more. Then you teach the model what a mistake costs, share a small budget between all products, and learn when a better forecast is worth nothing.',
   strands: ['math', 'data', 'sc'],
   days: [

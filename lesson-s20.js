@@ -23,7 +23,7 @@
   /* base by ship (boxes a week), cost per week, target stock, share by air */
   MIX_ = [[500, 7666], [600, 7496], [700, 7336], [750, 7257], [800, 7197], [850, 7161], [900, 7190], [950, 7524], [975, 8731]];
 Lessons.s20 = {
-  code: 'S20', title: 'The economics of transport', cpim: 7,
+  code: 'S20', title: 'The economics of transport', cpim: 8,
   lead: 'A truck from Ho Chi Minh City to Hanoi costs 34 million. The same truck, the same road, back to the south: 12 million. Transport prices look like magic, but they follow a few simple rules. You will find them in 5,540 real freight bills, 445 of them for deliveries to Vietnam, and then choose how your goods should travel.',
   strands: [],
   days: [

@@ -27,7 +27,7 @@
   PICKS = (() => { const c = Array(480).fill(0); PickOrders.forEach(o => o.forEach(p => c[p]++)); return c; })(),
   crane = b => 1 + b * b / 3, crane2 = b => 4 / 3 + b * b / 2 - b ** 3 / 30;
 Lessons.s19 = {
-  code: 'S19', title: 'Warehousing and material handling', cpim: 7,
+  code: 'S19', title: 'Warehousing and material handling', cpim: 8,
   lead: 'A person who collects orders in a warehouse walks up to 15 km a day, and nobody pays for walking. You will take 1,802 real orders, put 480 products on shelves, and shorten the way by almost three quarters, without anybody walking faster. Then you decide if robots should do the rest.',
   strands: [],
   days: [

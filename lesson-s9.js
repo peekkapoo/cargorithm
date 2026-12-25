@@ -12,7 +12,7 @@
   FEEL = (th, b = .3) => (i, s) => s.F + b * (120 + th * s.F * 2 - s.net - th * s.pipe),
   play = (W, rule) => { const g = newGame(); while (g.t < W) close(begin(g), rule); return g; },
   tab = (h, rows) => `<div class="scroll"><table><thead><tr>${h.map(x => `<th>${x}</th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr>${r.map(x => `<td>${x}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
-Lessons.s9 = { code: 'S9', title: 'The bullwhip effect', cpim: 4, lead: 'Families buy almost the same amount of juice every week. The factory works at night in March and stands still in April. Nobody has made a mistake. You will prove why this happens, play one seat in the chain yourself, and learn how to calm the wave.', strands: [],
+Lessons.s9 = { code: 'S9', title: 'The bullwhip effect', cpim: 1, lead: 'Families buy almost the same amount of juice every week. The factory works at night in March and stands still in April. Nobody has made a mistake. You will prove why this happens, play one seat in the chain yourself, and learn how to calm the wave.', strands: [],
   days: [['A small change goes upstream', ['quiet', 'day10', 'chain', 'drill1'], 60, 'You will follow one small jump through four companies, with paper and pencil.'],
     ['The proof', ['order', 'ratio', 'smooth0', 'drill2'], 65, 'You will derive by how much one careful company makes the orders more irregular.'],
     ['Three more causes', ['lots', 'promo', 'fear', 'drill3'], 65, 'You will calculate the effect of lots, look at real promotions, and see how a shortage creates false demand.'],

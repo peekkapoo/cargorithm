@@ -23,7 +23,7 @@
   together = (s, r) => root(sum(s.map((a, i) => sum(s.map((b, j) => (i === j ? 1 : r) * a * b))))),
   /* near or far: yearly cost of safety stock in 4 regions, or in one center with t pounds more per piece */
   WHERE = {}, where = (t, n = 4, h = .25) => WHERE[t + '|' + n + '|' + h] ??= (() => { const { X, c, SD } = LAB(); let near = 0, far = 0, mix = 0, k = 0, pn = 0, pa = 0, mc = 0, ma = 0; X.forEach((x, i) => { const D = sum(x) * 52 / 48, H = h * c[i] * 1.645 * SD[i][48], a = H * root(n), b = H + t * D; near += a; far += b; mix += Math.min(a, b); pa += D; ma += H; if (a < b) pn += D; else { k++; mc += H; } }); return { near, far, mix, k, pieces: 1 - pn / pa, money: mc / ma }; })();
-Lessons.s18 = { code: 'S18', title: 'Stock for many products and places', cpim: 5,
+Lessons.s18 = { code: 'S18', title: 'Stock for many products and places', cpim: 6,
   lead: 'S7 found the right stock for one product in one place. Your company has 500 products and five warehouses, and one amount of money for all of them. This lesson divides the money with the price from T15, and tests it on real sales: the same service for 16% less money. Then it asks where the stock should lie, and finds a surprise in the central warehouse.',
   strands: ['sc', 'data', 'math'],
   days: [

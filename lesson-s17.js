@@ -10,7 +10,7 @@
   ex = (r, m) => -m * Math.log(1 - r()), nz = r => root(-2 * Math.log(1 - r())) * Math.cos(2 * Math.PI * r()), ln = (r, m, c2) => { const v = Math.log(1 + c2); return m * Math.exp(nz(r) * root(v) - v / 2); },
   TH = (w, n = 4) => w / (w + n - 1),
   tab = (h, rows) => `<div class="scroll"><table><thead><tr>${h.map(x => `<th>${x}</th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr>${r.map(x => `<td>${x}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
-Lessons.s17 = { code: 'S17', title: 'Variability and waiting', cpim: 5, lead: 'A workshop is busy all day, everybody works hard, and every order is late. This is not bad luck and not laziness. It follows from two numbers, and you can prove it. Then you can choose what to do.', strands: [],
+Lessons.s17 = { code: 'S17', title: 'Variability and waiting', cpim: 7, lead: 'A workshop is busy all day, everybody works hard, and every order is late. This is not bad luck and not laziness. It follows from two numbers, and you can prove it. Then you can choose what to do.', strands: [],
   days: [['Busy and late', ['late', 'lead', 'percent', 'flights', 'drill1'], 60, 'You will see where ten days in a workshop go, although the work takes four hours.'],
     ['A proof with one square', ['balance', 'square', 'read', 'drill2'], 60, 'You will prove how irregular flows create waiting, with nothing but averages.'],
     ['What makes a machine irregular?', ['stops', 'random', 'setup', 'drill3'], 65, 'You will calculate the effect of breakdowns and setups, and see why one long stop is worse than ten short ones.'],

@@ -14,7 +14,7 @@
   /* 1,224 changes by people: size, number, pounds a year saved */
   CHANGE = [['up to 10%', 430, -292], ['10 to 20%', 291, -2584], ['20 to 35%', 390, -570], ['35 to 100%', 48, 5152], ['more than 100%', 65, 23479]],
   gauss = seed => { const u = Model.rng(seed), next = () => Math.sqrt(-2 * Math.log(1 - u())) * Math.cos(2 * Math.PI * u()); return next; };
-Lessons.k9 = { code: 'K9', title: 'Models in daily operation', cpim: 'Technology: how data and models are used and watched every day',
+Lessons.k9 = { code: 'K9', title: 'Models in daily operation', cpim: 9,
   lead: 'Your model works. Now it must work every Monday, for years, while products change, files break, people correct it and assistants with artificial intelligence want to help. In this last lesson you find out what really makes a model old, build a guard and an alarm, decide when a person should change a number, and see a healthy model destroy a business alone.',
   strands: ['data', 'tech', 'sc'],
   days: [

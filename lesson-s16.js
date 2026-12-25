@@ -25,7 +25,7 @@
   /* coats with returns */
   CO = { p: 1500, c: 700, s: 600, cr: 60, r: .35, k: .7, m: 800, sd: 200 }, VAL = ((1 - CO.r) * CO.p + CO.r * (1 - CO.k) * CO.s - CO.r * CO.cr) / (1 - CO.r * CO.k);
 Lessons.s16 = {
-  code: 'S16', title: 'Distribution and returns', cpim: 7,
+  code: 'S16', title: 'Distribution and returns', cpim: 8,
   lead: 'There are enough lamps in the country, and a customer in Da Nang cannot buy one. This lesson is about goods on their way to people: why they stop, who gets them if there are too few, and how long they should wait in the middle. Then we turn round and follow what comes back. For that you get 1,204 real returns.',
   strands: [],
   days: [
