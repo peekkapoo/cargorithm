@@ -35,9 +35,9 @@ Then open <http://localhost:8000>.
 | `core.js` | Saving, formulas, charts, questions, drills, code editor |
 | `motion.js` | Sliding charts, step-by-step players, the parcel, keyboard answers |
 | `pages.js` | Home, sources, entry test, review, routing |
-| `study.js` | Practice (1,509 kinds of problems, free Python and SQL) and progress |
+| `study.js` | Practice (1,573 kinds of problems, free Python and SQL) and progress |
 | `exam.js` | The exam of each stage (new numbers each time) and the portfolio with its export |
-| `handbook.js` | Terms taken from the lessons, 379 formulas with examples, and the search |
+| `handbook.js` | Terms taken from the lessons, 394 formulas with examples, and the search |
 | `lesson.js` | The lesson page: one part at a time, contents list, progress, feedback |
 | `lesson-*.js` | One lesson per file |
 | `entry.js` | The 25 questions of the entry test |

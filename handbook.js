@@ -349,6 +349,23 @@ const R_ = String.raw, Formulas = [
     ['Bound from a price', R_`\max f \ \le\ \max_x \big[f(x) - \lambda(g(x) - b)\big]`, 'How good can a plan be at best?', R_`True for every $\lambda \ge 0$. The lowest bound is the best one`, '625 / 4 + 25 · 4 = 256.3', 't15-floor'],
     ['Price inside a solver', R_`\lambda_j = \frac{\mu}{\text{free}_j}`, 'What does an interior point method say about a rule?', R_`$\mu$ goes to zero`, '1 / 0.01 = 100', 't15-barrier'],
     ['Best mixture', R_`w_i = \frac{1/\sigma_i^2}{\sum_j 1/\sigma_j^2}, \quad \sigma = \frac{1}{\sqrt{\sum 1/\sigma_j^2}}`, 'Mix things that vary', 'Only if they are independent', '1, 2, 3 days: 73%, 18%, 8% and 0.86 days', 't15-variance']]],
+  ['Many products and places', [
+    ['One price for all products', R_`P(\text{shortage of } i) = \lambda \cdot c_i`, 'Divide one budget for safety stock', 'If every missing piece does the same harm. Money instead of pieces: the same level for all', 'λ = 0.0032, chair for 40: 12.9%', 's18-price'],
+    ['Different harm', R_`P(\text{shortage}) = \lambda \cdot \frac{\text{cost}}{\text{harm}}`, 'When missing pieces are not equally bad', 'First decide what you count', '0.02 · 30 / 10 = 6%', 's18-count'],
+    ['People who wait', R_`\text{waiting}(s) = \sum_{k>s}(k-s)\,P(X=k)`, 'Slow parts, ordered one by one', '$X$ is Poisson: pieces on their way', 'm = 1.5, s = 2: 0.28', 's18-slow'],
+    ['The next piece', R_`\frac{P(X_i > s_i)}{c_i}`, 'Which spare part do I buy next?', 'Take the largest. Each stop is the best plan for its money', 'Belt: 0.95 per dollar', 's18-next'],
+    ['Pooling with a common wave', R_`\sqrt{\frac{1 + (n-1)\rho}{n}}`, 'How much safety stock is left in one place?', R_`Never below $\sqrt\rho$`, '4 places, ρ = 0.2: 63%', 's18-pool'],
+    ['Delay from the center', R_`W = \frac{\text{waiting}(S_0)}{\text{calls per week}}`, 'How long does a region wait for the center?', 'Add it to the way. An approximation', '1.54 / 2.5 = 0.61 weeks', 's18-delay'],
+    ['Near or far?', R_`t\,D > h\,c\,z\,\sigma(\sqrt n - 1)`, 'Should a product lie in all $n$ regions?', '$t$: extra cost of a piece from the center. Equal and independent regions', 'Often, cheap, even: near', 's18-near']]],
+  ['Large problems', [
+    ['Gap', R_`\frac{\text{ceiling} - \text{floor}}{\text{ceiling}}`, 'How far can a plan be from the best one?', 'Ceiling: a real plan. Floor: an easier problem', '(56.7 − 55.2) / 56.7 = 2.7%', 'r13-loosen'],
+    ['Floor from prices', R_`L(u) = \sum_c u_c - \sum_s \max(0, \text{profit}_s)`, 'Sell the rule that makes a problem hard', R_`True for every $u$`, '28 − 2 − 1 − 1 = 24', 'r13-price'],
+    ['Prices that learn', R_`u \leftarrow \max(0,\ u + t \cdot \text{mistake}), \quad t = \theta\,\frac{\text{ceiling} - L(u)}{\sum \text{mistake}^2}`, 'Find good prices', 'Mistake: 1 − number of places that serve the customer', 'Nobody serves: the price rises', 'r13-learn'],
+    ['A tree as a floor for tours', R_`\text{tree}(\pi) - 2\sum_i \pi_i`, 'Prove how short a tour can be', 'A place with too many roads becomes more expensive', 'Berlin: 6,172, then 7,542', 'r13-tour'],
+    ['May this column join?', R_`1 - \sum_i y_i\,a_i < 0`, 'Is a new pattern worth more than it costs?', 'Find the best one with a knapsack', '1 − 1.25 = −0.25: yes', 'r13-knap'],
+    ['A letter to the boss', R_`\theta \ge \sum_c u_c - \sum_s \Big(\sum_c \max(0, u_c - k_{sc})\Big) y_s`, 'Tell a big decision what it will cost', '$u_c$: what customer $c$ pays in the last plan', 'Freight ≥ 22 − 6A − 6C', 'r13-letters'],
+    ['Accept a bad step', R_`P = e^{-\Delta/T}`, 'Leave a valley', 'Hot at the beginning, cold at the end', 'Δ = 100, T = 50: 13.5%', 'r13-heat'],
+    ['At least one good run', R_`1 - (1-p)^n`, 'How many runs do I need?', 'Independent runs, chance $p$ each', 'p = 0.4, 5 runs: 92%', 'r13-test']]],
   ['Many variables', [
     ['Prediction with two slopes', R_`f(p + s) \approx f(p) + \nabla f \cdot s`, 'What happens if several knobs turn a little?', R_`$\nabla f$: all partial derivatives, $s$: the step`, R_`$675 + 70 \cdot 1 + 20 \cdot 1 = 765$ (true: 756)`, 't14-arrow'],
     ['With the bend', R_`f(p + s) \approx f(p) + \nabla f \cdot s + \tfrac12 s^T H s`, 'Taylor in many variables', '$H$: the matrix of all second derivatives', '765 − 9 = 756', 't14-bend'],
