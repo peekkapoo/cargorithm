@@ -411,6 +411,12 @@ const R_ = String.raw, Formulas = [
     ['Inside and between', R_`\text{all} = \text{inside} + \sum_j n_j \lVert c_j - \bar x \rVert^2`, 'How much do groups explain?', 'More groups always explain more', '221.5 = 40 + 181.5: 82%', 'k7-inside'],
     ['k-means++', R_`P(\text{next centre} = x) = \frac{d(x)^2}{\sum d^2}`, 'Choose good first centres', '$d$: distance to the nearest centre that is already there', 'Distances 1, 2, 3: 7%, 29%, 64%', 'k7-seeds'],
     ['Gap', R_`\log W_{\text{cloud}} - \log W_{\text{real}}`, 'Are there any groups at all?', 'The cloud has the same variances and correlations, but no groups', 'Near 0: no groups', 'k7-cloud']]],
+  ['Cause and effect', [
+    ['What you see', R_`E[Y_1 | T{=}1] - E[Y_0 | T{=}0] = \text{effect} + \text{selection}`, 'What does a simple comparison measure?', 'With a coin, the selection is zero', 'Seen 12, groups differ by 9 anyway: effect 3', 'k8-select'],
+    ['Compare equals', R_`\frac{\sum_g n_g\,(\bar y_{g,1} - \bar y_{g,0})}{\sum_g n_g}`, 'There was no coin, but you know the common causes', '$g$: layers of people who are equal before the action', 'Effects 5 and 9 for 100 and 300 people: 8', 'k8-same'],
+    ['Weights', R_`w = \frac1p \ \text{(with)}, \quad \frac{1}{1-p} \ \text{(without)}`, 'The same, with many columns', '$p$: chance of the action for people like this one', 'p = 0.2 and a mail: weight 5', 'k8-three'],
+    ['A missing common cause', R_`c + \frac{ab}{a^2+1}`, 'How wrong is the slope?', '$a$, $b$: how strongly Z moves X and Y. Noise of X and variance of Z: 1', 'a = b = 1, c = 0: you find 0.5', 'k8-cause'],
+    ['Difference in differences', R_`(\bar y_{1,\text{after}} - \bar y_{1,\text{before}}) - (\bar y_{0,\text{after}} - \bar y_{0,\text{before}})`, 'One group changed, another one did not', 'Without the action, both would have moved in the same way', '−45.2 − 11.8 = −57', 'k8-twice']]],
   ['Many variables', [
     ['Prediction with two slopes', R_`f(p + s) \approx f(p) + \nabla f \cdot s`, 'What happens if several knobs turn a little?', R_`$\nabla f$: all partial derivatives, $s$: the step`, R_`$675 + 70 \cdot 1 + 20 \cdot 1 = 765$ (true: 756)`, 't14-arrow'],
     ['With the bend', R_`f(p + s) \approx f(p) + \nabla f \cdot s + \tfrac12 s^T H s`, 'Taylor in many variables', '$H$: the matrix of all second derivatives', '765 − 9 = 756', 't14-bend'],

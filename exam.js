@@ -2,7 +2,7 @@
 
 /* ---------- Exam: problems and questions from every lesson of a stage, new numbers each time, no help until the end. ---------- */
 const EXAM = { pass: .8 }, examList = s => (STAGES[s]?.list || []).map(c => READY[c.code]), examOpen = s => !!STAGES[s] && examList(s).every(k => OPEN.includes(k)),
-  examSize = s => examList(s).length * (examList(s).length < 8 ? 4 : 3), examTime = s => Math.max(90, examSize(s) * 10 / 3);
+  examSize = s => examList(s).length * (examList(s).length < 8 ? 4 : 3), examTime = s => Math.max(90, Math.round(examSize(s) * 2 / 3) * 5);
 /* The same seed gives the same exam, so that a reload loses nothing. Stage 0 has fewer lessons, so more questions from each. */
 const examMake = (s, seed) => { const r = dice(seed), ks = examList(s), each = ks.length < 8 ? 3 : 2, some = (n, m) => { const a = Array.from({ length: n }, (_, i) => i), o = []; while (o.length < m && a.length) o.push(a.splice(r.int(0, a.length - 1), 1)[0]); return o; };
   const items = ks.flatMap(k => { const L = Lessons[k], ch = (L.quiz || []).map((q, i) => [q, i]).filter(([q]) => q.opts); return [...some((L.drills || []).length, each).map(i => { const q = L.drills[i].make(dice(r.int(1, 1e9))); return { k, i, s: L.drills[i].s, ...q, tol: q.tol ?? .011 }; }), ...some(ch.length, 1).map(i => ({ k, quiz: ch[i][1], ...ch[i][0], order: some(ch[i][0].opts.length, 9) }))]; });
