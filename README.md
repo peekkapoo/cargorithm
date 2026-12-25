@@ -16,7 +16,7 @@ An interactive self-study course that leads from basic algebra to operations res
 | 3. Plan the plant | T12 vectors and matrices, T13 linear equations, S10 S&OP, R1 building a model, R2 linear programming, S11 master scheduling, S12 MRP, S13 capacity and schedules, T14 many variables, K1 regression, K2 judging a model, D5 SQL part 2, D6 work that others can repeat, S14 quality and technology, and the project with a 12-week plan for a workshop | Ready |
 | 4. The core of operations research | R3 duality and sensitivity, S15 suppliers, R4 whole numbers, S16 distribution and returns, S20 transport, S19 warehouses, R5 networks, R6 locations, R7 vehicle routing, T15 optimization with rules, S18 stock for many products and places, R13 large problems, and the project with a network of warehouses and trucks | Ready |
 | 5. Machine learning for demand | K3 classification, K4 trees and boosting, K5 advanced forecasting, K6 thousands of items, T16 eigenvalues and SVD, K7 clustering and PCA, K8 causal inference, and the project with orders for 1,000 products | Ready |
-| 6. Deciding under uncertainty | R8 queues, R9 simulation, T17 Markov chains, R10 dynamic programming, R11 optimization under uncertainty, R12 from forecast to decision | The project is being written |
+| 6. Deciding under uncertainty | R8 queues, R9 simulation, T17 Markov chains, R10 dynamic programming, R11 optimization under uncertainty, R12 from forecast to decision, and the project with orders by ship and by plane | Ready |
 | 7. Practice and research | 1 lesson and the final project | Planned in `course.js` |
 
 ## Run it
@@ -56,6 +56,7 @@ Then open <http://localhost:8000>.
 | `store-t17.js`, `store-r10.js` | 3,292 purchases of crackers by 136 households with `chains.py`, and the best ordering rule for one product, `policy.py` |
 | `store-r11.js`, `store-r12.js` | Eight packing teams with `teams.py`, forecasts for six levels and 1,000 products (made with LightGBM only from the weeks before each Monday) with `decide.py`, and 250 invented mornings at a bridge |
 | `store-p5.js` | Forecasts for eleven Mondays, large order lines, and the judge `buyer.py` |
+| `store-p6.js` | Forecasts for the next ten weeks on ten Mondays, 40 invented ships, and the simulator `warehouse.py` |
 | `sources.js` | Every source, with what was really read |
 | `py/` | Python 3.12 in the browser. `run.js` is ours, the rest is Pyodide |
 | `py/pkg/` | numpy 2.0 and pandas 2.2 for the browser, 36 MB. Loaded only when a program imports them |
