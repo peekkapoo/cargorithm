@@ -327,7 +327,7 @@ const R_ = String.raw, Formulas = [
     ['The work of a plan', R_`\sum_c w_c \min_{s \in S} d(s, c)`, 'How good are the places $S$?', 'Each customer goes to the nearest one', 'Hanoi and HCMC: 16,880 million person-km', 'r6-people'],
     ['Number of plans', R_`\binom{n}{p}`, 'How many ways to choose $p$ of $n$ places?', 'Too many to try, as soon as $p$ is large', '5 of 25: 53,130', 'r6-swap'],
     ['Tight link', R_`x_{sc} \le y_s`, 'Only open places serve', R_`Weak: $\sum_c x_{sc} \le n\,y_s$. For whole numbers the same, relaxed much worse`, '56.33 against 5.40', 'r6-tight'],
-    ['Stock in $n$ places', R_`\text{stock}(1)\sqrt n`, 'What do more warehouses cost in safety stock?', 'Places of the same size, needs that do not depend on each other', '7 · √4 = 14', 'r6-hidden'],
+    ['Stock in many places', R_`\text{stock}(1)\sqrt n`, 'What do more warehouses cost in safety stock?', 'Places of the same size, needs that do not depend on each other', '7 · √4 = 14', 'r6-hidden'],
     ['Limit by offers', R_`\sum_c \max(0,\ v_c - k_{sc}) \le r_s \ \Rightarrow\ \text{cost} \ge \sum_c v_c`, 'How cheap can a network be at best?', '$v_c$: offer of a customer, $k$: freight, $r_s$: rent', '7 + 5 + 6 + 7 = 25', 'r6-offers'],
     ['Covered people', R_`z_c \le \sum_{s:\,d_{sc} \le R} y_s`, 'Who lives within $R$ km?', 'One open place in the circle is enough', '2 places, 200 km: 74%', 'r6-cover'],
     ['With closures', R_`\text{cost} + q\sum_s \text{extra}_s`, 'Which plan is cheap on bad days, too?', '$q$: how often a warehouse is closed (small)', '56.3 + 0.05 · 130.2 = 62.8', 'r6-closed'],
