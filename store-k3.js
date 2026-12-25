@@ -1,6 +1,6 @@
 /* K3 and K4: 24,000 of the 336,776 flights that left New York in 2013, chosen at random (source `nyc`). Weather at the planned hour, in metric units. before: share of late flights at this airport on the day before, in percent.
    left: minutes of delay at departure (empty: cancelled). late: 1 if it arrived more than 30 minutes late, or never. */
-Store.files['flights.csv'] = `date,weekday,hour,airport,carrier,miles,temp,dew,wind,sight,rain,before,left,late
+Store.files['departures.csv'] = `date,weekday,hour,airport,carrier,miles,temp,dew,wind,sight,rain,before,left,late
 2,3,6,EWR,B6,1065,-4,-13,6,16.1,0,23,9,0
 2,3,6,EWR,UA,1085,-4,-13,6,16.1,0,23,-1,0
 2,3,6,LGA,US,96,-4,-12,11,16.1,0,13,2,0
@@ -24008,7 +24008,7 @@ import pandas as pd
 
 def load():
     """24,000 real flights from New York in 2013. date: day of the year, weekday 1 = Monday."""
-    d = pd.read_csv("flights.csv")
+    d = pd.read_csv("departures.csv")
     return d[d.date <= 273], d[d.date > 273]          # January to September to learn, October to December to test
 
 

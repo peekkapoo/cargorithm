@@ -10,7 +10,7 @@ Store.files['bags.csv'] = `code,name,per_hour,stock
 20727,Lunch Black Skull,90,640
 22355,Charlotte Suki,120,840
 `;
-Store.files['orders.csv'] = `code,week,units
+Store.files['bagorders.csv'] = `code,week,units
 22386,40,1200
 85099F,40,600
 `;
@@ -63,7 +63,7 @@ def case(first=37):
     bags, wanted = load()
     now, orders = first - 1, np.zeros((len(bags), 12))
     if first == 37:                          # the two large orders with a date
-        for row in pd.read_csv("orders.csv", dtype={"code": str}).itertuples():
+        for row in pd.read_csv("bagorders.csv", dtype={"code": str}).itertuples():
             orders[bags.index.get_loc(row.code), row.week - first] = row.units
     stock = bags.stock.to_numpy(float)
     if first != 37:                          # the same number of weeks on the shelf as today
@@ -200,7 +200,7 @@ def on_paper(c, limit=99):
 `;
 const Shop = (() => { const rows = f => Store.files[f].trim().split('\n').slice(1).map(l => l.split(',')), bags = rows('bags.csv').map(([code, name, rate, stock]) => ({ code, name, rate: +rate, stock: +stock, weeks: Real.products.find(p => p.code === code).weeks.map(v => v || 0) })),
   HOURS = 38, SETUP = 2, START = 20, SHELF = .01, LATE = .1, sum = a => a.reduce((s, x) => s + x, 0), mean = a => sum(a) / a.length, zero = () => bags.map(() => Array(12).fill(0));
-  const make = first => { const now = first - 1, orders = zero(); if (first === 37) rows('orders.csv').forEach(([c, w, u]) => { orders[bags.findIndex(b => b.code === c)][w - first] = +u; }); const f = (p, n) => mean(bags[p].weeks.slice(n - 12, n)), stock = bags.map((b, p) => first === 37 ? b.stock : Math.round(b.stock / f(p, 36) * f(p, now) / 10) * 10), known = bags.map((b, p) => b.weeks.map((v, t) => t >= now && t < now + 12 ? v - orders[p][t - now] : v));
+  const make = first => { const now = first - 1, orders = zero(); if (first === 37) rows('bagorders.csv').forEach(([c, w, u]) => { orders[bags.findIndex(b => b.code === c)][w - first] = +u; }); const f = (p, n) => mean(bags[p].weeks.slice(n - 12, n)), stock = bags.map((b, p) => first === 37 ? b.stock : Math.round(b.stock / f(p, 36) * f(p, now) / 10) * 10), known = bags.map((b, p) => b.weeks.map((v, t) => t >= now && t < now + 12 ? v - orders[p][t - now] : v));
     return { now, orders, stock, known, rate: bags.map(b => b.rate), real: bags.map(b => b.weeks.slice(now, now + 12)) }; };
   const fore = (c, t = 0) => c.known.map(w => mean(w.slice(Math.max(0, c.now + t - 12), c.now + t))), need = (c, t = 0, weeks = 12) => fore(c, t).map((f, p) => Array.from({ length: weeks }, (_, k) => f + (t + k < 12 ? c.orders[p][t + k] : 0)));
   const judge = (plan, want, c, { setup = SETUP, start = START, late = LATE } = {}) => { let starts = 0, shelf = 0, miss = 0; const hours = Array(12).fill(0), stock = plan.map((row, p) => { let s = c.stock[p]; return row.map((x, t) => { s += x - want[p][t]; if (x > 0) { starts++; hours[t] += setup + x / c.rate[p]; } shelf += Math.max(s, 0); miss += Math.max(-s, 0); return s; }); }); return { cost: start * starts + SHELF * shelf + late * miss, starts, shelf: shelf / 12, late: miss, hours, stock }; };

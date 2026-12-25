@@ -1,4 +1,4 @@
-/* K4: helper functions for trees. They use flights.csv and late.py of store-k3.js. */
+/* K4: helper functions for trees. They use departures.csv and late.py of store-k3.js. */
 Store.files['trees.py'] = String.raw`"""Helpers of lesson K4. The same flights as in K3, as a table for trees."""
 import numpy as np
 import pandas as pd

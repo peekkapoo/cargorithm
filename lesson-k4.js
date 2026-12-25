@@ -8,7 +8,7 @@
   TWELVE = [[6, 5, 0], [8, 30, 0], [9, 10, 0], [10, 45, 1], [11, 15, 0], [13, 20, 0], [14, 5, 0], [16, 35, 1], [17, 10, 0], [18, 40, 1], [19, 5, 0], [20, 25, 1]],
   mixOf = (L, j, c) => { const a = L.filter(r => r[j] <= c), b = L.filter(r => r[j] > c), g = s => s.length ? gini(sum(s.map(r => r[2])) / s.length) : 0; return { a, b, ga: g(a), gb: g(b), g: (a.length * g(a) + b.length * g(b)) / L.length }; },
   /* real flights: hour, late yesterday, late */
-  READ = (() => { let o; return () => o ??= (() => { const L = Store.files['flights.csv'].split('\n').slice(1).filter(Boolean).map(l => l.split(',')).map(r => [+r[0], +r[2], +r[11], +r[13]]), d = dice(5), learn = L.filter(r => r[0] <= 273).map(r => r.slice(1)), test = L.filter(r => r[0] > 273).map(r => r.slice(1)), few = []; for (const i of Array.from({ length: 900 }, () => d.int(0, learn.length - 1))) few.push(learn[i]); return { few, test }; })(); })(),
+  READ = (() => { let o; return () => o ??= (() => { const L = Store.files['departures.csv'].split('\n').slice(1).filter(Boolean).map(l => l.split(',')).map(r => [+r[0], +r[2], +r[11], +r[13]]), d = dice(5), learn = L.filter(r => r[0] <= 273).map(r => r.slice(1)), test = L.filter(r => r[0] > 273).map(r => r.slice(1)), few = []; for (const i of Array.from({ length: 900 }, () => d.int(0, learn.length - 1))) few.push(learn[i]); return { few, test }; })(); })(),
   /* a small tree: questions "column j at most c?" that make the groups as pure as possible */
   grow = (L, depth, least = 1, cols = [0, 1], y = 2) => { const n = L.length, s = sum(L.map(r => r[y])), m = s / n, node = { n, s, p: m }; if (!depth || n < 2 * least || L.every(r => r[y] === L[0][y])) return node; let best = null; for (const j of cols) { const o = [...L].sort((a, b) => a[j] - b[j]); let t = 0; for (let i = 0; i < n - 1; i++) { t += o[i][y]; if (o[i][j] === o[i + 1][j] || i + 1 < least || n - i - 1 < least) continue; const g = t * t / (i + 1) + (s - t) * (s - t) / (n - i - 1); if (!best || g > best.g + 1e-9) best = { g, j, c: (o[i][j] + o[i + 1][j]) / 2 }; } } if (!best || best.g <= s * s / n + 1e-9) return node; const { j, c } = best; return Object.assign(node, { j, c, a: grow(L.filter(r => r[j] <= c), depth - 1, least, cols, y), b: grow(L.filter(r => r[j] > c), depth - 1, least, cols, y) }); },
   walk = (t, x) => { while (t.a) t = x[t.j] <= t.c ? t.a : t.b; return t.p; }, leaves = t => t.a ? leaves(t.a) + leaves(t.b) : 1,
@@ -278,7 +278,7 @@ ${tab(['', 'Line or logistic', 'Forest', 'Boosting'], [['Few data (below about 1
     { q: 'Which model do you install? Decide, give numbers, and say when you will ask again.', min: 70, answer: 'We install the simple model. In the autumn, all three were equal: 42.58 dollars per flight for the simple one, 42.24 for boosting, and the difference is smaller than its error. Over nine months the simple one was even a little better, 46.22 against 46.56. The mean of both would save 0.40 dollars more per flight, about 9,600 dollars a year with 66 flights a day. For this we would need two programs, two people who understand them, and more time when something breaks. This is not worth it today. But the second model will run quietly next to the first one, without deciding anything. Each month, we compare the bills. We ask again in six months, or earlier in two cases: if the simple model says a chance that is wrong by more than five points for two months in a row, or if we get new columns, for example where the airplane was before. Then there could be shapes that only trees can find.', points: ['Decides clearly, and gives dollars on future data as the reason', 'Counts the work of a second model, and not only its quality', 'Says when and by which number the decision will be checked again'] }],
   runs: [
     { files: 1, task: 'Find the best cut for the hour, among all 17. <code>left</code> and <code>late_left</code> are the number of flights and of late flights up to each hour. Write the weighted mix of the two groups.', start: IMP + R`
-d = pd.read_csv("flights.csv")
+d = pd.read_csv("departures.csv")
 d = d[d.date <= 273]                                          # January to September
 gini = lambda p: 2 * p * (1 - p)
 
@@ -292,7 +292,7 @@ gain = gini(d.late.mean()) - mix
 print(pd.DataFrame({"left": left, "share left": late_left / left, "share right": late_right / right, "gain": gain}).round(4))
 print("best cut after hour", gain.idxmax())`, check: R`
 assert abs(gain.max() - .012756) < .00002 and gain.idxmax() == 14, "Weight the Gini of each group with its size, and divide by all flights"`, hint: '<code>(left * gini(late_left / left) + right * gini(late_right / right)) / len(d)</code>', answer: IMP + R`
-d = pd.read_csv("flights.csv")
+d = pd.read_csv("departures.csv")
 d = d[d.date <= 273]                                          # January to September
 gini = lambda p: 2 * p * (1 - p)
 

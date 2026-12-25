@@ -11,7 +11,7 @@
   AIR = ['AA', 'B6', 'EV', 'MQ', 'UA', 'US', 'WN', '9E', 'other'],
   score = f => W[0] + W[1] * (f.hour - 12) + W[2] * (f.rain > 0) + W[3] * f.rain / 10 + W[4] * f.wind / 10 + W[5] * (f.sight < 5) + W[6] * f.before / 10 + W[7] * f.dew / 10 + W[8] * f.temp / 10 + W[9] * f.miles / 1000 + (f.airport === 'EWR' ? W[10] : f.airport === 'JFK' ? W[11] : 0) + (AIR.includes(f.carrier) ? W[12 + AIR.indexOf(f.carrier)] : 0) + (f.weekday > 1 ? W[19 + f.weekday] : 0),
   /* the test flights: [chance, late] */
-  TEST = (() => { let o; return () => o ??= Store.files['flights.csv'].split('\n').slice(1).map(l => l.split(',')).filter(r => +r[0] > 273).map(r => [sig(score({ weekday: +r[1], hour: +r[2], airport: r[3], carrier: r[4], miles: +r[5], temp: +r[6], dew: +r[7], wind: +r[8], sight: +r[9], rain: +r[10], before: +r[11] })), +r[13]]); })(),
+  TEST = (() => { let o; return () => o ??= Store.files['departures.csv'].split('\n').slice(1).map(l => l.split(',')).filter(r => +r[0] > 273).map(r => [sig(score({ weekday: +r[1], hour: +r[2], airport: r[3], carrier: r[4], miles: +r[5], temp: +r[6], dew: +r[7], wind: +r[8], sight: +r[9], rain: +r[10], before: +r[11] })), +r[13]]); })(),
   four = t => { const o = [0, 0, 0, 0]; for (const [p, y] of TEST()) o[(p > t ? 0 : 2) + (y ? 0 : 1)]++; return o; }, /* caught, false alarm, missed, rightly quiet */
   bill = (t, A = 60, B = 400) => { const [a, b, c] = four(t); return (A * (a + b) + B * c) / TEST().length; },
   auc = () => { const s = [...TEST()].sort((a, b) => a[0] - b[0]); let r = 0, n = 0; s.forEach(([, y], i) => { if (y) { r += i + 1; n++; } }); return (r - n * (n + 1) / 2) / (n * (s.length - n)); },
@@ -245,7 +245,7 @@ $$95\% \text{ of the results lie between } \mathbf{7.90} \text{ and } \mathbf{25
     { q: 'Write a short and fair answer to the manager of EV. What does his odds ratio of 2.4 mean, and what does it not mean?', min: 60, answer: 'Dear manager, thank you for your letter. The number 2.4 says: in the first nine months of 2013, flights of your airline had 2.4 times the odds of being more than 30 minutes late or cancelled, compared with DL, at the same hour, with the same weather, distance and airport. It does not say why. You fly small airplanes on short routes for larger airlines. We have heard that short flights are cancelled first when a runway closes. If this is so, the decision is not yours, and it is not in our table. So the number is a warning for our planning, and not a judgment about your work. We do not publish it, and we do not choose airlines by it. If you can tell us which of your flights are cancelled by order of others, we will add a column, and the 2.4 will probably become smaller.', points: ['Says exactly what is compared, and that other columns are held equal', 'Names a possible reason outside the table: prediction is not blame', 'Offers a better column instead of defending the number'] }],
   runs: [
     { files: 1, task: 'Load the flights and cut them by time. <code>right</code> is the share of right answers if you always say "on time" in the test. Then <code>share</code>: the share of late flights for each hour, from the data to learn.', start: IMP + R`
-d = pd.read_csv("flights.csv")                      # 24,000 real flights of 2013. late is 1 or 0
+d = pd.read_csv("departures.csv")                      # 24,000 real flights of 2013. late is 1 or 0
 learn, test = d[d.date <= 273], d[d.date > 273]
 print(len(learn), len(test), " late in the test:", test.late.sum())
 
@@ -256,7 +256,7 @@ print(f"always on time: {right:.1%} right answers, {400 * test.late.mean():.2f} 
 print(share.round(3).to_dict())`, check: R`
 assert abs(right - 0.85258) < .0005, "The share of flights in the test that were not late"
 assert abs(share[21] - .336) < .002 and len(share) == 18, "Group the flights to learn by hour, and take the mean of late"`, hint: '<code>1 - test.late.mean()</code> and <code>learn.groupby("hour").late.mean()</code>', answer: IMP + R`
-d = pd.read_csv("flights.csv")                      # 24,000 real flights of 2013. late is 1 or 0
+d = pd.read_csv("departures.csv")                      # 24,000 real flights of 2013. late is 1 or 0
 learn, test = d[d.date <= 273], d[d.date > 273]
 print(len(learn), len(test), " late in the test:", test.late.sum())
 
@@ -266,7 +266,7 @@ share = learn.groupby("hour").late.mean()
 print(f"always on time: {right:.1%} right answers, {400 * test.late.mean():.2f} dollars per flight")
 print(share.round(3).to_dict())`, done: 'From 5% at five in the morning to 35% at ten in the evening. One column, and already a story.' },
     { files: 1, task: 'Teach the S curve with one column, the hour. Write the slope of the loss: said minus happened, times the column, as a mean over all flights. Newton does the rest.', start: IMP + R`
-d = pd.read_csv("flights.csv")
+d = pd.read_csv("departures.csv")
 learn = d[d.date <= 273]
 X = np.column_stack([np.ones(len(learn)), learn.hour])     # a column of ones, and the hour
 y = learn.late.values
@@ -283,7 +283,7 @@ for step in range(8):
 chance = lambda hour: 1 / (1 + np.exp(-(w[0] + w[1] * hour)))
 print({h: round(chance(h), 3) for h in (6, 12, 18, 21)}, " mean chance", p.mean().round(4), " share of late flights", y.mean().round(4))`, check: R`
 assert abs(w[0] + 3.1605) < .002 and abs(w[1] - .12472) < .0002, f"w = {w}. The slope is X.T @ (p - y) / len(y)"`, hint: '<code>X.T @ (p - y) / len(y)</code>', answer: IMP + R`
-d = pd.read_csv("flights.csv")
+d = pd.read_csv("departures.csv")
 learn = d[d.date <= 273]
 X = np.column_stack([np.ones(len(learn)), learn.hour])     # a column of ones, and the hour
 y = learn.late.values
