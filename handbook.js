@@ -397,6 +397,20 @@ const R_ = String.raw, Formulas = [
     ['Error of a sum', R_`\sqrt{N^2 b^2 + N\sigma^2}`, 'Common mistakes add up, own noise cancels', '$b$: mistake that all share, $\sigma$: own noise', 'N = 100, b = 2, σ = 30: 361', 'k6-top'],
     ['Agree', R_`\text{move} = \text{gap} \cdot \frac{\text{its variance}}{\text{sum of all variances}}`, 'A whole and its parts do not add up', 'Good forecasts move less', 'Gap 10, variances 16, 4, 20: +4, −1, −5', 'k6-two'],
     ['Agree, for all levels', R_`S(S^{\mathsf T}W^{-1}S)^{-1}S^{\mathsf T}W^{-1}\hat y`, 'The same for a whole tree of sums', '$S$: which products belong to which sum. $W$: variances of the errors', 'A weighted regression', 'k6-shadow']]],
+  ['Directions of a table', [
+    ['Eigenvector', R_`A v = \lambda v, \quad \det(A - \lambda I) = 0`, 'Which arrows does a matrix only stretch?', '2 × 2: the sum of both λ is the sum of the diagonal, their product is det A', 'Diagonal 7 and 4, det 24: 8 and 3', 't16-find'],
+    ['Power iteration', R_`x \leftarrow \frac{Ax}{\lVert Ax \rVert}`, 'Find the first eigenvector of a large table', R_`The error shrinks by $|\lambda_2 / \lambda_1|$ in each round`, '0.7: after 10 rounds 3% are left', 't16-power'],
+    ['Largest variance', R_`\max_{\lVert w \rVert = 1} w^{\mathsf T}\Sigma\, w = \lambda_1`, 'The most dangerous mixture', R_`$\Sigma$: covariance table. Reached at $q_1$`, 'Variances 5 and 2, covariance 2: 6', 't16-risk'],
+    ['Singular values', R_`X = \sum_i \sigma_i u_i v_i^{\mathsf T}, \quad \sigma_i^2 = \lambda_i(X^{\mathsf T}X)`, 'Split any table into layers', 'Always possible, for any shape', 'λ = 45 and 5: σ = 6.71 and 2.24', 't16-layers'],
+    ['Best short version', R_`\text{error of } k \text{ layers} = \sigma_{k+1}^2 + \sigma_{k+2}^2 + \dots`, 'Keep only the first layers', 'No table with k rhythms is nearer', 'σ = 4, 2, 2, one layer: error 8 of 24', 't16-best'],
+    ['Condition number', R_`\frac{\sigma_1}{\sigma_n}`, 'How much can a small mistake grow?', 'For systems of equations and regressions', '2.005 / 0.005 = 402', 't16-shaky'],
+    ['Filter of ridge', R_`\frac{\sigma^2}{\sigma^2 + \lambda}`, 'How much of a direction does ridge keep?', 'Weak directions are forgotten', 'σ = 3, λ = 1: 90%', 't16-filter']]],
+  ['Maps and groups', [
+    ['Principal components', R_`\text{scores} = Z v_i, \quad \text{share} = \frac{\lambda_i}{\text{number of columns}}`, 'Draw a table with many columns as a map', 'Columns with mean 0 and standard deviation 1', '6 columns, λ = 2.77: 46%', 'k7-comp'],
+    ['k-means', R_`\min \sum_i \min_j \lVert x_i - c_j \rVert^2`, 'Divide rows into k groups', 'Sort to the nearest centre, move the centre to the mean, repeat', '1, 2, 3, 10, 11, 18 with k = 2: centres 2 and 13', 'k7-steps'],
+    ['Inside and between', R_`\text{all} = \text{inside} + \sum_j n_j \lVert c_j - \bar x \rVert^2`, 'How much do groups explain?', 'More groups always explain more', '221.5 = 40 + 181.5: 82%', 'k7-inside'],
+    ['k-means++', R_`P(\text{next centre} = x) = \frac{d(x)^2}{\sum d^2}`, 'Choose good first centres', '$d$: distance to the nearest centre that is already there', 'Distances 1, 2, 3: 7%, 29%, 64%', 'k7-seeds'],
+    ['Gap', R_`\log W_{\text{cloud}} - \log W_{\text{real}}`, 'Are there any groups at all?', 'The cloud has the same variances and correlations, but no groups', 'Near 0: no groups', 'k7-cloud']]],
   ['Many variables', [
     ['Prediction with two slopes', R_`f(p + s) \approx f(p) + \nabla f \cdot s`, 'What happens if several knobs turn a little?', R_`$\nabla f$: all partial derivatives, $s$: the step`, R_`$675 + 70 \cdot 1 + 20 \cdot 1 = 765$ (true: 756)`, 't14-arrow'],
     ['With the bend', R_`f(p + s) \approx f(p) + \nabla f \cdot s + \tfrac12 s^T H s`, 'Taylor in many variables', '$H$: the matrix of all second derivatives', '765 − 9 = 756', 't14-bend'],
