@@ -417,6 +417,21 @@ const R_ = String.raw, Formulas = [
     ['Weights', R_`w = \frac1p \ \text{(with)}, \quad \frac{1}{1-p} \ \text{(without)}`, 'The same, with many columns', '$p$: chance of the action for people like this one', 'p = 0.2 and a mail: weight 5', 'k8-three'],
     ['A missing common cause', R_`c + \frac{ab}{a^2+1}`, 'How wrong is the slope?', '$a$, $b$: how strongly Z moves X and Y. Noise of X and variance of Z: 1', 'a = b = 1, c = 0: you find 0.5', 'k8-cause'],
     ['Difference in differences', R_`(\bar y_{1,\text{after}} - \bar y_{1,\text{before}}) - (\bar y_{0,\text{after}} - \bar y_{0,\text{before}})`, 'One group changed, another one did not', 'Without the action, both would have moved in the same way', '−45.2 − 11.8 = −57', 'k8-twice']]],
+  ['Queues', [
+    ['Offered load', R_`a = \lambda / \mu, \qquad \rho = a / c`, 'How many servers are busy on average?', '$\lambda$: arrivals per hour, $\mu$: speed of one server, $c$: servers', '10 trucks an hour, half an hour each: 5', 'r8-dock'],
+    ['Up as often as down', R_`\lambda\,p_{n-1} = \min(n, c)\,\mu\,p_n`, 'How is the number in the system distributed?', 'Memoryless arrivals and work. At the end, divide by the sum', '10, 2, 6 doors, n = 1: factor 5', 'r8-steps'],
+    ['One server (M/M/1)', R_`W = \frac{1}{\mu - \lambda}, \quad P(T \gt t) = e^{-(\mu - \lambda)t}`, 'How long does a customer stay, with the service?', 'Memoryless, one server', '30 and 24 per hour: 10 minutes', 'r8-one'],
+    ['Erlang B, step by step', R_`B_k = \frac{a\,B_{k-1}}{k + a\,B_{k-1}}, \quad B_0 = 1`, 'How many are sent away if there is no queue?', '$k$: servers', 'a = 5, 6 servers: 19.2%', 'r8-recipe'],
+    ['Erlang C', R_`C = \frac{B_c}{1 - \rho(1 - B_c)}, \quad W_q = \frac{C}{c\mu - \lambda}`, 'How many must wait, and how long on average?', 'Memoryless, one common queue', '6 doors, a = 5: 58.8%, 17.6 minutes', 'r8-several'],
+    ['The price of a promise', R_`P(W_q \gt t) = C\,e^{-(c\mu - \lambda)t}`, 'How many wait longer than t?', 'Memoryless', '7 doors, 15 minutes: 11.9%', 'r8-promise'],
+    ['Square root rule', R_`c \approx a + \beta\sqrt a`, 'How many servers, quickly?', '$\beta = 1$: about every fourth customer waits', 'a = 100: 110', 'r8-root'],
+    ['Networks', R_`\lambda_i = \gamma_i + \sum_j p_{ji}\,\lambda_j`, 'How many arrive at each station?', '$\gamma$: from outside, $p_{ji}$: share from $j$ to $i$. Then each station alone', '10 per hour, 10% come back: 11.1', 'r8-network']]],
+  ['Simulation', [
+    ['Error of a mean', R_`\frac{s}{\sqrt n}, \qquad n = \Big(\frac{1.96\,s}{\varepsilon}\Big)^2`, 'How exact is it, and how many independent runs do I need?', 's: from one run to the next', 's = 11, ±1: 465 days', 'r9-howmany'],
+    ['Thinning', R_`P(\text{keep at } t) = \lambda(t) / \lambda_{\max}`, 'Arrivals with a rush hour', 'First throw with the highest rate', '4.2 of 13: keep 32%', 'r9-make'],
+    ['Nothing seen', R_`p \lt 3/n`, 'How sure is "never"?', '95%, n independent runs without the event', '100 days: below 3%', 'r9-howmany'],
+    ['Neighbours in a long run', R_`n_{\text{eff}} = n\,\frac{1 - \varphi}{1 + \varphi}`, 'What are dependent values worth?', '$\varphi$: correlation with the neighbour, fading like powers', '3,000 with φ = 0.5: 1,000', 'r9-chain'],
+    ['The same luck for both plans', R_`\text{Var}(X - Y) = \sigma_X^2 + \sigma_Y^2 - 2\,\text{Cov}(X, Y)`, 'How exact is a comparison?', 'Common random numbers make the covariance large', '15.1 falls to 1.0 minutes', 'r9-same']]],
   ['Many variables', [
     ['Prediction with two slopes', R_`f(p + s) \approx f(p) + \nabla f \cdot s`, 'What happens if several knobs turn a little?', R_`$\nabla f$: all partial derivatives, $s$: the step`, R_`$675 + 70 \cdot 1 + 20 \cdot 1 = 765$ (true: 756)`, 't14-arrow'],
     ['With the bend', R_`f(p + s) \approx f(p) + \nabla f \cdot s + \tfrac12 s^T H s`, 'Taylor in many variables', '$H$: the matrix of all second derivatives', '765 − 9 = 756', 't14-bend'],

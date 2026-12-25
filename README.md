@@ -16,7 +16,8 @@ An interactive self-study course that leads from basic algebra to operations res
 | 3. Plan the plant | T12 vectors and matrices, T13 linear equations, S10 S&OP, R1 building a model, R2 linear programming, S11 master scheduling, S12 MRP, S13 capacity and schedules, T14 many variables, K1 regression, K2 judging a model, D5 SQL part 2, D6 work that others can repeat, S14 quality and technology, and the project with a 12-week plan for a workshop | Ready |
 | 4. The core of operations research | R3 duality and sensitivity, S15 suppliers, R4 whole numbers, S16 distribution and returns, S20 transport, S19 warehouses, R5 networks, R6 locations, R7 vehicle routing, T15 optimization with rules, S18 stock for many products and places, R13 large problems, and the project with a network of warehouses and trucks | Ready |
 | 5. Machine learning for demand | K3 classification, K4 trees and boosting, K5 advanced forecasting, K6 thousands of items, T16 eigenvalues and SVD, K7 clustering and PCA, K8 causal inference, and the project with orders for 1,000 products | Ready |
-| 6 to 7 | 7 more lessons and 2 projects | Planned in `course.js` |
+| 6. Deciding under uncertainty | R8 queues, R9 simulation | 4 more lessons and the project are being written |
+| 7. Practice and research | 1 lesson and the final project | Planned in `course.js` |
 
 ## Run it
 
@@ -37,9 +38,9 @@ Then open <http://localhost:8000>.
 | `core.js` | Saving, formulas, charts, questions, drills, code editor |
 | `motion.js` | Sliding charts, step-by-step players, the parcel, keyboard answers |
 | `pages.js` | Home, sources, entry test, review, routing |
-| `study.js` | Practice (1,797 kinds of problems, free Python and SQL) and progress |
+| `study.js` | Practice (1,861 kinds of problems, free Python and SQL) and progress |
 | `exam.js` | The exam of each stage (new numbers each time) and the portfolio with its export |
-| `handbook.js` | Terms taken from the lessons, 438 formulas with examples, and the search |
+| `handbook.js` | Terms taken from the lessons, 451 formulas with examples, and the search |
 | `lesson.js` | The lesson page: one part at a time, contents list, progress, feedback |
 | `lesson-*.js` | One lesson per file |
 | `entry.js` | The 25 questions of the entry test |
@@ -51,6 +52,7 @@ Then open <http://localhost:8000>.
 | `store-k3.js`, `store-k4.js` | 24,000 real flights with the weather, and the helpers `late.py` and `trees.py` of K3 and K4 |
 | `store-k5.js`, `store-k6.js` | 531 monthly series of the M3 competition, 1,000 products of the British shop over 104 weeks, trips inside Australia, and the helpers `series.py`, `many.py` and `sums.py` |
 | `store-t16.js`, `store-k7.js`, `store-k8.js` | The helper `rhythm.py` for weekly rhythms, 4,220 customers of the same shop with `groups.py`, and a real e-mail experiment with 64,000 customers with `mails.py` |
+| `store-r8.js`, `store-r9.js` | One real day at a snack bar (1,434 arrivals, 110 service times) with `queues.py`, and a warehouse that is played event by event, `dock.py` |
 | `store-p5.js` | Forecasts for eleven Mondays, large order lines, and the judge `buyer.py` |
 | `sources.js` | Every source, with what was really read |
 | `py/` | Python 3.12 in the browser. `run.js` is ours, the rest is Pyodide |
