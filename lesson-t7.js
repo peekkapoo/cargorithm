@@ -23,231 +23,222 @@ Lessons.t7 = { code: 'T7', title: 'Derivatives', cpim: null, lead: 'You raise a 
   { id: 'step', lens: 'sc', title: 'One more in price', html: R`
 <p>You know the fruit stall from T2. A cup costs 14 thousand VND to make. At the price $p$, it sells $180 - 3p$ cups a day. So the profit of a day is</p>
 $$G(p) = (p - 14)(180 - 3p) = -3p^2 + 222p - 2520$$
-<p>Today the price is 30. The owner asks: "What do I get if I raise it by 1?" Calculate both prices, and take the difference. $G(30) = ${gain(30)}$ and $G(31) = ${gain(31)}$. So one more in price brings ${gain(31) - gain(30)} a day.</p>
-<p>Is this "the value of 1 more in price"? Ask the same question at other places:</p>
+<p>In T2 you asked for the best price. In real life nobody starts there. The stall has a price today, 30, and the owner asks a smaller question: "What do I get if I raise it by 1?" Calculate both prices, and take the difference. $G(30) = ${gain(30)}$ and $G(31) = ${gain(31)}$. So one more in price brings ${gain(31) - gain(30)} a day.</p>
+<p>Is this "the value of 1 more in price"? Then it should be the same for every stall with these customers. Ask the same question at other places:</p>
 ${tab(['Price today', 'Profit', 'Profit with 1 more', 'Difference'], [20, 30, 36, 37, 45].map(p => [p, fmt(gain(p)), fmt(gain(p + 1)), (gain(p + 1) > gain(p) ? '+' : '') + fmt(gain(p + 1) - gain(p))]))}
-<p>There is no single value. At 20 one more step is worth a lot. At 36 it is almost nothing. At 45 it costs you money. In T2 you learned the slope of a line, and it was the same everywhere. For a curve, <b>each place has its own slope</b>.</p>
-<p>And there is a second problem. What if she raises the price by 5, or by a half? Let us call the step $h$, and always calculate the change <b>per 1 thousand</b>, so that different steps can be compared:</p>
+<p>There is no single value. At 20 one more step is worth a lot. At 36 it is almost nothing. At 45 it costs you money. In T2 you learned the slope of a line, and it was the same everywhere. For a curve, <b>each place has its own slope</b>. So "what does one more bring?" is not a complete question. You must add where you stand.</p>
+<p>There is a second problem, and it is less obvious. What if she raises the price by 5, or by a half? Let us call the step $h$, and always calculate the change <b>per 1 thousand</b>, so that different steps can be compared:</p>
 $$\frac{G(30 + h) - G(30)}{h}$$
 ${tab(['Step $h$', 'Profit at $30 + h$', 'Change', 'Change per 1'], [5, 1, .5, .1, .01].map(h => [h, fmt(gain(30 + h), h < 1 ? 4 : 0), fmt(gain(30 + h) - 1440, h < 1 ? 4 : 0), `<b>${fmt((gain(30 + h) - 1440) / h, 2)}</b>`]))}
-<p>The smaller the step, the closer the number comes to 42. It seems that 42 is the true slope at the price 30, and that the size of the step only disturbs the picture.</p>
+<p>The answer depends on the step, too, and this is unpleasant. A property of the stall should not depend on how we measure it. But look at the last column. The smaller the step, the closer the number comes to 42. It seems that 42 is the true slope at the price 30, and that the size of the step only disturbs the picture. This lesson makes the number 42 exact, and then shows what you can do with it in a company.</p>
 <div data-ask="0"></div>` },
   { id: 'limit', lens: 'math', title: 'Let the step disappear', html: R`
-<p>We want the slope with the step 0. But with $h = 0$ the formula says $\frac{0}{0}$, and this means nothing. So do not put in 0. First simplify with letters, as long as $h$ is not 0:</p>
+<p>We want the slope with the step 0. But with $h = 0$ the formula says $\frac{0}{0}$, and this means nothing. Here many students feel that something forbidden is going on, and they are right to be careful. We never put in 0. First we simplify with letters, as long as $h$ is not 0:</p>
 $$\begin{aligned} G(p + h) - G(p) &= -3(p + h)^2 + 222(p + h) - \big(-3p^2 + 222p\big) \\ &= -6ph - 3h^2 + 222h \\ \frac{G(p + h) - G(p)}{h} &= -6p + 222 - 3h \end{aligned}$$
-<p>Now you can see what happens. The last term, $-3h$, is the disturbance. If the step becomes smaller and smaller, this term comes as close to 0 as you like. What stays is $222 - 6p$. At 30 this is $222 - 180 = 42$.</p>
+<p>Now you can see what the table was showing. The last term, $-3h$, is the disturbance. If the step becomes smaller and smaller, this term comes as close to 0 as you like. What stays is $222 - 6p$. At 30 this is $222 - 180 = 42$.</p>
 <p>The number that is approached is called a [[limit::The number that an expression comes as close to as you like, when a variable comes close to a given value]]. And the limit of the change per step is the [[derivative::The slope of a function at one point: the limit of the change of the output divided by the change of the input]]: {{osc}}</p>
 $$f'(x) = \lim_{h \to 0} \frac{f(x + h) - f(x)}{h}$$
 <p>Read $f'(x)$ as "f prime of x". You will also see $\frac{df}{dx}$. It looks like a fraction, and it reminds you where it comes from: a tiny change of $f$ divided by a tiny change of $x$.</p>
-<p>What did we win? One formula, $G'(p) = 222 - 6p$, answers the question of the owner for every price. At 20 the slope is 102, at 45 it is −48. And at 37 it is 0. This is exactly the best price of T2. T8 will explain why this is no accident.</p>
+<p>What have we won? One formula, $G'(p) = 222 - 6p$, answers the question of the owner for every price at once. Test it with the table. At 20 the slope is 102 and the table said a little less, because it took a whole step. At 45 it is −48. And at 37 it is 0. This is exactly the best price of T2. T8 will explain why this is no accident.</p>
 <div data-ask="1"></div>` },
   { id: 'tangent', lens: 'math', title: 'Every smooth curve is a line, if you look closely', html: R`
-<p>What does the number 42 look like? Put two points on the curve, at $p$ and at $p + h$, and draw the line through them. Its slope is the change per step. Now let the second point move to the first.</p>
+<p>What does the number 42 look like? Put two points on the curve, at $p$ and at $p + h$, and draw the line through them. Its slope is the change per step. Now let the second point move to the first, slowly, and watch what the line does.</p>
 <div data-fig="secant"></div>
 <p>The line turns, and in the end it only touches the curve. This last line is the [[tangent::The line that touches a curve at one point and has the same slope there]]. The derivative is its slope.</p>
-<p>Now turn the thought around. If you zoom in at a point, the curve and its tangent become the same thing. The earth is round, and still your street looks flat. So close to a point $a$, you may replace the curve by its tangent:</p>
+<p>Now turn the thought around, and it becomes much more useful. If you zoom in at a point, the curve and its tangent become the same thing. The earth is round, and still your street looks flat. So close to a point $a$, you may replace a complicated curve by a simple line:</p>
 $$f(a + h) \approx f(a) + f'(a)\,h$$
-<p>For the stall: $G(30 + h) \approx 1440 + 42h$. For a step of 0.5 this says 1,461, and the truth is ${fmt(gain(30.5), 2)}. How wrong is it in general? We have calculated it above: the error is exactly $-3h^2$. If the step is ten times smaller, the error is a hundred times smaller. This is the secret behind the whole method: <b>the error disappears faster than the step</b>.</p>
+<p>For the stall this gives $G(30 + h) \approx 1440 + 42h$. For a step of 0.5 it says 1,461, and the truth is ${fmt(gain(30.5), 2)}. How wrong is it in general? We have calculated it above: the error is exactly $-3h^2$. If the step is ten times smaller, the error is a hundred times smaller. This is the reason why the whole method works. Every approximation has an error that becomes small with the step. Here <b>the error disappears faster than the step</b>, so for small steps you may forget it.</p>
 <div data-ask="2"></div>` },
   { id: 'units', lens: 'sc', title: 'A slope has a unit', html: R`
-<p>A derivative is a change divided by a change, so its unit is a unit divided by a unit. This simple fact is the best way to understand what a slope tells you.</p>
+<p>Before we learn to calculate quickly, learn to read the result. A derivative is a change divided by a change, so its unit is a unit divided by a unit. This simple fact is the best way to understand what a slope tells you, and it often tells you whether you have calculated the right thing.</p>
 ${tab(['Function', 'Its derivative', 'Unit', 'In words'], [['Profit per day $G(p)$, price $p$', '$G\'(p)$', 'thousand VND a day, per 1 thousand of price', 'What does a higher price bring?'], ['Cost $C(q)$ of $q$ pieces', '$C\'(q)$', 'money per piece', 'What does one more piece cost?'], ['Stock $S(t)$ at the time $t$', '$S\'(t)$', 'pieces per day', 'How fast does the warehouse fill or empty?'], ['Distance $s(t)$ of a truck', '$s\'(t)$', 'km per hour', 'Its speed'], ['Speed $s\'(t)$ of the truck', '$s\'\'(t)$', 'km per hour, per hour', 'Does it get faster?']])}
 <p>The sign tells you the direction. Positive: the function rises when you go to the right. Negative: it falls. Zero: here it is flat, at least for a moment.</p>
-<p>Do not mix up the value and the slope. "The stock is 8,000 pieces" and "the stock falls by 300 pieces a day" are two different facts. A manager who sees only the first one thinks that all is well. The second one says that the shelf is empty in 27 days.</p>
+<p>The most common mistake with slopes has nothing to do with calculating. People mix up the value and the slope. "The stock is 8,000 pieces" and "the stock falls by 300 pieces a day" are two different facts. A manager who sees only the first one thinks that all is well. The second one says that the shelf is empty in 27 days. A large value with a bad slope is often a more urgent problem than a small value with a good one.</p>
 <div data-ask="3"></div>
 <div data-run="0"></div>` },
   { id: 'drill1', lens: 'math', title: 'Practice: from the definition', html: R`<div data-drills="0-5"></div>` },
   /* ================= Part 2 ================= */
   { id: 'power', lens: 'math', title: 'The slope of a power', html: R`
-<p>You do not want to do this calculation again for each new function. So we do it once for whole families.</p>
-<p>Start with $x^2$. $(x + h)^2 = x^2 + 2xh + h^2$. Subtract $x^2$ and divide by $h$: $2x + h$. The limit is $2x$. Now $x^3$:</p>
+<p>You do not want to do the calculation with $h$ again for each new function. So we do it once for whole families, and then never again. Start with $x^2$. $(x + h)^2 = x^2 + 2xh + h^2$. Subtract $x^2$ and divide by $h$: $2x + h$. The limit is $2x$. Now $x^3$:</p>
 $$\frac{(x + h)^3 - x^3}{h} = \frac{3x^2h + 3xh^2 + h^3}{h} = 3x^2 + 3xh + h^2 \;\longrightarrow\; 3x^2$$
-<p>Do you see the pattern? Now for every power $n$. Write $(x + h)^n$ as a product of $n$ brackets. When you open them, you take either $x$ or $h$ from each bracket.</p>
-<ul><li>All $x$: this gives $x^n$, and it is subtracted.</li><li>One $h$ and $n - 1$ times $x$: there are $n$ ways to choose the bracket with the $h$. This gives $n\,x^{n-1}h$.</li><li>Two or more $h$: each of these terms contains $h^2$. After dividing by $h$, at least one $h$ is left, so they all disappear in the limit.</li></ul>
+<p>Two examples suggest a pattern, and a pattern is not a proof. So take every power $n$ at once. Write $(x + h)^n$ as a product of $n$ brackets. When you open them, you take either $x$ or $h$ from each bracket. Taking $x$ from all of them gives $x^n$, and this is subtracted. Taking $h$ once and $x$ in the other $n - 1$ brackets gives $x^{n-1}h$, and there are $n$ ways to choose the bracket with the $h$. So this gives $n\,x^{n-1}h$. All other terms contain $h$ at least twice. After dividing by $h$, at least one $h$ is left in them, so they all disappear in the limit.</p>
 $$\boxed{\;(x^n)' = n\,x^{n-1}\;}$$
-<p>The power comes to the front, and the new power is one smaller. We have proved it for whole numbers $n$. It is true for every number, also for negative ones and for fractions. One case we check directly, because every order formula needs it. For $\frac{1}{x} = x^{-1}$:</p>
+<p>The power comes to the front, and the new power is one smaller. You can now say why: the front factor counts the brackets. We have proved it for whole numbers $n$. It is true for every number, also for negative ones and for fractions. One case we check directly, because every order formula needs it. For $\frac{1}{x} = x^{-1}$:</p>
 $$\frac{1}{h}\left(\frac{1}{x + h} - \frac{1}{x}\right) = \frac{1}{h} \cdot \frac{x - (x + h)}{x(x + h)} = \frac{-1}{x(x + h)} \;\longrightarrow\; -\frac{1}{x^2}$$
-<p>The rule says the same: $-1 \cdot x^{-2}$. The proof for all other powers comes in Part 4, when we have logarithms.</p>
+<p>The rule says the same: $-1 \cdot x^{-2}$. The minus makes sense, since $\frac{1}{x}$ falls when $x$ grows. The proof for all other powers comes in Part 4, when we have logarithms.</p>
 <div data-ask="4"></div>` },
   { id: 'sums', lens: 'math', title: 'Sums and factors', html: R`
-<p>Most cost functions are sums. Good news: you may take the slope of each part alone. If two people walk up two stairs, the sum of their heights grows as fast as both together. In letters:</p>
+<p>Most cost functions are sums: rent plus material plus overtime. Must you treat the whole at once? No, you may take the slope of each part alone. If two streams fill one tank, the level rises as fast as both together. In letters:</p>
 $$\frac{f(x+h) + g(x+h) - f(x) - g(x)}{h} = \frac{f(x+h) - f(x)}{h} + \frac{g(x+h) - g(x)}{h} \;\longrightarrow\; f'(x) + g'(x)$$
-<p>A constant factor stays in front: $(c f)' = c f'$. And a constant term disappears: $(c)' = 0$, because it does not change.</p>
-<p>So a polynomial is done in one line:</p>
+<p>A constant factor stays in front: $(c f)' = c f'$. And a constant term disappears: $(c)' = 0$, because it does not change. So a long cost function is done in one line:</p>
 $$C(q) = 800 + 4q + 0.02q^2 \quad\Rightarrow\quad C'(q) = 4 + 0.04q$$
-<p>Look at what happened to the 800. It is the fixed cost: rent, machines, the salary of the foreman. It is not in the derivative. This is the mathematical version of a rule that you know from T1 and S4: <b>what does not change must not influence the decision</b>.</p>
+<p>Look at what happened to the 800. It is the fixed cost: rent, machines, the salary of the foreman. It is not in the derivative. A rule that you have met in S3, S4 and R0 as advice for managers now appears as a line of mathematics: <b>what does not change must not influence the decision</b>. The derivative does not forget it, even if the accountant does.</p>
 <p>The cost of one more piece, $C'(q)$, has its own name, [[marginal cost::The cost of one more piece at the present amount. The derivative of the total cost]]. At 50 pieces it is 6, at 300 pieces it is 16. The factory becomes more expensive when it is full: overtime, more broken parts, people who stand in each other's way.</p>
 <div data-ask="5"></div>` },
   { id: 'product', lens: 'math', title: 'A product is a rectangle', html: R`
-<p>Revenue is price times quantity. Both change at the same time. A beginner writes $(fg)' = f' g'$. Test it: $x \cdot x = x^2$ has the slope $2x$, but $1 \cdot 1 = 1$. So it is wrong. What is right?</p>
-<p>Draw the product as a rectangle with the sides $f$ and $g$. Now both sides grow a little, by $\Delta f$ and $\Delta g$.</p>
+<p>Revenue is price times quantity, and both change at the same time. After the last rule it is tempting to write $(fg)' = f' g'$. Test it with something that you know: $x \cdot x = x^2$ has the slope $2x$, but $1 \cdot 1 = 1$. So it is wrong. What is right? Draw the product as a rectangle with the sides $f$ and $g$, and let both sides change a little. In the figure, one side is the price and the other one the number of cups. Raise the price and look for three areas.</p>
 <div data-fig="rect"></div>
-<p>The new area has three pieces: a strip $f\,\Delta g$, a strip $g\,\Delta f$, and a small corner $\Delta f\,\Delta g$. Divide by the step $h$:</p>
+<p>There is a strip that you win, a strip that you lose, and at the corner a small piece that belongs to both changes. In letters, with growth on both sides, the new area consists of a strip $f\,\Delta g$, a strip $g\,\Delta f$, and a small corner $\Delta f\,\Delta g$. Divide by the step $h$:</p>
 $$\frac{\Delta(fg)}{h} = f\,\frac{\Delta g}{h} + g\,\frac{\Delta f}{h} + \frac{\Delta f}{h}\,\Delta g$$
-<p>In the limit the first two pieces become $f g'$ and $g f'$. In the last one, $\frac{\Delta f}{h}$ approaches $f'$, and $\Delta g$ approaches 0. So the corner disappears.</p>
+<p>In the limit the first two pieces become $f g'$ and $g f'$. In the last one, $\frac{\Delta f}{h}$ approaches $f'$, and $\Delta g$ approaches 0. So the corner disappears. In T1 you saw the same small corner, the $ab$ that remained when two errors were multiplied.</p>
 $$\boxed{\;(f g)' = f'\,g + f\,g'\;}$$
 <p>In words: the first changes while the second stands still, plus the second changes while the first stands still.</p>
 <div data-ask="6"></div>` },
   { id: 'revenue', lens: 'sc', title: 'The good part and the bad part of a higher price', html: R`
-<p>Now use it. The revenue is $R(p) = p \cdot q(p)$. The product rule gives</p>
+<p>The product rule is worth learning because it takes a business effect apart. The revenue is $R(p) = p \cdot q(p)$. The rule gives</p>
 $$R'(p) = \underbrace{q(p)}_{\text{gain}} + \underbrace{p\,q'(p)}_{\text{loss}}$$
-<p>Read it as a story. If you raise the price by 1, you get 1 more from each of the $q$ customers who still buy. And you lose the whole price $p$ from each customer who goes away. The slope of the demand, $q'$, is negative, so the second part is a loss.</p>
-<p>For the stall at 30: 90 customers pay 1 more, that is +90. Three customers go away, and each took 30 with her: −90. Together 0. So at the price 30, the revenue is flat. The profit is not, because the three lost cups also save $3 \cdot 14 = 42$ of cost. This is our 42 again.</p>
+<p>Read it as a story. If you raise the price by 1, you get 1 more from each of the $q$ customers who still buy. And you lose the whole price $p$ from each customer who goes away. The slope of the demand, $q'$, is negative, so the second part is a loss. Every discussion about a higher price is a discussion about these two parts, and usually each side of the table sees only one of them.</p>
+<p>For the stall at 30, 90 customers pay 1 more, that is +90. Three customers go away, and each took 30 with her: −90. Together 0. So at the price 30, the revenue is flat. The profit is not, because the three lost cups also save $3 \cdot 14 = 42$ of cost. This is our 42 again, and now you know what it is made of.</p>
 <p>Take $q$ out of the sum, and an old friend appears:</p>
 $$R'(p) = q\left(1 + \frac{p}{q}\,q'(p)\right) = q\,(1 + \varepsilon) \qquad\text{with}\qquad \varepsilon = \frac{p}{q}\,q'(p)$$
-<p>This is the elasticity from T2, but now for <b>every</b> demand curve and not only for a line. If $\varepsilon$ lies between −1 and 0, a higher price brings more revenue. If it is below −1, a higher price brings less. The border is exactly −1.</p>
-<div data-ask="7"></div><div data-ask="8"></div>` },
+<p>This is the elasticity from T2, but now for <b>every</b> demand curve and not only for a line. If $\varepsilon$ lies between −1 and 0, a higher price brings more revenue. If it is below −1, a higher price brings less. The border is exactly −1. In T2 we had to say "for a small $r$ the last term is tiny". The limit has made this sentence exact.</p>
+<div data-ask="7"></div>
+<div data-ask="8"></div>` },
   { id: 'drill2', lens: 'math', title: 'Practice: powers, sums, products', html: R`<div data-drills="5-10"></div>` },
   /* ================= Part 3 ================= */
   { id: 'chain', lens: 'math', title: 'One effect causes the next', html: R`
-<p>A ship sails faster. So it burns more fuel. So it costs more money. Each arrow is a function, and the output of one is the input of the next.</p>
-<p>A large container ship at the speed $v$ (in knots) burns about $F(v) = 0.0125\,v^3$ tons a day. A ton costs 600 dollars. At 20 knots:</p>
-<ul><li>One more knot brings $F'(v) = 0.0375 \cdot 400 = 15$ more tons a day.</li><li>One more ton brings 600 more dollars.</li><li>So one more knot brings $600 \cdot 15 = 9{,}000$ more dollars a day.</li></ul>
-<p><b>The slopes are multiplied.</b> This is the chain rule. For $y = f(u)$ and $u = g(x)$:</p>
+<p>In a supply chain, effects rarely come alone. A ship sails faster. So it burns more fuel. So it costs more money. Each "so" is a function, and the output of one is the input of the next. How strongly does the first one act on the last?</p>
+<p>Take a large container ship. At the speed $v$ (in knots) it burns about $F(v) = 0.0125\,v^3$ tons a day, and a ton costs 600 dollars. At 20 knots, one more knot brings $F'(v) = 0.0375 \cdot 400 = 15$ more tons a day. One more ton brings 600 more dollars. So one more knot brings $600 \cdot 15 = 9{,}000$ more dollars a day. <b>The slopes are multiplied.</b> This is the chain rule. For $y = f(u)$ and $u = g(x)$:</p>
 $$\boxed{\;\big(f(g(x))\big)' = f'(g(x)) \cdot g'(x)\;} \qquad\text{or}\qquad \frac{dy}{dx} = \frac{dy}{du} \cdot \frac{du}{dx}$$
-<p>Why is it true? A small step $h$ changes the inner function by about $k = g'(x)\,h$. The outer function sees a step of the size $k$, and changes by about $f'(u)\,k = f'(u)\,g'(x)\,h$. Divide by $h$. The two errors are small compared with the steps, and they disappear in the limit. (A complete proof needs one more line for the case $k = 0$. {{osc}})</p>
-<p>A second example, without a story: $y = (3x + 1)^4$. Outside is $u^4$ with the slope $4u^3$, inside is $3x + 1$ with the slope 3. So $y' = 4(3x + 1)^3 \cdot 3 = 12(3x + 1)^3$. The usual mistake is to forget the inner slope. Ask yourself each time: "And how fast does the inside change?"</p>
+<p>Why is it true in general? A small step $h$ changes the inner function by about $k = g'(x)\,h$. The outer function sees a step of the size $k$, and changes by about $f'(u)\,k = f'(u)\,g'(x)\,h$. Divide by $h$. The two errors are small compared with the steps, and they disappear in the limit. (A complete proof needs one more line for the case $k = 0$. {{osc}})</p>
+<p>Do one example without a story, because there the usual mistake is easy to see: $y = (3x + 1)^4$. Outside is $u^4$ with the slope $4u^3$, inside is $3x + 1$ with the slope 3. So $y' = 4(3x + 1)^3 \cdot 3 = 12(3x + 1)^3$. Most errors come from forgetting the 3. For the ship this would mean to know the price of a ton and to forget how many tons a knot costs. Ask yourself each time: "And how fast does the inside change?"</p>
 <div data-ask="9"></div>` },
   { id: 'quotient', lens: 'math', title: 'Fractions come for free', html: R`
-<p>Many measures of a supply chain are fractions: cost per piece, sales per stock, fuel per mile. You do not need a new idea. Write the fraction as a product, $\frac{f}{g} = f \cdot \frac{1}{g}$.</p>
-<p>First the slope of $\frac{1}{g}$. Outside is $\frac{1}{u}$ with the slope $-\frac{1}{u^2}$, inside is $g$. The chain rule gives $-\frac{g'}{g^2}$. Now the product rule:</p>
+<p>Many measures of a supply chain are fractions: cost per piece, sales per stock, fuel per mile. Do we need a new proof? No. Write the fraction as a product, $\frac{f}{g} = f \cdot \frac{1}{g}$, and use what we have. First the slope of $\frac{1}{g}$. Outside is $\frac{1}{u}$ with the slope $-\frac{1}{u^2}$, inside is $g$. The chain rule gives $-\frac{g'}{g^2}$. Now the product rule:</p>
 $$\left(\frac{f}{g}\right)' = f' \cdot \frac{1}{g} - f \cdot \frac{g'}{g^2} \qquad\Longrightarrow\qquad \boxed{\;\left(\frac{f}{g}\right)' = \frac{f'\,g - f\,g'}{g^2}\;}$$
-<p>An example from S2. When a dock is busy for the share $u$ of its time, the line of trucks grows like $L(u) = \frac{u}{1 - u}$. Here $f = u$ and $g = 1 - u$, so $f' = 1$ and $g' = -1$:</p>
+<p>Use it at once on a formula that you derived in S2. When a dock is busy for the share $u$ of its time, the line of trucks is on average $L(u) = \frac{u}{1 - u}$. Here $f = u$ and $g = 1 - u$, so $f' = 1$ and $g' = -1$:</p>
 $$L'(u) = \frac{1 \cdot (1 - u) - u \cdot (-1)}{(1 - u)^2} = \frac{1}{(1 - u)^2}$$
-<p>At $u = 0.5$ the slope is 4. At $u = 0.9$ it is 100. At $u = 0.95$ it is 400. The same extra truck does a hundred times more damage at a busy dock than at a quiet one. The formula for the line tells you how bad it is today. <b>Its slope tells you how nervous you should be.</b></p>
+<p>At $u = 0.5$ the slope is 4. At $u = 0.9$ it is 100. At $u = 0.95$ it is 400. The same small amount of additional work does a hundred times more damage at a very busy dock than at a half-empty one. So the two formulas tell you different things about your dock. The line $L$ tells you how bad it is today. <b>Its slope tells you how nervous you should be.</b></p>
 <div data-ask="10"></div>` },
   { id: 'average', lens: 'sc', title: 'When does the average cost fall?', html: R`
-<p>A factory makes $q$ pieces for the total cost $C(q)$. The average cost is $A(q) = \frac{C(q)}{q}$. Should it make more? Take the slope with the quotient rule:</p>
+<p>Now a question on which managers and economists have quarreled for a long time. A factory makes $q$ pieces for the total cost $C(q)$. The average cost is $A(q) = \frac{C(q)}{q}$. Should it make more, so that each piece becomes cheaper? Take the slope with the quotient rule:</p>
 $$A'(q) = \frac{C'(q)\,q - C(q)}{q^2} = \frac{1}{q}\left(C'(q) - \frac{C(q)}{q}\right) = \frac{\text{marginal cost} - \text{average cost}}{q}$$
-<p>This small formula contains a whole chapter of economics. If one more piece costs less than the average, the average falls. If it costs more, the average rises. Therefore <b>at the lowest average cost, both are equal</b>.</p>
-<p>You know this from school. If your average grade is 7 and the next exam is a 9, the average rises, although it stays far below 9. The new one pulls the old average in its direction.</p>
+<p>If one more piece costs less than the average, the average falls. If it costs more, the average rises. Therefore <b>at the lowest average cost, both are equal</b>. You know this from school. If your average grade is 7 and the next exam is a 9, the average rises, although it stays far below 9. The new one pulls the old average in its direction. Follow the two points in the figure, and watch which one pulls.</p>
 <div data-fig="average"></div>
 <p>For $C(q) = 800 + 4q + 0.02q^2$, set them equal: $4 + 0.04q = \frac{800}{q} + 4 + 0.02q$. So $0.02q = \frac{800}{q}$, $q^2 = 40{,}000$ and $q = 200$. There both are 12.</p>
-<p>Be careful with the conclusion. 200 is the amount with the lowest cost <b>per piece</b>. It is not the amount with the highest profit. If a customer pays 16 for a piece, it is right to make more, up to the point where one more piece costs 16: $4 + 0.04q = 16$, so 300 pieces. A manager who gets a bonus for a low cost per piece will stop at 200, and refuse good orders.</p>
+<p>Is 200 the best amount for the factory? Here many people nod, and they are wrong. 200 is the amount with the lowest cost <b>per piece</b>. It is not the amount with the highest profit. If a customer pays 16 for a piece, it is right to make more, up to the point where one more piece costs 16: $4 + 0.04q = 16$, so 300 pieces. At 300 the average cost is higher, and so is the profit. A manager who gets a bonus for a low cost per piece will stop at 200, and refuse good orders. In S1 and S2 you saw measures that reward the wrong action. This one hides in the word "efficient".</p>
 <div data-ask="11"></div>
 <div data-essay="0"></div>` },
   { id: 'drill3', lens: 'math', title: 'Practice: chains and fractions', html: R`<div data-drills="10-15"></div>` },
   /* ================= Part 4 ================= */
   { id: 'double', lens: 'math', title: 'A function that is its own slope', html: R`
-<p>A web shop doubles its orders every month: $f(t) = 2^t$. How fast does it grow at the time $t$? Use the definition, and take out the common factor:</p>
+<p>Powers are not enough. In T2 a web shop grew by a factor every month, and the variable stood in the exponent. Suppose that it doubles its orders every month: $f(t) = 2^t$. How fast does it grow at the time $t$? Use the definition, and take out the common factor:</p>
 $$\frac{2^{t+h} - 2^t}{h} = 2^t \cdot \frac{2^h - 1}{h}$$
 <p>The second factor does not contain $t$ any more. It approaches one fixed number when $h$ becomes small. Calculate it for different bases:</p>
 ${tab(['Base $a$', '$\\frac{a^h - 1}{h}$ for $h = 0.001$', 'So the slope of $a^t$ is'], [[2, fmt((2 ** .001 - 1) / .001, 4), 'about $0.69 \\cdot 2^t$'], [2.5, fmt((2.5 ** .001 - 1) / .001, 4), 'about $0.92 \\cdot 2.5^t$'], [2.718, fmt((2.718 ** .001 - 1) / .001, 4), 'about $1.00 \\cdot 2.718^t$'], [3, fmt((3 ** .001 - 1) / .001, 4), 'about $1.10 \\cdot 3^t$']])}
-<p>So every exponential function grows in proportion to its own size. The more there is, the faster it grows. This is the exact meaning of "exponential growth", a phrase that people use far too often.</p>
-<p>Somewhere between 2.5 and 3 there is a base for which the factor is exactly 1. This base has a name: $e = 2.71828\ldots$ It is the number that you met in T2 and T6. Now you know why it is special:</p>
+<p>So every exponential function grows in proportion to its own size. The more there is, the faster it grows. This is the exact meaning of "exponential growth", a phrase that people use for everything that is large. A warehouse that grows by 500 orders every month grows fast, and it does not grow exponentially.</p>
+<p>The factors in the table are ugly numbers: 0.69, 0.92, 1.10. Somewhere between 2.5 and 3 there must be a base for which the factor is exactly 1. This base has a name: $e = 2.71828\ldots$ It is the number that you met in T2 and T6, where it seemed to fall from the sky. Now you know why it is special:</p>
 $$\boxed{\;(e^x)' = e^x\;} \qquad\text{and with the chain rule}\qquad (e^{kx})' = k\,e^{kx}$$
-<p>It is not a magic number. It is simply the base with which the slope needs no extra factor. That is why all formulas for growth, waiting times and interest are written with it.</p>
+<p>It is not a magic number. It is simply the base with which the slope needs no extra factor. That is why all formulas for growth, waiting times and interest are written with it. Any other base would work, and you would have to carry an ugly factor through every line.</p>
 <div data-ask="12"></div>` },
   { id: 'log', lens: 'math', title: 'The slope of the logarithm', html: R`
-<p>The logarithm is the inverse of $e^x$: $e^{\ln x} = x$. Take the slope on both sides. On the right it is 1. On the left use the chain rule: outside $e^u$, inside $\ln x$.</p>
+<p>The logarithm is the inverse of $e^x$: $e^{\ln x} = x$. We could calculate its slope from the definition, with a difficult limit. There is a more elegant way. Take the slope on both sides of this equation. On the right it is 1. On the left use the chain rule: outside $e^u$, inside $\ln x$.</p>
 $$e^{\ln x} \cdot (\ln x)' = 1 \quad\Rightarrow\quad x \cdot (\ln x)' = 1 \quad\Rightarrow\quad \boxed{\;(\ln x)' = \frac{1}{x}\;}$$
 <p>One line, and no limit to calculate. (We used that the logarithm has a slope at all. This is true, because its graph is the mirror image of a smooth curve that is never flat.)</p>
-<p>Now we can pay a debt from Part 2. For $x > 0$ and <b>any</b> number $a$, also 0.7 or −1.41, write $x^a = e^{a \ln x}$. Then</p>
+<p>Now we can pay a debt from Part 2, where the rule for powers was proved only for whole numbers. For $x > 0$ and <b>any</b> number $a$, also 0.7 or −1.41, write $x^a = e^{a \ln x}$. Then</p>
 $$(x^a)' = e^{a \ln x} \cdot \frac{a}{x} = x^a \cdot \frac{a}{x} = a\,x^{a-1} \qquad\blacksquare$$
-<p>For example $\sqrt{x} = x^{0.5}$ has the slope $\frac{0.5}{\sqrt{x}}$. The slope becomes smaller and smaller, but it never reaches 0. This is the shape of the square root rule from T3 and T5: the safety stock grows with every new shop, but each new shop adds less.</p>
-<p>And one more result for later. If the slope of $\ln x$ is $\frac{1}{x}$, then for a small step $\ln(1 + r) \approx r$. Test it: $\ln 1.05 = ${fmt(Math.log(1.05), 4)}$. A logarithm turns a growth of 5% into the number 0.05, almost exactly. For 50% it does not work: $\ln 1.5 = ${fmt(Math.log(1.5), 2)}$.</p>
+<p>For example $\sqrt{x} = x^{0.5}$ has the slope $\frac{0.5}{\sqrt{x}}$. The slope becomes smaller and smaller, but it never reaches 0. This is the shape of the square root rule from T5: the safety stock grows with every new shop, but each new shop adds less.</p>
+<p>One more result will be used again and again. If the slope of $\ln x$ is $\frac{1}{x}$, then near 1 it is 1, so for a small step $\ln(1 + r) \approx r$. You used this in T4 and T6 without a proof. Test it: $\ln 1.05 = ${fmt(Math.log(1.05), 4)}$. A logarithm turns a growth of 5% into the number 0.05, almost exactly. For 50% it does not work: $\ln 1.5 = ${fmt(Math.log(1.5), 2)}$. The tangent is a good friend only near the point where it touches.</p>
 <div data-ask="13"></div>` },
   { id: 'percent', lens: 'math', title: 'How fast in percent?', html: R`
-<p>Two warehouses grow by 200 orders a month. One has 1,000 orders, the other one 50,000. The slope is the same, but the first one needs new people, and the second one does not notice it. What you want here is the slope <b>compared with the size</b>, $\frac{f'}{f}$. It is called the [[relative rate of change::The slope of a function divided by its value. The growth in percent per unit]].</p>
-<p>And this is what a logarithm gives you, by the chain rule:</p>
+<p>Is a slope always the right number? Two warehouses grow by 200 orders a month. One has 1,000 orders, the other one 50,000. The slope is the same, but the first one needs new people, and the second one does not notice it. What you want here is the slope <b>compared with the size</b>, $\frac{f'}{f}$. It is called the [[relative rate of change::The slope of a function divided by its value. The growth in percent per unit]]. And this is what a logarithm gives you, by the chain rule:</p>
 $$\big(\ln f(t)\big)' = \frac{f'(t)}{f(t)}$$
-<p>So the slope on a logarithmic scale is the growth in percent. In T2 you saw it in a picture. Now it is proved.</p>
-<p>From this follow two rules for the head. Because $\ln(fg) = \ln f + \ln g$, <b>relative rates add up when you multiply</b>:</p>
+<p>So the slope on a logarithmic scale is the growth in percent. In T2 you saw it in a picture, where the steeper line was the faster product. Now it is proved.</p>
+<p>Two rules for the head follow from this. Because $\ln(fg) = \ln f + \ln g$, <b>relative rates add up when you multiply</b>:</p>
 $$\frac{(fg)'}{fg} = \frac{f'}{f} + \frac{g'}{g} \qquad\qquad \frac{(f/g)'}{f/g} = \frac{f'}{f} - \frac{g'}{g}$$
-<p>The number of orders grows by 6% a year, and the value per order by 2%. Then sales grow by about 8%. The stock grows by 5%, and sales by 8%. Then the turns (sales divided by stock) grow by about 3%. No calculator is needed.</p>
-<p>"About", because a year is not an infinitely small step. Exactly, $1.06 \cdot 1.02 = 1.0812$. The rule is good for small percentages, and bad for large ones.</p>
+<p>The number of orders grows by 6% a year, and the value per order by 2%. Then sales grow by about 8%. The stock grows by 5%, and sales by 8%. Then the turns (sales divided by stock) grow by about 3%. You can do this in a meeting while the others are still looking for their calculator.</p>
+<p>Why "about"? Because a year is not an infinitely small step. Exactly, $1.06 \cdot 1.02 = 1.0812$. The rule is good for small percentages, and bad for large ones. If something doubles and something else doubles, the product is not 200% larger, it is 300% larger.</p>
 <div data-ask="14"></div>` },
   { id: 'elastic', lens: 'sc', title: 'One percent more: elasticity again', html: R`
-<p>Elasticity asks: if the input grows by 1%, by how many percent does the output grow? Now you can write it for every function:</p>
+<p>Elasticity asks: if the input grows by 1%, by how many percent does the output grow? In T2 it was a property of customers. Now you can write it for every function, and it becomes a general measure of reaction:</p>
 $$\varepsilon = \frac{f'(x)}{f(x)} \cdot x = \frac{d \ln f}{d \ln x}$$
-<p>For a power function $f = A x^k$ the calculation is short: $\frac{A k x^{k-1}}{A x^k} \cdot x = k$. <b>The power is the elasticity</b>, and it is the same everywhere. This makes powers so popular in practice. You read them like this:</p>
+<p>For a power function $f = A x^k$ the calculation is short: $\frac{A k x^{k-1}}{A x^k} \cdot x = k$. <b>The power is the elasticity</b>, and it is the same everywhere. This makes powers so popular in practice, because you can read them without calculating:</p>
 ${tab(['Function', 'If the input grows by 1%'], [['Fuel of a ship per day, $v^3$', 'about 3% more fuel per day'], ['Days for a trip, $v^{-1}$', '1% fewer days'], ['Fuel for the whole trip, $v^3 \\cdot v^{-1} = v^2$', 'about 2% more fuel per trip'], ['Safety stock for $n$ shops, $\\sqrt{n}$', '0.5% more stock'], ['Demand at the price $p$, $p^{-2.6}$', '2.6% fewer pieces']])}
 <p>The last number is close to reality. Bijmolt, van Heerde and Pieters collected 1,851 price elasticities from 81 studies. The average was −2.62. {{bij}} But the values spread widely, so never take the average for your own product.</p>
-<p>The first number needs a warning too. The "cubic law" of ships is old and used everywhere. Adland, Cariou and Wolff checked it with the daily reports of 16 tankers. It holds only near the speed for which the ship was built. At the lower speeds that ships really use, the fuel reacts much less. {{adl}} So sailing slower saves less than the formula promises. A power that was measured in one range may be wrong in another. You will need this in T8.</p>
+<p>The first number needs a warning too, and it is a lesson about all formulas. The "cubic law" of ships is old and used everywhere. Adland, Cariou and Wolff checked it with the daily reports of 16 tankers. It holds only near the speed for which the ship was built. At the lower speeds that ships really use, the fuel reacts much less. {{adl}} So sailing slower saves less than the formula promises. A power that was measured in one range may be wrong in another. This is extrapolation, as in T2. You will need the warning in T8, where we look for the best speed.</p>
 <div data-ask="15"></div>
 <div data-run="1"></div>` },
   { id: 'drill4', lens: 'math', title: 'Practice: exponentials, logs, percent', html: R`<div data-drills="15-20"></div>` },
   /* ================= Part 5 ================= */
   { id: 'linear', lens: 'math', title: 'Predict without calculating again', html: R`
-<p>The slope is a small machine for predictions. You know the value today and the slope. Then $f(a + h) \approx f(a) + f'(a)h$. Managers do this all day long, usually without the formula: "One more truck costs us about 300."</p>
-<p>Three uses that you will need again and again.</p>
-<p><b>One more piece.</b> The exact cost of piece number $q + 1$ is $C(q + 1) - C(q)$. The derivative says $C'(q)$. For $C = 800 + 4q + 0.02q^2$ at 100 pieces: exactly 8.02, and the derivative gives 8. The difference is $0.02 \cdot 1^2$. For pieces in the hundreds you can forget it.</p>
-<p><b>A wrong input.</b> A pallet has the side $x = 1.20$ m, measured with an error of 1 cm. How wrong is the area $x^2$? About $2x \cdot 0.01 = 0.024$ m², that is 1.7%. In percent it is even easier: the power 2 doubles the percentage error, and a cube triples it. This is how errors travel through a calculation.</p>
-<p><b>Which input matters most?</b> The need for trucks is $N = \frac{D}{c \cdot r}$, with the demand $D$, the load $c$ per truck and the number of rounds $r$ per day. In percent: 1% more demand means 1% more trucks, 1% more rounds means 1% fewer. All three have the same power, so the one that you know worst deserves your attention.</p>
+<p>You can calculate slopes now. What are they good for? Above all, a slope is a small machine for predictions. You know the value today and the slope. Then $f(a + h) \approx f(a) + f'(a)h$. Managers do this all day long, usually without the formula: "One more truck costs us about 300." Three uses return again and again.</p>
+<p>The first is <b>one more piece</b>. The exact cost of piece number $q + 1$ is $C(q + 1) - C(q)$. The derivative says $C'(q)$. For $C = 800 + 4q + 0.02q^2$ at 100 pieces, the exact number is 8.02, and the derivative gives 8. The difference is $0.02 \cdot 1^2$. For pieces in the hundreds you can forget it.</p>
+<p>The second is <b>a wrong input</b>. A pallet has the side $x = 1.20$ m, measured with an error of 1 cm. How wrong is the area $x^2$? About $2x \cdot 0.01 = 0.024$ m², that is 1.7%. In percent it is even easier: the power 2 doubles the percentage error, and a cube triples it. In T1 you learned how errors travel through products. The derivative does the same for every function.</p>
+<p>The third is <b>the most important input</b>. The need for trucks is $N = \frac{D}{c \cdot r}$, with the demand $D$, the load $c$ per truck and the number of rounds $r$ per day. In percent, 1% more demand means 1% more trucks, and 1% more rounds means 1% fewer. All three have the same power, so the formula is equally sensitive to each of them. Then the one that you know worst deserves your attention. It is the tornado from T1, calculated in the head.</p>
 <div data-ask="16"></div>` },
   { id: 'dock', lens: 'sc', title: 'When the prediction breaks', html: R`
-<p>A dock is busy for 90% of its time. The line is on average $\frac{0.9}{0.1} = 9$ trucks. Next month the work grows a little, and it will be busy for 95%. What happens to the line? The slope at 0.9 is 100. A step of 0.05 gives $9 + 100 \cdot 0.05 = 14$ trucks.</p>
-<p>The truth is $\frac{0.95}{0.05} = 19$. The prediction is wrong by 5 trucks, a full parking lot. For a step from 0.90 to 0.91 it would have been fine: 10 against ${fmt(LQ(.91), 1)}.</p>
+<p>A machine for predictions must also tell you when it fails, or it is dangerous. A dock is busy for 90% of its time. The line is on average $\frac{0.9}{0.1} = 9$ trucks. Next month the work grows a little, and it will be busy for 95%. What happens to the line? The slope at 0.9 is 100. A step of 0.05 gives $9 + 100 \cdot 0.05 = 14$ trucks.</p>
+<p>The truth is $\frac{0.95}{0.05} = 19$. The prediction is wrong by 5 trucks, a full parking lot. For a step from 0.90 to 0.91 it would have been fine: 10 against ${fmt(LQ(.91), 1)}. In the figure, choose where you stand and how large the step is. Look at the direction of the error.</p>
 <div data-fig="dock"></div>
-<p>The tangent knows only what the curve does <b>here</b>. It does not know that the curve bends away. And this curve bends more and more. So the error is always in the same direction: the line of trucks is longer than predicted. This is not bad luck. It follows from the shape.</p>
-<p>This is the mathematical reason why so many plans work well for years and then break in one month. "Last year 5% more work gave us two more trucks in the yard. So another 5% will give us two more." At 60%, this is true. At 90%, it is not.</p>
+<p>The error always points in the same direction. The tangent knows only what the curve does <b>here</b>. It does not know that the curve bends away. And this curve bends more and more, so the line of trucks is always longer than predicted. This is not bad luck. It follows from the shape.</p>
+<p>It is also the reason why so many plans work well for years and then break in one month. "Last year 5% more work gave us two more trucks in the yard. So another 5% will give us two more." This is a prediction with an old slope. At 60%, it is nearly right. At 90%, it is a disaster, and the person who made it will say that nobody could have known.</p>
 <div data-ask="17"></div>` },
   { id: 'bend', lens: 'math', title: 'The slope of the slope', html: R`
-<p>How strongly does a curve bend? The slope itself changes. So take its slope. This is the [[second derivative::The derivative of the derivative. It says how fast the slope changes, so how strongly the curve bends]], $f''(x)$.</p>
-<ul><li>$f'' > 0$: the slope grows. The curve bends upward, like a bowl. It is convex (T2).</li><li>$f'' < 0$: the slope becomes smaller. The curve bends downward, like a hill.</li><li>$f'' = 0$ everywhere: a line.</li></ul>
-<p>With it you can repair the prediction. We look for a parabola that has the same value, the same slope <b>and</b> the same bend at $a$. Try $f(a) + f'(a)h + c\,h^2$. As a function of $h$, its second derivative is $2c$. So $c$ must be $\frac{1}{2}f''(a)$:</p>
+<p>Can we know in advance how large the error will be? It comes from the bending, so we need a number for the bending. The slope itself changes. So take its slope. This is the [[second derivative::The derivative of the derivative. It says how fast the slope changes, so how strongly the curve bends]], $f''(x)$. If $f'' > 0$, the slope grows, and the curve bends upward, like a bowl. It is convex (T2). If $f'' < 0$, the slope becomes smaller, and the curve bends downward, like a hill. If $f'' = 0$ everywhere, nothing bends, and you have a line. So the string test of T2 has become a calculation.</p>
+<p>With it you can repair the prediction. A line has the same value and the same slope as the curve. We look for a parabola that has the same value, the same slope <b>and</b> the same bend at $a$. Try $f(a) + f'(a)h + c\,h^2$. As a function of $h$, its second derivative is $2c$. So $c$ must be $\frac{1}{2}f''(a)$:</p>
 $$f(a + h) \approx f(a) + f'(a)\,h + \tfrac{1}{2}f''(a)\,h^2$$
-<p>For the dock, $L' = (1 - u)^{-2}$, and the chain rule gives $L'' = 2(1 - u)^{-3}$. At 0.9 this is 2,000. The prediction becomes $9 + 5 + \frac{1}{2} \cdot 2000 \cdot 0.0025 = 16.5$. Still not 19, but half of the error is gone.</p>
+<p>For the dock, $L' = (1 - u)^{-2}$, and the chain rule gives $L'' = 2(1 - u)^{-3}$. At 0.9 this is 2,000. The prediction becomes $9 + 5 + \frac{1}{2} \cdot 2000 \cdot 0.0025 = 16.5$. Still not 19, but half of the error is gone. For the stall, the profit <b>is</b> a parabola, so there the formula makes no error at all.</p>
 <p>This formula is the beginning of the Taylor series, one of the most useful tools of mathematics. You will need it in T8 for Newton's method, in T10 for errors, and in T14 with many variables.</p>
-<p><b>In the news.</b> "The growth of costs has slowed down." What does this say about the costs? They still rise ($f' > 0$), only not as fast as before ($f'' < 0$). Nothing has become cheaper. Three quantities are mixed up here every day: the level, the slope, and the slope of the slope.</p>
-<div data-ask="18"></div><div data-ask="19"></div>` },
+<p>You will also need it for the news. "The growth of costs has slowed down." What does this say about the costs? They still rise ($f' > 0$), only not as fast as before ($f'' < 0$). Nothing has become cheaper. Three quantities are mixed up here every day: the level, the slope, and the slope of the slope.</p>
+<div data-ask="18"></div>
+<div data-ask="19"></div>` },
   { id: 'drill5', lens: 'math', title: 'Practice: predictions and bends', html: R`<div data-drills="20-25"></div>` },
   /* ================= Part 6 ================= */
   { id: 'corner', lens: 'math', title: 'A corner has two slopes', html: R`
-<p>A warehouse pays 10 for an hour up to 400 hours a week, and 15 for each hour above that. What does one more hour cost at exactly 400? From the left the slope is 10, from the right it is 15. The two limits do not agree, so there is <b>no derivative</b> at this point.</p>
-<p>You have met such corners often: $|x|$, $\max(0, x)$, and the most important one in this course, the cost of a wrong order size. If $Q$ is ordered and $D$ is needed, each piece too much costs $h$, and each piece missing costs $b$:</p>
+<p>All our curves were smooth. Business is often not. A warehouse pays 10 for an hour up to 400 hours a week, and 15 for each hour above that. What does one more hour cost at exactly 400? From the left the slope is 10, from the right it is 15. The two limits do not agree, so there is <b>no derivative</b> at this point.</p>
+<p>You have met such corners often: $|x|$, $\max(0, x)$, and the most important one in this course, the cost of a wrong order size. If $Q$ is ordered and $D$ is needed, each piece too much costs $h$, and each piece missing costs $b$. In the figure, turn a line around the corner, and find out which slopes stay below the graph.</p>
 <div data-fig="corner"></div>
-<p>At $Q = D$ the graph has a sharp point. To the left the slope is $-b$, to the right it is $+h$. The lowest cost lies exactly at the corner, and no slope there is 0. If you search only for flat places, you will never find it.</p>
-<p>What can you say about a corner? The graph bends upward, like a bowl with a sharp bottom. So every line through the corner with a slope <b>between</b> the left and the right slope stays below the graph, and only touches it. The slope 0 lies between $-b$ and $+h$. So a flat line touches the graph from below, and the corner is the lowest point. For bowls with corners, this thought replaces "the slope is 0". It will be useful in T8 and S8.</p>
+<p>At $Q = D$ the graph has a sharp point. To the left the slope is $-b$, to the right it is $+h$. The lowest cost lies exactly at the corner, and no slope there is 0. If you search only for flat places, you will never find it. This is a serious problem, because so many costs in this course have corners.</p>
+<p>What can we say about a corner? The graph bends upward, like a bowl with a sharp bottom. So every line through the corner with a slope <b>between</b> the left and the right slope stays below the graph, and only touches it. The slope 0 lies between $-b$ and $+h$. So a flat line touches the graph from below, and the corner is the lowest point. For bowls with corners, this thought replaces "the slope is 0": it is enough that 0 lies <b>between</b> the two slopes. It will be useful in T8 and S8.</p>
 <div data-ask="20"></div>` },
   { id: 'jump', lens: 'sc', title: 'A jump, and a slope that lies', html: R`
-<p>A truck carries 20 pallets and costs 300 per trip. The cost of $q$ pallets is $300 \cdot \lceil q/20 \rceil$, a staircase. What does one more pallet cost?</p>
-<p>Between the steps the slope is 0. So the derivative says: nothing. For 19 of 20 pallets this is true. But pallet number 21 needs a new truck and costs 300. At the jump there is no derivative at all.</p>
-<p>That a jump can never have a slope is easy to prove. If $f$ has a derivative at $a$, then</p>
+<p>A corner has two slopes. A jump is worse, because there the slope tells you something false. A truck carries 20 pallets and costs 300 per trip. The cost of $q$ pallets is $300 \cdot \lceil q/20 \rceil$, a staircase. What does one more pallet cost?</p>
+<p>Between the steps the slope is 0. So the derivative says: nothing. For 19 of 20 pallets this is true. But pallet number 21 needs a new truck and costs 300. At the jump there is no derivative at all. That a jump can never have a slope is easy to prove. If $f$ has a derivative at $a$, then</p>
 $$f(a + h) - f(a) = \frac{f(a + h) - f(a)}{h} \cdot h \;\longrightarrow\; f'(a) \cdot 0 = 0$$
 <p>So close to $a$ the values come close to $f(a)$. Such a function is called [[continuous::Without jumps: when the input changes a little, the output changes only a little]]. A slope is possible only where there is no jump. The converse is false: the corner has no jump and still no slope.</p>
-<p>What do you do in practice? You choose the size of your question.</p>
-<ul><li><b>Today, one pallet more.</b> Look at the stairs. There is space in the truck: 0. The truck is full: 300.</li><li><b>Next year, 5,000 pallets more.</b> Look from far away. The stairs become a line with the slope $\frac{300}{20} = 15$ per pallet.</li></ul>
-<p>A company that calculates with 0 for each small order will be surprised by its transport bill at the end of the year. A company that calculates with 15 each time will send away customers although the truck has space. Both slopes are right, each for its own question.</p>
+<p>What do you do in practice, if the exact answer is "0, and sometimes 300"? You choose the size of your question. If you ask about <b>one pallet more today</b>, look at the stairs. There is space in the truck: 0. The truck is full: 300. If you ask about <b>5,000 pallets more next year</b>, look from far away. The stairs become a line with the slope $\frac{300}{20} = 15$ per pallet.</p>
+<p>Both slopes are right, each for its own question, and most companies use only one of them. A company that calculates with 0 for each small order will be surprised by its transport bill at the end of the year. A company that calculates with 15 each time will send away customers although the truck has space.</p>
 <div data-ask="21"></div>` },
   { id: 'noise', lens: 'tech', title: 'The computer takes a step', html: R`
-<p>Often there is no formula. The cost comes out of a simulation or a long program. Then the computer does what we did in Part 1: it takes a small step, and divides.</p>
+<p>Often there is no formula at all. The cost comes out of a simulation or a long program. Then the computer does what we did in Part 1: it takes a small step, and divides. It can do this in two ways.</p>
 $$\text{forward:}\quad \frac{f(x + h) - f(x)}{h} \qquad\qquad \text{central:}\quad \frac{f(x + h) - f(x - h)}{2h}$$
-<p>How small should $h$ be? "As small as possible" sounds right, and it is wrong.</p>
-<p><b>Too large.</b> The curve bends. By the formula from Part 5, the forward step has an error of about $\frac{1}{2}f''h$. In the central step this part cancels out, because the bend is the same on both sides. What is left has the size $h^2$. So the central step is much better for the price of one more calculation.</p>
-<p><b>Too small.</b> A computer stores about 16 digits (T1). $f(x + h)$ and $f(x)$ are then almost equal, and in the difference most of the digits are gone. The rest is noise, and you divide this noise by a very small number. {{pyt}}</p>
+<p>How small should $h$ be? After Part 1 the answer seems clear: as small as possible. Move the step in the figure, and look at the right side.</p>
 <div data-fig="noise"></div>
-<p>For a normal formula, $h = 10^{-6}$ (forward) or $10^{-4}$ (central) times the size of $x$ is a good choice. If the function comes from a simulation or from data, the noise is much larger, and the step must be much larger too. For the price of the fruit stall, a step of 0.01 would be nonsense. No owner can measure its effect. She must change the price by 2 or 3.</p>
+<p>The error falls, reaches a lowest point, and rises again. Two different enemies are at work. If the step is <b>too large</b>, the curve bends. By the formula from Part 5, the forward step has an error of about $\frac{1}{2}f''h$. In the central step this part cancels out, because the bend is the same on both sides. What is left has the size $h^2$. So the central step is much better for the price of one more calculation.</p>
+<p>If the step is <b>too small</b>, the computer itself is the problem. It stores about 16 digits (D1). $f(x + h)$ and $f(x)$ are then almost equal, and in the difference most of the digits are gone. You learned in T1 that a difference of two nearly equal numbers is dangerous. The rest is noise, and you divide this noise by a very small number. {{pyt}} In mathematics the limit is perfect. In a machine it is not.</p>
+<p>For a normal formula, $h = 10^{-6}$ (forward) or $10^{-4}$ (central) times the size of $x$ is a good choice. If the function comes from a simulation or from data, the noise is much larger, and the step must be much larger too. For the price of the fruit stall, a step of 0.01 would be nonsense. No owner can measure its effect. She must change the price by 2 or 3, and accept the error of the bend.</p>
 <div data-ask="22"></div>
 <div data-run="2"></div>` },
   { id: 'drill6', lens: 'math', title: 'Practice: corners, jumps and steps', html: R`<div data-drills="25-29"></div>` },
   /* ================= Part 7 ================= */
   { id: 'tub', lens: 'sc', title: 'When is the warehouse full?', html: R`
-<p>Goods come in, goods go out. The stock is what is left inside. Its slope is easy:</p>
+<p>The last part leaves the formulas and looks at people. Goods come in, goods go out. The stock is what is left inside. Its slope is easy:</p>
 $$S'(t) = \text{in}(t) - \text{out}(t)$$
-<p>The figure shows two flows over one day. Before you look at the stock: at which hour is the warehouse fullest?</p>
+<p>Nobody would argue with this line. The figure shows two flows over one day. At which hour is the warehouse fullest? Put the line there before you press the button.</p>
 <div data-fig="tub"></div>
 <p>Most people point to the hour with the most deliveries. But at this hour the stock grows the <b>fastest</b>. It keeps growing as long as more comes in than goes out. The stock is highest where the two curves <b>cross</b>, and there the slope is 0. After that, more goes out than comes in.</p>
 <p>Booth Sweeney and Sterman gave such tasks to students of an elite business school. Their understanding of stocks and flows was poor. {{bth}} So it is not a question of intelligence. It is a habit: we look at a curve and expect that the result has the same shape.</p>
-<p>The same mistake appears in companies every day. "The orders are falling since March, so the backlog must be falling too." No. As long as more orders come in than you finish, the backlog rises, only more slowly. Or: "We reduced the new debts, so we have less debt." The flow became smaller, but the stock still grows.</p>
-<div data-ask="23"></div><div data-ask="24"></div>` },
+<p>The same mistake appears in companies every day. "The orders are falling since March, so the backlog must be falling too." No. As long as more orders come in than you finish, the backlog rises, only more slowly. Or: "We reduced the new debts, so we have less debt." The flow became smaller, but the stock still grows. Whenever somebody argues from a flow to a stock, draw both.</p>
+<div data-ask="23"></div>
+<div data-ask="24"></div>` },
   { id: 'knot', lens: 'sc', title: 'One knot slower?', html: R`
-<p>Back to the ship. A trip has ${fmt(6000)} miles. At the speed $v$ the ship makes $24v$ miles a day, so the trip takes $\frac{250}{v}$ days. Two costs:</p>
-<ul><li>Fuel: $\frac{250}{v}$ days times $0.0125v^3$ tons times 600 dollars: $1{,}875\,v^2$.</li><li>The ship itself, with crew and insurance: 30,000 dollars a day, $\frac{7{,}500{,}000}{v}$.</li></ul>
+<p>Now use the slopes for a decision with real money. Back to the ship. A trip has ${fmt(6000)} miles. At the speed $v$ the ship makes $24v$ miles a day, so the trip takes $\frac{250}{v}$ days. There are two costs. The fuel is $\frac{250}{v}$ days times $0.0125v^3$ tons times 600 dollars, together $1{,}875\,v^2$. The ship itself, with crew and insurance, costs 30,000 dollars a day, together $\frac{7{,}500{,}000}{v}$.</p>
 $$K(v) = 1{,}875\,v^2 + \frac{7{,}500{,}000}{v} \qquad\qquad K'(v) = 3{,}750\,v - \frac{7{,}500{,}000}{v^2}$$
 <p>The ship sails at 18 knots. The captain proposes 17. Put in 18: $K'(18) = 67{,}500 - ${fmt(7.5e6 / 324).replace(',', '{,}')} = ${fmt(TRIPS(18)).replace(',', '{,}')}$. One knot slower saves about 44,000 dollars per trip. Exactly it is ${fmt(TRIP(18) - TRIP(17))}, because the curve bends.</p>
-<p>The sum has two parts with different signs, and this is typical. The faster ship burns more fuel, and it needs fewer days. At 18 knots, the fuel wins this fight three to one. At a lower speed the two parts come closer. Somewhere they are equal, and there no further step helps.</p>
+<p>The slope does more than give a number. It shows the fight behind it. The two parts have different signs. The faster ship burns more fuel, and it needs fewer days. At 18 knots, the fuel wins this fight three to one. At a lower speed the two parts come closer. Somewhere they are equal, and there no further step helps.</p>
 ${tab(['Speed', 'Cost of the trip', 'Slope: fuel', 'Slope: days', 'Together'], [18, 16, 14, 12].map(v => [v + ' knots', fmt(TRIP(v)), '+' + fmt(3750 * v), fmt(-7.5e6 / v / v), (TRIPS(v) > 0 ? '+' : '') + fmt(TRIPS(v))]))}
 <p>Between 14 and 12 knots the sign changes. So the best speed lies between them. You found this without any theory about best points, only with slopes. T8 starts exactly here.</p>
+<p>Before a captain slows down, he should remember the tankers from Part 4. At low speeds the fuel reacts less than the cube says, so the true saving is smaller, and the true best speed is higher than this table suggests.</p>
 <div data-ask="25"></div>` },
   { id: 'talk', lens: 'sc', title: 'How to say a slope in a meeting', html: R`
-<p>Nobody in the meeting wants to hear the word "derivative". But everybody wants to know what one more costs. Translate:</p>
+<p>Nobody in the meeting wants to hear the word "derivative". But everybody wants to know what one more costs. So the last step is a translation, and it is a part of the work, because a slope that nobody understands changes no decision.</p>
 ${tab(['You calculated', 'You say'], [['$K\'(18) = 44{,}352$', '"At today\'s speed, each knot less saves about 44,000 dollars per trip."'], ['$L\'(0.95) = 400$', '"At this dock, one percentage point more work means about four more trucks in the yard."'], ['$G\'(37) = 0$', '"Around 37, small changes of the price do not matter."'], ['$C\'(300) = 16$', '"An order below 16 a piece costs us money, even though our average cost is lower."']])}
-<p>Three rules make such a sentence honest:</p>
+<p>Such a sentence is short, and it is easily misused. Three habits keep it honest, and each of them comes from one part of this lesson:</p>
 <ol><li><b>Say where you stand.</b> "At today's speed". The slope is another one somewhere else.</li><li><b>Say how far it holds.</b> "For one or two knots, not for six."</li><li><b>Give the unit per what.</b> Per trip, per day, per piece. Half of all quarrels in meetings come from a missing "per".</li></ol>
 <div data-essay="1"></div>
 <div data-ask="26"></div>` },
   { id: 'drill7', lens: 'math', title: 'Practice: slopes with a story', html: R`<div data-drills="29-34"></div>` }],
+  mine: [[R`Explain it`, R`Explain to a friend who hates mathematics why the average cost of a cake can fall although each further cake costs more than the one before. Use a kitchen as the example.`], [R`Use it`, R`Find something in your life with a stock and two flows (money on your account, unread messages, clothes to wash). Draw both flows for one week and mark the day on which the stock is highest. Then say what its slope is today.`], [R`Doubt it`, R`Somebody tells you: "Each additional hour of study brings half a point." Where does this slope hold, and where does it stop? Which experiment would show you?`]],
   asks: [
     { q: 'The profit is $G(p) = -3p^2 + 222p - 2520$. At the price 25 it is 1,155, and at 26 it is 1,224. What is the change per 1 at the price 25 with the step 1?', num: 69, tol: .01, hint: 'The difference, divided by the step.', why: '$1224 - 1155 = 69$. The slope at 25 itself is $222 - 150 = 72$. The step of 1 hides 3 of it.' },
     { q: 'What is the slope of the profit at the price 40?', num: -18, tol: .01, hint: '$222 - 6p$.', why: '$222 - 240 = -18$. At 40 a higher price loses money: about 18 a day for 1 thousand more.' },
