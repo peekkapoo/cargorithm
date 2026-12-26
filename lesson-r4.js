@@ -144,7 +144,7 @@ ${tab(['M', 'y in the answer', 'Cost of the order (should be 100)'], [['1,000', 
 <p class="key">Never write a big M. Write the smallest number that is always true, and write it for each row.</p>
 <div data-ask="8"></div>` },
   { id: 'tight', lens: 'math', title: 'Say it more exactly', html: R`
-<p>From 0.012 to 60 to 124.75, and the truth is 230. Can we close the rest? Not with a smaller $M$, because these are already the smallest. We need another idea, and it is worth to go through it slowly, because it is the most typical idea of good modelers.</p>
+<p>From 0.012 to 60 to 124.75, and the truth is 230. Can we close the rest? Not with a smaller $M$, because these are already the smallest. We need another idea, and it is worth going through it slowly, because it is the most typical idea of good modelers.</p>
 <p>Ask what is wrong with the relaxation now. In month 1 it can order 40 pieces for this month and pay for 40 of 200, a fifth of an order. The switch only looks at the <b>sum</b> that comes. It does not notice that month 1 gets everything that it needs, while the door is open only a fifth. So do not only say how much comes in month $s$. Say <b>for which month</b> it is. Let $z_{st}$ be the share of the demand of month $t$ that is ordered in month $s$. Then:</p>
 $$\sum_{s \le t} z_{st} = 1 \qquad\text{and}\qquad z_{st} \le y_s$$
 <p>In words: the demand of each month must come from somewhere, and from month $s$ only if there is an order in $s$. If the door is open a fifth, each month can get at most a fifth of its demand through it. There is no $M$ at all, because a share is never larger than 1. The price is size. The model has 27 numbers and 27 rows, and not 18 and 12. Normally you would say that a larger model is slower. Look:</p>

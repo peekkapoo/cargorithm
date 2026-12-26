@@ -42,183 +42,175 @@ Lessons.r7 = { code: 'R7', title: 'Vehicle routing', cpim: null,
     ['The driver', ['orion', 'knows', 'report', 'drill7'], 55, 'You will calculate what a system for 55,000 drivers brings, and why good plans are ignored.']],
   sections: [
     { id: 'truck', lens: 'sc', title: 'Every morning at six', html: R`
-<p>The warehouses of R6 stand for ten years. The tours of this lesson live for one day. Each morning the orders are new, and at six o'clock somebody must say which truck drives where, and in which order.</p>
-<p>This step is called the last mile, and it is the expensive one. On the way from the port, a truck carries 20 tons to one place. On the last mile, it stops 100 times and gives away 2 kg each time.</p>
-<p>Begin with one truck. It leaves the depot, visits all customers once and comes back. Which order is the shortest? This is the [[traveling salesman problem::Find the shortest tour that visits every place once and returns to the start]].</p>
-<p>How many tours are there? The first customer can be any of $n$, the second any of the other $n - 1$, and so on. Each tour can be driven in two directions, so half of them are the same:</p>
+<p>The warehouses of R6 stand for ten years. The tours of this lesson live for one day. Each morning the orders are new, and at six o'clock somebody must say which truck drives where, and in which order. A mistake in R6 is expensive once. A mistake here is small, and it is repeated every morning.</p>
+<p>This step is called the last mile, and it is the expensive one. On the way from the port, a truck carries 20 tons to one place. On the last mile, it stops 100 times and gives away 2 kg each time. You know from S20 what this means: the trip costs, and not the ton, and here a trip is divided among very small things.</p>
+<p>Begin with one truck. It leaves the depot, visits all customers once and comes back. Which order is the shortest? This is the [[traveling salesman problem::Find the shortest tour that visits every place once and returns to the start]]. A child can understand it, and it is the most studied problem of the whole field. Why is it difficult? Count the tours. The first customer can be any of $n$, the second any of the other $n - 1$, and so on. Each tour can be driven in two directions, so half of them are the same:</p>
 $$\frac{n!}{2} \qquad n = 5:\ 60 \qquad n = 10:\ 1{,}814{,}400 \qquad n = 20:\ 1.2 \cdot 10^{18}$$
-<p>With a million tours per second, 20 customers need 38,000 years. A normal truck has more than 20.</p>
+<p>With a million tours per second, 20 customers need 38,000 years. A normal truck has more than 20. In R4 each new decision doubled the work. Here the twentieth customer multiplies it by 20. So trying is hopeless, and the lesson has three tasks: to find a good tour quickly, to know how good it is, and at the end to ask whether the shortest tour is really what we want.</p>
 <div data-ask="0"></div>` },
     { id: 'nearest', lens: 'tech', title: 'Always to the nearest', html: R`
-<p>What would you do as a driver? Look around and go to the nearest customer that is still open. Then again. This rule is called [[nearest neighbor::Build a tour by always going to the nearest place that was not visited yet]].</p>
-<p>We test it on a famous problem: 52 places in Berlin, from a collection that researchers have used since 1991. {{rei}} Everybody in the world works on the same numbers, so everybody can compare. The best tour is known: <b>7,542</b>.</p>
+<p>What would you do as a driver, without any mathematics? Look around and go to the nearest customer that is still open. Then again. This rule is called [[nearest neighbor::Build a tour by always going to the nearest place that was not visited yet]]. Is it good?</p>
+<p>To answer this, we must compare it with something. So take a famous problem: 52 places in Berlin, from a collection that researchers have used since 1991. {{rei}} Everybody in the world works on the same numbers, so everybody can compare. The best tour is known: <b>7,542</b>.</p>
 ${tab(['Tour', 'Length', 'Longer than the best'], [['A random order', '29,800', '+295%'], ['Nearest neighbor, from place 0', '8,980', '+19%'], ['Nearest neighbor, from the worst place', '10,298', '+37%'], ['Nearest neighbor, from the best place', '8,181', '+8%']])}
-<p>So the rule is much better than chance. And look at its weakness: at the beginning it finds short ways. But it leaves some places behind, and at the end it must collect them with long trips. You know this from R5 and R6. Greedy rules pay at the end.</p>
-<p>Click on different places to begin there. How much does the length change, although the rule stays the same? That difference is pure luck.</p>
+<p>The rule is much better than chance. But look at the last three lines. It is the same rule and the same city, and the result lies between 8% and 37%. Click on different places to begin there, and watch especially the last roads of each tour.</p>
 <div data-fig="tour"></div>
+<p>At the beginning the rule finds wonderful short ways. But it leaves some places behind, because something else was a little nearer. At the end it must collect them with long trips. You know this from the paper mills of R5 and from the second warehouse of R6. A greedy rule looks at what a step costs, and never at what it leaves for later. It pays at the end.</p>
 <div data-run="0"></div>` },
     { id: 'try', lens: 'math', title: 'You against the computer', html: R`
-<p>Before you learn the methods, try it yourself. Click the points in the order of your tour.</p>
+<p>Before you learn better methods, try it yourself. This is not only a pause. You will understand the methods much better if you have felt what is difficult. Click the points in the order of your tour, and observe your own eyes: what do you look at?</p>
 <div data-fig="hand"></div>
-<p>Most people are surprisingly good at this. With 12 points they are often within 5% of the best tour. Our eyes see the outside, and they do not like crossings. Remember this for Part 7: a driver with a map in his head is a strong competitor for your program.</p>
-<p>But with 100 points nobody can do it any more. And people cannot do it with trucks, weights and opening hours at the same time, every morning, in ten minutes.</p>
+<p>Most people are surprisingly good at this. With 12 points they are often within 5% of the best tour. And they do not use the rule of the nearest neighbor. Our eyes see the <b>outside</b> of the cloud first, and they do not like crossings. We feel that something is wrong before we can say what. Remember this for Part 7: a driver with a map in his head is a strong competitor for your program.</p>
+<p>But with 100 points nobody can do it any more. And people cannot do it with trucks, weights and opening hours at the same time, every morning, in ten minutes. So it would be good to teach the computer what our eyes know. Let us begin with the crossings.</p>
 <div data-ask="1"></div>` },
     { id: 'drill1', lens: 'math', title: 'Practice: tours', html: '<div data-drills="0-3"></div>' },
     { id: 'cross', lens: 'math', title: 'Crossing roads are always wrong', html: R`
-<p>Look at a tour in which two roads cross: from $a$ to $b$, and from $c$ to $d$. Call the crossing point $x$.</p>
+<p>Your eyes do not like a tour in which two roads cross. Are they right, or is it only not beautiful? Take such a tour. One road leads from $a$ to $b$, a later one from $c$ to $d$, and they meet in a point $x$.</p>
 <p><b>Proof that this can be shorter.</b> Drive from $a$ to $c$ and from $b$ to $d$ instead. The straight way from $a$ to $c$ is at most as long as the way over $x$. The same holds for $b$ to $d$:</p>
 $$|ac| + |bd| \ \le\ \big(|ax| + |xc|\big) + \big(|bx| + |xd|\big) = \big(|ax| + |xb|\big) + \big(|cx| + |xd|\big) = |ab| + |cd|$$
-<p>So the new tour is not longer, and in fact shorter. $\blacksquare$ The piece between $b$ and $c$ is now driven in the other direction. That is all.</p>
-<p>This gives a method. Take any two roads of the tour, cut them, and connect the ends in the other way. If it is shorter, keep it. Repeat until nothing helps. It is called [[2-opt::Improve a tour: take out two roads, turn around the piece between them, and keep the change if it is shorter]], and G. A. Croes described it in 1958. {{cro}}</p>
+<p>So the new tour is not longer, and in fact shorter. $\blacksquare$ Your eyes were right, always, in every city, as long as distances are straight lines. The best tour never crosses itself.</p>
+<p>Look at what has happened to the tour. The piece between $b$ and $c$ is now driven in the other direction. That is all. And this gives us more than a rule about beauty. It gives a <b>method</b>. Take any two roads of the tour, whether they cross or not, cut them, and connect the ends in the other way. If it is shorter, keep it. Repeat until nothing helps. It is called [[2-opt::Improve a tour: take out two roads, turn around the piece between them, and keep the change if it is shorter]], and G. A. Croes described it in 1958. {{cro}}</p>
 $$\text{gain} = d(a, b) + d(c, d) - d(a, c) - d(b, d)$$
-<p>Four numbers, and nothing else in the tour matters. For 52 places there are about 1,300 pairs. A computer tests them in less than a millisecond.</p>
-<p>In Berlin: from 8,980 to <b>7,842</b> in 11 steps. Now we are 4% above the best tour.</p>
+<p>Four numbers, and nothing else in the tour matters. This is why the method is so fast. We need not calculate a new tour, only the difference. For 52 places there are about 1,300 pairs, and a computer tests them in less than a millisecond. In Berlin it goes from 8,980 to <b>7,842</b> in 11 steps. Now we are 4% above the best tour.</p>
 <div data-run="1"></div>
 <div data-ask="2"></div>` },
     { id: 'shift', lens: 'tech', title: 'Move a stop', html: R`
-<p>No crossing is left. Is the tour the best one now? Not yet. Perhaps one customer simply lies in the wrong place of the order. Take him out, and put him between two others:</p>
+<p>No crossing is left. Is the tour the best one now? Not yet. Go back to the figure and untie all knots. Some places still look wrong, although nothing crosses. A single customer lies beside another street, and the truck makes a small detour for him at the wrong time of the day. Take him out, and put him between two others:</p>
 $$\text{gain} = \underbrace{d(p, u) + d(u, n) - d(p, n)}_{\text{saved here}} - \underbrace{\big(d(i, u) + d(u, j) - d(i, j)\big)}_{\text{paid there}}$$
 <p>Do the same with two or three neighbors together. In Berlin this brings 7,749, which is 2.7% above the best tour.</p>
-<p>Such small changes are called <b>moves</b>, and all tours that you can reach with one move are the [[neighborhood::All plans that can be reached from a plan with one small change]] of a tour. You choose which moves are allowed. More kinds of moves find better tours and need more time. The best programs for the traveling salesman use moves with five or more roads at once, and they are usually less than 1% away from the best tour, even with 100,000 places.</p>
+<p>Now we have two kinds of small changes, and it is worth seeing what they have in common. Such small changes are called <b>moves</b>, and all tours that you can reach with one move are the [[neighborhood::All plans that can be reached from a plan with one small change]] of a tour. The method is always the same: look at all neighbors, go to a better one, and stop when there is none. You have done it in R5, where a move was a circle in a table, and in R6, where it was a warehouse that changes its city. Only the word "small" is your decision. More kinds of moves find better tours and need more time. The best programs for the traveling salesman use moves with five or more roads at once, and they are usually less than 1% away from the best tour, even with 100,000 places.</p>
 <div data-ask="3"></div>` },
     { id: 'valley', lens: 'math', title: 'Stuck in a valley', html: R`
-<p>At 7,749 no single move helps. Still there is a better tour. You know the picture from T14: we stand at the lowest point of a valley, but there are deeper valleys behind the mountains.</p>
+<p>At 7,749 no single move helps. In R5 this was the end, and we had a proof: if no circle helps, the plan is the best. Is it the same here? No, and the difference is important. There is a better tour, and we cannot reach it with one step. You know the picture from T14. We stand at the lowest point of a valley, but there are deeper valleys behind the mountains. The mills of R5 had only one valley. The salesman has very many.</p>
 <p>The simplest way out is to begin again somewhere else. Berlin has 52 places, so nearest neighbor gives 52 different tours. Improve each one:</p>
 ${tab(['Method', 'Best of 52 starts'], [['Only nearest neighbor', '8,181'], ['And 2-opt', '7,657'], ['And moving stops', '<b>7,542</b>']])}
-<p>The best tour of the world, found by a program of 30 lines in a tenth of a second. Most of the 52 starts end somewhere above 7,700, but some of them land in the right valley.</p>
-<p>In R13 you will learn cleverer ways out: to accept bad steps sometimes, or to shake the tour a little and not completely. For now, one thing is important. We found 7,542. But how do we <b>know</b> that nobody can find 7,500?</p>
+<p>The best tour of the world, found by a program of 30 lines in a tenth of a second. Most of the 52 starts end somewhere above 7,700, but some of them land in the right valley. Look at the table from top to bottom. The first line needs luck. The second and the third make the valleys wider, so less luck is enough.</p>
+<p>In R13 you will learn cleverer ways out: to accept bad steps sometimes, or to shake the tour a little and not completely. But there is a question that no shaking can answer. We found 7,542. How do we <b>know</b> that nobody can find 7,500? We have looked at some thousand tours of $10^{65}$. The word "best" in our table is borrowed from somebody else. The next part earns it.</p>
 <div data-ask="4"></div>` },
     { id: 'drill2', lens: 'math', title: 'Practice: improving', html: '<div data-drills="4-8"></div>' },
     { id: 'limits', lens: 'math', title: 'A floor under the tour', html: R`
-<p>To judge a tour, you need a number that <b>every</b> tour must exceed. There are easy ones.</p>
-<p><b>The tree.</b> Take a tour and remove one road. What is left connects all places. So the tour is longer than the cheapest way to connect all places. This is the [[minimum spanning tree::The cheapest set of connections that joins all places. It has no circles]], and it is easy to find: always add the shortest road that connects something new. (This is a greedy rule that is never wrong. There are such miracles.) For Berlin: 6,078.</p>
-<p>Test the tree with four places at the corners of a square with side 1. The cheapest tree has three sides, 3. The best tour has all four, 4. So the floor is right, but it is 25% too low. A tour must come home, and the tree does not know it.</p>
-<p><b>Two roads per place.</b> Each place has one road in and one road out. The two shortest ones cost at least so much. Add this over all places and divide by two, because each road is counted at both ends.</p>
-<p>So the truth lies between 6,078 and 7,542. This is a proof, but a weak one: our tour could still be 24% too long. We need a higher floor.</p>
+<p>To judge a tour, you need a number that <b>every</b> tour must exceed, also those that you have never seen. In R4 such a number came from an easier problem. What is an easier problem than a tour?</p>
+<p>Take a tour and remove one road. What is left connects all places. So the tour is longer than the cheapest way to <b>connect</b> all places, without the wish to drive around. This is the [[minimum spanning tree::The cheapest set of connections that joins all places. It has no circles]], and it is easy to find: always add the shortest road that connects something new. (This is a greedy rule that is never wrong. There are such miracles.) For Berlin: 6,078.</p>
+<p>Test the tree with four places at the corners of a square with side 1. The cheapest tree has three sides, 3. The best tour has all four, 4. So the floor is right, but it is 25% too low. You see why: a tour must come home, and the tree does not know it. It ends in many places from which a truck would have to drive back.</p>
+<p>So use what the tree forgets. In a tour, each place has one road in and one road out, and they cost at least as much as its two shortest roads. Add this over all places and divide by two, because each road is counted at both ends. This is another floor, and it forgets something else: whether the roads hang together.</p>
+<p>The truth lies between 6,078 and 7,542. This is a proof, but a weak one: our tour could still be 24% too long. We need a higher floor. And the two floors give an idea. One knows "connected", the other one knows "two roads". A good model should know both.</p>
 <div data-ask="5"></div>` },
     { id: 'pieces', lens: 'math', title: 'A model that forgets something', html: R`
-<p>Write a linear program. For each pair of places, $x_{ij}$ says if this road is in the tour. 52 places have 1,326 pairs. Each place needs two roads:</p>
+<p>Write a linear program, and begin with "two roads". For each pair of places, $x_{ij}$ says if this road is in the tour. 52 places have 1,326 pairs. Each place needs two roads:</p>
 $$\min \sum_{i < j} d_{ij}\,x_{ij} \qquad \sum_{j} x_{ij} = 2 \ \text{ for each place } i \qquad 0 \le x_{ij} \le 1$$
-<p>The solver says 7,163. This is already a better floor. But look at the picture of the answer:</p>
+<p>The solver now chooses all roads <b>together</b>, and not separately for each place. It says 7,163. This is already a much better floor. But look at the picture of the answer. What would the driver say?</p>
 <div data-fig="pieces"></div>
-<p>It is not one tour. It is four separate pieces! Each place has its two roads, and the model is happy. Nobody told it that the truck cannot jump from one piece to the next.</p>
-<p>So tell it. For any group $S$ of places: if the roads inside $S$ form a closed round, there are $|S|$ of them. Forbid this:</p>
+<p>It is not one tour. It is four separate pieces! Each place has its two roads, and the model is happy. Nobody told it that the truck cannot jump from one piece to the next. A model is not stupid when it does this. It has used every freedom that we have left open.</p>
+<p>So close it. For any group $S$ of places: if the roads inside $S$ form a closed round, there are $|S|$ of them. Forbid this:</p>
 $$\sum_{i, j \in S} x_{ij} \le |S| - 1$$
-<p>This rule is called [[subtour elimination::A rule that forbids a closed round inside a group of places]]. It is correct for every tour. But there is one for each group, and 52 places have $2^{52}$ groups. That is 4.5 million billion rules. Impossible?</p>
+<p>This rule is called [[subtour elimination::A rule that forbids a closed round inside a group of places]]. It is correct for every tour. So write it down for each group, and we are finished? Count first. 52 places have $2^{52}$ groups. That is 4.5 million billion rules. We have a perfect model that nobody can write down.</p>
 <div data-ask="6"></div>` },
     { id: 'four', lens: 'tech', title: 'Four rules are enough', html: R`
 <p>Here is the idea that changed operations research. In 1954 George Dantzig, Ray Fulkerson and Selmer Johnson had a map with 49 cities of the United States. {{dfj}} They did not write down all rules. They solved the model <b>without</b> them, looked at the picture, and added only the rules that were broken. Then they solved it again. They did it by hand, and they proved that their tour was the shortest.</p>
-<p>Do the same for Berlin. The first answer has four pieces. Forbid these four, and solve again. The new answer is one closed tour, all numbers are 0 or 1, and its length is <b>7,542</b>.</p>
-<p>Finished. The model with four rules is a floor for all tours, and it is as high as our tour. So the tour is the best of $10^{65}$. The whole proof consists of 52 simple rules and four sentences.</p>
-<p>Is it allowed to leave out rules and then speak of a proof? Yes, and the direction is what matters. A model with fewer rules allows more plans, so its best value can only be lower or equal (R4). If its answer happens to keep all the rules that we left out, it is a real tour. And no real tour can be shorter than the best one of a larger collection.</p>
+<p>Do the same for Berlin. The first answer has four pieces. Forbid these four, and solve again. Press the second button in the last figure. The new answer is one closed tour, all numbers are 0 or 1, and its length is <b>7,542</b>. Finished. The model with four rules is a floor for all tours, and it is as high as our tour. So the tour is the best of $10^{65}$. The whole proof consists of 52 simple rules and four sentences.</p>
+<p>A good student does not believe this so quickly. We have left out more than four million billion rules. May one do this and then speak of a proof? Yes, and the direction is what matters. A model with fewer rules allows <b>more</b> plans, so its best value can only be lower or equal (R4). If its answer happens to keep all the rules that we left out, it is a real tour. And no real tour can be shorter than the best one of a larger collection. The missing rules would not have changed anything.</p>
 <p class="key">You do not need all rules. You need the ones that hurt.</p>
-<p>It does not always go so well. Usually you need several rounds, some broken numbers stay, and then the tree of R4 must help. But with this idea, researchers have solved problems with tens of thousands of places exactly. And you have met it already: the cuts in R4 were the same trick.</p>
+<p>It does not always go so well. Usually you need several rounds, some broken numbers stay, and then the tree of R4 must help. But with this idea, researchers have solved problems with tens of thousands of places exactly. And you have met it already: the cuts in R4 were the same trick. In R13 we turn it around, and leave out <b>variables</b> until somebody needs them.</p>
 <div data-run="2"></div>
 <div data-ask="7"></div>` },
     { id: 'drill3', lens: 'math', title: 'Practice: floors and rules', html: '<div data-drills="9-13"></div>' },
     { id: 'saving', lens: 'math', title: 'What do two customers save together?', html: R`
-<p>One truck is not enough. Each truck carries 100 boxes, and the customers need 410. Now two questions are mixed: <b>who</b> goes on which truck, and in <b>which order</b>. George Dantzig and John Ramser first wrote it down in 1959, for trucks that bring gasoline to filling stations. {{dra}} It is the [[vehicle routing problem::Serve all customers from a depot with several trucks of limited size, with as few kilometers as possible]].</p>
-<p>Begin with a stupid plan: every customer gets his own truck. Out, back, out, back. Then join two customers $i$ and $j$ into one trip. What do you save?</p>
+<p>One truck is not enough. Each truck carries 100 boxes, and the customers need 410. Now two questions are mixed: <b>who</b> goes on which truck, and in <b>which order</b>. If you knew the first, the second would be a small salesman for each truck. If you knew the second, the first would be easy, too. But each depends on the other. George Dantzig and John Ramser first wrote it down in 1959, for trucks that bring gasoline to filling stations. {{dra}} It is the [[vehicle routing problem::Serve all customers from a depot with several trucks of limited size, with as few kilometers as possible]].</p>
+<p>How do you begin? With a stupid plan that is allowed: every customer gets his own truck. Out, back, out, back. Then ask for the smallest improvement. Join two customers $i$ and $j$ into one trip. What do you save?</p>
 $$\underbrace{2d_{0i} + 2d_{0j}}_{\text{two trips}} - \underbrace{(d_{0i} + d_{ij} + d_{j0})}_{\text{one trip}} = \boxed{\,s_{ij} = d_{0i} + d_{0j} - d_{ij}\,}$$
-<p>One way home and one way out disappear, and the road between the two is new. The saving is large if both are <b>far from the depot and close to each other</b>. This is what every dispatcher knows by feeling: first put together the far customers in the same corner.</p>
+<p>One way home and one way out disappear, and the road between the two is new. Read what the formula wants. The saving is large if both are <b>far from the depot and close to each other</b>. This is what every dispatcher knows by feeling: first put together the far customers in the same corner. A nearest neighbor that begins at the depot does the opposite. It first takes the near ones, and the far ones are left for the end.</p>
 <p>Test the formula at its ends. If both customers live in the same house, $d_{ij} = 0$, and you save one complete trip. If they lie on opposite sides of the depot, then $d_{ij} = d_{0i} + d_{0j}$, and you save nothing: the truck passes the depot anyway. It is never negative as long as the direct way is not longer than a detour.</p>
 <div data-ask="8"></div>` },
     { id: 'merge', lens: 'tech', title: 'Join, join, join', html: R`
-<p>G. Clarke worked at a cooperative in Manchester. In 1964 he and J. W. Wright turned this formula into a rule that is still inside many programs: {{clw}}</p>
+<p>A formula for two customers is not yet a plan for 31. G. Clarke worked at a cooperative in Manchester. In 1964 he and J. W. Wright turned this formula into a rule that is still inside many programs: {{clw}}</p>
 <ol><li>Calculate the saving for each pair, and sort them. The largest comes first.</li>
 <li>Go down the list. Join the two trips if the pair is on different trips, if both customers are at an <b>end</b> of their trip (next to the depot), and if the load still fits.</li></ol>
-<p>Our problem is again a famous one, with 31 customers. {{aug}} The stupid plan has 3,744 km. After 26 joins there are five trips, and <b>842</b> km.</p>
-<p>Go forward join by join. The first ones are far away from the depot. When do the savings become small, and which customers are left at the end?</p>
+<p>The conditions in the second step look technical. Why must both customers be at an end of their trip? Because the formula has counted that a way to the depot disappears. A customer in the middle has no way to the depot, so there is nothing to save.</p>
+<p>Our problem is again a famous one, with 31 customers. {{aug}} The stupid plan has 3,744 km. After 26 joins there are five trips, and <b>842</b> km. Go forward join by join. The first ones are far away from the depot. When do the savings become small, and which customers are left at the end?</p>
 <div data-fig="save"></div>
 <div data-run="3"></div>
 <div data-ask="9"></div>` },
     { id: 'gap', lens: 'math', title: 'The last seven percent', html: R`
-<p>The best plan is known: 784. So the savings rule is 7.4% too long. Where does it lose?</p>
-<p>It is greedy. At the end, one trip has only 38 boxes, because the last customers did not fit anywhere. And a join is never taken back.</p>
-<p>Now improve, with the moves from Part 2 and some new ones:</p>
-<ul><li>Inside a trip: untie crossings, move a stop.</li><li>Between two trips: give a customer to the other truck, or exchange two.</li><li>Cut two trips and connect the front of one with the end of the other.</li></ul>
-<p>This brings 827. Then no single move helps, and we are still 5.5% away. The trucks are too full to change one customer at a time: with 410 of 500 boxes, there is little air. This is the general experience. <b>The fuller the trucks, the harder the problem.</b> It is a knapsack (R4) and a salesman at the same time.</p>
-<p>So for five trucks we already need better methods, and they come in R13. In practice a gap of 5% is often fine. Your data about traffic is worse than that.</p>
+<p>The best plan is known: 784. So the savings rule is 7.4% too long. Where does it lose? Look at the last joins in the figure. One trip has only 38 boxes, because the last customers did not fit anywhere. And a join is never taken back. It is a much cleverer greedy rule than the nearest neighbor, but it is a greedy rule.</p>
+<p>So do what you did in Part 2, and improve it with moves. Inside a trip you know them already: untie crossings, move a stop. Now there are new ones <b>between</b> two trips. Give a customer to the other truck, or exchange two. Or cut two trips and connect the front of one with the end of the other. All of them ask the same question as before: does a small change help?</p>
+<p>This brings 827. Then no single move helps, and we are still 5.5% away. In Berlin we came much nearer. Why is it so hard with only five trucks? The trucks are too full to change one customer at a time: with 410 of 500 boxes, there is little air. Many good moves are forbidden, because the box does not fit. This is the general experience. <b>The fuller the trucks, the harder the problem.</b> It is a knapsack (R4) and a salesman at the same time.</p>
+<p>Better methods come in R13. In practice a gap of 5% is often fine, and you know how to judge it (R4): compare it with your data. What you know about the traffic of tomorrow morning is worse than that.</p>
 <div data-ask="10"></div>` },
     { id: 'drill4', lens: 'sc', title: 'Practice: many trucks', html: '<div data-drills="14-18"></div>' },
     { id: 'clock', lens: 'sc', title: 'The baker closes at 8:45', html: R`
-<p>Until now a tour had a length. Now it also has a clock. Five customers, 10 minutes of work at each door, and the truck leaves at 8:00:</p>
+<p>Until now a tour had a length. Now it also has a clock, and this changes more than you expect. Five customers, 10 minutes of work at each door, and the truck leaves at 8:00:</p>
 ${tab(['Customer', 'Open'], MORNING.slice(1).map(m => [m[0], `${hour(m[3])} to ${hour(m[4])}`]))}
-<p>Follow a tour with two numbers per stop. If you come too early, you wait. If you come too late, somebody is angry:</p>
+<p>Follow a tour with two numbers per stop, when you arrive and when you may begin. If you come too early, you wait. If you come too late, somebody is angry:</p>
 $$\text{start}_j = \max\big(\text{open}_j,\ \text{start}_i + \text{work}_i + d_{ij}\big) \qquad \text{start}_j \le \text{close}_j$$
-<p>Try to find a good order yourself before you press the second button. Begin with the customer who closes first, and see why this alone is not enough.</p>
+<p>The maximum is the same as in the critical path of R5: you begin when the last of two things is ready. Try to find a good order yourself before you press the second button. Begin with the customer who closes first, and see why this alone is not enough.</p>
 <div data-fig="clock"></div>
 <p>The shortest tour takes ${SHORTM[1].drive} minutes of driving: ${SHORTM[0].map(i => MORNING[i][0]).join(', ')}. But it comes to the school 52 minutes too late, and to the office 38. Of all 120 orders, only <b>one</b> is on time: ${GOODM[0].map(i => MORNING[i][0]).join(', ')}, with ${GOODM[1].drive} minutes. That is ${pc(GOODM[1].drive / SHORTM[1].drive - 1)} more driving, and on the map it looks crazy.</p>
-<p>So do not laugh at a tour that goes back and forth. Ask for the opening hours first.</p>
+<p>So do not laugh at a tour that goes back and forth, and do not believe your eyes any more. They see distances. They do not see opening hours. Ask for these first.</p>
 <div data-ask="11"></div>` },
     { id: 'insert', lens: 'tech', title: 'Where does he fit in?', html: R`
-<p>With a clock, turning a piece of the tour around is almost never allowed. The savings rule also has problems. Another idea works better: begin with an empty tour, and <b>insert</b> one customer after the other. For each customer $u$, test all places between two stops $i$ and $j$:</p>
+<p>Do our methods still work with a clock? Think of 2-opt. It turns a piece of the tour around, so all customers in this piece get another time, and almost always one of them is closed. The savings rule has similar problems. We need a move that disturbs the others as little as possible.</p>
+<p>So another idea works better: begin with an empty tour, and <b>insert</b> one customer after the other. For each customer $u$, test all places between two stops $i$ and $j$:</p>
 $$\text{additional way} = d_{iu} + d_{uj} - d_{ij}$$
-<p>But first test if everybody after him is still on time. If you delay the first stop by 10 minutes, all later stops move, until a pause swallows the delay. If no place works, open a new truck.</p>
+<p>But first test if everybody after him is still on time. If you delay the first stop by 10 minutes, all later stops move, until a pause swallows the delay. So a pause in a tour is not only lost time. It is a safety stock of minutes. If no place works, open a new truck.</p>
 <p>Marius Solomon compared such rules in 1987, and he built the test problems that everybody uses today. {{smn}} Take the first 25 customers of his first problem. Our simple program inserts them in the order of the file and gets three trucks with 191.3 km. This is exactly the best plan that is known.</p>
-<p>Do not be too proud. In this problem the customers lie in three clear groups, and the opening hours fit to them. Solomon also made problems with random places. There, simple insertion is often 20% too long. <b>Always ask what the test problem looks like.</b></p>
+<p>Do not be too proud. When a simple rule finds the best plan, look at the problem before you praise the rule. Here the customers lie in three clear groups, and the opening hours fit to them. Solomon also made problems with random places. There, simple insertion is often 20% too long. <b>Always ask what the test problem looks like</b>, especially when somebody wants to sell you a program.</p>
 <div data-run="4"></div>
 <div data-ask="12"></div>` },
     { id: 'windows', lens: 'sc', title: 'A promise is expensive', html: R`
-<p>Every opening hour is a wall in your tour. A few of them do no harm. Many of them, and short ones, decide everything. The planner then has no choice left, and the trucks drive through the city three times a day.</p>
-<p>So before you optimize, look at where the windows come from:</p>
-<p>Some are real: a school, a market, a road that is closed for trucks from 7 to 9. Some are only old: "They wanted it before 10, in 2015." And some are gifts from sales: "Between 14:00 and 14:30, of course, no problem." In the computer, all three look the same.</p>
-<p>A window that nobody needs costs you money every day. The cheapest optimization is often a telephone call: "Would 9 to 12 also be possible?" In Part 6 you will calculate what such a gift costs.</p>
+<p>We have taken the opening hours as a fact, like the distances. Are they? Every opening hour is a wall in your tour. A few of them do no harm. Many of them, and short ones, decide everything. The planner then has no choice left, and the trucks drive through the city three times a day.</p>
+<p>So before you optimize, look at where the walls come from. Some are real: a school, a market, a road that is closed for trucks from 7 to 9. Some are only old: "They wanted it before 10, in 2015." And some are gifts from sales: "Between 14:00 and 14:30, of course, no problem." In the computer, all three look the same. The best algorithm in the world will respect a wall that nobody needs any more, and it will do so perfectly.</p>
+<p>A window that nobody needs costs you money every day. The cheapest optimization is often a telephone call: "Would 9 to 12 also be possible?" You have learned to question the $M$ in a model and the rows of a model. The data deserve the same question. In Part 6 you will calculate what such a gift costs.</p>
 <div data-ask="13"></div>` },
     { id: 'drill5', lens: 'sc', title: 'Practice: the clock', html: '<div data-drills="19-23"></div>' },
     { id: 'root', lens: 'math', title: 'How long is a tour that nobody has planned?', html: R`
-<p>You plan next year. How many trucks do you need for 40,000 customers whose addresses you do not know? You cannot calculate tours. You need a formula.</p>
-<p>Think about it. $n$ customers are spread over an area $A$. Each one has a small region for himself, of size $A / n$. The next customer is about as far away as this region is wide: $\sqrt{A / n}$. A tour has $n$ such steps:</p>
+<p>Now leave the morning, and think about next year. How many trucks do you need for 40,000 customers whose addresses you do not know? You cannot calculate tours without addresses. It seems that nothing can be said. But try.</p>
+<p>$n$ customers are spread over an area $A$. Each one has a small region for himself, of size $A / n$. The next customer is about as far away as this region is <b>wide</b>, and the side of a square is the root of its area: $\sqrt{A / n}$. A tour has $n$ such steps:</p>
 $$L \approx k \cdot n \cdot \sqrt{\frac{A}{n}} = k\,\sqrt{n A}$$
-<p>In 1959 Jillian Beardwood, John Halton and John Hammersley proved that this is not only an idea. For large $n$, the best tour through random points really grows like $\sqrt{nA}$. {{bhh}} The number $k$ comes from simulations: about 0.7124. With few customers the border of the area counts, too, and $k$ is a bit larger:</p>
+<p>This is only a rough picture. In 1959 Jillian Beardwood, John Halton and John Hammersley proved that it is right. For large $n$, the best tour through random points really grows like $\sqrt{nA}$. {{bhh}} The number $k$ comes from simulations: about 0.7124. With few customers the border of the area counts, too, and $k$ is a bit larger:</p>
 ${tab(['Customers', 10, 20, 40, 80, 'very many'], [['k', '0.92', '0.86', '0.83', '0.81', '0.71']])}
-<p>Four times as many customers make the tour only <b>twice</b> as long. So the way per customer is halved. This is the most important sentence about delivery.</p>
+<p>What does the root say? Four times as many customers make the tour only <b>twice</b> as long. So the way per customer is halved. This is the most important sentence about delivery. Before you go on, test it: read the length for 20 customers, predict the one for 80, and look.</p>
 <div data-fig="root"></div>
 <div data-run="5"></div>
 <div data-ask="14"></div>` },
     { id: 'fleet', lens: 'sc', title: 'A formula for a whole fleet', html: R`
-<p>With several trucks there are two parts. Each truck drives to its region and back: $2r$, where $r$ is the average distance from the depot. And then it drives from door to door. Carlos Daganzo put both together in 1984: {{dag}}</p>
+<p>One tour through 40,000 customers does not exist. With several trucks there are two parts, and they behave quite differently. Each truck drives to its region and back: $2r$, where $r$ is the average distance from the depot. This is a fixed cost, as in S20. And then it drives from door to door, by the rule of the root. Carlos Daganzo put both together in 1984: {{dag}}</p>
 $$\boxed{\,L \approx 2r\,\frac{N}{C} + 0.57\,\sqrt{N A}\,}$$
-<p>$N$ customers, $C$ customers per truck. The second part has a smaller number than 0.71, because the trucks go out and come back on different ways, and serve customers on both.</p>
-<p>Test it on the problem of Part 4. The 31 customers are 60.4 km away from the depot on average. They need 4.1 full trucks. The area is $97 \cdot 95$:</p>
+<p>There are $N$ customers and $C$ customers per truck, so $N/C$ trucks. The second part has a smaller number than 0.71, because the trucks go out and come back on different ways, and serve customers on both.</p>
+<p>Can such a simple formula be of any use? Test it on the problem of Part 4, where we know the truth. The 31 customers are 60.4 km away from the depot on average. They need 4.1 full trucks. The area is $97 \cdot 95$:</p>
 $$2 \cdot 60.4 \cdot 4.1 + 0.57\,\sqrt{31 \cdot 9{,}215} = 495 + 305 = 800$$
-<p>The best plan has 784. The formula is 2% off, and it knows <b>no address</b>.</p>
-<p>And it tells you what to work on. Here the way out and back is the larger part. So larger trucks would help, or a warehouse that is closer. In a city with 5,000 parcels, it is the other part.</p>
+<p>The best plan has 784. The formula is 2% off, and it knows <b>no address</b>. Our program with all addresses was 5.5% off.</p>
+<p>And it does something that the program cannot do. It tells you what to work on. Here the way out and back is the larger part. So larger trucks would help, or a warehouse that is closer. In a city with 5,000 parcels, it is the other part, and larger trucks bring nearly nothing. A program gives you a plan. A formula gives you a reason.</p>
 <div data-ask="15"></div>` },
     { id: 'density', lens: 'sc', title: 'Why the second parcel is cheaper', html: R`
-<p>Divide the formula by $N$. Then you have the way per parcel:</p>
+<p>Use the formula to understand a whole industry. Divide it by $N$. Then you have the way per parcel:</p>
 $$\frac{L}{N} = \frac{2r}{C} + 0.57\,\sqrt{\frac{A}{N}}$$
 <p>(In T9, "density" described how close together the chance lies. Here it is people on a map.) $N / A$ is the [[density::Customers per square kilometer]]. Take a city of 400 km², a depot 12 km away, and 120 parcels per truck:</p>
 ${tab(['Parcels a day', 500, '2,000', '8,000'], [['km per parcel', ...[500, 2000, 8000].map(n => fmt(perParcel(n), 2))]])}
 <p>Look at the ends of the formula. With more and more parcels the second part disappears, and only the way to the city and back is left, here $24 / 120 = 0.2$ km. No planning gets below this. With very few parcels the second part is everything, and each house is a small journey.</p>
-<p>The company with 8,000 parcels needs less than half of the way per parcel. The small one can plan as cleverly as it wants. It will never win against density. This is why parcel companies fight for every customer in a street where they already stop, why they give discounts to large shops, and why there are few of them.</p>
-<p>Now the price of a promise. Sales offers "choose your time": four windows a day, 8 to 11, 11 to 14, and so on. Then in each window only a quarter of the customers can be visited, over the <b>whole</b> city again. The density falls to a quarter, and the way from door to door doubles. 2,000 parcels with four windows cost ${fmt(perParcel(2000, 400, 120, 12, 4), 2)} km each: exactly as much as 500 parcels without windows.</p>
+<p>The company with 8,000 parcels needs less than half of the way per parcel. The small one can plan as cleverly as it wants, and save 5% with this lesson. It will never win against density. This is why parcel companies fight for every customer in a street where they already stop, why they give discounts to large shops, and why there are few of them.</p>
+<p>Now you can also calculate the price of a promise. Sales offers "choose your time": four windows a day, 8 to 11, 11 to 14, and so on. Then in each window only a quarter of the customers can be visited, over the <b>whole</b> city again. The density falls to a quarter, and the way from door to door doubles. 2,000 parcels with four windows cost ${fmt(perParcel(2000, 400, 120, 12, 4), 2)} km each: exactly as much as 500 parcels without windows. With one friendly sentence, sales has made the company four times smaller.</p>
 <div data-fig="dense"></div>
-<p>This does not mean "never". It means: ask a price for it. Or give a discount to customers who take the time at which you are in their street anyway.</p>
+<p>This does not mean "never". It means: ask a price for it. Or give a discount to customers who take the time at which you are in their street anyway. Then the promise works for the density and not against it.</p>
 <div data-run="6"></div>
 <div data-ask="16"></div>` },
     { id: 'drill6', lens: 'math', title: 'Practice: formulas for tours', html: '<div data-drills="24-27"></div>' },
     { id: 'orion', lens: 'tech', title: '55,000 drivers', html: R`
-<p>UPS spent more than ten years on a system named ORION. Every day it gives each of its 55,000 drivers in the United States an order for his stops. It cost more than 295 million dollars. The company expects to save 300 to 400 million dollars <b>per year</b>, and 100,000 tons of CO₂. {{ups}}</p>
-<p>How can it be so much? Do the division. 350 million by 55,000 drivers and 250 days is 25 dollars per driver and day. That is a few miles and perhaps half an hour. A small number, multiplied by a very large one.</p>
-<p>And the algorithm was only one part. The company also had to change how managers and drivers work, so that people would accept the tours. Without this, the best algorithm is a very expensive piece of paper. They also gave the system a strange wish: today's tour should look <b>similar</b> to yesterday's. A driver who knows his route is faster than a driver with a tour that is one mile shorter.</p>
+<p>How much is all this worth in reality? UPS spent more than ten years on a system named ORION. Every day it gives each of its 55,000 drivers in the United States an order for his stops. It cost more than 295 million dollars. The company expects to save 300 to 400 million dollars <b>per year</b>, and 100,000 tons of CO₂. {{ups}}</p>
+<p>How can it be so much? Do not only admire the number. Divide it. 350 million by 55,000 drivers and 250 days is 25 dollars per driver and day. That is a few miles and perhaps half an hour. A small number, multiplied by a very large one. If you have ten trucks, the same clever system would save 250 dollars a day, and it would never pay for ten years of work. So what is right for UPS need not be right for you.</p>
+<p>And the algorithm was only one part. The company also had to change how managers and drivers work, so that people would accept the tours. Without this, the best algorithm is a very expensive piece of paper. They also gave the system a strange wish: today's tour should look <b>similar</b> to yesterday's. A solver does not understand this, since for it each morning is new. But a driver who knows his route is faster than a driver with a tour that is one mile shorter. So the shorter tour is longer, and the wish belongs into the model.</p>
 <div data-ask="17"></div>` },
     { id: 'knows', lens: 'sc', title: 'What the driver knows', html: R`
-<p>You show a driver the best tour. He looks at it for three seconds and says no. Before you argue, ask why. Good reasons sound like this:</p>
-<ul><li>"There I must turn left over six lanes." (Your matrix has distances, not minutes.)</li>
-<li>"In this street there is no parking after 9."</li>
-<li>"The guard of this building is only nice in the morning."</li>
-<li>"If I load it in this order, the first parcel is behind the last one."</li></ul>
-<p>Each of these sentences is <b>data</b> that you did not have. Write it into the model: as a cost, a window, a rule. After some months the tours become better, and the driver stops saying no.</p>
-<p>There are also bad reasons: "I have always done it this way." You can tell them apart. Measure how much time the tours really take, for some weeks, and compare. If his tour is faster than yours, you have something to learn. If it is slower, you have something to show him.</p>
-<p>And be fair with the work. A model that only counts kilometers gives one driver 90 stops and another 150. Then the second one will leave. So add a rule: no tour longer than 1.1 times the average. It costs perhaps 1% and saves people.</p>
+<p>You show a driver the best tour. He looks at it for three seconds and says no. You have a proof, and he has a feeling. Before you argue, ask why. He may say: "There I must turn left over six lanes." Then you learn that your matrix has distances, and not minutes. Or: "In this street there is no parking after 9." Or: "The guard of this building is only nice in the morning." Or: "If I load it in this order, the first parcel is behind the last one."</p>
+<p>Each of these sentences is <b>data</b> that you did not have. Your proof was right for your model, and he is speaking about the street. So write it into the model: as a cost, a window, a rule. After some months the tours become better, and the driver stops saying no.</p>
+<p>There are also bad reasons: "I have always done it this way." How can you tell them apart? Not by the tone of the voice. Measure how much time the tours really take, for some weeks, and compare. If his tour is faster than yours, you have something to learn. If it is slower, you have something to show him.</p>
+<p>And be fair with the work. A model that only counts kilometers gives one driver 90 stops and another 150, because it does not know that there are people in the trucks. Then the second one will leave. So add a rule: no tour longer than 1.1 times the average. It costs perhaps 1% and saves people.</p>
 <div data-ask="18"></div>` },
     { id: 'report', lens: 'sc', title: 'Three letters', html: R`
+<p>You can find a tour, prove that it is good, and guess its length without a map. Now comes the part that no program does for you. Three letters lie on the table.</p>
 <p>Old Mr. Hung has driven the tour for 15 years. The new tour is 8 km shorter, and he does not follow it.</p>
 <div data-essay="0"></div>
-<p>The head of sales wants to offer a free choice of a two-hour window (five windows a day) to all 2,000 customers of the city. Today there are no windows.</p>
+<p>The head of sales wants to offer a free choice of a two-hour window (five windows a day) to all 2,000 customers of the city. Today there are no windows. You can put a number on this wish.</p>
 <div data-essay="1"></div>
-<p>A software company promises: "Our artificial intelligence always finds the shortest tours, for any number of trucks." Your boss wants to buy it.</p>
+<p>A software company promises: "Our artificial intelligence always finds the shortest tours, for any number of trucks." Your boss wants to buy it. You know now which word in this sentence cannot be true.</p>
 <div data-essay="2"></div>` },
     { id: 'drill7', lens: 'sc', title: 'Practice: money and time', html: '<div data-drills="28-31"></div>' }],
   mine: [[R`Explain it`, R`Explain to a child why a tour in which two roads cross can always be made shorter. Draw the crossing, and use only the sentence "the direct way is never longer than a detour".`], [R`Use it`, R`Plan your next round of errands with three or more stops. Write down the order that you would take by feeling. Then test one exchange of two roads, and one move of a stop. Did anything become shorter?`], [R`Doubt it`, R`Software promises tours that are 10% shorter. Ask for the comparison: shorter than what, on which test problems, and measured in kilometers or in hours at the door?`]],

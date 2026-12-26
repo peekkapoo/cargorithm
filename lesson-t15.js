@@ -27,201 +27,199 @@ Lessons.t15 = { code: 'T15', title: 'Constrained optimization', cpim: null,
     ['Mixtures', ['variance', 'carbon', 'report', 'drill7'], 60, 'You will mix three suppliers so that together they are better than the best one, and set a price for CO₂.']],
   sections: [
     { id: 'budget', lens: 'sc', title: '25 million for two channels', html: R`
-<p>T14 taught you to climb a hill until no direction goes up. In real life you rarely reach the top, because a fence stands in the way: a budget, a room, a number of hours. This lesson is about the best point at the fence.</p>
-<p>You have 25 million VND a month for advertising, and two channels: a video platform and a search engine. From old data you know what the money brings (in million, too):</p>
+<p>T14 taught you to climb a hill until no direction goes up. In real life you rarely reach the top, because a fence stands in the way: a budget, a room, a number of hours. In the last lessons you met such fences again and again, and each time we found a trick: move one lamp, exchange two neighbors, set a price. It was always the same trick. This lesson shows what stands behind it.</p>
+<p>Begin with the smallest case. You have 25 million VND a month for advertising, and two channels: a video platform and a search engine. From old data you know what the money brings (in million, too):</p>
 $$f(x, y) = 40\sqrt{x} + 30\sqrt{y} \qquad\text{with}\qquad x + y = 25$$
-<p>The roots say that each additional million brings less than the one before (T8). What would your colleagues do? One says: "Video is better, so everything into video." That brings $40 \cdot 5 = 200$. Another one says: "Half and half." That brings 247.5.</p>
-<p>In T14 you walked in the direction of the gradient until it was zero. Here it is <b>never</b> zero. More money is always better in both channels. The only thing that stops you is the budget. So the best point lies somewhere on the line $x + y = 25$, and the question is where.</p>
-<p>You could replace $y$ by $25 - x$ and use T8. For one simple rule this works. But with a curved rule, or with ten rules, it does not. So let us find a way that works for all of them.</p>
+<p>The roots say that each additional million brings less than the one before (T8). What would your colleagues do? One says: "Video is better, so everything into video." That brings $40 \cdot 5 = 200$. Another one says: "Half and half." That brings 247.5. The second one does not even look at the numbers, and he is much better. Can we beat him, and how would we know that nobody can beat us?</p>
+<p>In T14 you walked in the direction of the gradient until it was zero. Here it is <b>never</b> zero. More money is always better in both channels. The only thing that stops you is the budget. So the best point lies somewhere on the line $x + y = 25$, and the old test cannot find it.</p>
+<p>You could replace $y$ by $25 - x$ and use T8. For one simple rule this works, and it is good to check later results in this way. But with a curved rule, or with ten rules, it does not. So let us find a way that works for all of them.</p>
 <div data-ask="0"></div>` },
     { id: 'touch', lens: 'math', title: 'Where two lines touch', html: R`
-<p>Draw the contour lines of the profit, as in T14, and the budget as a fence. Walk along the fence.</p>
-<p>Move the money for video, and watch the two arrows. What happens to them when the profit is highest?</p>
+<p>Draw the contour lines of the profit, as in T14, and the budget as a fence. You may only walk along the fence. How do you notice that you have reached the best point, if you can see nothing but the lines near your feet?</p>
+<p>Move the money for video, and watch the two arrows. One shows the steepest way up, the other one stands perpendicular on the fence. What happens to them when the profit is highest?</p>
 <div data-fig="fence"></div>
 <p>As long as you <b>cross</b> contour lines, you go up or down. If you go up, continue. If you go down, turn around. You are at the best point only when you do neither: when the fence runs <b>along</b> a contour line. The two lines touch and do not cross.</p>
-<p>Now remember that the gradient is always perpendicular to the contour line (T14). And for the rule $g(x, y) = x + y$, the gradient $\nabla g = (1, 1)$ is perpendicular to the fence. If the two lines have the same direction, their perpendicular arrows have the same direction, too. One arrow is a multiple of the other:</p>
+<p>This is a picture, and we want an equation. Remember that the gradient is always perpendicular to the contour line (T14). And for the rule $g(x, y) = x + y$, the gradient $\nabla g = (1, 1)$ is perpendicular to the fence. If the two lines have the same direction, their perpendicular arrows have the same direction, too. One arrow is a multiple of the other:</p>
 $$\boxed{\,\nabla f = \lambda\,\nabla g\,}$$
-<p>This is the whole idea. Joseph-Louis Lagrange wrote it down in the 18th century, for mechanics: a ball on a wire rests where the force pulls only against the wire. The number $\lambda$ (lambda) is the [[Lagrange multiplier::The number that connects the gradient of the goal with the gradient of a rule. It is the price of the rule]].</p>
+<p>This is the whole idea. Read it as a sentence: at the best point, the hill still wants to pull you up, but it pulls <b>only against the fence</b>, and not along it. Joseph-Louis Lagrange wrote it down in the 18th century, for mechanics: a ball on a wire rests where the force pulls only against the wire. The number $\lambda$ (lambda) is the [[Lagrange multiplier::The number that connects the gradient of the goal with the gradient of a rule. It is the price of the rule]]. For the moment it is only a number that makes two arrows equally long. Do not worry if you do not know what it means. In the next part it will become the most important number of the lesson.</p>
 <div data-ask="1"></div>` },
     { id: 'lagrange', lens: 'math', title: 'Three equations', html: R`
-<p>Write it down for the two channels. The partial derivatives of $f$ are $\frac{20}{\sqrt{x}}$ and $\frac{15}{\sqrt{y}}$, and those of $g$ are 1 and 1:</p>
+<p>Now calculate. The partial derivatives of $f$ are $\frac{20}{\sqrt{x}}$ and $\frac{15}{\sqrt{y}}$, and those of $g$ are 1 and 1:</p>
 $$\frac{20}{\sqrt{x}} = \lambda \qquad \frac{15}{\sqrt{y}} = \lambda \qquad x + y = 25$$
-<p>Three unknowns, three equations. From the first two: $\sqrt{x} = \frac{20}{\lambda}$ and $\sqrt{y} = \frac{15}{\lambda}$. Put them into the third one: $\frac{400 + 225}{\lambda^2} = 25$, so $\lambda = 5$. Then <b>$x = 16$ and $y = 9$</b>, with a profit of $160 + 90 = 250$.</p>
+<p>There are three unknowns and three equations. From the first two: $\sqrt{x} = \frac{20}{\lambda}$ and $\sqrt{y} = \frac{15}{\lambda}$. Put them into the third one: $\frac{400 + 225}{\lambda^2} = 25$, so $\lambda = 5$. Then <b>$x = 16$ and $y = 9$</b>, with a profit of $160 + 90 = 250$.</p>
 <p>Test the answer by hand. Move one million from video to search: $40\sqrt{15} + 30\sqrt{10} = 249.8$. Move it the other way: $40\sqrt{17} + 30\sqrt{8} = 249.8$. Both are worse, but only by 0.2, although a whole million has changed its place. This is what "flat" means at the best point, and you will need it in Part 2.</p>
-<p>Read the first two equations again, without letters: <i>the last million brings the same in both channels</i>. If video brought 6 and search 4, you would move money from search to video. You know this argument from S16, S19 and R3. It was always the same theorem, and now it has its name.</p>
+<p>Read the first two equations again, without letters: <i>the last million brings the same in both channels</i>. If video brought 6 and search 4, you would move money from search to video. You know this argument. In S16 it was the last lamp in each region, in S19 the last m³ of space, in R3 the last hour. Each time we proved it from the beginning. It was always the same theorem, and now it has its name.</p>
 <p>One often packs everything into one function, the [[Lagrangian::The goal minus the price times the broken part of the rule. Its flat point is the best point under the rule]]:</p>
 $$\mathcal{L}(x, y, \lambda) = f(x, y) - \lambda\,\big(g(x, y) - b\big)$$
-<p>Its derivatives by $x$ and $y$ give the first two equations. Its derivative by $\lambda$ gives the rule back. A problem <b>with</b> a fence has become a problem <b>without</b> a fence.</p>
+<p>Why is this useful? Its derivatives by $x$ and $y$ give the first two equations. Its derivative by $\lambda$ gives the rule back. So a problem <b>with</b> a fence has become a problem <b>without</b> a fence, and you can use everything from T14. The price is one more unknown.</p>
 <div data-run="0"></div>
 <div data-ask="2"></div>` },
     { id: 'drill1', lens: 'math', title: 'Practice: along the fence', html: '<div data-drills="0-3"></div>' },
     { id: 'lambda', lens: 'sc', title: 'What does one more million bring?', html: R`
-<p>Lambda was only a helper. But look at its value: 5. Now increase the budget from 25 to 26 and calculate again. The profit grows from 250 to 254.95. That is <b>4.95</b> more, almost exactly 5.</p>
-<p>This is no accident. The multiplier tells you what one more unit of the rule is worth. It is the shadow price of R3, but now for curves.</p>
-<p>For our example you can see it completely. With a budget $b$, the best profit is</p>
+<p>Lambda was only a helper, a number that we needed on the way to $x$ and $y$. When the answer is found, most people throw it away. But look at its value: 5. Now increase the budget from 25 to 26 and calculate again. The profit grows from 250 to 254.95. That is <b>4.95</b> more, almost exactly 5.</p>
+<p>Is this an accident? For our example you can check it completely, because the answer can be written for every budget. With a budget $b$, the best profit is</p>
 $$V(b) = 50\sqrt{b} \qquad\Rightarrow\qquad V'(b) = \frac{25}{\sqrt{b}} \qquad\Rightarrow\qquad V'(25) = 5 = \lambda$$
-<p>The straight line in the figure is the promise "price times change". For which changes is it honest, and does it promise too much or too little?</p>
+<p>So it is exact. The multiplier tells you what one more unit of the rule is worth. It is the shadow price of R3, but now for curves. And this is why it stood in front of the fence in our equation: it measures how strongly the hill pulls against it. A fence at which nobody pulls has no price.</p>
+<p>As with every slope, ask how far it is valid. The straight line in the figure is the promise "price times change". For which changes is it honest, and does it promise too much or too little?</p>
 <div data-fig="value"></div>
-<p>So lambda answers a question that nobody asked the model. If the bank wants 3 million for one more million, take it. At a budget of 69.4 million, lambda is 3, and you should stop. One calculation, and the boss gets a rule for the whole year.</p>
+<p>It always promises too much, in both directions, because the curve bends down. You know this from the stairs in R3. So lambda answers a question that nobody asked the model. If the bank wants 3 million for one more million, take it. At a budget of 69.4 million, lambda is 3, and you should stop. One calculation, and the boss gets a rule for the whole year.</p>
 <div data-ask="3"></div>` },
     { id: 'envelope', lens: 'math', title: 'Why the plan does not matter', html: R`
-<p>Something is strange here. If the budget grows, the best plan changes, too: $x$ and $y$ both move. Why does the price not depend on how they move?</p>
+<p>Something is strange here, and a careful student will not let it pass. If the budget grows, the best plan changes, too: $x$ and $y$ both move. So the new profit depends on how they move. But the price 5 was calculated from the <b>old</b> plan. How can it know what the new plan will do?</p>
 <p><b>Proof.</b> Let $x(b)$ and $y(b)$ be the best plan for the budget $b$. With the chain rule (T14):</p>
 $$V'(b) = f_x \cdot x'(b) + f_y \cdot y'(b)$$
 <p>At the best point $f_x = \lambda g_x$ and $f_y = \lambda g_y$. So</p>
 $$V'(b) = \lambda\,\big(g_x\,x'(b) + g_y\,y'(b)\big)$$
 <p>The bracket is the speed at which $g$ grows along the plan. But the plan always uses the whole budget: $g(x(b), y(b)) = b$. So $g$ grows exactly as fast as $b$, and the bracket is 1. Therefore $V'(b) = \lambda$. $\blacksquare$</p>
-<p>In words: at the best point, all ways to use a little more money are equally good. So it does not matter which one you take. Economists call this the envelope theorem. It saves a lot of work: to see how a small change in the <b>data</b> changes the best <b>value</b>, you do not have to solve the problem again.</p>
+<p>In words: the price does not know where the new million will go. It does not have to. At the best point, all ways to use a little more money are equally good, so it does not matter which one you take. This is the flatness that you tested by hand, when a whole million changed its place and only 0.2 was lost.</p>
+<p>Economists call this the envelope theorem. It saves a lot of work: to see how a small change in the <b>data</b> changes the best <b>value</b>, you do not have to solve the problem again. Keep the old plan, and calculate what the change costs there.</p>
 <div data-ask="4"></div>` },
     { id: 'dial', lens: 'tech', title: 'One dial for everything', html: R`
-<p>Now turn the whole thing around. Forget the budget. Say to each channel: "Take as much as you like, but each million costs you $\lambda$." Video then calculates alone, without looking at search:</p>
+<p>We have used the budget to find the price. Now turn the whole thing around, and this is the step that makes Lagrange so powerful in practice. Forget the budget. Say to each channel: "Take as much as you like, but each million costs you $\lambda$." Video then calculates alone, without looking at search:</p>
 $$\max_x\ 40\sqrt{x} - \lambda x \quad\Rightarrow\quad x = \Big(\frac{20}{\lambda}\Big)^2$$
 <p>Search does the same. If the price is 4, they want $25 + 14.1 = 39.1$ together. Too much. If it is 8, they want $6.3 + 3.5 = 9.8$. Too little. Somewhere between lies the price at which they want exactly 25.</p>
-<p>So you have a machine with <b>one dial</b>. Turn it up if too much is used, and down if too little. After 20 halvings of the interval you know the price to six digits. And it does not matter if there are 2 channels or 2 million products. There is still only one dial.</p>
+<p>So you have a machine with <b>one dial</b>. Turn it up if too much is used, and down if too little. After 20 halvings of the interval you know the price to six digits. And now the important point: it does not matter if there are 2 channels or 2 million products. The equations would grow to 2 million. The dial stays one dial.</p>
 <p class="key">A shared rule makes a problem difficult because everybody depends on everybody. A price makes everybody independent again.</p>
+<p>You played this game in R3 with the press and two departments. There we had to be careful, because at the right price a department did not care, and somebody had to say the number. Here this does not happen. The curves are bent, so each channel has exactly one best amount for each price. The more a curve bends, the better a price can lead.</p>
 <p>This is also how a company can work without a boss who knows everything. The head office sets one price, and each department decides for itself. You will use it for 500 products in S18, and for very large problems in R13.</p>
 <div data-ask="5"></div>` },
     { id: 'drill2', lens: 'math', title: 'Practice: the price', html: '<div data-drills="4-8"></div>' },
     { id: 'room', lens: 'sc', title: 'Three products, one room', html: R`
-<p>A shop orders pillows, lamps and cameras. For each one, S5 gives the best lot. But all three share one small room, and they are very different:</p>
+<p>Use it for something from your own work. A shop orders pillows, lamps and cameras. For each one, S5 gives the best lot. But all three share one small room, and they are very different:</p>
 ${tab(['', 'A year', 'Holding cost per piece', 'Space per piece', 'Best lot alone', 'Space for it'], ROOM.map((p, i) => [p[0], fmt(p[1]), p[2], fmt(p[3], 2), fmt(lots(0)[i], 1), fmt(lots(0)[i] * p[3], 1)]))}
 <p>(One order costs 40.) Together they need 213.7 units of space. The room has <b>120</b>. What now?</p>
-<p>The first idea: make all lots smaller by the same factor, 56%. This is what most people do, and it costs ${fmt(bill(squeeze(120)))} a year, against ${fmt(bill(lots(0)))} with a large room.</p>
+<p>Most people make all lots smaller by the same factor, 56%. It is simple, and everybody says that it is fair. It costs ${fmt(bill(squeeze(120)))} a year, against ${fmt(bill(lots(0)))} with a large room. Before you read on, look at the table and ask who should give up something.</p>
 <p>Lagrange has a better idea. Give the space a price. Then a piece does not only cost its holding cost $h$, but also rent for its place:</p>
 $$\min \sum_i \Big(\frac{K d_i}{q_i} + \frac{h_i q_i}{2}\Big) + \lambda\Big(\sum_i v_i q_i - V\Big) \quad\Rightarrow\quad \boxed{\,q_i = \sqrt{\frac{2 K d_i}{h_i + 2\lambda v_i}}\,}$$
-<p>It is the old formula of S5, only with a more expensive $h$. Turn the dial until the room is full: $\lambda = ${fmt(roomPrice(120), 2)}$.</p>
-<p>Read the formula at its ends. If space is free, $\lambda = 0$, and you have the EOQ again. If space becomes extremely expensive, $h$ no longer counts, and the lot depends only on demand and size. So the price moves you smoothly from "count the money in stock" to "count the space".</p>
+<p>It is the old formula of S5, only with a more expensive $h$. Turn the dial until the room is full: $\lambda = ${fmt(roomPrice(120), 2)}$. Read the formula at its ends. If space is free, $\lambda = 0$, and you have the EOQ again. If space becomes extremely expensive, $h$ no longer counts, and the lot depends only on demand and size. So the price moves you smoothly from "count the money in stock" to "count the space".</p>
 <div data-fig="room"></div>
-<p>The pillows shrink to half, the lamps a little, and the cameras not at all. This costs <b>${fmt(bill(lots(roomPrice(120))))}</b> and not ${fmt(bill(squeeze(120)))}. Who takes the space should pay for it.</p>
+<p>The pillows shrink to half, the lamps a little, and the cameras not at all. This costs <b>${fmt(bill(lots(roomPrice(120))))}</b> and not ${fmt(bill(squeeze(120)))}. The equal cut has asked the cameras to give up money for space that they do not use. Who takes the space should pay for it. If you want to call something fair, then perhaps this.</p>
 <div data-run="1"></div>
 <div data-ask="6"></div>` },
     { id: 'kkt', lens: 'math', title: 'Four conditions', html: R`
-<p>And if the room has 300? Then the best lots fit, and the rule does nothing. It sleeps. With the equation "space = 300" you would force the shop to buy pillows only to fill the room. So a rule with $\le$ has two possible states:</p>
-<p>Either it is <b>tight</b>. Then it has a price, and the price is not negative. Or it is <b>loose</b>. Then its price is zero, and you may forget it.</p>
-<p>In one line: $\lambda \cdot (\text{what is free}) = 0$. You know it from R3 as complementary slackness. Now put everything together. For $\max f(x)$ with rules $g_j(x) \le b_j$, a best plan obeys these four conditions:</p>
+<p>And if the room has 300? Then the best lots fit, and the rule does nothing. It sleeps. But our three equations say "space = 300". They would force the shop to buy pillows only to fill the room. So for a rule with $\le$ the method of Lagrange needs a repair.</p>
+<p>Such a rule has two possible states. Either it is <b>tight</b>. Then it is a fence, and it has a price. Or it is <b>loose</b>. Then its price is zero, and you may forget it. In one line: $\lambda \cdot (\text{what is free}) = 0$. You know it from R3 as complementary slackness. And there is one more point. The price of a tight rule must not be negative. A negative price would mean that less space is better, and then you would simply use less.</p>
+<p>Put everything together. For $\max f(x)$ with rules $g_j(x) \le b_j$, a best plan obeys these four conditions:</p>
 ${tab(['Condition', 'In symbols', 'In words'], [['Balance', R`$\nabla f = \sum_j \lambda_j \nabla g_j$`, 'What a step brings, the prices take away'], ['Allowed', R`$g_j(x) \le b_j$`, 'The plan keeps all rules'], ['Sign', R`$\lambda_j \ge 0$`, 'More space is never bad'], ['Sleep', R`$\lambda_j\,(b_j - g_j(x)) = 0$`, 'Only tight rules cost something']])}
 <p>They are called the [[KKT conditions::Balance, allowed, sign, sleep: four conditions that every best plan of a smooth problem obeys, if its rules are not pathological]], after Kuhn and Tucker, who published them in 1951. {{kta}} Many years later people found out that a student named William Karush had proved them in his master's thesis in 1939. He never published it. Nobody was interested in rules with $\le$ at that time. So now his K stands first.</p>
-<p>What are they good for? They are a <b>test</b>. If somebody gives you a plan and prices, you can check in a minute if it can be the best one. You do not have to know how he found it.</p>
+<p>What are they good for? One could think that they help to calculate, and sometimes they do. But their real value is that they are a <b>test</b>. If somebody gives you a plan and prices, you can check in a minute if it can be the best one. You do not have to know how he found it. In R3 you tested the jam plan of a colleague in this way, line by line, with straight lines. Now the lines may be curves.</p>
 <div data-ask="7"></div>` },
     { id: 'water', lens: 'sc', title: 'Who gets nothing?', html: R`
-<p>Three channels now, with profits $60\ln(1 + x)$, $40\ln(1 + x)$ and $15\ln(1 + x)$. The budget is 4. Nobody can get a negative amount, so there are three more rules: $x_i \ge 0$.</p>
-<p>Balance says: $\frac{60}{1 + x_1} = \frac{40}{1 + x_2} = \frac{15}{1 + x_3} = \lambda$. If you solve it with all three, you get $x_3 = -0.09$. Not allowed! So the rule $x_3 \ge 0$ is tight. The third channel gets nothing, and the other two share the 4: $\lambda = 16.7$, $x = (2.6,\ 1.4,\ 0)$.</p>
-<p>Check the third one: its <b>first</b> million would bring 15. But money costs 16.7 everywhere else. So it stays at zero, and that is right. The condition for a channel at zero is not $=$ but $\le$:</p>
+<p>Which rules sleep and which ones are awake? With one rule there are two cases. With three rules there are eight, and with a hundred nobody can try them all. An example shows how it goes in practice.</p>
+<p>Three channels now, with profits $60\ln(1 + x)$, $40\ln(1 + x)$ and $15\ln(1 + x)$. The budget is 4. Nobody can get a negative amount, so there are three more rules: $x_i \ge 0$. First hope that all three sleep. Balance says: $\frac{60}{1 + x_1} = \frac{40}{1 + x_2} = \frac{15}{1 + x_3} = \lambda$. If you solve it with all three, you get $x_3 = -0.09$. Not allowed! The mathematics wants to take money <b>out</b> of the third channel. So the rule $x_3 \ge 0$ is tight. The third channel gets nothing, and the other two share the 4: $\lambda = 16.7$, $x = (2.6,\ 1.4,\ 0)$.</p>
+<p>Is it right that he gets nothing, although his first million would bring a profit of 15? Money costs 16.7 everywhere else. So each million that he gets would be missed more in another place. The condition for a channel at zero is therefore not $=$ but $\le$:</p>
 $$\text{gets something: } f_i'(x_i) = \lambda \qquad\qquad \text{gets nothing: } f_i'(0) \le \lambda$$
-<p>Pour slowly. At which budget does the third channel get its first drop, and how high is the surface at that moment?</p>
+<p>There is a wonderful picture for this. Pour slowly. At which budget does the third channel get its first drop, and how high is the surface at that moment?</p>
 <div data-fig="water"></div>
-<p>It is like water in a vessel with steps on its floor. A little water fills only the deepest step. More water reaches the next one. The surface is the same everywhere, and it is the price.</p>
+<p>It is like water in a vessel with steps on its floor. A little water fills only the deepest step. More water reaches the next one. The surface is the same everywhere, and it is the price. And the water solves the difficult question by itself: it never tries which steps to fill.</p>
 <p>So do not ask "how much does each one get?" before you have asked "<b>who</b> gets something at all?" In R3 you saw the same with products that are not made.</p>
 <div data-run="2"></div>
 <div data-ask="8"></div>` },
     { id: 'drill3', lens: 'math', title: 'Practice: tight or loose', html: '<div data-drills="9-13"></div>' },
     { id: 'bowl', lens: 'math', title: 'Bowls', html: R`
-<p>All conditions until now say: "if a plan is the best one, then …". But you want the other direction: "if the conditions hold, then I am done." Is that true? Not always. A flat point can be a small valley high in the mountains (T14).</p>
+<p>All conditions until now say: "if a plan is the best one, then …". But when you hold a plan in your hand, you want the other direction: "if the conditions hold, then I am done." Is that true? Not always. A flat point can be a small valley high in the mountains (T14). In R7 you saw how many such valleys there can be.</p>
 <p>There is one property that makes everything good. Take any two points on a curve and connect them with a straight line. If the line never runs <b>below</b> the curve, the function is [[convex::A function whose straight connections never lie below it. It looks like a bowl. The negative of a convex function is called concave]]:</p>
 $$f\big(t\,a + (1 - t)\,b\big) \ \le\ t\,f(a) + (1 - t)\,f(b) \qquad 0 \le t \le 1$$
-<p>Three curves are waiting. For each one, try to find two points whose connection runs below the curve. If you find a single pair, the curve is no bowl.</p>
+<p>The left side is the curve at a point between $a$ and $b$. The right side is the straight line at the same point. Three curves are waiting. For each one, try to find two points whose connection runs below the curve. If you find a single pair, the curve is no bowl. If you do not find one, you have not proved anything. That is why we need a better test.</p>
 <div data-fig="bowl"></div>
-<p>How do you see it quickly?</p>
 <p>With one variable, look at the second derivative. If it is never negative, you have a bowl: $x^2$, $e^x$, $\frac{1}{x}$ for $x > 0$, and all straight lines. With many variables, look at the matrix of second derivatives. It may have no direction in which it bends down (T14).</p>
-<p>Mostly you do not have to calculate at all, because bowls can be built from bowls. A sum of bowls is a bowl. A bowl times a positive number is a bowl. The larger one of two bowls is a bowl.</p>
-<p>So the cost of S5, $\frac{Kd}{q} + \frac{hq}{2}$, is a bowl. The newsvendor cost of S8 is one. The squared error of K1 is one. For a maximum you need the opposite, a hill: $\sqrt{x}$ and $\ln x$ are hills, and $-$hill is a bowl.</p>
+<p>Mostly you do not have to calculate at all, because bowls can be built from bowls. A sum of bowls is a bowl. A bowl times a positive number is a bowl. The larger one of two bowls is a bowl. Try it on your old friends. The cost of S5, $\frac{Kd}{q} + \frac{hq}{2}$, is $\frac1q$ times something plus a straight line, so it is a bowl. The newsvendor cost of S8 is one, because for each demand it is the larger one of two straight lines, and then one adds. The squared error of K1 is one. For a maximum you need the opposite, a hill: $\sqrt{x}$ and $\ln x$ are hills, and $-$hill is a bowl. So these problems were easy for a reason, and nobody told you.</p>
 <div data-ask="9"></div>` },
     { id: 'sets', lens: 'math', title: 'Rooms without corners that hide', html: R`
-<p>The rules must be good, too. A set of plans is a [[convex set::A set that contains the straight line between any two of its points]] if you can walk straight from any plan to any other one without leaving it. A disk is convex, a banana is not. A room with a pillar in the middle is not.</p>
-<p>Which rules give such sets? A linear rule cuts the world into two halves, and each half is convex. If $g$ is a bowl, then $\{x : g(x) \le b\}$ is convex, too. And if you put several convex rules together, what remains is convex, because the straight line lies in each of them, so it lies in all.</p>
-<p>So every linear program lives in a convex set. This is one reason for its success.</p>
+<p>A good curve is not enough. The rules must be good, too. In the best bowl of the world you can be stuck if there is a wall between you and the bottom. A set of plans is a [[convex set::A set that contains the straight line between any two of its points]] if you can walk straight from any plan to any other one without leaving it. A disk is convex, a banana is not. A room with a pillar in the middle is not.</p>
+<p>Which rules give such sets? A linear rule cuts the world into two halves, and each half is convex. If $g$ is a bowl, then $\{x : g(x) \le b\}$ is convex, too. And if you put several convex rules together, what remains is convex, because the straight line lies in each of them, so it lies in all. So every linear program lives in a convex set, however many rows it has. This is one reason for its success.</p>
 <p>And who is <b>not</b> convex? You have met them all:</p>
 ${tab(['Not convex', 'Why', 'Where'], [['Whole numbers', 'Between 2 and 3 there is nothing', 'R4'], ['"Nothing, or at least 50"', 'Two separate pieces', 'S15, minimum orders'], ['Fixed costs', 'A jump at zero', 'R6'], ['Discounts', 'Each additional piece is cheaper: a hill in a cost', 'S15, S20'], ['Tours', 'The middle of two tours is no tour', 'R7']])}
-<p>Look at the list. These are exactly the lessons in which you needed trees, cuts and tricks. In 1993, R. Tyrrell Rockafellar wrote that the great border in optimization does not run between linear and nonlinear, but between convex and nonconvex. {{rkf}}</p>
+<p>Look at the last column. These are exactly the lessons in which you needed trees, cuts and tricks. In R3 and R5 you did not need them. So the line that divides easy from hard in this course did not run where you perhaps expected it, between small and large, or between straight and curved. In 1993, R. Tyrrell Rockafellar wrote just this: the great border in optimization does not run between linear and nonlinear, but between convex and nonconvex. {{rkf}}</p>
 <div data-ask="10"></div>` },
     { id: 'global', lens: 'math', title: 'Here is the bottom', html: R`
-<p>Now the reward. For a bowl on a convex set, every local minimum is the global one.</p>
+<p>Now the reward for the two definitions. For a bowl on a convex set, every local minimum is the global one.</p>
 <p><b>Proof.</b> Say you stand at $x$, and somewhere far away there is a better plan $z$, with $f(z) < f(x)$. Walk straight towards it. The set is convex, so the whole way is allowed. After a small step, with $t$ close to 0, you are at $x + t(z - x)$. The bowl says:</p>
 $$f\big(x + t(z - x)\big) \le (1 - t)\,f(x) + t\,f(z) \ <\ f(x)$$
-<p>So already the <b>first small step</b> goes down. If no small step goes down, there is no better plan anywhere. $\blacksquare$</p>
-<p>You can stand in the fog, look only at your own feet, and still know that nobody in the whole world stands lower. This is why the simplex method may stop in a corner without looking at the others, and why the gradient method of T14 is allowed to stop at all.</p>
+<p>So already the <b>first small step</b> goes down. If no small step goes down, there is no better plan anywhere. $\blacksquare$ Look at how both properties were needed, one for the way and one for the height.</p>
+<p>Think about what this means. You can stand in the fog, look only at your own feet, and still know that nobody in the whole world stands lower. This is why the simplex method may stop in a corner without looking at the others, and why the gradient method of T14 is allowed to stop at all.</p>
 <p>The same argument makes the KKT conditions perfect. In a convex problem, <b>every plan that passes the four conditions is a best plan</b>. The test is no longer "can be". It is "is".</p>
 <p class="key">First ask: is it convex? If yes, trust the first flat point. If no, be careful with every answer, also with those of a solver.</p>
 <div data-ask="11"></div>` },
     { id: 'drill4', lens: 'math', title: 'Practice: bowls and sets', html: '<div data-drills="14-18"></div>' },
     { id: 'floor', lens: 'math', title: 'A price gives a bound', html: R`
-<p>Back to the channels. Somebody claims: "My plan with 25 million brings 260." You want to prove that he is wrong, and you do not want to search through all plans.</p>
-<p>Take <b>any</b> price, for example $\lambda = 4$. Let the channels calculate with it, without any budget. Video takes 25 and search 14.1. The company then has</p>
+<p>There is a second way to be sure, and it works without looking at the plan itself. Back to the channels. Somebody claims: "My plan with 25 million brings 260." You want to prove that he is wrong, and he does not show you his plan.</p>
+<p>Take <b>any</b> price, for example $\lambda = 4$. It need not be the right one. Let the channels calculate with it, without any budget. Video takes 25 and search 14.1. The company then has</p>
 $$D(4) = \max_{x, y}\ \big[\,40\sqrt{x} + 30\sqrt{y} - 4\,(x + y - 25)\,\big] = 256.3$$
-<p>Now think of his plan. It uses at most 25, so for him the bracket $x + y - 25$ is not positive, and the term with 4 is not negative. So the expression for his plan is at least his profit. But the maximum over all plans is 256.3. So his profit is <b>at most 256.3</b>, and 260 is impossible. $\blacksquare$</p>
-<p>Every price gives such a bound. This is [[weak duality::Every price for a rule gives a bound that no plan can cross]]. For our example the bound is $D(\lambda) = \frac{625}{\lambda} + 25\lambda$. The best bound is the lowest one, at $\lambda = 5$:</p>
+<p>Now think of his plan. It uses at most 25, so for him the bracket $x + y - 25$ is not positive, and the term with 4 is not negative. So the expression for his plan is at least his profit. But the maximum over all plans is 256.3. So his profit is <b>at most 256.3</b>, and 260 is impossible. $\blacksquare$ You have refuted a plan that you have never seen, with a price that you have simply guessed.</p>
+<p>Every price gives such a bound. This is [[weak duality::Every price for a rule gives a bound that no plan can cross]]. For our example the bound is $D(\lambda) = \frac{625}{\lambda} + 25\lambda$. Some prices give better bounds than others. The best bound is the lowest one, at $\lambda = 5$:</p>
 $$D(5) = 125 + 125 = 250$$
 <div data-fig="floor"></div>
-<p>The best bound and the best plan meet at 250. For convex problems with a bit of room inside, this always happens. It is <b>strong duality</b>, and R3 was the special case with straight lines. The cards of the customers in R6 were such prices, too.</p>
+<p>The best bound and the best plan meet at 250. For convex problems with a bit of room inside, this always happens. It is <b>strong duality</b>, and R3 was the special case with straight lines. The cards of the customers in R6 were such prices, too. So we have now two ways to the same certainty, one from below with the plan and one from above with the price.</p>
 <div data-run="3"></div>
 <div data-ask="12"></div>` },
     { id: 'gap', lens: 'math', title: 'When they do not meet', html: R`
-<p>Now a problem that is not convex. Three projects, take each one completely or not at all. The budget is 10:</p>
+<p>What happens if the problem is not convex? Three projects, take each one completely or not at all. The budget is 10:</p>
 ${tab(['Project', 'Cost', 'Value'], [['A', 6, 13], ['B', 5, 10], ['C', 5, 9]])}
-<p>The best plan is B with C: value 19. Now try prices. With $\lambda$ per unit of money, each project says yes if its value is larger than its cost times $\lambda$:</p>
+<p>You can solve it in your head: B with C, value 19. Now try to reach it with a price. With $\lambda$ per unit of money, each project says yes if its value is larger than its cost times $\lambda$:</p>
 ${tab(['Price', 'Who says yes', 'Money used', 'Bound'], [['1.7', 'A, B, C', 16, '32 − 1.7 · 6 = 21.8'], ['1.9', 'A, B', 11, '23 − 1.9 · 1 = 21.1'], ['2.0', 'A (B does not care)', '6 or 11', '<b>21</b>'], ['2.1', 'A', 6, '13 + 2.1 · 4 = 21.4']])}
-<p>The best bound is 21, but the best plan has 19. Between them is a [[duality gap::The distance between the best bound and the best plan. It is zero for convex problems and can be positive for others]] of 2. No price can make the projects choose B and C. As soon as B and C say yes, A wants to come, too.</p>
-<p>So for whole things, a price is a floor or a ceiling, but not a solution. R4 filled such gaps with a tree: it takes the bound from the prices and splits where they disagree.</p>
+<p>The best bound is 21, but the best plan has 19. Between them is a [[duality gap::The distance between the best bound and the best plan. It is zero for convex problems and can be positive for others]] of 2. Nothing was calculated badly. No price can make the projects choose B and C. As soon as B and C say yes, A wants to come, too, because per unit of money it is the best of the three. The price speaks to each project alone, and "you fit well with C" is something that it cannot say.</p>
+<p>So for whole things, a price gives a limit, but not a solution. R4 filled such gaps with a tree: it takes the bound from the prices and splits where they disagree.</p>
 <div data-ask="13"></div>` },
     { id: 'everett', lens: 'tech', title: 'Use it anyway', html: R`
-<p>Is a price useless for whole things? No! In 1963 Hugh Everett wrote a paper with a simple and surprising observation. {{evt}} (He is the same Everett who invented the "many worlds" of quantum physics. Then he left physics and did operations research.)</p>
+<p>Is a price useless for whole things, then? Many books stop here. In 1963 Hugh Everett wrote a paper with a simple and surprising observation. {{evt}} (He is the same Everett who invented the "many worlds" of quantum physics. Then he left physics and did operations research.)</p>
 <p><b>Everett's theorem.</b> Take any price $\lambda \ge 0$, let everybody choose his best answer, and look at how much they use: $U$. Then this plan is the <b>best possible plan for a budget of exactly $U$</b>.</p>
 <p><b>Proof.</b> Any other plan that uses at most $U$ pays at most as much for its use. If it had more value, then its value minus price would be larger, too. But ours was the largest. $\blacksquare$</p>
-<p>Check it with the three projects. At a price of 2.0 only A says yes and uses 6. Is A the best plan for a budget of 6? Yes: 13, against 10 or 9. At 1.9, A and B use 11 and bring 23. No other plan with at most 11 brings more. At 1.7 all three use 16. So the dial finds the best plans for 6, 11 and 16. The budget of 10 is one that it cannot hit.</p>
-<p>No bowls, no derivatives, no conditions. It works for projects, trucks and warehouses. You only cannot choose $U$ freely. You turn the dial and see which budgets come out. With three projects there are big jumps, and you may miss your 10. But with 500 products each one changes only a little, the jumps are tiny, and you land almost exactly on your budget.</p>
+<p>Look for the assumptions. There are none. No bowls, no derivatives, no conditions. It works for projects, trucks and warehouses. Check it with the three projects. At a price of 2.0 only A says yes and uses 6. Is A the best plan for a budget of 6? Yes: 13, against 10 or 9. At 1.9, A and B use 11 and bring 23. No other plan with at most 11 brings more. At 1.7 all three use 16.</p>
+<p>So where is the catch? You cannot choose $U$ freely. You turn the dial and see which budgets come out. The dial finds the best plans for 6, 11 and 16, and the budget of 10 is one that it cannot hit. With three projects there are big jumps. But with 500 products each one changes only a little, the jumps are tiny, and you land almost exactly on your budget.</p>
 <p>How large can the gap become? About as large as <b>one</b> item. With 3 items this is much, with 500 it is nothing. This is why S18 may ignore whole numbers, and why the largest problems in practice are often easier than the small ones.</p>
 <div data-run="6"></div>
 <div data-ask="14"></div>` },
     { id: 'drill5', lens: 'math', title: 'Practice: bounds', html: '<div data-drills="19-23"></div>' },
     { id: 'penalty', lens: 'tech', title: 'Pay for every step outside', html: R`
-<p>How does a computer handle rules? It is good at walking downhill <b>without</b> rules (T14). So hide the rules in the goal.</p>
-<p><b>First idea: a penalty.</b> You may break a rule, but it costs. For $\min f(x)$ with $g(x) \le b$:</p>
+<p>You know now what a best plan looks like. How does a computer find it, if there is not one rule but a thousand? It is good at walking downhill <b>without</b> rules (T14). So the idea is to hide the rules in the goal. There are two ways to do this, and they come from opposite sides.</p>
+<p>The first one lets you step outside, but it costs. For $\min f(x)$ with $g(x) \le b$, add a <b>penalty</b>:</p>
 $$\min\ f(x) + \rho \cdot \max(0,\ g(x) - b)^2$$
-<p>With a small $\rho$ the answer lies outside, but not far. Make $\rho$ larger, start again from the last point, and so on. Example: the cheapest $x$ is 10, with cost $(x - 10)^2$, but only $x \le 6$ is allowed. The penalty method gives $x = \frac{10 + 6\rho}{1 + \rho}$: 8 for $\rho = 1$, 6.36 for $\rho = 10$, and 6.04 for $\rho = 100$. It comes closer and closer, always from the forbidden side.</p>
-<p>The trouble: with a large $\rho$, the function becomes a very narrow canyon, and you know from T14 how slowly one walks there. Better methods combine a medium penalty <b>and</b> a price, and learn the price from the mistakes. Many large models, also in artificial intelligence, are trained in this way.</p>
+<p>With a small $\rho$ the answer lies outside, but not far. Make $\rho$ larger, start again from the last point, and so on. Take an example that you can calculate. The cheapest $x$ is 10, with cost $(x - 10)^2$, but only $x \le 6$ is allowed. The penalty method gives $x = \frac{10 + 6\rho}{1 + \rho}$: 8 for $\rho = 1$, 6.36 for $\rho = 10$, and 6.04 for $\rho = 100$. It comes closer and closer, always from the forbidden side. It never arrives, because exactly at the fence the penalty is zero, and nothing pushes any more.</p>
+<p>Then why not begin with $\rho = 1{,}000{,}000$? The trouble is that the function becomes a very narrow canyon, and you know from T14 how slowly one walks there. It is the big M of R4 in another dress: a number that is too large makes a correct model useless. Better methods combine a medium penalty <b>and</b> a price, and learn the price from the mistakes. The price does the pushing that the penalty cannot do at the fence. Many large models, also in artificial intelligence, are trained in this way.</p>
 <div data-ask="15"></div>` },
     { id: 'barrier', lens: 'math', title: 'Walls that push back', html: R`
-<p><b>Second idea: a barrier.</b> Stay inside from the beginning, and make the walls push. The function $\ln(\text{free space})$ falls to minus infinity if the free space goes to zero. Take the workshop of R2:</p>
+<p>The second way does the opposite. Stay inside from the beginning, and make the walls push, a little already from far away. The function $\ln(\text{free space})$ falls to minus infinity if the free space goes to zero. Take the workshop of R2, and add such a wall, a <b>barrier</b>, for each rule:</p>
 $$\max\ 400x + 600y + \mu\,\big[\ln(90 - x - 3y) + \ln(100 - 2x - 2y) + \ln x + \ln y\big]$$
-<p>With a large $\mu$ the walls push hard, and you stand in the middle of the room. Then make $\mu$ smaller, step by step. The point moves through the <b>inside</b> towards the best corner:</p>
+<p>With a large $\mu$ the walls push hard, and you stand in the middle of the room. Then make $\mu$ smaller, step by step. Watch the way of the point, and compare it with the way that the simplex method would take:</p>
 <div data-fig="inside"></div>
-<p>Compare the simplex method: it walks along the edges from corner to corner. This one goes straight through the middle. Narendra Karmarkar started a revolution with such an idea in 1984. {{kmk}} With a million variables there are very many corners, but an [[interior point method::A method that walks through the inside of the allowed set and lets the walls push it away less and less]] usually needs only 20 to 50 steps.</p>
-<p>And a present comes with it. Set the derivative by $x$ to zero: $400 = \frac{\mu}{90 - x - 3y} \cdot 1 + \frac{\mu}{100 - 2x - 2y} \cdot 2 - \dots$ This is the balance condition of KKT, with</p>
+<p>The simplex method walks along the edges from corner to corner. This one goes straight through the <b>inside</b>. Narendra Karmarkar started a revolution with such an idea in 1984. {{kmk}} With a million variables there are very many corners, but an [[interior point method::A method that walks through the inside of the allowed set and lets the walls push it away less and less]] usually needs only 20 to 50 steps.</p>
+<p>And a present comes with it. Set the derivative by $x$ to zero: $400 = \frac{\mu}{90 - x - 3y} \cdot 1 + \frac{\mu}{100 - 2x - 2y} \cdot 2 - \dots$ Compare this with the first rule of the neighbor in R3, $a + 2b = 400$. It is the balance condition of KKT, with</p>
 $$\lambda_j = \frac{\mu}{\text{free space of rule } j}$$
-<p>For $\mu = 1$ you read 100 and 150: exactly the prices of cutting and sewing from R3. And instead of $\lambda \cdot \text{free} = 0$ you have $\lambda \cdot \text{free} = \mu$. The method is KKT with a little air, and it lets the air out slowly.</p>
+<p>So the force of a wall <b>is</b> its price. For $\mu = 1$ you read 100 and 150: exactly the prices of cutting and sewing from R3. And instead of $\lambda \cdot \text{free} = 0$ you have $\lambda \cdot \text{free} = \mu$. The method is KKT with a little air, and it lets the air out slowly.</p>
 <div data-run="4"></div>
 <div data-ask="16"></div>` },
     { id: 'solver', lens: 'tech', title: 'Which solver for which problem?', html: R`
-<p>You will almost never write a solver yourself. But you must choose one, and know what its answer means:</p>
+<p>You will almost never write a solver yourself. But you must choose one, and know what its answer means. After this lesson you can say why each line of this table is as it is:</p>
 ${tab(['Your problem', 'What to use', 'What the answer is worth'], [['All linear', 'HiGHS: simplex or interior point', 'The best plan, with prices'], ['Linear, some whole numbers', 'HiGHS: tree and cuts', 'The best plan, or a gap'], ['Smooth and convex', '<code>scipy.optimize.minimize</code>, or a tool for convex problems', 'The best plan'], ['Smooth, not convex', 'The same, from many starts', 'A valley. Perhaps the best one'], ['Goal is a bowl of second degree, linear rules', 'A solver for quadratic programs', 'The best plan. Used for portfolios'], ['One shared rule, many small problems', 'Your own dial for the price', 'Best, or very close']])}
-<p>And three habits. Give the solver a good start. Give all variables a similar size: millions next to thousandths confuse it. And check the four conditions yourself at the end. A message like "optimization terminated successfully" only means that it stopped.</p>
+<p>The last column is the important one, and it depends less on the solver than on your problem. For a convex problem, "optimal" means optimal. For the others it means "I do not find anything better near here", and no solver will add these last words for you.</p>
+<p>Three habits protect you. Give the solver a good start, because it begins to walk there. Give all variables a similar size: millions next to thousandths confuse it, since a step that is small for one is enormous for the other. And check the four conditions yourself at the end. A message like "optimization terminated successfully" only means that it stopped.</p>
 <div data-ask="17"></div>` },
     { id: 'drill6', lens: 'tech', title: 'Practice: inside a solver', html: '<div data-drills="24-27"></div>' },
     { id: 'variance', lens: 'data', title: 'Three suppliers are better than the best one', html: R`
-<p>Three suppliers deliver the same part. Their delivery times vary, with standard deviations of 1, 2 and 3 days, and they do not influence each other. How do you divide your orders so that the average time varies as little as possible?</p>
+<p>Now use the tool where nobody expects it. Three suppliers deliver the same part. Their delivery times vary, with standard deviations of 1, 2 and 3 days, and they do not influence each other. How do you divide your orders so that the average time varies as little as possible?</p>
 $$\min \sum_i w_i^2 \sigma_i^2 \qquad\text{with}\qquad \sum_i w_i = 1$$
-<p>"All to the best one" gives 1.00 day. Now Lagrange: $2 w_i \sigma_i^2 = \lambda$, so</p>
+<p>Nearly everybody says: "All to the best one." That gives 1.00 day. Who would give orders to somebody who is three times as bad? Now Lagrange: $2 w_i \sigma_i^2 = \lambda$, so</p>
 $$\boxed{\,w_i = \frac{1/\sigma_i^2}{\sum_j 1/\sigma_j^2}\,}$$
-<p>That is 73%, 18% and 8%, with a standard deviation of <b>0.86</b>. The bad suppliers make the mixture <b>better</b>, although each of them is worse than the first one alone. Their mistakes are independent, so they cancel each other a little (T5).</p>
+<p>That is 73%, 18% and 8%, with a standard deviation of <b>0.86</b>. The bad suppliers make the mixture <b>better</b>, although each of them is worse than the first one alone. Their mistakes are independent, so they cancel each other a little (T5). The argument is again the last unit: the first small order to supplier 3 adds nearly no variance of its own, because it is squared, and it takes something away from supplier 1.</p>
 <p>Two tests. If all three suppliers are equally good, each gets a third, and the standard deviation is $\sigma / \sqrt{3}$, the rule of T5. If one of them is perfect, $\sigma = 0$, he gets everything. Between these two ends, the formula says how much trust a noisy source deserves: never none, but the less, the more it varies.</p>
 <div data-fig="mix"></div>
-<p>You have just derived three famous results at once:</p>
-<p>The first is about <b>forecasts</b>. In S6 you had several methods. Mix them with these weights, and the mixture is usually better than the best single one. The second is about <b>money</b>. Harry Markowitz did this for shares in 1952 and got a Nobel prize for it. {{mkz}} His version also wants a certain profit, which is one more rule with one more price. The third is about <b>medicine</b>: doctors combine studies with exactly this formula. Three sciences, and one Lagrange multiplier.</p>
-<p>Be careful with "independent". If all three suppliers use the same port, a storm hits all of them (S15). Then the formula needs the whole covariance matrix, and the mixture helps much less.</p>
+<p>You have just derived results from three sciences at once. In S6 you had several <b>forecasts</b>. Mix them with these weights, and the mixture is usually better than the best single one. Harry Markowitz did the same with <b>shares</b> in 1952 and got a Nobel prize for it. {{mkz}} His version also wants a certain profit, which is one more rule with one more price. And in <b>medicine</b>, doctors combine studies with exactly this formula. The things are different, and the fence is the same: the shares must add up to 1.</p>
+<p>Be careful with one word, "independent". If all three suppliers use the same port, a storm hits all of them (S15). Then the formula needs the whole covariance matrix, and the mixture helps much less.</p>
 <div data-run="5"></div>
 <div data-ask="18"></div>` },
     { id: 'carbon', lens: 'sc', title: 'A budget for CO₂', html: R`
-<p>A company sends 1,000 shipments a year. For each one it can choose airplane, truck or ship. The board says: "Next year 30% less CO₂." How do you do it?</p>
+<p>The last example is large, and it shows that a price can also be a matter of politics. A company sends 1,000 shipments a year. For each one it can choose airplane, truck or ship. The board says: "Next year 30% less CO₂." How do you do it?</p>
 <p>One way: every department must save 30%. This is the same factor for everybody, as with the pillows. It forces the medical department to put vaccines on a ship, while the furniture department still flies chairs.</p>
-<p>The other way: <b>one price</b> for each ton of CO₂ inside the company. Each shipment looks for its cheapest way, with cost + price · CO₂. The furniture changes to the ship at once, because it loses little. The vaccines stay in the airplane and pay. Turn the dial until 30% are saved.</p>
-<p>By Everett's theorem, no other plan saves so much for less money. And the final price tells you something that is worth reading aloud: "The last ton that we save costs us 90 dollars." If the government sells the right to emit a ton for 70, buy it. If it wants 120, save more.</p>
+<p>The other way: <b>one price</b> for each ton of CO₂ inside the company. Each shipment looks for its cheapest way, with cost + price · CO₂. The furniture changes to the ship at once, because it loses little. The vaccines stay in the airplane and pay. Turn the dial until 30% are saved. Nobody in the head office had to know anything about vaccines.</p>
+<p>By Everett's theorem, no other plan saves so much for less money, and it does not matter that shipments are whole things. And the final price tells you something that is worth reading aloud: "The last ton that we save costs us 90 dollars." If the government sells the right to emit a ton for 70, buy it. If it wants 120, save more.</p>
 <p>Whole countries use this idea. A tax fixes the price and waits for the amount. A market with certificates fixes the amount and waits for the price. In the mathematics, both are the two sides of one Lagrange multiplier. Which one is better for a country is a question of politics, and good people disagree about it.</p>
 <div data-ask="19"></div>` },
     { id: 'report', lens: 'sc', title: 'Say it without Lagrange', html: R`
-<p>Nobody in a meeting wants to hear the word "multiplier". Practice.</p>
+<p>Nobody in a meeting wants to hear the word "multiplier". But everybody understands "the last million", "who uses the space pays for it" and "this is good only near here". These are the three ideas of this lesson, and three people need one of them today.</p>
 <p>The manager of the shop says: "The room is too small. So we order 44% less of everything. That is fair."</p>
 <div data-essay="0"></div>
-<p>The owner asks: "Should I rent the room next door? It has 30 units of space and costs 100 a year."</p>
+<p>The owner asks: "Should I rent the room next door? It has 30 units of space and costs 100 a year." You have a price, and you know in which direction it lies.</p>
 <div data-essay="1"></div>
 <p>A colleague used a solver for a problem with quantity discounts. It says "optimal". He wants to order today.</p>
 <div data-essay="2"></div>` },

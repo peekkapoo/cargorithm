@@ -42,203 +42,197 @@ Lessons.r13 = { code: 'R13', title: 'Solving large problems', cpim: null,
     ['Do you believe it?', ['test', 'choose', 'report', 'drill7'], 55, 'You will compare methods fairly and choose the right one for a job.']],
   sections: [
     { id: 'big', lens: 'tech', title: 'When the solver does not come back', html: R`
-<p>Until now, your problems were kind. The warehouses of R6 needed a second. The tour of R7 needed four extra rules. But the world is larger. An airline plans 5,000 flights. A paper mill cuts 40 widths from its rolls. A parcel company has 400 stops in one city.</p>
-<p>Such problems break your solver in three different ways:</p>
-<p>The first is <b>too many combinations</b>. The model fits into memory, but the tree of R4 grows and grows, and the gap stays at 30%. The second is <b>too many columns</b>. The good model has a variable for each possible trip or each possible pattern, and there are millions of them. You cannot even write it down. In the third, <b>one decision ties everything together</b>. Without it, the problem would fall into 100 small ones. Keep these three apart, because each needs another medicine, and each has its own part in this lesson.</p>
-<p>A faster computer does not help. If each new customer doubles the work, a computer that is 1,000 times as fast solves a problem with 10 more customers. You need another idea.</p>
-<p>All ideas of this lesson follow one rule: <b>find the easy problem that hides inside the hard one.</b> Solve the easy one again and again, and let it teach you something each time.</p>
+<p>Until now, your problems were kind. The warehouses of R6 needed a second. The tour of R7 needed four extra rules. But the world is larger. An airline plans 5,000 flights. A paper mill cuts 40 widths from its rolls. A parcel company has 400 stops in one city. You write the model as you have learned it, you press the button, and the solver does not come back.</p>
+<p>What do you do now? The first step is to ask <b>why</b> it does not come back, because there are three different reasons. The first is too many combinations. The model fits into memory, but the tree of R4 grows and grows, and the gap stays at 30%. The second is too many columns. The good model has a variable for each possible trip or each possible pattern, and there are millions of them. You cannot even write it down. In the third, one decision ties everything together. Without it, the problem would fall into 100 small ones. Keep these three apart, because each needs another medicine, and each has its own part in this lesson.</p>
+<p>A faster computer is not on this list. You have calculated it in R4: if each new customer doubles the work, a computer that is 1,000 times as fast solves a problem with 10 more customers. You need another idea.</p>
+<p>All ideas of this lesson follow one rule: <b>find the easy problem that hides inside the hard one.</b> Solve the easy one again and again, and let it teach you something each time. You know nearly all the pieces already. R3, R5, R6 and T15 gave you prices, R4 and R7 gave you bounds. This lesson puts them to work together, and it is the last theory of this stage.</p>
 <div data-ask="0"></div>` },
     { id: 'loosen', lens: 'math', title: 'Between two numbers', html: R`
-<p>First we need to know how good a plan is, even if nobody knows the best one. Put the unknown best cost between two numbers:</p>
-<ul><li><b>The ceiling.</b> Any plan that really works. The best one cannot cost more.</li>
-<li><b>The floor.</b> The answer of an easier problem, with fewer rules. Fewer rules can only make it cheaper. So nothing real can cost less.</li></ul>
+<p>Before we attack a problem that nobody can solve, we must be able to say how good a plan is, even if nobody knows the best one. It sounds impossible. How can you measure the distance to a place that you do not know? By putting it between two numbers.</p>
+<p>The first one is the <b>ceiling</b>. Take any plan that really works. The best one cannot cost more. The second one is the <b>floor</b>. Take an easier problem, with fewer rules, and solve it completely. Fewer rules can only make it cheaper, so nothing real can cost less.</p>
 $$\text{floor} \le \text{best} \le \text{ceiling} \qquad\qquad \text{gap} = \frac{\text{ceiling} - \text{floor}}{\text{ceiling}}$$
 <p>You know two ways to make a problem easier. In R4 you forgot that numbers must be whole. In R7 you forgot that a tour must not fall into pieces. The general name is [[relaxation::An easier problem with fewer or weaker rules. Its best value is a floor for the real problem (a ceiling, if you maximize)]].</p>
-<p>A relaxation can surprise you. If its answer happens to follow <b>all</b> rules, also the forgotten ones, then it is the best plan of the real problem, and you are finished. This happened in Berlin.</p>
-<p>But often the forgotten rule is badly broken, and the floor is low. Then you want something between "obey" and "forget". This is where a price helps.</p>
+<p>A relaxation can surprise you. If its answer happens to follow <b>all</b> rules, also the forgotten ones, then it is the best plan of the real problem, and you are finished. This happened in Berlin. But often the forgotten rule is badly broken, and the floor is low. If you obey the rule, the problem is too hard. If you forget it, the answer is too stupid. Is there something between "obey" and "forget"? You have met it in T15. It is a price.</p>
 <div data-ask="1"></div>` },
     { id: 'price', lens: 'math', title: 'Do not forget the rule. Sell it.', html: R`
-<p>Take the small example of R6 again: three places, four customers.</p>
+<p>Take the small example of R6 again, three places and four customers, because you know its answer: 25.</p>
 ${tab(['', 'Rent', 'Customer 1', 'Customer 2', 'Customer 3', 'Customer 4'], Object.entries(SMALL).map(([k, [f, c]]) => [`<b>${k}</b>`, f, ...c]))}
-<p>What makes it hard? The rule "each customer is served once". It ties all places together: if A takes customer 1, B does not need him.</p>
+<p>What makes this problem hard? Look for the rule that ties the places together. It is "each customer is served once". If A takes customer 1, B does not need him, so B cannot decide without knowing what A does. All other rules concern only one place.</p>
 <p>So take this rule away, but not for free. Customer $c$ pays the amount $u_c$ to <b>each</b> place that serves him. We collect the amounts first and pay them out to those who work. Now no place must look at the others. A place with the rent $f_s$ calculates its own profit:</p>
 $$\text{profit}_s = \sum_c \max(0,\ u_c - k_{sc}) - f_s$$
 <p>If it is positive, the place opens. If not, it stays closed. This is an easy problem: one line for each place. And the result is a floor:</p>
 $$\boxed{\,L(u) = \sum_c u_c - \sum_s \max(0,\ \text{profit}_s)\,}$$
-<p>Why is this a floor for every real plan? In a real plan, each customer is served once, so what we collect and what we pay out are the same. The money goes round in a circle, and the plan costs what it costs. But here, each place may also do whatever is best for itself. More freedom, so the total can only be lower. It is true for <b>every</b> $u$, even for stupid ones.</p>
+<p>Why is this a floor for every real plan? In a real plan, each customer is served once, so what we collect and what we pay out are the same. The money goes round in a circle, and the plan costs what it costs. But here, each place may also do whatever is best for itself. This is more freedom, so the total can only be lower. It is true for <b>every</b> $u$, even for stupid ones.</p>
 <p>Look at the simplest price list, $u = 0$ for everybody. Nobody opens, nothing is collected, and the floor is 0. True, but useless. Then the lists in the table:</p>
 ${tab(['Prices', 'Collected', 'Profit of A, B, C', 'Floor'], [[5, 5, 5, 5], [7, 5, 6, 7], [8, 6, 6, 8], [10, 8, 8, 10]].map(u => { const f = floorAt(u); return [u.join(', '), f.all, f.o.map(p => fmt(p[1])).join(', '), `<b>${f.f}</b>`]; }))}
-<p>In R6, the offers were not allowed to be too high. Now they may be, but profits are subtracted. With 10, 8, 8, 10 the places become rich, and the floor falls to 14. The best prices lie in the middle and give 25. And opening A and C costs 25. The gap is zero.</p>
-<p>This is [[Lagrangian relaxation::Take away the rule that makes a problem hard, and put a price on breaking it. For each price, the easy problem gives a floor]]. Marshall Fisher called it one of the most useful ideas of the 1970s. {{fsl}}</p>
+<p>In R6, the offers were not allowed to be too high. Now they may be, but profits are subtracted. With 10, 8, 8, 10 the places become rich, and the floor falls to 14. With low prices nobody works, and with high prices everybody works too much. The best prices lie in the middle and give 25. And opening A and C costs 25. The gap is zero.</p>
+<p>This is [[Lagrangian relaxation::Take away the rule that makes a problem hard, and put a price on breaking it. For each price, the easy problem gives a floor]]. Marshall Fisher called it one of the most useful ideas of the 1970s. {{fsl}} It is the dial of T15, now with one dial for each customer.</p>
 <div data-ask="2"></div>` },
     { id: 'drill1', lens: 'math', title: 'Practice: floors', html: '<div data-drills="0-4"></div>' },
     { id: 'learn', lens: 'tech', title: 'Ask the customers what went wrong', html: R`
-<p>Which prices give the highest floor? For four customers you can guess. For 25 cities we need a method, and it is beautifully simple. Set some prices, let each place decide, and look at each customer:</p>
+<p>One dial you can turn by hand. For 25 cities you have 25 dials, and turning one of them changes what is right for the others. Which prices give the highest floor? We need a method, and it is beautifully simple. Set some prices, let each place decide, and then look at each <b>customer</b>. What happened to him tells you what was wrong with his price:</p>
 <ul><li><b>Nobody serves him.</b> His price was too low. Raise it.</li>
 <li><b>Exactly one serves him.</b> His price is right. Do nothing.</li>
 <li><b>Three places serve him.</b> His price is too high. Lower it, by twice as much.</li></ul>
 $$u_c \leftarrow \max\big(0,\ u_c + t \cdot (1 - \text{number of places that serve } c)\big)$$
-<p>The number in brackets is how strongly the rule is broken. It is the direction in which the floor rises (from T14: the gradient). The floor $L(u)$ has edges, so the books say [[subgradient::A direction that plays the role of the gradient where a function has an edge]]. Michael Held and Richard Karp made this method famous around 1970. {{hkp}}</p>
-<p>And the step $t$? A good rule: take a part $\theta$ of what is still missing, divided by the sum of the squared mistakes.</p>
+<p>The number in brackets is how strongly the rule is broken. It is the direction in which the floor rises (from T14: the gradient). You need not calculate any derivative. The easy problem has already told you. The floor $L(u)$ has edges, so the books say [[subgradient::A direction that plays the role of the gradient where a function has an edge]]. Michael Held and Richard Karp made this method famous around 1970. {{hkp}}</p>
+<p>And how large should the step $t$ be? Far from the goal it should be large, and near to it small. We do not know the goal, but we know a ceiling. So take a part $\theta$ of what is still missing, divided by the sum of the squared mistakes.</p>
 $$t = \theta \cdot \frac{\text{ceiling} - \text{floor now}}{\sum_c (\text{mistake}_c)^2}$$
-<p>If the floor does not rise for some rounds, make $\theta$ smaller. Now let the prices of the 25 cities of Vietnam learn. We start with the freight from the fifth nearest place:</p>
-<p>Before you move the slider: the floor starts at 11 and the real plan at 87. Which of the two will come to 56.33 first?</p>
+<p>If the floor does not rise for some rounds, make $\theta$ smaller. Now let the prices of the 25 cities of Vietnam learn. We start with the freight from the fifth nearest place. Before you move the slider: the floor starts at 11 and the real plan at 87. Which of the two will come to 56.33 first?</p>
 <div data-fig="learn"></div>
-<p>Look at round 10. The floor is 55.2, and we already have a plan for 56.7. So we <b>know</b> that this plan is at most 2.7% too expensive. After 19 rounds, the floor touches the ceiling at 56.33. No solver was used, only adding and comparing.</p>
+<p>Look at round 10. The floor is 55.2, and we already have a plan for 56.7. So we <b>know</b> that this plan is at most 2.7% too expensive. After 19 rounds, the floor touches the ceiling at 56.33. No solver was used, only adding and comparing. The prices began as guesses, and at the end they are the cards of R6, on which each city has written its fair offer.</p>
 <div data-run="0"></div>
 <div data-ask="3"></div>` },
     { id: 'tour', lens: 'math', title: 'A tree learns to be a tour', html: R`
-<p>Now something that looks like magic. In R7, the cheapest tree through Berlin was a weak floor: 6,078, against a tour of 7,542. Add one more road, so that one place is on a circle. This is still easy to calculate, and the floor is 6,172.</p>
-<p>What is wrong with this tree? In a tour, each place has exactly <b>two</b> roads. In the tree, some places have four roads, and others only one. So give each place a price $\pi_i$. Whoever uses a road from $i$ to $j$ pays $d_{ij} + \pi_i + \pi_j$.</p>
-<p>For a tour, this changes nothing: each place is used twice, so every tour becomes longer by the same amount, $2\sum \pi_i$. We subtract it at the end. But for the tree it changes everything:</p>
-<p>A place with four roads was too cheap. Its price rises, and roads avoid it. A place with one road was too expensive, so its price falls, and it becomes attractive. It is the same learning as with the 25 cities: ask who has too much and who has too little, and move the price.</p>
+<p>Will this work only for warehouses? Now something that looks like magic. In R7, the cheapest tree through Berlin was a weak floor: 6,078, against a tour of 7,542. Add one more road, so that one place is on a circle. This is still easy to calculate, and the floor is 6,172.</p>
+<p>What is wrong with this tree? Ask as before, which rule is broken, and by whom. In a tour, each place has exactly <b>two</b> roads. In the tree, some places have four roads, and others only one. So give each place a price $\pi_i$. Whoever uses a road from $i$ to $j$ pays $d_{ij} + \pi_i + \pi_j$.</p>
+<p>For a tour, this changes nothing: each place is used twice, so every tour becomes longer by the same amount, $2\sum \pi_i$. We subtract it at the end. The order of the tours, from short to long, stays exactly the same. But for the tree it changes everything. A place with four roads was too cheap. Its price rises, and roads avoid it. A place with one road was too expensive, so its price falls, and it becomes attractive. It is the same learning as with the 25 cities: ask who has too much and who has too little, and move the price.</p>
+<p>Go through the rounds slowly, and watch the large orange points. They are the places that everybody wants.</p>
 <div data-fig="tree"></div>
-<p>After 44 rounds, each place has two roads. The cheapest tree <b>is a tour</b>. Its length is 7,542, and it is a floor for all tours. So it is the best one. Compare this with R7: no linear program, no rules, no solver. Only the greedy method for trees, 44 times.</p>
+<p>After 44 rounds, each place has two roads. The cheapest tree <b>is a tour</b>. Its length is 7,542, and it is a floor for all tours. So it is the best one. Compare this with R7: no linear program, no rules, no solver. Only the greedy method for trees, 44 times. An easy problem has learned to give the answer of a hard one, because the prices told it, step by step, what it had overlooked.</p>
 <p>Held and Karp wrote in 1971 that they had solved every problem that they had been given in this way, with up to 64 cities. {{hk2}} Their floor is still inside many programs for tours today.</p>
 <div data-run="1"></div>
 <div data-ask="4"></div>` },
     { id: 'stay', lens: 'math', title: 'If a gap remains', html: R`
-<p>We were lucky twice. In general, the best prices do <b>not</b> close the gap. Here is a small example. You need at least 3 tons of space. There are two trucks of 2 tons, each for 10. Without the rule, and with the price $u$ per ton, each truck asks: "Is $2u$ more than 10?"</p>
+<p>We were lucky twice, and you should not expect it a third time. In general, the best prices do <b>not</b> close the gap. Here is a small example. You need at least 3 tons of space. There are two trucks of 2 tons, each for 10. Without the rule, and with the price $u$ per ton, each truck asks: "Is $2u$ more than 10?"</p>
 $$L(u) = 3u - 2\max(0,\ 2u - 10)$$
-<p>The best price is $u = 5$, and the floor is 15. But every real plan needs both trucks and costs 20. No price can help. Below 5 nobody comes, and above 5 both come. The truth lies in a step between two prices, as you saw in T15.</p>
-<p>What do you do with the rest?</p>
-<p>Often it is enough to <b>report it</b>: "Our plan costs 57.6, and nobody can go below 56.3." If you need the proof, <b>divide</b>, and use this floor inside the tree of R4, in place of the linear program.</p>
-<p>Or go back one step and <b>choose another rule to sell</b>. What stays inside the easy problem is solved with whole numbers. The more it contains, the better the floor. But if the easy problem is so easy that whole numbers come for free, the floor is only the same as the one of the linear program. So there is no free floor. A better one costs a harder "easy problem".</p>
-<p>And always take the <b>free gift</b>. In each round, the easy problem says which places to open. Usually this is not a real plan, but it is almost one. Repair it: keep these places, and send each city to the nearest. This is how the ceiling in the figure fell from 87.2 to 56.33. A repaired plan that comes from good prices is usually very good.</p>
+<p>The best price is $u = 5$, and the floor is 15. But every real plan needs both trucks and costs 20. No price can help. Below 5 nobody comes, and above 5 both come. The truth lies in a step between two prices, as with the three projects of T15.</p>
+<p>What do you do with the rest? It depends on what you need. Often it is enough to <b>report it</b>: "Our plan costs 57.6, and nobody can go below 56.3." For most meetings this is more than anybody has ever offered them. If you need the proof, <b>divide</b>, and use this floor inside the tree of R4, in place of the linear program.</p>
+<p>Or go back one step and <b>choose another rule to sell</b>. There are usually several. What stays inside the easy problem is solved with whole numbers. The more it contains, the better the floor. But if the easy problem is so easy that whole numbers come for free, the floor is only the same as the one of the linear program. So there is no free floor. A better one costs a harder "easy problem".</p>
+<p>And always take the <b>free gift</b>. In each round, the easy problem says which places to open. Usually this is not a real plan, but it is almost one. Repair it: keep these places, and send each city to the nearest. This is how the ceiling in the figure fell from 87.2 to 56.33. A repaired plan that comes from good prices is usually very good, because the prices already know who is needed.</p>
 <div data-ask="5"></div>` },
     { id: 'drill2', lens: 'math', title: 'Practice: prices', html: '<div data-drills="5-9"></div>' },
     { id: 'bars', lens: 'sc', title: 'A saw, and 265 pieces', html: R`
-<p>A workshop buys steel bars of 6 meters. It must cut:</p>
+<p>Now the second illness, too many columns. We need a problem in which it appears by itself. A workshop buys steel bars of 6 meters. It must cut:</p>
 ${tab(['Length', '2.5 m', '2.2 m', '1.7 m', '1.3 m'], [['Pieces', ...BAR.q]])}
-<p>How many bars does it need? All pieces together are 476.5 meters long. So 79.4 bars, and at least 80. This is a floor.</p>
-<p>The worker at the saw has an old rule: always take the longest piece that still fits. For each bar: two pieces of 2.5 m, and a rest of 1 m for the scrap box. Then the next bar. He needs <b>90</b> bars. Every eighth bar becomes scrap.</p>
+<p>How many bars does it need? You know what to do first: look for a floor. All pieces together are 476.5 meters long. So 79.4 bars, and at least 80.</p>
+<p>The worker at the saw has an old rule: always take the longest piece that still fits. For each bar: two pieces of 2.5 m, and a rest of 1 m for the scrap box. Then the next bar. He needs <b>90</b> bars. Every eighth bar becomes scrap. You have seen this rule in many dresses. It takes what is good now, and the rest must be cut from what is left.</p>
 <p>Try to be better. Which combinations fill a bar well? For example, $2.5 + 2.2 + 1.3 = 6.0$. Nothing is left. Or $2.5 + 1.7 + 1.7 = 5.9$.</p>
 <div data-fig="saw"></div>
-<p>It is the same in many places: paper rolls, cables, glass, cloth, boards. And if you turn it around, it is the question how many trucks or containers you need for boxes of different size.</p>
+<p>Observe how you think while you do this. After a few bars you do not think about pieces any more. You think: "ten more of this kind". The next section makes a model out of this. And it is the same in many places: paper rolls, cables, glass, cloth, boards. If you turn it around, it is the question how many trucks or containers you need for boxes of different size.</p>
 <div data-ask="6"></div>` },
     { id: 'patterns', lens: 'math', title: 'Plan with whole bars', html: R`
 <p>How would you write the model? The first idea: $x_{ib}$ says how many pieces of length $i$ are cut from bar $b$. It is correct, and it is terrible. All bars are the same, so each plan exists in millions of copies with exchanged bars. In R4 you saw what such twins do to a solver.</p>
-<p>The second idea: do not think of pieces. Think of <b>patterns</b>. A pattern is one way to cut a bar, for example (1, 1, 0, 1). For our four lengths there are only 13 patterns that leave no room for another piece. For each pattern $p$, decide how many bars $x_p$ you cut in this way:</p>
+<p>The second idea is the one that your hands have found. Do not think of pieces. Think of <b>patterns</b>. A pattern is one way to cut a bar, for example (1, 1, 0, 1). For our four lengths there are only 13 patterns that leave no room for another piece. For each pattern $p$, decide how many bars $x_p$ you cut in this way:</p>
 $$\min \sum_p x_p \qquad \sum_p a_{ip}\, x_p \ge q_i \ \text{ for each length } i$$
-<p>$a_{ip}$ is the number of pieces of length $i$ in pattern $p$. There are only four rules. The bars have no numbers any more, so the twins are gone. And everything difficult about cutting is hidden <b>inside the columns</b>.</p>
-<p>But count again. With 20 lengths, there are 4,309 patterns. With 40 lengths, 5.4 million. In a real mill, more than anybody can write down. A wonderful model that does not fit into the computer?</p>
-<p>In 1961 Paul Gilmore and Ralph Gomory had the idea that solved it. {{ggo}} In the best plan, at most four patterns are used (one for each rule, R2). So millions of columns only stand there and wait. <b>Why write them?</b></p>
+<p>$a_{ip}$ is the number of pieces of length $i$ in pattern $p$. There are only four rules. The bars have no numbers any more, so the twins are gone. And everything difficult about cutting is hidden <b>inside the columns</b>, as the medicine was hidden in the rings of R4.</p>
+<p>But count again. With 20 lengths, there are 4,309 patterns. With 40 lengths, 5.4 million. In a real mill, more than anybody can write down. We have a wonderful model that does not fit into the computer. Must we go back to the terrible one?</p>
+<p>In 1961 Paul Gilmore and Ralph Gomory had the idea that solved it. {{ggo}} You could have it yourself, if you remember R2. A corner has at most as many positive numbers as there are rules. So in the best plan, at most four patterns are used, or forty with forty lengths. Millions of columns only stand there and wait, with a zero. <b>Why write them?</b></p>
 <div data-ask="7"></div>` },
     { id: 'knap', lens: 'math', title: 'Let the prices invent a pattern', html: R`
-<p>Start with four stupid patterns. Each bar is cut into only one length: 2 of 2.5 m, or 2 of 2.2 m, or 3 of 1.7 m, or 4 of 1.3 m. You need $20 + 30 + 25 + 22.5 = 97.5$ bars.</p>
-<p>From this small linear program you get shadow prices (R3). What is a piece worth?</p>
+<p>Because we do not know <b>which</b> ones we need. So begin with a few, and look for the missing ones. Start with four stupid patterns. Each bar is cut into only one length: 2 of 2.5 m, or 2 of 2.2 m, or 3 of 1.7 m, or 4 of 1.3 m. You need $20 + 30 + 25 + 22.5 = 97.5$ bars. This is worse than the worker.</p>
+<p>But this small linear program gives you something that the worker does not have, shadow prices (R3). What is a piece worth?</p>
 ${tab(['Length', '2.5 m', '2.2 m', '1.7 m', '1.3 m'], [['Price in bars', '1/2', '1/2', '1/3', '1/4']])}
-<p>Now a new pattern asks if it may join. It costs 1 bar. And it brings the pieces that it contains, at these prices. The pattern (0, 2, 0, 1) brings $2 \cdot \frac12 + \frac14 = 1.25$. It is worth more than it costs. <b>Take it!</b> (This is the reduced cost of R2: $1 - 1.25 = -0.25$.)</p>
-<p>And how do you find the best pattern among millions, without writing them down? Ask for it:</p>
+<p>Now a new pattern asks if it may join. It costs 1 bar. And it brings the pieces that it contains, at these prices. The pattern (0, 2, 0, 1) brings $2 \cdot \frac12 + \frac14 = 1.25$. It is worth more than it costs. <b>Take it!</b> (This is the reduced cost of R2: $1 - 1.25 = -0.25$. In R3 the designer judged her five bags in the same way.)</p>
+<p>She had five ideas on a list. We have millions, and no list. How do you find the best pattern without writing them down? Do not search in a list. <b>Ask for it</b>, with a small model whose answer is a pattern:</p>
 $$\max \sum_i y_i\, a_i \qquad \sum_i \text{length}_i \cdot a_i \le 60 \text{ dm}, \quad a_i \text{ whole}$$
 <p>One bar, some lengths, some values: this is a <b>knapsack</b> (R4). For a bar of 60 decimeters you can solve it with a small table. How much value can you put into 1 dm, 2 dm, 3 dm …? Each answer uses the ones before.</p>
 $$V(x) = \max\Big(V(x - 1),\ \max_i\ V(x - \text{length}_i) + y_i\Big)$$
-<p>60 steps with 4 comparisons each, and you know the best of all patterns. For 5.4 million patterns it takes the same table with 40 comparisons.</p>
+<p>60 steps with 4 comparisons each, and you know the best of all patterns. For 5.4 million patterns it takes the same table with 40 comparisons. Here is the hidden easy problem of this part. It is small, and it can see all columns, because it knows how a column is <b>made</b>.</p>
 <div data-ask="8"></div>` },
     { id: 'drill3', lens: 'math', title: 'Practice: patterns', html: '<div data-drills="10-14"></div>' },
     { id: 'loop', lens: 'tech', title: 'Two programs talk to each other', html: R`
-<p>Now let it run. The <b>master</b> plans with the patterns that it has, and says what each length is worth. The <b>knapsack</b> takes these prices and looks for a pattern worth more than one bar. The new pattern becomes a column, and the master plans again.</p>
+<p>Now let it run. There are two programs, and they talk to each other. The <b>master</b> plans with the patterns that it has, and says what each length is worth. The <b>knapsack</b> takes these prices and looks for a pattern worth more than one bar. The new pattern becomes a column, and the master plans again.</p>
 <p>Follow the talk round by round. Watch the prices: which length becomes cheaper after a good pattern for it has been found?</p>
 <div data-fig="talk"></div>
-<p>In round 5 the best pattern in the whole world is worth exactly 1. So no pattern, written or not, can improve the plan. <b>80.5 bars is the best of the linear program with all patterns</b>, although we have seen only some of them.</p>
-<p>And there is a proof that you can check without a computer. The last prices are 0.4, 0.4, 0.3 and 0.2. No bar can be cut into pieces worth more than 1. All ordered pieces together are worth $40 \cdot 0.4 + 60 \cdot 0.4 + 75 \cdot 0.3 + 90 \cdot 0.2 = 80.5$. So you need at least 80.5 bars.</p>
+<p>When does the talk end? In round 5 the best pattern in the whole world is worth exactly 1. So no pattern, written or not, can improve the plan. <b>80.5 bars is the best of the linear program with all patterns</b>, although we have seen only some of them.</p>
+<p>If somebody does not believe it, there is a proof that he can check without a computer. The last prices are 0.4, 0.4, 0.3 and 0.2. No bar can be cut into pieces worth more than 1. All ordered pieces together are worth $40 \cdot 0.4 + 60 \cdot 0.4 + 75 \cdot 0.3 + 90 \cdot 0.2 = 80.5$. So you need at least 80.5 bars.</p>
 <p>This is [[column generation::Solve a linear program with few columns, and use its prices to look for a new column that improves it. Stop when there is none]]. Compare it with R7. There we had too many <b>rules</b> and added only the broken ones. Here we have too many <b>variables</b> and add only the useful ones. It is the same idea, turned by 90 degrees. If you know R3, you are not surprised: the rules of one problem are the variables of its twin.</p>
 <div data-run="2"></div>
 <div data-ask="9"></div>` },
     { id: 'round', lens: 'sc', title: 'From 80.5 to 81', html: R`
-<p>Nobody can cut half a bar in a useful way. So the floor is 81. Let the solver choose whole numbers, but only from the patterns that we have found. It needs <b>81</b> bars. Floor and ceiling are the same: finished.</p>
-<p>The worker needed 90. We save 9 bars of 90, that is 10%, on every order like this. And the scrap falls from 63.5 to 9.5 meters.</p>
-<p>It does not always end so well. Perhaps the best whole plan needs a pattern that the linear program never asked for. Then you have a small gap. But look how small: if you round up each pattern, you need less than one more bar for each pattern that is used, so at most 4 more bars for 4 lengths. If the order is 80 bars, this hurts a little. If it is 8,000, nobody will notice.</p>
+<p>The best plan of the linear program contains half bars, and nobody can cut half a bar in a useful way. So the floor is 81. Now let the solver choose whole numbers, but only from the patterns that we have found. It needs <b>81</b> bars. Floor and ceiling are the same: finished. The worker needed 90. We save 9 bars of 90, that is 10%, on every order like this. And the scrap falls from 63.5 to 9.5 meters.</p>
+<p>It does not always end so well. We asked for patterns that are good for the <b>linear</b> program. Perhaps the best whole plan needs a pattern that the linear program never asked for. Then you have a small gap. How large can it be? If you round up each pattern, you need less than one more bar for each pattern that is used, so at most 4 more bars for 4 lengths. If the order is 80 bars, this hurts a little. If it is 8,000, nobody will notice. It is Everett's remark from T15 again: large problems forgive whole numbers.</p>
 <p>If you must have the proof, divide as in R4, and look for new columns in <b>each</b> box of the tree. This is called [[branch and price::Branch and bound in which new columns are generated in every box of the tree]]. Cynthia Barnhart and her colleagues described in 1998 how to do it well. {{bjn}} Airlines plan their crews like this: one column is a trip of several days for one crew, and there are far too many of them to write down.</p>
 <div data-ask="10"></div>` },
     { id: 'trips', lens: 'tech', title: 'Five bad plans contain a perfect one', html: R`
-<p>The idea is larger than steel. For the five trucks of R7, let a <b>column be a whole trip</b>: who is on the truck, and how long the trip is. The rules say that each customer is on exactly one trip.</p>
+<p>Crews, rings of kidneys, steel bars: the idea is larger than one example. Try it on the five trucks of R7, where we got stuck at 827 while the best plan had 784. Let a <b>column be a whole trip</b>: who is on the truck, and how long the trip is. The rules say that each customer is on exactly one trip.</p>
 $$\min \sum_t \text{km}_t\, x_t \qquad \sum_{t \text{ with customer } c} x_t = 1 \ \text{ for each customer } c$$
-<p>Capacity, order, time windows, pauses: all of this is inside the trip. The model does not see it. This is why real vehicle planning often looks like this.</p>
+<p>Capacity, order, time windows, pauses: all of this is inside the trip. The model does not see it. This is why real vehicle planning often looks like this. If the union wants a new kind of pause, the model does not change, only the way in which trips are made.</p>
 <p>Where do the columns come from? A clean way is column generation. But here is a trick that is easy and surprisingly strong. A quick search (you will build it in Part 6) runs five times, for a blink each. The five results are poor:</p>
 ${tab(['Run', 1, 2, 3, 4, 5], [['Kilometers', 810, 868, 815, 827, 844]])}
-<p>But on its way, the search has seen 4,356 different trips, and we wrote all of them down. Now give this list to the solver: "Choose the best trips, so that everybody is visited once." After some seconds it finds <b>784</b>. The best plan in the world!</p>
-<p>Each of the five runs had some perfect trips and some bad ones. The solver takes the good trips of all runs and puts them together. The search is good at <b>finding pieces</b>, the solver is good at <b>combining</b> them.</p>
+<p>None of them is even near 784. But on its way, the search has seen 4,356 different trips, and we wrote all of them down. Now give this list to the solver: "Choose the best trips, so that everybody is visited once." After some seconds it finds <b>784</b>. The best plan in the world!</p>
+<p>How can five bad plans contain a perfect one? Each of the five runs had some perfect trips and some bad ones. A plan is as bad as its worst trips, so you do not see the good ones in its number. The solver takes the good trips of all runs and puts them together. The search is good at <b>finding pieces</b>, the solver is good at <b>combining</b> them. Each does badly what the other one does well.</p>
 <div data-run="3"></div>
 <div data-ask="11"></div>` },
     { id: 'drill4', lens: 'math', title: 'Practice: columns', html: '<div data-drills="15-18"></div>' },
     { id: 'boss', lens: 'sc', title: 'First the big decision, then the rest', html: R`
-<p>Some problems have a different shape. There is a big decision, and once it is made, the rest is easy. Which warehouses do we open? If you know this, each customer simply goes to the nearest one. Or: which machines do we buy? Which ships do we rent? Then the daily plan is only a linear program.</p>
-<p>So divide the work. The <b>boss</b> decides about warehouses. He knows the rents, but he has no idea of freight. The <b>workers</b> get his decision and calculate the freight.</p>
-<p>Of course the boss makes a stupid first plan. He opens only the cheapest place, B, because he believes that freight costs nothing. The workers send him the bill: 5 for the rent and 22 for freight.</p>
-<p>The bill alone does not help much. The boss learns only that B costs 27, and he would have to try all plans. A good worker sends more than a bill. He writes a <b>letter</b> that says something about <b>all</b> plans:</p>
-<blockquote><p>"With B the freight is 22. If you also open A, customer 1 pays 2 and not 8. So A saves 6 at most. C also saves 6, with customer 4. More is impossible."</p></blockquote>
+<p>The third illness has a different shape. There is one big decision, and once it is made, the rest is easy. Which warehouses do we open? If you know this, each customer simply goes to the nearest one. Or: which machines do we buy? Which ships do we rent? Then the daily plan is only a linear program. The easy problem is not hidden at all. It is what remains <b>after</b> the decision.</p>
+<p>So divide the work between two people. The <b>boss</b> decides about warehouses. He knows the rents, but he has no idea of freight. The <b>workers</b> get his decision and calculate the freight.</p>
+<p>Of course the boss makes a stupid first plan. He opens only the cheapest place, B, because he believes that freight costs nothing. The workers send him the bill: 5 for the rent and 22 for freight. Now he has learned that B costs 27. And what has he learned about A, or about A and C? Nothing. With bills alone, he would have to try all plans, and for 25 cities there are 33 million.</p>
+<p>What should a good worker send, so that the boss learns more? Not only a bill. He writes a <b>letter</b> that says something about <b>all</b> plans:</p>
+<p><blockquote>"With B the freight is 22. If you also open A, customer 1 pays 2 and not 8. So A saves 6 at most. C also saves 6, with customer 4. More is impossible."</blockquote></p>
 <div data-ask="12"></div>` },
     { id: 'letters', lens: 'math', title: 'Every letter is a rule', html: R`
-<p>Write the letter as a rule. $\theta$ is what the boss believes about the freight, and $y_A = 1$ means that A is open:</p>
+<p>The letter is written in words. The boss has a model, so it must become a rule. $\theta$ is what the boss believes about the freight, and $y_A = 1$ means that A is open:</p>
 $$\theta \ge 22 - 6\,y_A - 6\,y_C$$
-<p>Test the letter with the plan that nobody has tried yet, A and C. It says: at least $22 - 6 - 6 = 10$. The true freight of this plan is 12. So a letter can be too low, but never too high. This is why the boss may trust every letter, and why he needs more than one.</p>
-<p>This is true for every plan. If B is closed, the freight can only be higher. In general: let $u_c$ be what customer $c$ pays in the plan of the boss. A place $s$ can save $\max(0,\ u_c - k_{sc})$ for him, and no more:</p>
+<p>Is it true for <b>every</b> plan, or only for plans with B? If B is closed, the freight can only be higher, so the letter is still true. Test it with the plan that nobody has tried yet, A and C. It says: at least $22 - 6 - 6 = 10$. The true freight of this plan is 12. So a letter can be too low, but never too high. This is why the boss may trust every letter, and why he needs more than one.</p>
+<p>In general: let $u_c$ be what customer $c$ pays in the plan of the boss. A place $s$ can save $\max(0,\ u_c - k_{sc})$ for him, and no more:</p>
 $$\boxed{\,\theta \ \ge\ \sum_c u_c - \sum_s \Big(\sum_c \max(0,\ u_c - k_{sc})\Big)\, y_s\,}$$
-<p>(These are the prices of Part 1 again! A letter is a relaxation, with the prices that fit the plan of the boss.)</p>
+<p>Look at this formula and at the one of Part 1. These are the same prices and the same maximum! A letter is a relaxation, with the prices that fit the plan of the boss. So the two methods, which seem to be so different, use one theorem. In Part 1 the prices looked for a floor. Here they carry news.</p>
 <p>The boss puts the rule into his model and decides again:</p>
 ${tab(['Round', 'The boss opens', 'He believes', 'True cost', 'Letter: freight is at least'], [[1, 'B', '5', '27', '22 − 6A − 6C'], [2, 'A', '22', '30', '24 − 8B − 12C'], [3, 'C', '23', '31', '24 − 12A − 8B'], [4, 'A and C', '<b>25</b>', '<b>25</b>', '']])}
 <p>What the boss believes is a <b>floor</b>: he knows only some of the rules. What he really pays is a <b>ceiling</b>. In round 4 they meet, and we are finished. Four plans were tested, and three letters excluded all others.</p>
 <p>Jacques Benders worked at the Shell laboratory in Amsterdam, and published this in 1962. {{ben}} It is called [[Benders decomposition::Separate the big decision from the rest. The rest answers with rules (cuts) that tell the decision what it will cost]].</p>
 <div data-ask="13"></div>` },
     { id: 'country', lens: 'data', title: 'One letter, or 25?', html: R`
-<p>Do it for the 25 cities. There are 33 million ways to open warehouses. The boss begins with one place in Vung Tau, and the workers tell him that this costs 283 billion a month.</p>
-<p>There are two ways to write. All workers together can send <b>one</b> letter about the whole freight. Or each city sends <b>its own</b>: "Hanoi pays 6 today. If you open Hai Phong, it saves 2 at most."</p>
+<p>Four plans of seven is not very impressive. Do it for the 25 cities, with 33 million ways to open warehouses. The boss begins with one place in Vung Tau, and the workers tell him that this costs 283 billion a month.</p>
+<p>There is now a choice that we did not have to think about before. All workers together can send <b>one</b> letter about the whole freight. Or each city sends <b>its own</b>: "Hanoi pays 6 today. If you open Hai Phong, it saves 2 at most." The information is the same, only added up or not. Does it matter? Guess, and then change the button.</p>
 <div data-fig="letters"></div>
-<p>With one letter per round, the boss needs <b>45 rounds</b>. With 25 letters per round, he needs <b>6</b>. Do you remember the weak and the tight model of R6? It is the same lesson again. A sum hides who is meant. 25 exact sentences say much more.</p>
-<p>The boss tested 6 of 33 million plans, and has a proof.</p>
+<p>With one letter per round, the boss needs <b>45 rounds</b>. With 25 letters per round, he needs <b>6</b>. Do you remember the weak and the tight model of R6, and the model with shares of R4? It is the same lesson for the third time. A sum hides who is meant. 25 exact sentences say much more. The boss tested 6 of 33 million plans, and has a proof.</p>
 <p>Arthur Geoffrion and Glenn Graves planned the network of a food company in this way in 1974. {{gfg}} Each product could be calculated on its own, once it was decided which warehouses are open and which customers they serve. The whole model was very large. The pieces were not.</p>
 <p>In stage 6, the workers will get another job. Each of them will calculate what happens in <b>one possible future</b>. Then the boss learns to decide well although he does not know which future will come (R11).</p>
 <div data-run="4"></div>
 <div data-ask="14"></div>` },
     { id: 'drill5', lens: 'math', title: 'Practice: letters to the boss', html: '<div data-drills="19-22"></div>' },
     { id: 'heat', lens: 'math', title: 'Sometimes a bad step', html: R`
-<p>Not every problem needs a proof. The trucks leave at six, and a very good plan is enough. In R7 you improved a tour step by step until nothing helped any more. You were stuck in a valley. How do you come out?</p>
-<p>In 1983 Scott Kirkpatrick, Daniel Gelatt and Mario Vecchi at IBM took an idea from metal. {{kgv}} If you cool hot steel quickly, its atoms freeze where they are, and it breaks easily. If you cool it slowly, they have time to find good places.</p>
-<p>So give the search a temperature $T$. A step that makes the tour shorter is always accepted. A step that makes it <b>longer</b> by $\Delta$ is accepted with the chance</p>
+<p>Three illnesses, three medicines, and all of them give a floor. But not every problem needs a proof. The trucks leave at six, and a very good plan is enough. In R7 you improved a tour step by step until nothing helped any more. You were stuck in a valley. How do you come out?</p>
+<p>You must go <b>up</b> for a while. But if you allow every bad step, you walk around blindly. In 1983 Scott Kirkpatrick, Daniel Gelatt and Mario Vecchi at IBM took an idea from metal. {{kgv}} If you cool hot steel quickly, its atoms freeze where they are, and it breaks easily. If you cool it slowly, they have time to find good places. So give the search a temperature $T$. A step that makes the tour shorter is always accepted. A step that makes it <b>longer</b> by $\Delta$ is accepted with the chance</p>
 $$P = e^{-\Delta / T}$$
-<p>At the two ends you find methods that you know. If $T$ goes to 0, no bad step is ever accepted: this is the search of R7. If $T$ is enormous, every step is accepted: this is a blind walk. Neither is good. The strength lies in the way from one to the other.</p>
-<p>At $T = 100$, a step that costs 100 more is accepted in 37% of the cases, one that costs 500 in less than 1%. At $T = 5$, almost no bad step survives. Begin hot and cool down slowly. This is [[simulated annealing::A search that also accepts worse steps, often at the beginning and almost never at the end]].</p>
+<p>At the two ends you find methods that you know. If $T$ goes to 0, no bad step is ever accepted: this is the search of R7. If $T$ is enormous, every step is accepted: this is a blind walk. Neither is good. The strength lies in the way from one to the other. At $T = 100$, a step that costs 100 more is accepted in 37% of the cases, one that costs 500 in less than 1%. At $T = 5$, almost no bad step survives. So at the beginning the search can cross mountains, and at the end it only looks for the deepest point of the valley in which it is. This is [[simulated annealing::A search that also accepts worse steps, often at the beginning and almost never at the end]].</p>
 <p>We test it on Berlin, with 20 runs each. Each run starts with a random tour, and a step turns a piece of the tour around.</p>
 ${tab(['Steps', 'Always cold', 'Cooled from 300 to 5', 'Always hot (300)'], [['10,000', '8,280', '8,152', '15,895'], ['100,000', '8,264', '7,654', '14,760'], ['300,000', '8,264', '<b>7,543</b>', '14,434']])}
-<p>Three lessons are in this table. The cold search is quickly finished, and more time does not help it <b>at all</b>. The hot one only walks around. And the cooled one uses its time: with 300,000 steps, 19 of 20 runs find the best tour, 7,542.</p>
+<p>Read the table line by line. The cold search is quickly finished, and more time does not help it <b>at all</b>. The hot one only walks around. And the cooled one uses its time: with 300,000 steps, 19 of 20 runs find the best tour, 7,542. So the question is not only "how good is a method?", but also "what does it do with more time?".</p>
 <div data-fig="heat"></div>
 <div data-run="5"></div>
 <div data-ask="15"></div>` },
     { id: 'ruin', lens: 'tech', title: 'Shake the plan', html: R`
-<p>For the five trucks, small steps are not enough. They are too full. If you want to move a customer with 20 boxes, there is no place for him. In R7 we got stuck at 827.</p>
+<p>Is temperature enough for the five trucks? No, and the reason is interesting. The trucks are too full. If you want to move a customer with 20 boxes, there is no place for him, whatever the temperature is. The step is not bad, it is forbidden. In R7 we got stuck at 827 for this reason.</p>
 <p>So make a large step. <b>Break</b> a part of the plan: choose a customer, and take him and his neighbors out, up to 16 of them. Now the trucks have air. Then <b>repair</b> it: put each customer back at the place where he costs least. Often the result is worse. Sometimes it is the way over the mountain.</p>
-<p>Paul Shaw published this for trucks in 1998 and called it <b>large neighborhood search</b>. {{shq}} Others say "ruin and recreate".</p>
+<p>Paul Shaw published this for trucks in 1998 and called it <b>large neighborhood search</b>. {{shq}} Others say "ruin and recreate". Make some hundred rounds, and watch the lower curve. It shows the plan of the moment, and not the best one.</p>
 <div data-fig="shake"></div>
 ${tab(['Rounds', 'Accept only better plans', 'Cooled from 30 to 5', 'Accept everything'], [['1,000', '827', '814.5', '840.5'], ['5,000', '827', '787.4', '838.4'], ['20,000', '827', '<b>784</b>', '835.9']])}
 <p>(Average of 20 runs. Each keeps the best plan that it has seen.) After 20,000 rounds, <b>all 20 runs</b> have found 784, the best plan of the world. It takes a fifth of a second. The greedy plan had 842.</p>
-<p>Why does it work so well? The two halves have different jobs. Taking out <b>neighbors</b> makes sense, because they can change places with each other. Taking out customers at random mostly brings everybody back to where he was. And in 2020 Jan Christiaens and Greet Vanden Berghe showed how far one can go with only one good way to break and one to repair. {{chr}}</p>
+<p>Compare the three columns. Breaking alone is not enough: if you accept only better plans, you stay at 827. Accepting everything is worse. It is again the temperature that does it, now with a step that is large enough. And why do we take out <b>neighbors</b>? Because they can change places with each other. Taking out customers at random mostly brings everybody back to where he was. In 2020 Jan Christiaens and Greet Vanden Berghe showed how far one can go with only one good way to break and one to repair. {{chr}}</p>
 <div data-ask="16"></div>` },
     { id: 'four', lens: 'sc', title: 'And 400 customers?', html: R`
-<p>Now we invent a city with 400 stops and 43 trucks. No solver will prove anything here in useful time. The savings rule gives 4,287 km at once. Then we break and repair:</p>
+<p>31 customers are a test. Now we invent a city with 400 stops and 43 trucks. No solver will prove anything here in useful time. The savings rule gives 4,287 km at once. Then we break and repair:</p>
 ${tab(['Rounds', '0', '1,000', '10,000', '50,000', '200,000'], [['Kilometers', '4,287', '4,225', '4,225', '4,175', '<b>4,165</b>'], ['Less than at the start', '', '1.4%', '1.5%', '2.6%', '2.9%'], ['Computer time', '', '0.05 s', '0.3 s', '1.6 s', '8 s']])}
-<p>2.9% sounds small. For 43 trucks it is more than one truck, every day. And it costs 8 seconds. But look at the shape: the first second brings half of it. After that, each percent becomes more expensive.</p>
-<p>What makes such a search fast? Not the idea, but the details. Calculate only the <b>change</b> and not the whole plan. Keep the load of each truck in memory. Look only at near neighbors. A search that is 100 times as fast is better than one that is twice as clever.</p>
+<p>2.9% sounds small. For 43 trucks it is more than one truck, every day. And it costs 8 seconds. But look at the shape: the first second brings half of it. After that, each percent becomes more expensive. You have seen this curve in R4, where the best plans came early and the proof came late. Here there will be no proof, so you must decide yourself when to stop.</p>
+<p>What makes such a search fast? Not the idea, but the details. Calculate only the <b>change</b> and not the whole plan, as with the four numbers of 2-opt. Keep the load of each truck in memory. Look only at near neighbors. A search that is 100 times as fast is often better than one that is twice as clever, because it can try 100 times as many ideas.</p>
 <p>And be careful with names. There are methods called after ants, bees, wolves and whales. Under the fur, almost all of them do the same: change a plan, accept or reject, remember the best. Ask what they <b>do</b>, and not what they are called.</p>
 <div data-ask="17"></div>` },
     { id: 'drill6', lens: 'math', title: 'Practice: heat and luck', html: '<div data-drills="23-27"></div>' },
     { id: 'test', lens: 'data', title: 'One run is no run', html: R`
-<p>A colleague comes to you: "My new method found 798, the old one 815. I will install mine tomorrow." What do you ask?</p>
+<p>A method with a random part needs another kind of judgment. A colleague comes to you: "My new method found 798, the old one 815. I will install mine tomorrow." What do you ask? You have learned enough statistics to be a difficult person here.</p>
 <ul><li><b>How often did you run it?</b> A method with random numbers is a die. With 1,000 rounds, our trucks gave everything from 787 to 833. One run tells you almost nothing. Take 20 or more, and compare the averages, the worst results and the spread (T11).</li>
 <li><b>Did both have the same time?</b> Not the same number of steps. The same seconds, on the same computer.</li>
 <li><b>On which problems?</b> If he turned the screws on these five trucks until it worked, he must test it on others. You know this from K2: never test on what you have learned from.</li>
 <li><b>How far from the floor?</b> "2% better than the old method" can still be 15% too expensive. Only a floor can tell you.</li></ul>
-<p>John Hooker complained in 1995 that tests of such methods are run like a sport: who is faster? {{hoo}} It would be better science to ask <b>why</b>. Our table with cold, cooled and hot is a small example of this. We changed one thing and learned what the temperature is for.</p>
+<p>The last question is the most important one, and it is the bridge between the two halves of this lesson. A search tells you that one plan is better than another. Only a floor can tell you whether both are bad.</p>
+<p>John Hooker complained in 1995 that tests of such methods are run like a sport: who is faster? {{hoo}} It would be better science to ask <b>why</b>. Our table with cold, cooled and hot is a small example of this. We changed one thing and learned what the temperature is for. This knowledge will still be useful when all our numbers are forgotten.</p>
 <div data-ask="18"></div>` },
     { id: 'choose', lens: 'sc', title: 'Which tool for which job?', html: R`
-<p>Do not begin with the clever method. Begin with these questions, in this order:</p>
+<p>You have five new tools now, and the danger is that you want to use them. Do not begin with the clever method. Begin with two questions, in this order:</p>
 <ol><li><b>Can the solver do it?</b> Write the model tightly (R4, R6) and give it ten minutes. Often you are finished. Also ask how good is good enough. If the demand is a forecast with an error of 20%, a gap of 1% is perfect.</li>
 <li><b>What makes it hard?</b> Then look at the table.</li></ol>
 ${tab(['What you see', 'Idea', 'Gives a floor?', 'Example'], [['One group of rules ties easy pieces together', 'Put a price on these rules', 'Yes', 'Networks, 500 products (S18), tours'], ['Good things are whole patterns, trips, shifts', 'Column generation', 'Yes', 'Cutting, crews, trucks with many rules'], ['A big decision, then easy work', 'Letters to the boss', 'Yes', 'Warehouses, machines, uncertain futures'], ['You need a good plan every morning', 'Break and repair', '<b>No</b>', 'Trucks, shifts, orders on machines']])}
+<p>The third column divides the tools into two families. The first three are built on prices, so they know how far they are from the truth. The last one is quick and blind. For a decision that you make once in ten years, you want the floor. For a plan that you make every morning at six, you want speed, and it is enough to calculate a floor once in a while, to see whether your search is still good.</p>
 <p>And mix them. The best systems use search to find pieces, a solver to combine them, and prices to know when to stop. You did it yourself with the 4,356 trips.</p>
 <p class="key">Find the easy problem inside the hard one. Let prices or letters carry the news between the pieces. And always know your floor.</p>
 <div data-ask="19"></div>` },
     { id: 'report', lens: 'sc', title: 'Three letters', html: R`
+<p>Three people have a hard problem. Before you name a method, find out which of the three illnesses it is, or whether it is an illness at all.</p>
 <p>The head of production has 40 widths of paper and rolls of 12 meters. His planner needs a whole day for the cutting plan. He asks if a computer can do it, and what the first step would be.</p>
 <div data-essay="0"></div>
 <p>A software company says: "Our quantum-inspired bee algorithm reduces your kilometers by 12%." Your boss wants to sign.</p>

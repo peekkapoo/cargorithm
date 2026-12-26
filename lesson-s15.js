@@ -48,7 +48,7 @@ Lessons.s15 = { code: 'S15', title: 'External supply', cpim: 5, lead: 'More than
 ${tab(['', 'Easy to replace', 'Hard to replace'], [['<b>Much money</b>', '<b>Boards, steel.</b> Many sellers, large sums. Compare, negotiate, change if necessary', '<b>The motor of the electric desk.</b> One or two makers. Work together, plan together, look into their books'], ['<b>Little money</b>', '<b>Screws, tape, pens.</b> The work around the order costs more than the goods. Order rarely, let a system do it', '<b>A special sensor for 4 dollars.</b> Nobody notices it until it is missing. Keep stock, look for a second source']])}
 <p>Read the table by asking what goes wrong in each field. With boards, the danger is to pay too much, and the medicine is competition. With the motor, competition is not possible, so you need a partner. With pens, the danger is that an employee spends an hour on an order of two dollars, so you let a system do it. And with the sensor, the danger is that nobody thinks about it at all.</p>
 <p>This last field is the reason why the second question was needed. In S1 you saw it at Ford: cheap parts that stop a whole factory. An ABC list would put the sensor into class C, and nobody would look at it until the day when it is missing. So sort your purchases by money <b>and</b> by the damage.</p>
-<p>In which field are the drawer slides? 1.8 billion a year is much money, and there are at least five sellers. So they belong to the top left, and here it is worth to compare carefully. Let us do it.</p>
+<p>In which field are the drawer slides? 1.8 billion a year is much money, and there are at least five sellers. So they belong to the top left, and here it is worth comparing carefully. Let us do it.</p>
 <div data-ask="2"></div>` },
   { id: 'drill1', lens: 'math', title: 'Practice: make or buy', html: R`<div data-drills="0-3"></div>` },
   /* ================= Part 2 ================= */
@@ -75,7 +75,7 @@ ${tab(['Seller', 'Price', 'Way', 'Weeks', '± weeks', 'Bad', 'Lot', 'Cost of an 
 <p>So the answer to the e-mail is no. In the factory, everybody had a feeling that it would be so. Now there is a number, and the head of purchasing can check each line of it.</p>
 <div data-ask="4"></div>` },
   { id: 'slow', lens: 'math', title: 'What does a week cost?', html: R`
-<p>Two parts of the table are about time, and they behave differently. It is worth to separate them, because sellers often offer you the wrong one.</p>
+<p>Two parts of the table are about time, and they behave differently. It is worth separating them, because sellers often offer you the wrong one.</p>
 <p>The first is the <b>length</b> of the way. Every pair waits $L$ weeks on the ship, and this costs $h\,L$. With a value of 32 and 25% a year, one week costs</p>
 $$\frac{0.25 \cdot 32}{52} = 0.154$$
 <p>For slides this is little. But the formula contains the value of the thing. For an electric motor worth 3,000, one week is 14.4, and eight weeks are 115. Then an airplane may be cheaper than a ship, although its ticket costs ten times as much. You will calculate this in S20.</p>
