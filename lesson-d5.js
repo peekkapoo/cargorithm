@@ -44,13 +44,13 @@ ${code(`SELECT invoice, country, value,
        sum(value) OVER ()                     AS total,
        sum(value) OVER (PARTITION BY country) AS total_country
 FROM v;`)}
-<p>The brackets say which rows the function may see. Empty brackets: all rows. <code>PARTITION BY country</code>: only the rows with the same country as mine. Click a row and look through its window: Before you click, say how many rows each of the two sums will use.</p>
+<p>The brackets say which rows the function may see. Empty brackets: all rows. <code>PARTITION BY country</code>: only the rows with the same country as mine. Click a row and look through its window. Before you click, say how many rows each of the two sums will use.</p>
 <div data-fig="window"></div>
 <p>Ten rows go in, ten rows come out. That is the whole difference:</p>
 ${tab(['', 'GROUP BY', 'Window'], [['Rows in the result', 'One for each group', 'As many as before'], ['Details like the invoice', 'Gone', 'Still there'], ['Good for', 'Reports', 'Comparing a row with its group, its neighbours, its past']])}
 <div data-ask="0"></div>` },
   { id: 'part', lens: 'data', title: 'Share and difference', html: R`
-<p>Window functions work after grouping too. This looks strange at first: a <code>sum</code> of a <code>sum</code>. The inner one makes the sales of each country. The outer one, with <code>OVER ()</code>, adds the countries:</p>
+<p>Now the question of the export manager. He wants one line per country, so we need <code>GROUP BY</code> <b>and</b> a window. Window functions work after grouping too. This looks strange at first: a <code>sum</code> of a <code>sum</code>. The inner one makes the sales of each country. The outer one, with <code>OVER ()</code>, adds the countries:</p>
 ${code(`SELECT country,
        sum(value)                                  AS sales,
        100.0 * sum(value) / sum(sum(value)) OVER () AS share
@@ -67,7 +67,7 @@ GROUP BY country;`)}
 <ul><li>A window sees only the rows that <code>WHERE</code> has left. If you write <code>WHERE country = 'France'</code>, then <code>sum(value) OVER ()</code> is the total of France, not of the world.</li><li>You cannot filter by a window in <code>WHERE</code>. At that moment it does not exist yet. Put the query with the window into a <code>WITH</code>, and filter in the next step.</li></ul>
 <div data-ask="1"></div>` },
   { id: 'rank', lens: 'data', title: 'The best two of each country', html: R`
-<p>"The two best customers of <b>each</b> country." With <code>ORDER BY … LIMIT 2</code> you get two rows in total. You need a number inside each country: first, second, third. If you add <code>ORDER BY</code> inside the brackets, the rows of the window get an order, and three functions can count:</p>
+<p>The second surprise is not only a nuisance. It is the key to a question that <code>LIMIT</code> cannot answer: "The two best customers of <b>each</b> country." With <code>ORDER BY … LIMIT 2</code> you get two rows in total. You need a number inside each country: first, second, third. If you add <code>ORDER BY</code> inside the brackets, the rows of the window get an order, and three functions can count:</p>
 ${small(['customer', 'value', 'row_number()', 'rank()', 'dense_rank()'], [['A', 900, 1, 1, 1], ['B', 700, 2, 2, 2], ['C', 700, 3, 2, 2], ['D', 500, 4, 4, 3]])}
 <p>They are different only if two values are equal. <code>row_number</code> gives every row its own number, and with equal values it is chance who gets the 2. So add a second column to the order, for example the customer code. Then the result is the same every time. <code>rank</code> is the rule of sports: two second places, no third.</p>
 <div data-ask="2"></div>
@@ -94,7 +94,7 @@ ${code(`sum(value) OVER (ORDER BY day, time, invoice
 <div data-ask="4"></div>
 <div data-run="2"></div>` },
   { id: 'frame', lens: 'math', title: 'A window that moves along', html: R`
-<p>The frame can also have a fixed length. The mean of this row and the three before it:</p>
+<p>The word <code>ROWS</code> has saved us from a trap. It can do more. The frame can also have a fixed length. The mean of this row and the three before it:</p>
 ${code(`avg(sales) OVER (ORDER BY week
                  ROWS BETWEEN 3 PRECEDING AND CURRENT ROW)`)}
 <p>This is the moving average of S6. In the first three rows the frame is shorter, and SQL says nothing about it. If you do not want half-filled means, count too: <code>count(*) OVER (same window) = 4</code>.</p>
@@ -129,7 +129,7 @@ ${code(`WITH RECURSIVE cal(week) AS (
 <div data-ask="7"></div>
 <div data-run="4"></div>` },
   { id: 'lag', lens: 'sc', title: 'The customer who says nothing', html: R`
-<p>A customer who complains is easy to see. One who just stops buying is not. No row arrives. But you can compare the silence with his own habit. <code>lag</code> gives the value from the row before (and <code>lead</code> from the row after):</p>
+<p>With a calendar you can see the empty weeks of a country. Empty weeks of a <b>customer</b> can mean more. A customer who complains is easy to see. One who just stops buying is not. No row arrives. But you can compare the silence with his own habit. <code>lag</code> gives the value from the row before (and <code>lead</code> from the row after):</p>
 ${code(`julianday(day) - julianday(lag(day) OVER
     (PARTITION BY customer ORDER BY day)) AS gap`)}
 <p>Customer 12685 ordered on six days, on average every 13 days. On 9 December, the last day of our data, he has been quiet for 28 days. Another customer orders every 60 days. For him, 28 days mean nothing. So divide: <b>silence / his mean gap</b>. Above 2, somebody should call.</p>
@@ -139,11 +139,10 @@ ${code(`julianday(day) - julianday(lag(day) OVER
   { id: 'drill3', lens: 'math', title: 'Practice: missing rows and gaps', html: R`<div data-drills="10-14"></div>` },
   /* ================= Part 4 ================= */
   { id: 'stairs', lens: 'math', title: 'A trick with two counters', html: R`
-<p>"What is the longest series of weeks in which Spain ordered every week?" The rows know their week, but no row knows that it belongs to a series. SQL people call this problem <b>gaps and islands</b>. The solution is a small piece of arithmetic.</p>
+<p>We have looked at single gaps. Now look at what lies between them. "What is the longest series of weeks in which Spain ordered every week?" The rows know their week, but no row knows that it belongs to a series. SQL people call this problem <b>gaps and islands</b>. The solution is a small piece of arithmetic.</p>
 <p>Give every week a number $w$ on the calendar. And number the rows that exist: $r = 1, 2, 3, \dots$ Then look at the difference $w - r$:</p>
 ${small(['week w', 'row r', 'w − r'], [[1, 1, 0], [2, 2, 0], [3, 3, 0], [6, 4, 2], [7, 5, 2], [10, 6, 4]])}
-<p>Why does this work? From one row to the next, $r$ always goes up by exactly 1.</p>
-<ul><li>If the weeks follow each other, $w$ goes up by 1 too. The difference <b>stays the same</b>.</li><li>If $g$ weeks are missing, $w$ goes up by $g + 1$. The difference <b>grows by $g$</b>.</li></ul>
+<p>Look at the last column. Why does this work? From one row to the next, $r$ always goes up by exactly 1. If the weeks follow each other, $w$ goes up by 1 too, and the difference <b>stays the same</b>. If $g$ weeks are missing, $w$ goes up by $g + 1$, and the difference <b>grows by $g$</b>.</p>
 <p>The difference never falls. So two islands can never have the same number, and all rows of one island have it. You can group by it. In the picture, each island is a piece of a line with the slope 1:</p>
 <div data-fig="stairs"></div>
 <p>By the way, $w - r$ has a meaning: it is the number of missing weeks until this row.</p>
@@ -174,15 +173,15 @@ ${code(`lead(valid_from, 1, '9999-12-31')
 <div data-ask="11"></div>
 <div data-run="8"></div>` },
   { id: 'half', lens: 'math', title: 'Close the left door, open the right one', html: R`
-<p>Look at the condition again: <code>day &gt;= valid_from AND day &lt; valid_to</code>. The first day belongs to the period, the last one does not. Mathematicians write $[a, b)$ and call this [[half-open interval::A period that contains its beginning but not its end. Neighbouring periods then touch without a gap and without an overlap]]. It is not a matter of taste:</p>
-<ul><li>The next period begins exactly where this one ends. Every moment lies in <b>exactly one</b> period, also 23:59:59.7 on the last day.</li><li>The length is simply $b - a$. From 1 to 4 October: three nights.</li></ul>
+<p>Look at the condition again: <code>day &gt;= valid_from AND day &lt; valid_to</code>. The first day belongs to the period, the last one does not. Mathematicians write $[a, b)$ and call this [[half-open interval::A period that contains its beginning but not its end. Neighbouring periods then touch without a gap and without an overlap]]. It looks like a matter of taste. It is not.</p>
+<p>The next period begins exactly where this one ends. So every moment lies in <b>exactly one</b> period, also 23:59:59.7 on the last day. And the length is simply $b - a$. From 1 to 4 October: three nights.</p>
 <p>With <code>BETWEEN</code>, both ends belong to the period. Then the border day is counted twice, or you write "30 September" and lose everything after midnight of that day.</p>
 <p>When do two periods $[a_1, b_1)$ and $[a_2, b_2)$ overlap? Ask first when they do <b>not</b>: one ends before (or when) the other begins, so $b_1 \le a_2$ or $b_2 \le a_1$. Turn it around, and "or" becomes "and":</p>
 $$\boxed{\;a_1 < b_2 \;\text{ and }\; a_2 < b_1\;}$$
 <p>This one condition finds double bookings of trucks, docks, machines and hotel rooms. In 1983, James Allen listed all the ways in which two periods can lie to each other. There are exactly thirteen. {{aln}}</p>
 <div data-ask="12"></div>` },
   { id: 'latest', lens: 'data', title: 'Only the newest version', html: R`
-<p>The other direction is just as common. A system sends a message whenever something changes: ordered, packed, sent. For the report you want one row per order, the newest one. <code>max(at)</code> gives you the time, but not the status that belongs to it. Number the rows backwards and take the first:</p>
+<p>For old orders we needed the old price. The other direction is just as common. A system sends a message whenever something changes: ordered, packed, sent. For the report you want one row per order, the newest one. <code>max(at)</code> gives you the time, but not the status that belongs to it. Number the rows backwards and take the first:</p>
 ${code(`WITH n AS (
   SELECT *, row_number() OVER
       (PARTITION BY invoice ORDER BY at DESC, id DESC) AS k
@@ -200,7 +199,7 @@ ${tab(['Floor', 'What is there', 'Rule'], [['Raw', 'The data exactly as they cam
 <div data-fig="load"></div>
 <div data-ask="14"></div>` },
   { id: 'twice', lens: 'math', title: 'Once or ten times', html: R`
-<p>What you want has a name. A step $f$ is [[idempotent::Doing it twice gives the same result as doing it once: f(f(x)) = f(x)]] if</p>
+<p>You have seen what a nervous click can do. How can a load be built so that it does not matter? What you want has a name. A step $f$ is [[idempotent::Doing it twice gives the same result as doing it once: f(f(x)) = f(x)]] if</p>
 $$f(f(x)) = f(x)$$
 <p>The button "floor 5" in a lift is idempotent. You can press it ten times. The button "one floor up" is not. The absolute value is idempotent, "add 1" is not. "Set the stock to 40" is, "take 3 from the stock" is not.</p>
 <p>Test it with the nervous colleague: he presses the button twice. So a load must say how the result should <b>be</b>, not what to add. Two ways:</p>
@@ -228,7 +227,7 @@ ${tab(['Arrives after', 'the same day', '1 day', '2 days', '3 days', 'later'], [
   { id: 'drill6', lens: 'math', title: 'Practice: loads', html: R`<div data-drills="25-27"></div>` },
   /* ================= Part 7 ================= */
   { id: 'chain', lens: 'math', title: 'When is the report ready?', html: R`
-<p>A pipeline has many steps, and some must wait for others. Draw an arrow from each step to those that need it. The picture may not contain a circle, or nobody could begin. Such a picture is called a [[directed acyclic graph::Points with arrows and no way back to the start. DAG for short. It shows what must be finished before what]] (DAG). You have seen one in S12: a bill of materials. It has the same question: when must I start?</p>
+<p>One load is safe now. A pipeline has many steps, and some must wait for others. Draw an arrow from each step to those that need it. The picture may not contain a circle, or nobody could begin. Such a picture is called a [[directed acyclic graph::Points with arrows and no way back to the start. DAG for short. It shows what must be finished before what]] (DAG). You have seen one in S12: a bill of materials. It has the same question: when must I start?</p>
 <p>A step can begin when <b>all</b> its suppliers are ready. So:</p>
 $$\text{finish}(v) = \text{duration}(v) + \max_{u \to v}\,\text{finish}(u)$$
 <div data-fig="dag"></div>
@@ -243,7 +242,7 @@ ${tab(['Test', 'As a query'], [['The key is unique', '<code>GROUP BY day, countr
 <div data-ask="19"></div>
 <div data-run="10"></div>` },
   { id: 'debt', lens: 'tech', title: 'Nobody wants to do this work', html: R`
-<p>In 2021, researchers at Google asked 53 people who build AI for hospitals, farms and wildlife about their data. 92% had lived through what they call a <b>data cascade</b>: a small problem in the data, seen by nobody at the beginning, that became large and expensive much later. The title of the paper is a sentence from an interview: everyone wants to do the model work, not the data work. {{sam}}</p>
+<p>All this is careful, quiet work, and you may ask if it is worth your time. In 2021, researchers at Google asked 53 people who build AI for hospitals, farms and wildlife about their data. 92% had lived through what they call a <b>data cascade</b>: a small problem in the data, seen by nobody at the beginning, that became large and expensive much later. The title of the paper is a sentence from an interview: everyone wants to do the model work, not the data work. {{sam}}</p>
 <p>Sculley and his colleagues, also from Google, wrote that only a tiny part of a real machine learning system is the model. The rest is around it: collecting, checking, moving data. It works today and costs every year. They call this "hidden technical debt". {{scu}}</p>
 <p>For you this is good news. Many people can start a model from a library. Few can say where each number in it comes from. A few rules that cost nothing:</p>
 <ul><li><b>One meaning, one place.</b> "Sales" is calculated in one view, and all reports use it.</li><li><b>Small steps with names.</b> Three <code>WITH</code> parts that you can look at alone, not one query of 90 lines.</li><li><b>Every table has an owner</b> and one sentence: "One row is …".</li><li><b>Ask before you change.</b> If you rename a column, somebody's report stops.</li></ul>

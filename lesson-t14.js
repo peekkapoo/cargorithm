@@ -41,7 +41,7 @@ $$G(x, y) = (x - 10)(180 - 10x + 3y) + (y - 20)(110 - 5y + 3x)$$
 <p>Drag the point. When you follow a contour line, both prices change and the profit stays the same. Then look for the way that climbs as fast as possible. You will prove in Part 2 what your hand has found.</p>
 <div data-ask="0"></div>` },
   { id: 'knob', lens: 'math', title: 'Turn one knob, hold the other', html: R`
-<p>How fast does the profit change if only $x$ moves? Hold $y$ fixed, as if it were a number like 7. Then $G$ is an ordinary function of $x$, and you know everything from T7. This slope is called a [[partial derivative::The slope of a function if only one variable moves and all others stand still]], and it is written with a round d:</p>
+<p>A landscape has a slope in every direction, and this is too much at once. Begin with one direction. How fast does the profit change if only $x$ moves? Hold $y$ fixed, as if it were a number like 7. Then $G$ is an ordinary function of $x$, and you know everything from T7. This slope is called a [[partial derivative::The slope of a function if only one variable moves and all others stand still]], and it is written with a round d:</p>
 $$\frac{\partial G}{\partial x} = 220 - 20x + 6y \qquad\qquad \frac{\partial G}{\partial y} = 180 + 6x - 10y$$
 <p>Derive the first one yourself. Product rule for the small desk: $1 \cdot (180 - 10x + 3y) + (x - 10)(-10) = 280 - 20x + 3y$. The second product also contains an $x$: $(y - 20) \cdot 3 = 3y - 60$. Together $220 - 20x + 6y$.</p>
 <p>That second piece is easy to forget, and it is the interesting one. It says: a higher price for the small desk sends customers to the large desk, and there each of them brings $y - 20$.</p>
@@ -58,12 +58,12 @@ $$\boxed{\;G(x + h,\, y + k) \approx G(x, y) + \frac{\partial G}{\partial x}\,h 
   { id: 'drill1', lens: 'math', title: 'Practice: one knob at a time', html: R`<div data-drills="0-4"></div>` },
   /* ================= Part 2 ================= */
   { id: 'arrow', lens: 'math', title: 'All slopes in one list', html: R`
-<p>Two slopes, 70 and 20. Put them into a vector:</p>
+<p>We have learned to predict every small step from two numbers, 70 and 20. They always appear together, so give them one name. Put them into a vector:</p>
 $$\nabla G = \begin{pmatrix} \partial G/\partial x \\ \partial G/\partial y \end{pmatrix} = \begin{pmatrix} 70 \\ 20 \end{pmatrix}$$
 <p>This is the [[gradient::The vector of all partial derivatives. It points in the direction in which the function grows fastest]]. The sign $\nabla$ is called "nabla". With 500 prices, the gradient has 500 numbers, and nothing else changes.</p>
 <p>Now the formula of Part 1 becomes a dot product (T12). Let $s = (h, k)$ be the step:</p>
 $$G(p + s) \approx G(p) + \nabla G \cdot s$$
-<p>One line for any number of variables. You will see it again in every book on machine learning.</p>
+<p>One line for any number of variables. You will see it again in many books on machine learning.</p>
 <p>The gradient is an arrow on the <b>ground</b>, on the map of the prices. It does not point up into the air. It says in which direction you should walk. Its length says how steep it is there: here $\sqrt{70^2 + 20^2} = ${fmt(Math.hypot(70, 20), 1)}$ units of profit for one unit of way.</p>
 <div data-ask="3"></div>` },
   { id: 'steep', lens: 'math', title: 'Why is it the best direction?', html: R`
@@ -76,7 +76,7 @@ $$\nabla G \cdot u = |\nabla G| \cdot \underbrace{|u|}_{1} \cdot \cos\theta$$
 <p>Think about the word "fastest" for a moment. It depends on what "one unit" means. Here one unit of $x$ and one unit of $y$ are both 100,000 VND, so the comparison is fair. If $y$ were counted in dollars and $x$ in dong, the arrow would point somewhere else. The gradient is not a fact of nature. It depends on your units, and this will hurt us in Part 5.</p>
 <div data-ask="4"></div>` },
   { id: 'contour', lens: 'math', title: 'The arrow and the line', html: R`
-<p>Walk along a contour line. The height stays the same, so the change is 0. If your direction is $u$, then $\nabla G \cdot u = 0$. A dot product of 0 means a right angle. So:</p>
+<p>The arrow and the lines of the map were two separate pictures. The fact about 90° connects them. Walk along a contour line. The height stays the same, so the change is 0. If your direction is $u$, then $\nabla G \cdot u = 0$. A dot product of 0 means a right angle. So:</p>
 <p><b>The gradient always stands at a right angle on the contour line.</b> $\blacksquare$</p>
 <p>Look at the first picture again and check it with your eyes. It is also the reason why water in the mountains crosses the lines of a map at right angles.</p>
 <p>Now a question with money in it. The sales department wants to lower the price of the large desk by 1, as a present for a customer. How must the small price change, so that the profit stays the same? Along the contour line $70h + 20k = 0$ with $k = -1$:</p>
@@ -96,7 +96,7 @@ $$\begin{aligned} 20x - 6y &= 220 \\ -6x + 10y &= 180 \end{aligned}$$
 <p>Notice how the lessons fit together. The derivative turned "find the best" into "solve equations". For quadratic functions, the equations are linear, and T13 solves them, even for 1,000 variables.</p>
 <div data-ask="6"></div>` },
   { id: 'rivals', lens: 'sc', title: 'Two managers, one factory', html: R`
-<p>In a real company, Mr. An is responsible for the small desk and Ms. Binh for the large one. Each of them is paid by the profit of the own product. What happens?</p>
+<p>We have found the top because one person has decided both prices. In a company, this is often not so. Suppose that Mr. An is responsible for the small desk and Ms. Binh for the large one, and that each of them is paid by the profit of the own product. What happens?</p>
 <p>Mr. An looks only at $(x - 10)(180 - 10x + 3y)$. He sets his own slope to 0 and gets $x = \frac{280 + 3y}{20}$. Ms. Binh does the same: $y = \frac{210 + 3x}{10}$. Each one reacts to the other. After some rounds they arrive at a point where nobody wants to move:</p>
 ${tab(['', 'Small desk', 'Large desk', 'Profit of the factory'], [['Each manager alone', fmt(ALONE[0], 1), fmt(ALONE[1], 1), fmt(G(...ALONE))], ['Both together', '20', '30', '900']])}
 <p>Both are too cheap, and the factory loses ${pc(1 - G(...ALONE) / 900)}. Why? If Mr. An raises his price, some customers go over to the large desk. For the factory this is good. For him they are lost. So he keeps the price low, and Ms. Binh does the same to him. They compete with each other inside one house.</p>
@@ -123,19 +123,17 @@ $$\boxed{\;f(p + s) \approx f(p) + \nabla f \cdot s + \tfrac{1}{2}\, s^T H s\;}$
 <p>This is Taylor's formula for many variables. A first look sees a tilted table. A second look sees how the table bends.</p>
 <div data-ask="9"></div>` },
   { id: 'saddle', lens: 'math', title: 'A flat place that is no top', html: R`
-<p>With one variable there were a top, a bottom, and rare cases like $x^3$. With two variables there is a new shape, and it is not rare. Think of a pass between two mountains. If you come from the valley, the pass is the highest point of your way. If you walk from peak to peak, it is the lowest. The ground is flat, and it is neither a top nor a bottom. It is called a [[saddle point::A flat point from which the function rises in some directions and falls in others]].</p>
+<p>What can this table tell us that two single bends could not? With one variable there were a top, a bottom, and rare cases like $x^3$. With two variables there is a new shape, and it is not rare. Think of a pass between two mountains. If you come from the valley, the pass is the highest point of your way. If you walk from peak to peak, it is the lowest. The ground is flat, and it is neither a top nor a bottom. It is called a [[saddle point::A flat point from which the function rises in some directions and falls in others]].</p>
 <p>The simplest one is $f(x, y) = x^2 - y^2$: a bowl in one direction, a hill in the other. A more dangerous one is $f = x^2 + y^2 - 3xy$. Along both axes it is a bowl. Whoever tests only the two knobs, one at a time, is satisfied. But go diagonally, with $x = y$: $f = 2x^2 - 3x^2 = -x^2$. It falls!</p>
 <p>Set the connection $b$ to 0 in the figure, and then raise it slowly. The bends $a$ and $c$ do not change. At which value does the bowl break?</p>
 <div data-fig="shape"></div>
 <p>So "I have tried each knob, and nothing gets better" is <b>not</b> a proof for the best point. Two changes that are bad alone can be good together. In a company this happens every day: a higher price alone loses customers, better quality alone loses money, and both together win.</p>
 <div data-ask="10"></div>` },
   { id: 'proof', lens: 'math', title: 'A test for two variables', html: R`
-<p>At a flat point, the sign of $s^T H s$ decides everything. With $H = \begin{pmatrix} a & b \\ b & c \end{pmatrix}$ and the step $(h, k)$ it is $a h^2 + 2bhk + c k^2$. When is this positive for every step? Complete the square (T1):</p>
+<p>So we need a test that looks in <b>all</b> directions, and not only along the axes. At a flat point, the sign of $s^T H s$ decides everything. With $H = \begin{pmatrix} a & b \\ b & c \end{pmatrix}$ and the step $(h, k)$ it is $a h^2 + 2bhk + c k^2$. When is this positive for every step? Complete the square (T1):</p>
 $$a h^2 + 2bhk + ck^2 = a\Big(h + \frac{b}{a}k\Big)^2 + \frac{ac - b^2}{a}\,k^2$$
-<p>Check it by multiplying out. Now you can read the answer:</p>
-<ul><li>If $a > 0$ and $ac - b^2 > 0$, both parts are positive. A <b>bowl</b>, so a lowest point.</li>
-<li>If $a < 0$ and $ac - b^2 > 0$, both parts are negative. A <b>hill</b>, so a highest point.</li>
-<li>If $ac - b^2 < 0$, one part is positive and one negative. You can choose the step so that only one of them is left. A <b>saddle</b>. $\blacksquare$</li></ul>
+<p>Check it by multiplying out. Both squares are never negative, so only the two numbers in front of them matter. Now you can read the answer.</p>
+<p>If $a > 0$ and $ac - b^2 > 0$, both parts are positive: a <b>bowl</b>, so a lowest point. If $a < 0$ and $ac - b^2 > 0$, both parts are negative: a <b>hill</b>, so a highest point. And if $ac - b^2 < 0$, one part is positive and one negative. You can choose the step so that only one of them is left: a <b>saddle</b>. $\blacksquare$</p>
 <p>The number $ac - b^2$ is the determinant from T13. It must be positive, which means $b^2 < ac$: <b>the connection between the two variables must be weaker than their own bends.</b></p>
 <p>For our desks: $-20 < 0$ and $200 - 36 = 164 > 0$. A hill. And because $H$ is the same everywhere, there is only one top. (T8 has shown for one variable: if a function bends like a bowl everywhere, a flat point is the lowest of all. The same proof works here, along every straight line.)</p>
 <p>What if customers changed over much more easily, with an 8 in place of the 3? Then $H$ has $16$ beside the diagonal, and $200 - 256 < 0$. The model says: raise both prices together, forever, and the profit grows without end. This is nonsense, of course. It tells you that the <b>model</b> is wrong for such prices, not that you will be rich. A second derivative is also a test for your model.</p>
@@ -143,7 +141,7 @@ $$a h^2 + 2bhk + ck^2 = a\Big(h + \frac{b}{a}k\Big)^2 + \frac{ac - b^2}{a}\,k^2$
   { id: 'drill4', lens: 'math', title: 'Practice: bends in two directions', html: R`<div data-drills="15-19"></div>` },
   /* ================= Part 5 ================= */
   { id: 'fog', lens: 'tech', title: 'No formula, but a compass', html: R`
-<p>For most real functions, nobody can solve $\nabla f = 0$. But you can calculate the gradient where you stand. So do what a hiker does in the fog: feel the ground, make a step downhill, feel again.</p>
+<p>For our desks, "flat" gave two lines, and we could solve them. For most real functions, nobody can solve $\nabla f = 0$. But you can calculate the gradient where you stand. So do what a hiker does in the fog: feel the ground, make a step downhill, feel again.</p>
 $$\boxed{\;p_{\text{new}} = p - \alpha\, \nabla f(p)\;}$$
 <p>(For a top, walk uphill with a plus.) The number $\alpha$ is the [[step size::How far you go along the gradient in each step. In machine learning it is called the learning rate]]. The method is [[gradient descent::Go a small step against the gradient, and repeat. It finds a lowest point without solving equations]]. Cauchy described it in 1847, on three pages, when he was looking for a way to solve large systems of equations for the orbits of planets. {{lem}}</p>
 <p>For our desks, start at (15, 25) and use $\alpha = 0.05$:</p>
@@ -151,7 +149,7 @@ ${(() => { let x = 15, y = 25; const o = []; for (let i = 0; i <= 5; i++) { o.pu
 <p>No equation was solved. The program only asked "where is up?" a few times. This works for two prices, and it works for the billions of numbers inside a language model.</p>
 <div data-ask="12"></div>` },
   { id: 'stride', lens: 'math', title: 'How long should a step be?', html: R`
-<p>Take the simplest bowl, $f(x) = \frac{L}{2}x^2$. Its slope is $Lx$, and $L$ is its bend. One step:</p>
+<p>We took $\alpha = 0.05$ and did not say why. How long should a step be? Take the simplest bowl, $f(x) = \frac{L}{2}x^2$. Its slope is $Lx$, and $L$ is its bend. One step:</p>
 $$x_{\text{new}} = x - \alpha L x = (1 - \alpha L)\,x$$
 <p>Each step multiplies the error by the same number. So everything depends on $1 - \alpha L$:</p>
 ${tab(['$\\alpha L$', 'Factor', 'What you see'], [['0.1', '0.9', 'Slow, but safe'], ['1', '0', 'Perfect: one step'], ['1.8', '−0.8', 'It jumps from side to side and comes closer'], ['2', '−1', 'It jumps forever'], ['2.5', '−1.5', 'Each jump is larger. It explodes']])}
@@ -160,14 +158,13 @@ $$\boxed{\;0 < \alpha < \frac{2}{L}\;} \qquad\blacksquare$$
 <p>So the step must fit the bend. In a sharp valley, make small steps. In a flat one, large ones. When somebody tells you that the "training has exploded", his $\alpha$ was larger than $2/L$.</p>
 <div data-ask="13"></div>` },
   { id: 'canyon', lens: 'math', title: 'The narrow valley', html: R`
-<p>Now two variables with different bends: $f(x, y) = \frac{1}{2}(x^2 + 25y^2)$. In $y$ the valley is steep, in $x$ it is nearly flat. Each direction has its own factor: $1 - \alpha$ for $x$ and $1 - 25\alpha$ for $y$. But there is only <b>one</b> $\alpha$.</p>
-<ul><li>The steep direction demands $\alpha < \frac{2}{25} = 0.08$. Otherwise it explodes.</li><li>With such a small step, the flat direction crawls: factor 0.92 or more.</li></ul>
+<p>Now two variables with different bends: $f(x, y) = \frac{1}{2}(x^2 + 25y^2)$. In $y$ the valley is steep, in $x$ it is nearly flat. Each direction has its own factor: $1 - \alpha$ for $x$ and $1 - 25\alpha$ for $y$. But there is only <b>one</b> $\alpha$. The steep direction demands $\alpha < \frac{2}{25} = 0.08$, or it explodes. And with such a small step, the flat direction crawls: factor 0.92 or more.</p>
 <p>Try it in the figure before you calculate. Look for the step size that brings the walk closest to the middle, and then make the valley steeper.</p>
 <div data-fig="canyon"></div>
 <p>The best compromise makes both factors equally large: $1 - \alpha = 25\alpha - 1$, so $\alpha = \frac{2}{26}$ and the factor is $\frac{24}{26} = 0.923$. To make the error 100 times smaller, you need ${Math.ceil(Math.log(.01) / Math.log(24 / 26))} steps. In general, with the ratio $\kappa$ of the largest and the smallest bend, the factor is</p>
 $$\frac{\kappa - 1}{\kappa + 1}$$
 <p>This ratio is the condition number that you met in T13, where it told you how shaky a solution is. Here it tells you how long you must walk.</p>
-<p>And now the good news. Often the canyon is only a question of <b>units</b>. If $x$ is a price in dong and $y$ is a share between 0 and 1, the bends differ by a factor of a million. Measure each variable in its own standard deviations (T3), and the canyon becomes a bowl. This one line of code saves more time than any clever method. This is why everybody who trains a model scales the data first.</p>
+<p>And now the good news. The canyon looks like a property of the problem. Often it is only a question of <b>units</b>. If $x$ is a price in dong and $y$ is a share between 0 and 1, the bends differ by a factor of a million. Measure each variable in its own standard deviations (T3), and the canyon becomes a bowl. This one line of code saves more time than any clever method. This is why everybody who trains a model scales the data first.</p>
 <div data-ask="14"></div>
 <div data-run="2"></div>` },
   { id: 'drill5', lens: 'math', title: 'Practice: steps', html: R`<div data-drills="20-23"></div>` },
@@ -202,7 +199,7 @@ $$\frac{\partial c}{\partial e} = 2e = -4 \qquad \frac{\partial c}{\partial q} =
   { id: 'drill6', lens: 'math', title: 'Practice: faster methods', html: R`<div data-drills="24-27"></div>` },
   /* ================= Part 7 ================= */
   { id: 'house', lens: 'sc', title: 'Seven cities', html: R`
-<p>You have all tools now. Use them for a question that logistics companies pay a lot of money for.</p>
+<p>You have all tools now. Use them for a question in which a mistake stands in concrete for twenty years.</p>
 <p>A company wants one central warehouse in Vietnam. These trucks leave it every week:</p>
 ${tab(['City', 'km east', 'km north', 'Trucks per week'], CITY.map(c => [c.n, c.x, fmt(c.y), c.w]))}
 <p>(The positions are measured in a straight line from a corner in the southwest.) Where should it stand, so that the trucks drive as few kilometers as possible? With $w_i$ trucks to the point $a_i$:</p>
@@ -221,7 +218,7 @@ $$\nabla f = \sum_i w_i \cdot \frac{p - a_i}{|p - a_i|}$$
 <div data-ask="19"></div>
 <div data-run="4"></div>` },
   { id: 'report', lens: 'sc', title: 'The point across the border', html: R`
-<p>You go to the boss and say: "The best place is 204 km east and 329 km north." He looks at the map. The point lies in the forest of Cambodia. Now what?</p>
+<p>You go to the boss and say: "The best place is 204 km east and 329 km north." He looks at the map. The point lies in Cambodia. Now what?</p>
 <p>Look at the bottom of the bowl. In T8 you learned that it is flat there, and that small errors cost almost nothing. If the warehouse stands in Ho Chi Minh City, the trucks drive ${fmt(far([174, 91]))} km. That is only <b>${pc(far([174, 91]) / far(SPOT) - 1, 1)}</b> more than at the perfect point, although it is 240 km away from it. And there you find people, roads and a port. In Da Nang it would be ${pc(far([342, 669]) / far(SPOT) - 1, 1)} more, and in Hanoi ${pc(far([91, 1220]) / far(SPOT) - 1)}.</p>
 <p>When does the city itself become the exact answer? The other ropes pull a knot in Ho Chi Minh City with a force of ${fmt(Math.hypot(...pull([174, 91], CITY.filter(c => c.w !== 12))), 1)}. As soon as the city has more trucks than this, nothing can pull the knot out of the hole. There the function has a sharp tip and no gradient (T7: a corner). The program must test the cities separately.</p>
 <p>So a good answer has three parts: the best point, <b>how flat it is around it</b>, and which practical places lie in the flat part. The first part comes from the gradient, the second from the bend. The third comes from a person with a map. In R6 you will choose among given places, with rents and several warehouses.</p>

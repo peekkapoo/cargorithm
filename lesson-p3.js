@@ -48,13 +48,13 @@ ${tab(['', ''], [['The team', '4 people work together on one line, 38 hours a we
 <p>Week 40 needs ${fmt(PLANH[3])} hours with the two promised orders, and only 38 are there. So a part of these bags must be made earlier. A planner who looks only one week ahead will see this too late. Trigeiro, Thomas and McClain studied exactly this problem in 1989: many products, one team, and changes that take time. They found that it becomes much harder when the hours are tight. {{ttm}}</p>
 <div data-ask="1"></div>` },
   { id: 'future', lens: 'data', title: '2. What do you know about twelve weeks?', html: R`
-<p>The plan needs a forecast. In K2 you learned to test on old weeks, with the same distance as in real life. You will plan twelve weeks ahead. So go back to the weeks 12, 18 and 24, make a simple forecast from what was known then, and compare it with the total of the next twelve weeks.</p>
+<p>The hours in the last figure came from a forecast, and you have not asked how good it is. The plan needs a forecast. In K2 you learned to test on old weeks, with the same distance as in real life. You will plan twelve weeks ahead. So go back to the weeks 12, 18 and 24, make a simple forecast from what was known then, and compare it with the total of the next twelve weeks.</p>
 <div data-run="1"></div>
 <p>The mean of the last twelve weeks is the best of these four. Its error is still about ${pc(MISS(12))} for a single bag, although twelve weeks are added up. Remember this number. Each plan in this project stands on it.</p>
 <p>And there is good news, too. Add the hours of all eight bags, and the same forecast usually misses by much less, because some bags sell more than expected and others less. S10 called this the reason to plan in two steps. <b>How many hours we need can be known. Which bag, much less.</b></p>
 <div data-ask="2"></div>` },
   { id: 'bill', lens: 'tech', title: '3. A fair judge', html: R`
-<p>Mr. Hale, you and the computer will all make plans. To compare them you need one judge who does not care who made a plan. Write it first, before you have a favorite.</p>
+<p>You know the work and you know how uncertain it is. Before anybody plans, one thing is missing. Mr. Hale, you and the computer will all make plans. To compare them you need one judge who does not care who made a plan. Write it first, before you have a favorite.</p>
 <p>A plan is a table with 8 rows and 12 columns. After each week, the shelf holds the old stock plus everything made minus everything needed. Below zero means late. The bill has three lines:</p>
 $$\text{cost} = 20 \cdot \text{starts} + 0.01 \cdot \text{bags on the shelf} + 0.10 \cdot \text{bags too late}$$
 <p>The last two are added over all weeks. Try it by hand first. One bag, 100 on the shelf, a need of 60 in each of three weeks, and a lot of 100 in week 2. The shelf holds 40, then 80, then 20. One start and 140 bag-weeks: 20 + 1.40 = £21.40.</p>
@@ -88,7 +88,7 @@ $$\sum_{t \le u} x_{tu} = 1 \qquad\qquad x_{tu} \le y_t$$
 <p>The best plan starts in weeks 1 and 2: £62. The obvious plan, a lot for two weeks and another lot for two weeks, costs £63. With 8 bags, 12 weeks and limited hours, such small surprises add up.</p>
 <div data-ask="6"></div>` },
   { id: 'model', lens: 'math', title: '7. The whole workshop', html: R`
-<p>Now all eight bags. Only one thing is new. They share the hours of the team, so in each week $t$:</p>
+<p>One bag alone was easy, because it had the team for itself. Now all eight bags. Only one thing is new. They share the hours of the team, so in each week $t$:</p>
 $$\underbrace{\sum_p \sum_{u \ge t} \frac{d_{pu}}{r_p}\,x_{ptu}}_{\text{sewing}} + \underbrace{2 \sum_p y_{pt}}_{\text{changes}} \le 38$$
 <p>$d_{pu}$ is what bag $p$ needs in week $u$ after the old stock is used up, and $r_p$ its speed in bags per hour. The model has 96 yes-or-no decisions. There are $2^{96}$ ways to fill them, a number with 29 digits.</p>
 <div data-run="6"></div>
@@ -100,15 +100,15 @@ $$\underbrace{\sum_p \sum_{u \ge t} \frac{d_{pu}}{r_p}\,x_{ptu}}_{\text{sewing}}
 <p>${gbp(PH.cost)} by hand, ${gbp(PS.cost)} by computer. This is ${pc(1 - PS.cost / PH.cost)} less. If you show Mr. Hale only this number, you have lost him. He will ask "where?", and he is right. Compare line by line:</p>
 ${tab(['On paper', 'Cost', 'Starts', 'On the shelf', 'Bag-weeks too late'], [bill('Mr. Hale', PH), bill('Solver', PS), ['Difference', gbp(PH.cost - PS.cost), PH.starts - PS.starts, fmt(PH.shelf - PS.shelf), fmt(PH.late - PS.late)]])}
 <div data-fig="plans"></div>
-<p>${pc((PH.starts - PS.starts) * 20 / (PH.cost - PS.cost))} of the difference is one thing: ${PH.starts - PS.starts} changes of the pattern. Now go through the rows, bag by bag, until you can say why. There are two reasons.</p>
-<ol><li><b>Cut lots.</b> His rule says "until the week is full". So at the end of a week he starts a bag, and Friday comes before the lot is finished. Look at the red lunch bags: ${fmt(HP[5][7])} in week 44, ${fmt(HP[5][8])} in week 45 and ${fmt(HP[5][9])} in week 46. Three changes for bags that one or two would have made.</li>
-<li><b>Four weeks for everyone.</b> The Dolly Girl bag sells only ${fmt(F[4])} a week. He starts it three times. The solver starts it once, with ${fmt(PL.paper[4][4])} bags for more than nine weeks, because a small pile costs little and a change always costs the same. This is the root rule of S5: what sells slowly gets a longer lot.</li></ol>
+<p>${pc((PH.starts - PS.starts) * 20 / (PH.cost - PS.cost))} of the difference is one thing: ${PH.starts - PS.starts} changes of the pattern. Now go through the rows, bag by bag, until you can say why. There are two reasons, and each of them is one of his habits.</p>
+<p>The first is <b>cut lots.</b> His rule says "until the week is full". So at the end of a week he starts a bag, and Friday comes before the lot is finished. Look at the red lunch bags: ${fmt(HP[5][7])} in week 44, ${fmt(HP[5][8])} in week 45 and ${fmt(HP[5][9])} in week 46. Three changes for bags that one or two would have made.</p>
+<p>The second is <b>four weeks for everyone.</b> The Dolly Girl bag sells only ${fmt(F[4])} a week. He starts it three times. The solver starts it once, with ${fmt(PL.paper[4][4])} bags for more than nine weeks, because a small pile costs little and a change always costs the same. This is the root rule of S5: what sells slowly gets a longer lot.</p>
 <p>The solver also leaves ${fmt(HRS - sum(PS.hours))} of ${HRS} hours free. To a man who has kept a team busy for thirty years, this looks like laziness. Keep it in mind for Part 6.</p>
 <p>And now look at the solver's plan with the eyes of Mr. Hale. In ${PS.stock.flat().filter(x => x < 25).length} of 96 fields, the shelf is empty on Friday evening. Not nearly empty. Empty. The model does this because it believes that the forecast is the truth.</p>
 <div data-ask="8"></div>
 <div data-essay="0"></div>` },
   { id: 'paper', lens: 'data', title: '9. The real weeks', html: R`
-<p>Now open the future. Take both plans exactly as they are, and let the real customers of the weeks 37 to 48 come. Write down your guess before: how much of the £${fmt(PH.cost - PS.cost)} will survive?</p>
+<p>So far, both plans have lived in a world where every forecast is right. Now open the future. Take both plans exactly as they are, and let the real customers of the weeks 37 to 48 come. Write down your guess before: how much of the £${fmt(PH.cost - PS.cost)} will survive?</p>
 <div data-run="7"></div>
 ${tab(['Twelve weeks, fixed plan', 'On paper', 'Real', 'Bag-weeks too late'], [['Mr. Hale', gbp(PH.cost), gbp(RH.cost), fmt(RH.late)], ['Solver', gbp(PS.cost), gbp(RS.cost), fmt(RS.late)]])}
 <p>The advantage of ${gbp(PH.cost - PS.cost)} has shrunk to ${gbp(RH.cost - RS.cost)}, and the solver's customers wait much longer. In the figure above, choose "What really came", and look at the Charlotte bag. Customers wanted ${fmt(REAL12[7])} and not ${fmt(F12[7])}. No plan for twelve weeks can know this.</p>
@@ -129,9 +129,8 @@ ${tab(['Safety z of the solver', ...OLDZ.map(x => String(x[0]))], [['Cost', ...O
 <p>The result of a single test can be luck. So we also played the weeks 13 to 24. And we asked a fourth planner, who cannot exist: the solver with the real sales already in its hands.</p>
 ${tab(['Every Friday', 'Weeks 13–24', '25–36', '37–48', 'Mean', 'Too late'], [['Mr. Hale', 'h'], ['His rule with the limit', 'r'], ['Solver', 's'], ['Solver that knows the future', 'k']].map(([n, k]) => [n, ...[13, 25, 37].map(f => gbp(T[f][k].cost)), `<b>${gbp(AVG(k))}</b>`, fmt(AVL(k))]))}
 <p>Read it slowly. It is the most important table of the project.</p>
-<ol><li>Mr. Hale's rule costs ${pc(AVG('h') / AVG('r') - 1)} more than the same rule with the limit. All three tests point the same way.</li>
-<li>The solver does not beat the rule with one more sentence. ${gbp(AVG('s'))} against ${gbp(AVG('r'))} is a draw.</li>
-<li>A perfect look into the future would save another ${gbp(AVG('r') - AVG('k'))}. No planning method can bring this. Only better information can: dates from large customers, or a shorter way from the decision to the bag.</li></ol>
+<p>Begin with the first two rows. Mr. Hale's rule costs ${pc(AVG('h') / AVG('r') - 1)} more than the same rule with the limit, and all three tests point the same way. Then the second and the third row. The solver does not beat the rule with one more sentence. ${gbp(AVG('s'))} against ${gbp(AVG('r'))} is a draw.</p>
+<p>The last row shows what is left. A perfect look into the future would save another ${gbp(AVG('r') - AVG('k'))}. No planning method can bring this. Only better information can: dates from large customers, or a shorter way from the decision to the bag.</p>
 <div data-fig="shelf"></div>
 <div data-ask="11"></div>` },
   { id: 'price', lens: 'sc', title: '12. Is it only the price?', html: R`
@@ -151,7 +150,7 @@ ${tab(['Twelve weeks on paper', 'Cost', 'Saved'], [['As today', gbp(ASK.base), '
 <p>Look at how well both ideas fit. The new sentence leaves about ${fmt((HRS * 3 - sum([13, 25, 37].map(f => sum(T[f].r.hours)))) / 36)} hours a week free. This is exactly the time that the team needs to practice faster changes.</p>
 <div data-ask="13"></div>` },
   { id: 'wish', lens: 'tech', title: '14. "Never more than two"', html: R`
-<p>Mr. Hale adds: "And never more than two patterns in one week. With three, the thread gets mixed up." There is no such rule in your model. You could now say that he is wrong. Better: <b>ask what it costs</b>.</p>
+<p>You asked the model your own questions. The next one comes from the workshop, and it is the more important one. Mr. Hale looks at your plan and adds: "And never more than two patterns in one week. With three, the thread gets mixed up." There is no such rule in your model. You could now say that he is wrong. Better: <b>ask what it costs</b>.</p>
 <div data-run="12"></div>
 <p>${gbp(ASK.two)} and not ${gbp(ASK.base)}: about ${gbp(ASK.two - ASK.base)} in twelve weeks, less than £3 a week. Give it to him. It costs nearly nothing, his team makes fewer mistakes, and he has seen that the computer does what <b>he</b> wants.</p>
 <p>This is more than kindness. In experiments, people were much more willing to use an imperfect forecast from a computer if they could change it, even by a small amount. How much they were allowed to change was not so important. {{dsm}} John Little wrote in 1970 what a manager needs from a model: it should be simple, hard to break, easy to control, and easy to talk to. {{ltd}} You know him already. He is the man of Little's law.</p>
@@ -169,7 +168,7 @@ ${tab(['Weeks 41–44, meters', ...NAMES, 'Webbing'], [['Ordered from the plan',
 <div data-fig="talk"></div>
 <div data-essay="1"></div>` },
   { id: 'picture', lens: 'data', title: '17. One chart', html: R`
-<p>One chart fits on the page. Mrs. Moss has two questions: should I buy, and what should we do instead? So show money per year for four ways: today, the software, the rule with the limit, and the rule with faster changes. Take the means of the three tests, times 52/12.</p>
+<p>What you can say in a conversation must now fit on paper. One chart fits on the page. Mrs. Moss has two questions: should I buy, and what should we do instead? So show money per year for four ways: today, the software, the rule with the limit, and the rule with faster changes. Take the means of the three tests, times 52/12.</p>
 <div data-run="14"></div>` },
   { id: 'write', lens: 'sc', title: '18. Write the page', html: R`
 <p>For Mrs. Moss, at most 350 words, in English. Mr. Hale will read it too. Write no sentence that you would not say to him.</p>

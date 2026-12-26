@@ -35,9 +35,9 @@ Lessons.t13 = { code: 'T13', title: 'Systems of linear equations', cpim: null, l
   sections: [
   /* ================= Part 1 ================= */
   { id: 'hours', lens: 'sc', title: 'Nobody knows how long a desk takes', html: R`
-<p>The furniture factory from T12 wants to calculate its prices. How many hours of work are in a desk? The foreman shrugs. Nobody has ever measured it. But there are weekly reports:</p>
+<p>The furniture factory from T12 wants to calculate its prices. How many hours of work are in a desk? The foreman shrugs. Nobody has ever measured it, and to stand beside the workers with a stopwatch would take weeks. But there are weekly reports:</p>
 ${tab(['', 'Desks', 'Shelves', 'Hours of work'], [['Week 1', 20, 10, 50], ['Week 2', 10, 20, 40]])}
-<p>Call the hours per desk $x$ and the hours per shelf $y$. Each week gives one sentence about them:</p>
+<p>The hours per desk are in there, but they are mixed with the hours per shelf. Can we separate them? Call the hours per desk $x$ and the hours per shelf $y$. Each week gives one sentence about them:</p>
 $$\begin{aligned} 20x + 10y &= 50 \\ 10x + 20y &= 40 \end{aligned}$$
 <p>This is a [[system of linear equations::Several equations that must all be true at the same time, for the same unknowns]]. "Linear" means that the unknowns appear only with numbers in front of them: no squares, no products like $xy$. In the language of T12 it is one short line:</p>
 $$${mat([[20, 10], [10, 20]])} ${mat([['x'], ['y']])} = ${col([50, 40])} \qquad\text{or}\qquad A\,x = b$$
@@ -45,77 +45,75 @@ $$${mat([[20, 10], [10, 20]])} ${mat([['x'], ['y']])} = ${col([50, 40])} \qquad\
 <p>So we need a method to read the table backwards. And, as you will see, we need just as much to know when it cannot be read backwards at all.</p>
 <div data-ask="0"></div>` },
   { id: 'lines', lens: 'math', title: 'Where two lines meet', html: R`
-<p>Begin with a picture, because with two unknowns you can still draw one.</p>
-<p>Take only the first week. Which pairs of hours are possible? $x = 2.5$ and $y = 0$. Or $x = 0$ and $y = 5$. Or $x = 2$ and $y = 1$. All pairs that fit lie on a line. The second week has its own line. Both reports are true, so the answer must lie on <b>both</b> lines: at the point where they cross.</p>
+<p>Begin with a picture, because with two unknowns you can still draw one. Take only the first week. Which pairs of hours are possible? $x = 2.5$ and $y = 0$. Or $x = 0$ and $y = 5$. Or $x = 2$ and $y = 1$. One report alone does not give an answer, it gives a whole line of answers. The second week has its own line. Both reports are true, so the answer must lie on <b>both</b> lines: at the point where they cross.</p>
 <div data-fig="cross"></div>
-<p>To find it without a picture, get rid of one unknown. Take half of the first line away from the second:</p>
+<p>To find it without a picture, get rid of one unknown. In the first week, twice as many desks were made as in the second one. So take half of the first line away from the second, and the desks disappear:</p>
 $$10x + 20y - \tfrac{1}{2}(20x + 10y) = 40 - \tfrac{1}{2} \cdot 50 \quad\Rightarrow\quad 15y = 15 \quad\Rightarrow\quad y = 1$$
 <p>Put it into the first line: $20x + 10 = 50$, so $x = 2$. A desk takes 2 hours and a shelf 1. Check it with the second week: $10 \cdot 2 + 20 \cdot 1 = 40$. Always do this check. It costs five seconds, and a system of equations is one of the few things in life where you can be <b>sure</b> that your answer is right.</p>
-<p>We have assumed something here, of course. Every desk takes the same time, and nobody was sick. Part 7 returns to this.</p>
+<p>Sure of what? That the hours fit to the equations. We have assumed something here, of course. Every desk takes the same time, and nobody was sick. Part 7 returns to this.</p>
 <div data-ask="1"></div>` },
   { id: 'cases', lens: 'math', title: 'Two lines that do not cross', html: R`
-<p>Did we have luck with these two weeks? Two lines in a plane can do three things, and only one of them is pleasant.</p>
-<p>Use the three buttons in the figure above, and look at what each case means for the reports.</p>
+<p>Did we have luck with these two weeks? Two lines in a plane can do three things, and only one of them is pleasant. Use the three buttons in the figure above. For each case, do not look at the lines only. Ask what has happened in the factory.</p>
 ${tab(['Week 1', 'Week 2', 'The lines', 'What you know'], [['20 desks, 10 shelves: 50 h', '10 desks, 20 shelves: 40 h', 'cross once', 'One answer: 2 h and 1 h'], ['20 desks, 10 shelves: 50 h', '40 desks, 20 shelves: 100 h', 'lie on top of each other', 'Endless many answers. The second week has told you nothing new'], ['20 desks, 10 shelves: 50 h', '40 desks, 20 shelves: 110 h', 'are parallel', 'No answer. Twice the work took more than twice the time, so something else happened']])}
-<p>In the second and the third case, the factory made both products in the same proportion, two desks for each shelf. Then the reports can never separate the two products, whatever the hours are. It is not a problem of the calculation. The information is simply not there.</p>
+<p>In the second and the third case, the factory made both products in the same proportion, two desks for each shelf. Then the reports can never separate the two products, whatever the hours are. Think of two people who always go to the shop together. From the bills, you will never learn what one of them eats. It is not a problem of the calculation. The information is simply not there.</p>
 <p>So a system has <b>no solution, one, or infinitely many</b>. Exactly two solutions are impossible: if two different points lie on both lines, then the lines are the same. In Part 3 you will prove this for any number of unknowns.</p>
 <div data-ask="2"></div>` },
   { id: 'drill1', lens: 'math', title: 'Practice: two unknowns', html: R`<div data-drills="0-4"></div>` },
   /* ================= Part 2 ================= */
   { id: 'steps', lens: 'math', title: 'A method that always works', html: R`
-<p>You can find a crossing point by eye for two unknowns. For three you would need a room full of planes, and for a thousand nobody has a picture. We need steps that a machine can repeat without understanding them.</p>
+<p>You can find a crossing point by eye for two unknowns. For three you would need a room full of planes, and for a thousand nobody has a picture. We need steps that a machine can repeat without understanding them. What did we do with two unknowns? We took a part of one row away from another one, and an unknown disappeared. Make a method out of this.</p>
 <p>Add the cabinets, so there are three weeks and three products:</p>
 ${tab(['', 'Desks', 'Shelves', 'Cabinets', 'Hours'], PLAN.map((r, i) => [`Week ${i + 1}`, ...r, HRS[i]]))}
 <p>Write only the numbers, with a line before the totals, and divide every row by 10:</p>
 $$${aug([[1, 2, 1], [2, 1, 1], [1, 1, 2]], [7, 8, 9])}$$
-<p>The plan: make the numbers below the diagonal disappear. Then the last row contains only one unknown, the row above it two, and so on. Go step by step:</p>
+<p>The plan: make the numbers below the diagonal disappear. Then the last row contains only one unknown, the row above it two, and so on. Go step by step, and say before each step what must be taken away:</p>
 <div data-fig="gauss"></div>
 <p>At the end the last row says $\frac{4}{3}z = 4$, so $z = 3$. The row above: $-3y - 3 = -6$, so $y = 1$. The first: $x + 2 + 3 = 7$, so $x = 2$. A cabinet takes 3 hours. This way back from the bottom to the top is called [[back substitution::Solve a triangular system from the last row to the first. Each row gives one new unknown]].</p>
 <p>The whole method is called [[Gaussian elimination::Subtract multiples of rows until everything below the diagonal is zero, then solve from the bottom]]. {{hef}} The number on the diagonal that does the cleaning is the [[pivot::The number in a row with which you clear the column below it. It must not be 0]].</p>
 <div data-ask="3"></div>` },
   { id: 'why', lens: 'math', title: 'Why may we do this?', html: R`
-<p>We have changed the equations three times. How do we know that the answer of the last system is the answer of the first one? There are three allowed steps:</p>
+<p>We have changed the equations three times. The last system looks quite different from the first one. How do we know that its answer is the answer of the first one? We have used only steps of these three kinds:</p>
 <ol><li>Swap two rows.</li><li>Multiply a row by a number that is not 0.</li><li>Add a multiple of one row to another row.</li></ol>
 <p><b>Claim.</b> None of them changes the set of solutions.</p>
 <p>Before you read the proof, ask what could go wrong. A solution could get lost, or a wrong one could appear. So the proof needs two halves.</p>
 <p><b>Proof.</b> Let $x$ solve the old system. Then all old equations are true for $x$. If you swap true sentences, they stay true. If you multiply both sides of a true equation, it stays true. If you add two true equations, you get a true one. So $x$ also solves the new system: no solution gets <b>lost</b>. But could a new, wrong one appear? Every step can be undone by a step of the same kind: swap again, divide by the same number, subtract the same multiple. So go back from the new system to the old one with the same argument. Every solution of the new system solves the old one: none is <b>invented</b>. $\blacksquare$ {{hef}}</p>
-<p>Look at the second step again. "A number that is not 0". Multiply a row by 0, and it says $0 = 0$. This is true, but you cannot go back. The information is gone. A step is allowed exactly if it can be undone. You will meet this thought again when we ask which matrices have an inverse.</p>
+<p>Look at the second step again. "A number that is not 0". Why this condition? Multiply a row by 0, and it says $0 = 0$. This is true, but you cannot go back. The information is gone. A step is allowed exactly if it can be undone. You will meet this thought again when we ask which matrices have an inverse.</p>
 <div data-ask="4"></div>` },
   { id: 'zero', lens: 'tech', title: 'When the pivot is zero, and what it costs', html: R`
-<p>What if a pivot is 0? Then you cannot clear the column with it. Look for a row below that has another number there, and swap. If there is none, the column stays, and you are in one of the special cases of Part 3.</p>
+<p>The method clears a column with the pivot. What if the pivot is 0? Then you cannot clear anything with it. Look for a row below that has another number there, and swap. If there is none, the column stays, and you are in one of the special cases of Part 3.</p>
 <p>A computer does more: it swaps even if the pivot is only <b>small</b>, and takes the largest number of the column. Remember T1: a computer stores 16 digits. If you divide by $10^{-12}$, all rounding errors become enormous. This is called pivoting, and every good program does it.</p>
-<p>How much work is it? To clear the first column, you change $n - 1$ rows with about $n$ numbers each, so about $n^2$ multiplications. For the next column a little less. Together (this is the sum of squares, the area under $x^2$ from T9):</p>
+<p>And how much work is it? This decides whether the method is of any use for a real factory. To clear the first column, you change $n - 1$ rows with about $n$ numbers each, so about $n^2$ multiplications. For the next column a little less. Together (this is the sum of squares, the area under $x^2$ from T9):</p>
 $$n^2 + (n-1)^2 + \dots + 1 \approx \int_0^n x^2\,dx = \boxed{\frac{n^3}{3}}$$
 ${tab(['Unknowns', 'Multiplications', 'With one billion per second'], [['10', '330', 'at once'], ['1,000', '330 million', '0.3 seconds'], ['10,000', '330 billion', '6 minutes'], ['100,000', '330 trillion', '4 days']])}
-<p>Ten times more unknowns, a thousand times more work. This is why the optimization programs of stage 4 use every trick to avoid work with zeros (T12). The back substitution, by the way, is nearly free: about $\frac{n^2}{2}$.</p>
+<p>Read the table from line to line. Ten times more unknowns, a thousand times more work. This is why the optimization programs of stage 4 use every trick to avoid work with zeros (T12). The back substitution, by the way, is nearly free: about $\frac{n^2}{2}$.</p>
 <div data-ask="5"></div>
 <div data-run="0"></div>` },
   { id: 'drill2', lens: 'math', title: 'Practice: elimination', html: R`<div data-drills="5-9"></div>` },
   /* ================= Part 3 ================= */
   { id: 'same', lens: 'sc', title: 'The invoice that proves nothing', html: R`
-<p>You have a method that always ends. But Part 1 warned you: it does not always end with one answer. Look at a case in which everything seems to be fine.</p>
+<p>You have a method that always ends. But Part 1 warned you: it does not always end with one answer. With two lines, you could see the danger. With more unknowns, you cannot. So look at a case in which everything seems to be fine.</p>
 <p>A carrier charges for pallets, for kilometers and for stops. You do not know his three prices, but you have four old invoices. Four equations for three unknowns, that should be more than enough.</p>
 ${tab(['Trip', 'Pallets', 'Kilometers', 'Stops', 'Price'], [['1', 10, 100, 1, 520], ['2', 20, 100, 1, 620], ['3', 10, 200, 2, 940], ['4', 20, 200, 2, '1,040']])}
 <p>Eliminate. Row 2 minus row 1: $10p = 100$, so a pallet costs 10. Row 3 minus row 1: $100k + s = 420$. Row 4 minus row 1 minus the pallets: $100k + s = 420$, again. After this, there is a row with only zeros:</p>
 $$${aug([[1, 0, 0], [0, 100, 1], [0, 0, 0], [0, 0, 0]], [10, 420, 0, 0])}$$
-<p>There are only <b>two</b> pivots. This number is called the [[rank::The number of pivots after elimination. It counts how many rows really tell something new]] of the matrix. You have four invoices, but only two pieces of information. The reason: on each trip there was exactly one stop per 100 km. Whatever the carrier charges for a stop, he could charge it for the kilometers as well, and you would never see the difference.</p>
-<p>More invoices of the same kind do not help. A million rows can have the rank 2. What helps is <b>one</b> trip that is different: 100 km with 3 stops.</p>
+<p>There are only <b>two</b> pivots. This number is called the [[rank::The number of pivots after elimination. It counts how many rows really tell something new]] of the matrix. You have four invoices, but only two pieces of information. Why? Look at the columns, and not at the rows: on each trip there was exactly one stop per 100 km. Whatever the carrier charges for a stop, he could charge it for the kilometers as well, and you would never see the difference.</p>
+<p>You might want to ask for more invoices. But more of the same kind do not help. A million rows can have the rank 2. What helps is <b>one</b> trip that is different: 100 km with 3 stops.</p>
 <div data-ask="6"></div>` },
   { id: 'free', lens: 'math', title: 'None, one, or infinitely many', html: R`
 <p>What does a system look like that has too many answers? Is it chaos, or is there an order in it?</p>
-<p>In the example you may choose $s$ freely, for example $s = 20$, and get $k = 4$. Or $s = 120$ and $k = 3$. An unknown without its own pivot is called a [[free variable::An unknown without a pivot. You may choose its value, and the others follow]]. How do all the solutions look?</p>
-<p>Take two solutions, $x$ and $x'$, of the same system $Ax = b$. Their difference is special:</p>
+<p>In the example you may choose $s$ freely, for example $s = 20$, and get $k = 4$. Or $s = 120$ and $k = 3$. An unknown without its own pivot is called a [[free variable::An unknown without a pivot. You may choose its value, and the others follow]]. So there are many solutions. To see how they are connected, take two of them, $x$ and $x'$, of the same system $Ax = b$, and look at their difference:</p>
 $$A(x - x') = Ax - Ax' = b - b = 0$$
-<p>So it solves the system with zeros on the right, the [[homogeneous system::The same left side with zeros on the right. Its solutions are the changes that nobody can see in the totals]]. And the other way: if $Av = 0$, then $x + v$ is a solution too, because $A(x + v) = b + 0$. So:</p>
+<p>The totals have disappeared. The difference solves the system with zeros on the right, the [[homogeneous system::The same left side with zeros on the right. Its solutions are the changes that nobody can see in the totals]]. And the other way: if $Av = 0$, then $x + v$ is a solution too, because $A(x + v) = b + 0$. So:</p>
 $$\boxed{\;\text{all solutions} = \text{one solution} + \text{all } v \text{ with } Av = 0\;}$$
 <p>Now the claim of Part 1 is one line. If there is a second solution, there is a $v \ne 0$ with $Av = 0$. Then $2v$, $3v$ and $0.17v$ are also mapped to 0. So with two solutions there are at once infinitely many. $\blacksquare$ {{hef}}</p>
-<p>For the carrier, $v = (0, 1, -100)$: one more per kilometer, 100 less per stop. Think of $v$ as an <b>invisible change</b>. It changes the prices, and no invoice notices it. In the picture of T12, the matrix has pressed the plane onto a line, and $v$ is the direction in which it was pressed. This is worth a moment of thought. The question "what can my data not see?" has an exact answer, and you can calculate it before you collect one more row.</p>
+<p>For the carrier, $v = (0, 1, -100)$: one more per kilometer, 100 less per stop. Think of $v$ as an <b>invisible change</b>. It changes the prices, and no invoice notices it. In the picture of T12, the matrix has pressed the plane onto a line, and $v$ is the direction in which it was pressed. Stop here for a moment. The question "what can my data not see?" sounds like philosophy. It has an exact answer, and you can calculate it before you collect one more row.</p>
 <div data-ask="7"></div>` },
   { id: 'learn', lens: 'data', title: 'What a row "0 = 5" tells you', html: R`
-<p>And if a trip 5 is added, with 20 pallets, 200 km, 2 stops and a price of 1,070? Trip 4 was the same and cost 1,040. The elimination ends with a row</p>
+<p>Too many answers mean that the data say too little. What does it mean if there is <b>no</b> answer? Suppose that a trip 5 is added, with 20 pallets, 200 km, 2 stops and a price of 1,070. Trip 4 was the same and cost 1,040. The elimination ends with a row</p>
 $$(0 \;\; 0 \;\; 0 \mid 30)$$
 <p>"Zero equals 30". No prices in the world can do this. So there is no solution. In a school book this is the end. In a company it is the <b>beginning</b>: the model is too simple. Perhaps there is a waiting time, a fuel surcharge, a typing error. The contradiction shows you exactly where to look, and how large the thing is that you have forgotten: 30.</p>
 <p>With real data, you nearly always have more rows than unknowns, and every row has a small error. Then there is practically never an exact solution. Nobody is surprised if 50 weekly reports do not fit perfectly to three hours. What you want then are the hours that fit <b>best</b>. You already have the tool to say what "best" means: make the vector of errors $b - Ax$ as short as possible (T12). This is regression, and K1 will solve it, with a system of equations. Notice the change of the question. We do not ask any more "which $x$ is right?" but "which $x$ is least wrong?"</p>
+<p>So each of the three cases of Part 1 is a message about your data:</p>
 ${tab(['After elimination', 'Solutions', 'What it says about your data'], [['A row $0 = c$ with $c \\ne 0$', 'None', 'The model does not explain the data. Look at this row'], ['As many pivots as unknowns', 'Exactly one', 'The data are enough'], ['Fewer pivots than unknowns', 'Infinitely many', 'The data cannot separate some causes. Collect different cases, not more of the same']])}
 <div data-ask="8"></div>
 <div data-run="1"></div>
@@ -123,49 +121,44 @@ ${tab(['After elimination', 'Solutions', 'What it says about your data'], [['A r
   { id: 'drill3', lens: 'math', title: 'Practice: rank and free variables', html: R`<div data-drills="10-14"></div>` },
   /* ================= Part 4 ================= */
   { id: 'undo', lens: 'math', title: 'A matrix that undoes a matrix', html: R`
-<p>Every week the factory gets new totals, with the same table $A$. Must you eliminate again each time? For one number you would not.</p>
-<p>The equation $5x = 20$ has the solution $x = \frac{1}{5} \cdot 20$. The number $\frac{1}{5}$ undoes the multiplication by 5. Is there a matrix that undoes $A$? We look for $A^{-1}$ with</p>
+<p>Every week the factory gets new totals, with the same table $A$. Must you eliminate again each time? For one number you would not. The equation $5x = 20$ has the solution $x = \frac{1}{5} \cdot 20$. The number $\frac{1}{5}$ undoes the multiplication by 5, for every right side. Is there a matrix that undoes $A$? We look for $A^{-1}$ with</p>
 $$A^{-1}A = I$$
-<p>If we have it, then $Ax = b$ is solved at once, for every $b$: $x = A^{-1}Ax = A^{-1}b$. It is called the [[inverse matrix::The matrix that undoes another one: together they give the identity]]. Every week the factory gets new totals, and you multiply once.</p>
-<p>When does it exist? $A$ must not lose any information. If there is an invisible change $v \ne 0$ with $Av = 0$, then $v$ and 0 land at the same place, and no machine can send them back to different places. So we need: a square matrix with a pivot in every column. Then every $b$ has exactly one $x$, and the inverse exists. {{vml}} A matrix without an inverse is called [[singular::A square matrix without an inverse. It maps some vectors that are not zero to zero]]. It is the flat house from T12.</p>
-<p>Notice that this is the condition of Part 3 again. A step can be undone only if it has lost nothing.</p>
+<p>If we have it, then $Ax = b$ is solved at once, for every $b$: $x = A^{-1}Ax = A^{-1}b$. It is called the [[inverse matrix::The matrix that undoes another one: together they give the identity]].</p>
+<p>When does it exist? You can answer this without any calculation, if you remember the last part. $A$ must not lose any information. If there is an invisible change $v \ne 0$ with $Av = 0$, then $v$ and 0 land at the same place, and no machine can send them back to different places. So we need: a square matrix with a pivot in every column. Then every $b$ has exactly one $x$, and the inverse exists. {{vml}} A matrix without an inverse is called [[singular::A square matrix without an inverse. It maps some vectors that are not zero to zero]]. It is the flat house from T12. And it is the thought from the proof in Part 2: only what has lost nothing can be undone.</p>
 <p>One rule is worth knowing. How do you undo "first $A$, then $B$"? First take off the shoes, then the socks:</p>
 $$(BA)^{-1} = A^{-1}B^{-1} \qquad\text{because}\qquad A^{-1}\underbrace{B^{-1}B}_{I}A = A^{-1}A = I$$
 <div data-ask="9"></div>` },
   { id: 'small', lens: 'math', title: 'A formula for 2 × 2', html: R`
-<p>For two unknowns we can write the inverse down once and for all.</p>
-<p>For two unknowns, solve the general system once with letters: $ax + by = u$ and $cx + dy = v$. Multiply the first by $d$, the second by $b$, and subtract. Then $y$ disappears:</p>
+<p>How do you find it? For two unknowns we can write the inverse down once and for all. Solve the general system with letters: $ax + by = u$ and $cx + dy = v$. Multiply the first by $d$, the second by $b$, and subtract. Then $y$ disappears:</p>
 $$(ad - bc)\,x = du - bv \qquad\text{and in the same way}\qquad (ad - bc)\,y = av - cu$$
 <p>Write both as a matrix times $(u, v)$:</p>
 $$\boxed{\;\begin{pmatrix} a & b \\ c & d \end{pmatrix}^{-1} = \frac{1}{ad - bc}\begin{pmatrix} d & -b \\ -c & a \end{pmatrix}\;}$$
 <p>Swap the diagonal, change the signs of the others, divide by $ad - bc$. This number is called the [[determinant::For a 2 by 2 matrix: ad minus bc. The factor by which areas grow. If it is 0, there is no inverse]]. You have seen it before: it was the factor of the area under the house in T12. If it is 0, the house is flat, the lines are parallel, and you would have to divide by 0. Three pictures, one number.</p>
 <p>For the hours of desks and shelves, $ad - bc = 400 - 100 = 300$:</p>
 $$\frac{1}{300}${mat([[20, -10], [-10, 20]])}${col([50, 40])} = \frac{1}{300}${col([600, 300])} = ${col([2, 1])}$$
-<p>Look at the minus signs. Every element of $A$ was positive: more furniture, more hours. But the inverse has negative numbers. "One more hour in week 2 means that a desk takes $\frac{1}{30}$ hour <b>less</b>." This sounds absurd, and it is right: if week 2 (many shelves) took longer, the shelves must be the slow ones, and then the desks of week 1 must have been faster.</p>
+<p>Now look at the minus signs. Every element of $A$ was positive: more furniture, more hours. But the inverse has negative numbers. "One more hour in week 2 means that a desk takes $\frac{1}{30}$ hour <b>less</b>." This sounds absurd. Think it through as a detective: if week 2 (many shelves) took longer, the shelves must be the slow ones, and then the desks of week 1 must have been faster. The minus sign is this conclusion.</p>
 <div data-ask="10"></div>` },
   { id: 'never', lens: 'tech', title: 'Good programs do not calculate it', html: R`
-<p>On paper, $x = A^{-1}b$ looks perfect. In a program, write</p>
+<p>On paper, $x = A^{-1}b$ looks perfect. And now you will be told not to use it. In a program, write</p>
 <pre><code>x = np.linalg.solve(A, b)      # yes
 x = np.linalg.inv(A) @ b       # no</code></pre>
 <p>Both give the same answer. But the inverse is the solution for $n$ right sides at once: one for each column of $I$. It costs about three times as much work, and it is less exact. {{vml,nps}} You would calculate the answer to 1,000 questions to answer one.</p>
-<p>"But I have a new $b$ every day!" Then keep the <b>elimination</b>. The expensive part, $\frac{n^3}{3}$, depends only on $A$. Programs store its steps in two triangular matrices, $L$ and $U$. Each new $b$ then costs only $n^2$, exactly as much as a multiplication by the inverse. This is called an LU factorization. An MRP system that runs every night uses the same bill of materials again and again.</p>
+<p>"But I have a new $b$ every day!" Then keep the <b>elimination</b>. The expensive part, $\frac{n^3}{3}$, depends only on $A$. Programs store its steps in two triangular matrices, $L$ and $U$. Each new $b$ then costs only $n^2$, exactly as much as a multiplication by the inverse. This is called an LU factorization.</p>
 <p>So when do you need the inverse itself? When you want to <b>read</b> it. Each of its columns answers a question: "What happens to all unknowns if the first total rises by one?" In the next two parts we will read an inverse, and it will tell us more than any solution.</p>
 <div data-ask="11"></div>` },
   { id: 'drill4', lens: 'math', title: 'Practice: the inverse', html: R`<div data-drills="15-19"></div>` },
   /* ================= Part 5 ================= */
   { id: 'tree', lens: 'sc', title: 'A bolt is everywhere', html: R`
-<p>So far the unknowns were hours and prices. Now we use the same mathematics for the question that starts every working day in a factory: how many of each part?</p>
-<p>A factory makes trolleys for warehouses. In T12 a product was made directly from parts. Here the parts have parts:</p>
-<p>Choose the bolt in the figure and count along all branches before you read on.</p>
+<p>So far the unknowns were hours and prices. Now we use the same mathematics for the question that starts every working day in a factory: how many of each part? You may think that T12 has solved this with $b = Ax$. There, a product was made directly from parts. In reality, parts have parts. A factory makes trolleys for warehouses. Choose the bolt in the figure and count along all branches before you read on.</p>
 <div data-fig="bom"></div>
-<p>How many bolts are in one trolley? You must walk down every branch: 8 directly, 4 in the frame, 4 in each of two wheel sets, 6 in the tray. $8 + 4 + 8 + 6 = 26$. With eight items you can do it by hand. A washing machine has 1,500 items on seven levels, and a bolt appears in 200 places.</p>
+<p>How many bolts are in one trolley? You must walk down every branch: 8 directly, 4 in the frame, 4 in each of two wheel sets, 6 in the tray. $8 + 4 + 8 + 6 = 26$. With eight items you can do it by hand. Now imagine a washing machine with 1,500 items on seven levels, and a bolt that appears in 200 places.</p>
 <p>And there are more questions at the same time. The customers do not only buy trolleys. A repair shop orders 30 single wheel sets, and 500 loose bolts are sold as spare parts. How many bolts do we need in total? For this we need a better idea than walking.</p>
 <div data-ask="12"></div>` },
   { id: 'levels', lens: 'math', title: 'One equation for all items', html: R`
-<p>Treat all eight items alike: trolley, frame, wheel, bolt. For each item, let $x_i$ be the total amount that we must make or buy, and $d_i$ the amount that customers want directly. Let $B_{ij}$ be the pieces of item $i$ that go <b>directly</b> into one item $j$. Now think about any item:</p>
+<p>Here is the idea: stop walking, and ask each item only about its <b>neighbors</b>. Treat all eight items alike: trolley, frame, wheel, bolt. For each item, let $x_i$ be the total amount that we must make or buy, and $d_i$ the amount that customers want directly. Let $B_{ij}$ be the pieces of item $i$ that go <b>directly</b> into one item $j$. Where can a bolt go? Only to two places:</p>
 $$\text{total} = \text{sold to customers} + \text{used inside other items}$$
 $$x_i = d_i + \sum_j B_{ij}\,x_j \qquad\text{for all items at once:}\qquad x = d + Bx$$
-<p>The unknown $x$ stands on both sides. This is right: to know how many bolts you need, you must know how many wheel sets, and to know this, how many trolleys. Bring it to one side:</p>
+<p>The unknown $x$ stands on both sides. It looks like a mistake, and it is right: to know how many bolts you need, you must know how many wheel sets, and to know this, how many trolleys. Bring it to one side:</p>
 $$x - Bx = d \quad\Rightarrow\quad (I - B)\,x = d \quad\Rightarrow\quad \boxed{\;x = (I - B)^{-1} d\;}$$
 <p>A system with 8 unknowns. Vazsonyi wrote it down in the first volume of <i>Management Science</i>, and one year later he added the time. {{vz1,vz2}}</p>
 <p>For $d$ = 100 trolleys, 30 wheel sets and 500 bolts:</p>
@@ -174,56 +167,56 @@ ${tab(['Item', ...IT.map(x => x.replace(', m', ' (m)'))], [['Sold directly', ...
 <div data-ask="13"></div>
 <div data-run="2"></div>` },
   { id: 'inside', lens: 'math', title: 'What the inverse knows', html: R`
-<p>Why does the inverse exist, and what is in it? Start with the orders and go down the levels. Customers want $d$. For this we need the parts $Bd$. These parts need parts: $B(Bd) = B^2 d$. And so on: You saw this series of steps in T12, when products became parts and parts became material.</p>
+<p>We have a formula with an inverse. Now we do what the last part promised, and read it. Why does it exist, and what is in it? Start with the orders and go down the levels. Customers want $d$. For this we need the parts $Bd$. These parts need parts: $B(Bd) = B^2 d$. And so on. (You saw such steps in T12, when products became parts and parts became material.)</p>
 $$x = d + Bd + B^2d + B^3d + \dots$$
 <p>A trolley has three levels below it at most. A part of a part of a part of a part does not exist, so $B^4 = 0$ (here even $B^3 = 0$). The sum ends. And it is really the inverse. Multiply out, and nearly everything cancels:</p>
 $$(I - B)(I + B + B^2 + B^3) = I - B^4 = I \qquad\blacksquare$$
-<p>So for every bill of materials without a circle, the inverse exists, and all its entries are 0 or positive. Now read it. Column $j$ is the answer to $d$ = "one piece of item $j$":</p>
+<p>So for every bill of materials without a circle, the inverse exists, and all its entries are 0 or positive. Column $j$ is the answer to $d$ = "one piece of item $j$":</p>
 ${tab(['In one', 'Trolley', 'Wheel set'], IT.map((n, i) => [n, num(TOTAL[i][0]), num(TOTAL[i][2])]))}
-<p>The first column is the complete shopping list for one trolley: 26 bolts, as we have counted. Accountants call it the exploded bill of materials. And a <b>row</b> tells you the opposite: in which items, and how often, is a bolt hidden? If the bolt supplier has a problem, the row "bolt" is the list of all products that will stop. Purchasing departments pay a lot of money for programs that print this row.</p>
+<p>The first column is the complete shopping list for one trolley: 26 bolts, as we have counted. It is often called the exploded bill of materials. And a <b>row</b> tells you the opposite: in which items, and how often, is a bolt hidden? If the bolt supplier has a problem, the row "bolt" is the list of all products that will stop. One matrix, and it answers both the buyer and the person who fears the next strike.</p>
 <div data-ask="14"></div>` },
   { id: 'drill5', lens: 'math', title: 'Practice: parts with levels', html: R`<div data-drills="20-24"></div>` },
   /* ================= Part 6 ================= */
   { id: 'circle', lens: 'sc', title: 'The power station needs power', html: R`
-<p>The proof used one fact: at some level the parts end. Is there a world in which they never end?</p>
-<p>In a trolley, a bolt never contains a trolley. In an economy there are circles. The mine needs electricity. The power station needs coal from the mine. The farm needs fertilizer, the chemical factory needs people who eat bread.</p>
-<p>Wassily Leontief asked in the 1930s: how much must every industry produce so that, after all of them have used each other's goods, enough is left for the people? He got the Nobel Prize for the answer. The equation is the one that you already know:</p>
+<p>The proof used one fact: at some level the parts end. Is there a world in which they never end? In a trolley, a bolt never contains a trolley. In an economy there are circles. The mine needs electricity. The power station needs coal from the mine. The farm needs fertilizer, the chemical factory needs people who eat bread.</p>
+<p>Wassily Leontief asked in the 1930s: how much must every industry produce so that, after all of them have used each other's goods, enough is left for the people? He got the Nobel Prize for his work on it. Ask the question of the bolts again. Where can the goods of an industry go? To the people, or into other industries. So the equation is the one that you already know:</p>
 $$x = d + A x \qquad\Rightarrow\qquad x = (I - A)^{-1} d$$
 <p>$A_{ij}$ is now an amount of money: how much industry $j$ buys from industry $i$ for each peso of its own production. $d$ is the final demand: households, government, investment, exports. Here are real numbers from the central bank of Chile, for 2013. {{chi}} Four of the twelve industries, purchases in pesos for every 100 pesos of production:</p>
 ${tab(['100 pesos of ...', ...[1, 2, 3, 4].map(j => N[j])], [1, 2, 3, 4, 9].map(i => ['buy from ' + N[i].toLowerCase(), ...[1, 2, 3, 4].map(j => fmt(CA[i][j] * 100, 1))]))}
-<p>Look at the diagonal. The energy sector spends ${fmt(CA[3][3] * 100)} of 100 pesos on itself: power stations, networks and gas suppliers sell to each other. Here $B$ has numbers above and below the diagonal. No sorting can put everything in order.</p>
+<p>Look at the diagonal. The energy sector spends ${fmt(CA[3][3] * 100)} of 100 pesos on itself: power stations, networks and gas suppliers sell to each other. The table has numbers above and below the diagonal. No sorting can put everything in order. So we cannot begin at the top any more, because there is no top.</p>
 <div data-ask="15"></div>` },
   { id: 'rounds', lens: 'math', title: 'Will it ever stop?', html: R`
-<p>Chile sells copper to the world. Suppose that foreign customers buy copper for 1,000 more (billion pesos). The mines must produce 1,000 more. For this they buy goods for ${fmt(sum(CU[1]))}: electricity, machines, services. Those suppliers buy goods for ${fmt(sum(CU[2]))}, and so on:</p>
+<p>Then does the inverse exist at all? Follow the money and see. Chile sells copper to the world. Suppose that foreign customers buy copper for 1,000 more (billion pesos). The mines must produce 1,000 more. For this they buy goods for ${fmt(sum(CU[1]))}: electricity, machines, services. Those suppliers buy goods for ${fmt(sum(CU[2]))}, and so on:</p>
 $$1{,}000 + ${CU.slice(1, 6).map(v => fmt(sum(v))).join(' + ')} + \dots$$
 <p>The rounds never end, but they become smaller quickly. When does such a sum stay finite? In S6 you calculated $1 + r + r^2 + \dots = \frac{1}{1 - r}$ for the weights of old weeks, with a number $r$ below 1. For matrices it is the same:</p>
 $$(I - A)(I + A + \dots + A^k) = I - A^{k+1}$$
 <p>If $A^{k+1}$ goes to 0, then $I + A + A^2 + \dots = (I - A)^{-1}$. And it goes to 0 here for a simple reason. Every industry spends <b>less</b> than its whole income on goods of others, because it also pays wages and profits. The largest share in the table is ${fmt(Math.max(...N.map((_, j) => sum(CA.map(r => r[j])))) * 100)}%. So in each round, at most about half of the money is passed on. After ten rounds, about one thousandth is left at most. $\blacksquare$</p>
-<p>This is a beautiful moment. The same small formula describes the bolts in a trolley, the weights of a forecast and the economy of a country.</p>
+<p>This is a beautiful moment. The bolts ended because a trolley has only three levels. The pesos end because everybody keeps a part. And the same small formula describes the bolts in a trolley, the weights of a forecast and the economy of a country.</p>
 <div data-ask="16"></div>` },
   { id: 'chile', lens: 'data', title: 'Who works for the copper?', html: R`
-<p>Choose an industry whose customers buy 1,000 more. Follow the rounds. Begin with mining, and guess which industry will be in the second place at the end.</p>
+<p>Now read this inverse, too. Choose an industry whose customers buy 1,000 more. Follow the rounds. Begin with mining, and guess which industry will be in the second place at the end.</p>
 <div data-fig="chile"></div>
-<p>Three things to see:</p>
-<ul><li><b>The total is larger than the order.</b> 1,000 more copper needs ${fmt(MULT[1] * 1000)} of production in the whole country. For 1,000 of farm products it is ${fmt(MULT[0] * 1000)}, for real estate only ${fmt(MULT[8] * 1000)}. This number is called the [[output multiplier::How much production in the whole economy is needed for one more unit of final demand. The sum of a column of the inverse]].</li><li><b>The hidden suppliers.</b> A manufacturer spends ${fmt(CA[3][2] * 1000)} of 1,000 directly on energy. But his suppliers need energy as well, and their suppliers. In total it is ${fmt(CL[3][2] * 1000)}, more than twice as much. When energy becomes expensive, he looks at his own bill and says "only 3%". Half of the increase will arrive later, inside other prices.</li><li><b>Shocks travel.</b> Carvalho and colleagues followed the earthquake of 2011 in Japan through the network of companies. The damage reached suppliers and customers, also the indirect ones, far away from the region. They estimate that the growth of the whole country in the next year was 0.47 percentage points lower. {{car}}</li></ul>
-<p>Be careful with the word "needs". The model assumes fixed recipes: twice the copper, twice the electricity, no substitutes, no limits of capacity, no new prices. For a small change over one year this is often good enough. For a large change over ten years it is not. Politicians like multipliers, because they make every project look large. Ask what the people would have produced otherwise.</p>
+<p><b>The total is larger than the order.</b> 1,000 more copper needs ${fmt(MULT[1] * 1000)} of production in the whole country. For 1,000 of farm products it is ${fmt(MULT[0] * 1000)}, for real estate only ${fmt(MULT[8] * 1000)}. This number is called the [[output multiplier::How much production in the whole economy is needed for one more unit of final demand. The sum of a column of the inverse]].</p>
+<p><b>There are hidden suppliers.</b> A manufacturer spends ${fmt(CA[3][2] * 1000)} of 1,000 directly on energy. But his suppliers need energy as well, and their suppliers. In total it is ${fmt(CL[3][2] * 1000)}, more than twice as much. When energy becomes expensive, he looks at his own bill and says "only 3%". Half of the increase will arrive later, inside other prices.</p>
+<p><b>And shocks travel the same ways.</b> Carvalho and colleagues followed the earthquake of 2011 in Japan through the network of companies. The damage reached suppliers and customers, also the indirect ones, far away from the region. They estimate that the growth of the whole country in the next year was 0.47 percentage points lower. {{car}}</p>
+<p>Be careful with the word "needs". The model assumes fixed recipes: twice the copper, twice the electricity, no substitutes, no limits of capacity, no new prices. For a small change over one year this is often good enough. For a large change over ten years it is not. A multiplier makes every project look large. Ask what the people would have produced otherwise.</p>
 <div data-ask="17"></div>
 <div data-run="3"></div>
 <div data-essay="1"></div>` },
   { id: 'drill6', lens: 'math', title: 'Practice: circles', html: R`<div data-drills="25-28"></div>` },
   /* ================= Part 7 ================= */
   { id: 'shaky', lens: 'data', title: 'One hour too many', html: R`
-<p>Everything in this lesson so far had an exact answer. This is dangerous, because an exact answer looks like a true one.</p>
-<p>Back to the furniture. Another factory has two reports:</p>
+<p>Everything in this lesson so far had an exact answer. This is dangerous, because an exact answer looks like a true one. In Part 1 we were sure that the hours fit to the equations. Do the equations fit to the factory?</p>
+<p>Another factory has two reports:</p>
 ${tab(['', 'Desks', 'Shelves', 'Hours'], [['Week 1', 100, 50, 250], ['Week 2', 102, 50, 254]])}
-<p>The determinant is $100 \cdot 50 - 50 \cdot 102 = -100$, so there is exactly one answer: 2 hours and 1 hour. Everything is fine. But nobody measures hours exactly. Suppose that somebody forgot one hour in week 2, and the truth was 255. That is a difference of 0.4%. Solve again:</p>
+<p>The determinant is $100 \cdot 50 - 50 \cdot 102 = -100$, so there is exactly one answer: 2 hours and 1 hour. Everything is fine. But nobody measures hours exactly. Suppose that somebody forgot one hour in week 2, and the truth was 255. That is a difference of 0.4%. How much will the answer change? Solve again:</p>
 $$x = 2.5 \qquad y = 0$$
 <p>A shelf takes no time at all! With 253 hours it would be 1.5 and 2. An error of 0.4% in the report has changed the answer by 100%. The computer calculates with 16 digits and shows you 2.5000000000. All of them are exact, and all of them are worthless.</p>
 <div data-fig="shaky"></div>
-<p>In the picture you see why. The two weeks are nearly the same mixture, so the two lines are nearly parallel. If you push one of them a little, the crossing point runs away. Such a system is called [[ill-conditioned::A system in which a small error in the data makes a large error in the solution]].</p>
+<p>In the picture you see why. The two weeks are nearly the same mixture, so the two lines are nearly parallel. If you push one of them a little, the crossing point runs away. Rank asks only "parallel or not?" and says that all is well. Such a system is called [[ill-conditioned::A system in which a small error in the data makes a large error in the solution]].</p>
 <div data-ask="18"></div>` },
   { id: 'measure', lens: 'math', title: 'How bad can it get?', html: R`
-<p>Can we calculate this danger? Let the data be wrong by $\Delta b$, and the solution then by $\Delta x$. From $A\,\Delta x = \Delta b$ follows $\Delta x = A^{-1}\Delta b$. Let $\lVert A \rVert$ be the largest factor by which a matrix can stretch a vector. Then</p>
+<p>"Nearly parallel" is a feeling. Can we calculate this danger? Let the data be wrong by $\Delta b$, and the solution then by $\Delta x$. From $A\,\Delta x = \Delta b$ follows $\Delta x = A^{-1}\Delta b$. Let $\lVert A \rVert$ be the largest factor by which a matrix can stretch a vector. Then the error can grow by $\lVert A^{-1} \rVert$ at most. But an error of one hour is small in a report of 250 hours and large in one of 3. So we need the size of $b$, too:</p>
 $$\lVert \Delta x \rVert \le \lVert A^{-1} \rVert \cdot \lVert \Delta b \rVert \qquad\text{and}\qquad \lVert b \rVert = \lVert Ax \rVert \le \lVert A \rVert \cdot \lVert x \rVert$$
 <p>Multiply both, and divide by $\lVert b \rVert \lVert x \rVert$:</p>
 $$\boxed{\;\frac{\lVert \Delta x \rVert}{\lVert x \rVert} \;\le\; \underbrace{\lVert A \rVert \cdot \lVert A^{-1} \rVert}_{\text{condition number}} \cdot \frac{\lVert \Delta b \rVert}{\lVert b \rVert}\;} \qquad\blacksquare$$
@@ -232,10 +225,10 @@ $$\boxed{\;\frac{\lVert \Delta x \rVert}{\lVert x \rVert} \;\le\; \underbrace{\l
 <div data-ask="19"></div>
 <div data-run="4"></div>` },
   { id: 'report', lens: 'sc', title: 'Choose your weeks', html: R`
-<p>What do you do with the bad factory? More digits do not help. A better solver does not help. Repeating the same week does not help either. The solution is on the other side: <b>get other data</b>.</p>
+<p>What do you do with the bad factory? More digits do not help. A better solver does not help. Repeating the same week does not help either. The mistake is not in the calculation, so no calculation can repair it. The solution is on the other side: <b>get other data</b>.</p>
 ${tab(['Two weeks', 'Condition number', 'One hour of error changes a desk by'], [[[100, 50], [102, 50]], [[100, 50], [80, 60]], [[100, 50], [50, 100]], [[100, 0], [0, 100]]].map(A => { const d = A[0][0] * A[1][1] - A[0][1] * A[1][0]; return [`${A[0][0]} desks, ${A[0][1]} shelves and ${A[1][0]} desks, ${A[1][1]} shelves`, fmt(cond(A)), fmt(Math.abs(A[0][1] / d) || 1 / 100, 2) + ' h']; }))}
-<p>(The last column: the error is in week 2, except in the last line, where it is in week 1.) A single week with many shelves is worth more than a year of normal weeks. If you may choose what to measure, choose cases that are <b>as different as possible</b>. This is the first rule of designing experiments, and you have found it with two lines and a determinant.</p>
-<p>So before you solve a system with real data, ask four questions:</p>
+<p>(The last column: the error is in week 2, except in the last line, where it is in week 1.) Go down the table and look at the mixtures. A single week with many shelves is worth more than a year of normal weeks. If you may choose what to measure, choose cases that are <b>as different as possible</b>. This is the first rule of designing experiments, and you have found it with two lines and a determinant.</p>
+<p>You now know more about systems of equations than how to solve them. You know what they can hide. So before you solve one with real data, ask four questions:</p>
 <ol><li>Are there as many <b>different</b> cases as unknowns? (rank)</li><li>Do small errors stay small? (condition number)</li><li>Does the answer make sense? Negative hours, a shelf without work: the numbers are telling you something.</li><li>Is there something that no equation contains: a sick worker, a new machine, a holiday?</li></ol>
 <p>If the first two fail, say so. "Our data cannot answer this question. With two test weeks they can." This is a better result than 2.5000000000.</p>
 <div data-essay="2"></div>` },

@@ -52,7 +52,7 @@ ${tab(['Degree', 'Coefficients', 'Error on 1 February', 'Error on the 55 other d
 <div data-run="0"></div>` },
   { id: 'words', lens: 'data', title: 'Known data, new data', html: R`
 <p>The curve of degree 17 has not learned how a day in the shop looks. It has learned this one Tuesday by heart, with every accident: somebody had a coffee at 10:15, so three orders came later.</p>
-<p>Four terms that you will use every day from now on:</p>
+<p>We need words for this, because you will speak about it every day from now on. There are two kinds of data and two kinds of failure:</p>
 <ul><li>[[training data::The data from which the model takes its coefficients]]: here, 1 February.</li><li>[[test data::Data that the model has not used in any way. They are only for judging it]]: here, the 55 other days.</li><li><b>Overfitting</b>: a very small error in training, a much larger one in the test. You met this in S6. The model learned the noise.</li><li>[[underfitting::The model is too simple. It misses a pattern that is really there, so the error is large on known and on new data]]: both errors are large. The flat line does not know that the desk is quiet at 8:30.</li></ul>
 <p>So one sentence replaces all the praise for a "perfect fit": <b>only the error on new data counts.</b> The error on the training data answers another question: how well can the model remember?</p>
 <div data-ask="1"></div>` },
@@ -69,11 +69,11 @@ $$R^2_{\text{adj}} = 1 - (1 - R^2)\,\frac{n - 1}{n - k - 1}$$
   { id: 'drill1', lens: 'math', title: 'Practice: known and new', html: R`<div data-drills="0-4"></div>` },
   /* ================= Part 2 ================= */
   { id: 'spag', lens: 'data', title: 'Fifteen teams, fifteen curves', html: R`
-<p>Why does a complicated model fail? A trick helps you to see it: imagine that not one team, but fifteen teams get this task. Each one gets <b>another day</b> as its training data. Everything else is the same.</p>
+<p>The nonsense columns caught noise because there were many of them. The curve of degree 17 has nothing but useful columns, and it fails, too. Why does a complicated model fail? A trick helps you to see it: imagine that not one team, but fifteen teams get this task. Each one gets <b>another day</b> as its training data. Everything else is the same.</p>
 <div data-fig="teams"></div>
 <p>Look at degree 0 first, and then at 17. In each picture, ask two questions. Do the teams agree with each other? And are they right on average?</p>
-<p>You find opposite answers at the two ends:</p>
-<ul><li><b>Degree 0.</b> The teams almost agree. And they are all wrong in the same places: too high in the morning, too low at noon. More teams would not help.</li><li><b>Degree 17.</b> <b>On average</b> the teams are right. But each single curve is wild. And you are not the average of fifteen teams. You are one of them.</li></ul>
+<p>You find opposite answers at the two ends.</p>
+<p>With <b>degree 0</b>, the teams almost agree. And they are all wrong in the same places: too high in the morning, too low at noon. More teams would not help. With <b>degree 17</b>, the teams are right <b>on average</b>. But each single curve is wild. And you are not the average of fifteen teams. You are one of them.</p>
 <p>So there are two ways to be wrong. A model can be too stiff to see the truth. This is called [[bias::The systematic error of a method: the difference between its average prediction and the truth. T10 used the same word for an estimate]]. Or it can move too much with the accidents of its data. This is called [[variance of a model::How much the prediction changes when the model gets other training data of the same kind]].</p>
 <div data-ask="3"></div>` },
   { id: 'split', lens: 'math', title: 'Three parts, exactly', html: R`
@@ -84,7 +84,7 @@ $$\boxed{\;E(y - \hat y)^2 = \sigma^2 + \underbrace{(f - m)^2}_{\text{bias}^2} +
 <p>The first part belongs to the world. No model can remove it. The other two belong to you, and usually one goes up when the other goes down. In 1992, Geman, Bienenstock and Doursat called this the bias/variance <b>dilemma</b>, in a famous paper about neural networks. {{gem}}</p>
 <div data-ask="4"></div>` },
   { id: 'count', lens: 'math', title: 'What does one coefficient cost?', html: R`
-<p>Count directions again. The noise of a day is a list of $n = 18$ numbers. Each has the variance $\sigma^2$. So on average, the noise has the squared length $18\sigma^2$, with $\sigma^2$ in every direction. A model with $p$ coefficients is a plane with $p$ directions, and its shadow <b>catches the noise in all of them</b>. Per point:</p>
+<p>The variance is the price of flexibility. How high is it? Count directions again. The noise of a day is a list of $n = 18$ numbers. Each has the variance $\sigma^2$. So on average, the noise has the squared length $18\sigma^2$, with $\sigma^2$ in every direction. A model with $p$ coefficients is a plane with $p$ directions, and its shadow <b>catches the noise in all of them</b>. Per point:</p>
 $$\text{variance} = \frac{p}{n}\,\sigma^2 \qquad\text{each new coefficient costs } \frac{\sigma^2}{n}$$
 <p>It does not matter if the coefficient is useful. You always pay. A useful one brings back more, because the bias falls.</p>
 <p>In training, the noise that the model caught has disappeared from the residuals. On a new day, it comes back as an error:</p>
@@ -96,10 +96,10 @@ $$\text{error on new data} \approx \text{training error} \cdot \frac{n + p}{n - 
 <p>For the parabola: $${fmt(TRAIN(2), 2)} \cdot \frac{21}{15} = ${fmt(TRAIN(2) * 21 / 15, 2)}$. Measured: ${fmt(S2 + BIAS(2) + VAR(2, 1), 2)}. Akaike published this idea in 1969, and his famous criterion, the AIC, grew out of it. {{aka}}</p>
 <div data-ask="5"></div>` },
   { id: 'sweet', lens: 'data', title: 'How complicated may it be?', html: R`
-<p>Now all parts together. Choose how many days you have for training, and look for the lowest point.</p>
+<p>Each coefficient costs the same, and the first ones bring more than the later ones. So there must be a point where the next one does not pay any more. Choose how many days you have for training, and look for the lowest point.</p>
 <div data-fig="parts"></div>
 <p>With one to five days, the parabola wins. With ten days or more, degree 15 wins. The shop did not become more complicated. <b>You can afford more.</b> With $k$ training days, the variance is divided by $k$, and the bias stays as it is.</p>
-<p>Three rules follow, and they are true for every method in this course, also for neural networks:</p>
+<p>Three rules follow, and they are not only true for curves through a day. You will meet them again with trees and with every other method of this course:</p>
 <ul><li>There is no best model. There is a best model <b>for this amount of data</b>.</li><li>More data help a flexible model a lot, and a stiff model almost not at all.</li><li>You find the lowest point only with data that the model has not seen.</li></ul>
 <div data-run="1"></div>` },
   { id: 'drill2', lens: 'math', title: 'Practice: bias and variance', html: R`<div data-drills="5-9"></div>` },
@@ -115,7 +115,7 @@ ${tab(['Model', 'Test on a random quarter', 'Test on the last 12 weeks'], SPLIT.
 <div data-ask="6"></div>
 <div data-run="2"></div>` },
   { id: 'ahead', lens: 'sc', title: 'As far ahead as your supplier', html: R`
-<p>Was the test on the last 12 weeks fair? It asks for week 48 on the last day of week 36. If your supplier needs one week, this is too hard. Step forward week by week, as in S6, and the error of the four-week mean depends on the distance:</p>
+<p>Now apply the rule to our own test. Was the test on the last 12 weeks fair? It asks for week 48 on the last day of week 36. If your supplier needs one week, this is too hard. Step forward week by week, as in S6, and the error of the four-week mean depends on the distance:</p>
 ${tab(['Weeks ahead', ...AHEAD.map(a => a[0])], [['RMSE', ...AHEAD.map(a => fmt(a[1], 3))]])}
 <p>So "How good is your forecast?" has no answer without "How far ahead?". The distance comes from the business: it is the time until you can react. For goods from another continent it can be 12 weeks.</p>
 <p>The distance also cuts your training data. You stand at the end of week $t$ and forecast week $t + h$. Your training rows are pairs: what was known, and what happened $h$ weeks later. The last pair that you may use has its result in week $t$. So what it knew is from week $t - h$. Between the last known week of the training and the test there is a gap:</p>
@@ -123,7 +123,7 @@ ${tab(['Weeks ahead', ...AHEAD.map(a => a[0])], [['RMSE', ...AHEAD.map(a => fmt(
 <p>If the data have $T$ weeks, the first forecast is made at the end of week $a$, and you look $h$ weeks ahead, then you get $T - a - h + 1$ tests.</p>
 <div data-ask="7"></div>` },
   { id: 'folds', lens: 'data', title: 'What will be new?', html: R`
-<p>If the rows have no order in time, the shuffled test is fine, and you can use the data better. Cut the rows into $k$ parts, called folds. Train on $k - 1$ of them, test on the last one, and go around until every fold was the test once. This is [[cross-validation::Cut the data into k parts. Each part is the test once, while the others are the training data. The k errors are averaged]]. Every row is tested once, and used for training $k - 1$ times.</p>
+<p>Is shuffling always wrong, then? No. If the rows have no order in time, the shuffled test is fine, and you can use the data better. Cut the rows into $k$ parts, called folds. Train on $k - 1$ of them, test on the last one, and go around until every fold was the test once. This is [[cross-validation::Cut the data into k parts. Each part is the test once, while the others are the training data. The k errors are averaged]]. Every row is tested once, and used for training $k - 1$ times.</p>
 <p>In general, ask one question before you cut: <b>what will be new when the model is used?</b></p>
 ${tab(['The model will meet', 'So the test must have', 'How to cut'], [['The next weeks of known products', 'Later weeks', 'By time, step by step'], ['New customers', 'Customers that are not in the training data', 'Whole customers, never single orders'], ['A new warehouse', 'A warehouse that is not in the training data', 'Leave one warehouse out, and go around'], ['More boxes from the same line on the same day', 'Other boxes', 'Shuffled, cross-validation']])}
 <p>The second line is the one that people forget. If a customer has 40 orders and 30 of them are in the training data, the model does not need to understand anything. It recognizes the customer.</p>
@@ -171,7 +171,7 @@ $$-2(1 - c)\,\tau^2 + 2c\,\frac{\sigma^2}{n} = 0 \quad\Rightarrow\quad \boxed{\;
 <div data-ask="12"></div>
 <div data-run="4"></div>` },
   { id: 'ridge', lens: 'math', title: 'A price for large slopes', html: R`
-<p>The same idea works for regression. Least squares looks only at the residuals. It will take a slope of +40 for one column and −39 for its twin if this removes a little error. So put a price on large slopes:</p>
+<p>For 500 means, we could pull each one with the same hand. A regression has slopes and not means. The same idea works there, too. Least squares looks only at the residuals. It will take a slope of +40 for one column and −39 for its twin if this removes a little error. So put a price on large slopes:</p>
 $$\text{make small:}\quad \sum_i e_i^2 + \lambda \sum_j b_j^2$$
 <p>This is [[ridge regression::Least squares with a price on the squares of the slopes. The slopes become smaller and calmer]], published by Hoerl and Kennard in 1970. {{hkr}} The number $\lambda \ge 0$ ("lambda") is the price. Set the gradient to 0, as in K1. The new term has the gradient $2\lambda\beta$, so:</p>
 $$(X^TX + \lambda I)\,\beta = X^Ty$$
@@ -192,7 +192,7 @@ $$b = \frac{\sum x_i y_i}{\sum x_i^2 + \lambda} = b_{\text{least squares}} \cdot
   { id: 'drill5', lens: 'math', title: 'Practice: pull back', html: R`<div data-drills="20-24"></div>` },
   /* ================= Part 6 ================= */
   { id: 'race', lens: 'data', title: 'Five models at the start', html: R`
-<p>Now a fair race. The task: at the end of each week, forecast the next week for 500 products. Weeks 31 to 36 are for validation: there we chose $\lambda = 1{,}000$ and 100 neighbours. Weeks 37 to 48 are the test, 6,000 forecasts. Each week, every model may learn from all weeks before.</p>
+<p>You have all rules for an honest comparison, so it is time for one. The task: at the end of each week, forecast the next week for 500 products. Weeks 31 to 36 are for validation: there we chose $\lambda = 1{,}000$ and 100 neighbours. Weeks 37 to 48 are the test, 6,000 forecasts. Each week, every model may learn from all weeks before.</p>
 <ul><li><b>Last week.</b> The next week will be like this one. No coefficient at all.</li><li><b>Mean of 12.</b> The mean of the last 12 weeks.</li><li><b>The line.</b> Regression with 12 columns, one for each of the last weeks.</li><li><b>90 columns.</b> With all squares and products, and ridge.</li><li><b>[[nearest neighbours::To predict a case, find the k most similar cases in the training data and take the mean of their results]].</b> Find the 100 most similar histories of 12 weeks, of any product, and take the mean of what came next.</li></ul>
 ${tab(['Model', 'RMSE in the test', 'Explained share $R^2$'], [['Last week', '1.328', '49%'], ['Mean of 12', '1.164', '61%'], ['<b>The line</b>', '<b>1.092</b>', '<b>65%</b>'], ['90 columns', '1.095', '65%'], ['100 neighbours', '1.131', '63%']])}
 <p>The oldest real model wins. And what about a <b>single</b> neighbour? It remembers everything: its training error is 0.22 (not 0, because some products have the same history and different results). In the test it has 1.545, worse than all others. Never trust a good memory.</p>
@@ -208,7 +208,7 @@ ${tab(['Compared with the line', 'Mean difference', '± 2 standard errors', 'Wha
 <div data-ask="16"></div>
 <div data-run="5"></div>` },
   { id: 'learn', lens: 'data', title: 'Would more data help?', html: R`
-<p>This question costs money: more data, more sensors, more months of waiting. You can answer it before you pay. Train with a part of the data, then with more, and look at both errors:</p>
+<p>The race is decided. Everybody in the room will now say the same thing: "We need more data!" Do we? This question costs money: more data, more sensors, more months of waiting. You can answer it before you pay. Train with a part of the data, then with more, and look at both errors:</p>
 ${tab(['Weeks of training', 'Line: training', 'Line: test', '90 columns, no ridge: training', '90 columns: test'], GROW.map(([k, a, b, c, d]) => [k, fmt(a, 2), `<b>${fmt(b, 2)}</b>`, fmt(c, 2), `<b>${fmt(d, 2)}</b>`]))}
 <p>For the line, the two errors were close after a single week (500 rows, 13 coefficients). More data bring nothing. For the 90 columns there is a gap, and it closes slowly. This table (or its picture) is called a [[learning curve::Training error and test error for a growing amount of training data. It shows whether more data will help]]. It tells you what to do:</p>
 ${tab(['What you see', 'What is wrong', 'What helps', 'What does not help'], [['Training error small, test error much larger', 'Too much variance', 'More data, fewer columns, a larger $\\lambda$', 'A more flexible model'], ['Both large and close together', 'Too much bias, or pure noise', 'Better columns: prices, promotions, stock', 'More rows of the same kind']])}
@@ -217,11 +217,11 @@ ${tab(['What you see', 'What is wrong', 'What helps', 'What does not help'], [['
   { id: 'drill6', lens: 'math', title: 'Practice: compare models', html: R`<div data-drills="25-28"></div>` },
   /* ================= Part 7 ================= */
   { id: 'money', lens: 'sc', title: 'From error to money', html: R`
-<p>Nobody pays you for a small RMSE. The shop orders goods with your forecast. Say each missing piece costs 4, and each piece that is left at the end of the week costs 1. You know from S8 what follows: do not order the forecast. Order more, up to a point where the demand stays below in 80% of the cases.</p>
+<p>We have judged everything by the RMSE, and we have not asked why. Nobody pays you for a small RMSE. The shop orders goods with your forecast. Say each missing piece costs 4, and each piece that is left at the end of the week costs 1. You know from S8 what follows: do not order the forecast. Order more, up to a point where the demand stays below in 80% of the cases.</p>
 <p>A simple way: multiply every forecast by the same safety factor. This is the cost per product and week in the 12 test weeks:</p>
 ${tab(['Model', ...FACTOR.map(f => 'Factor ' + f)], Object.entries(COST).map(([n, c]) => [n, ...c.map(v => v === Math.min(...c) ? `<b>${fmt(v, 0)}</b>` : fmt(v, 0))]))}
-<p>Read the table twice.</p>
-<ul><li><b>Along the last row of each model.</b> With good factors, the line costs 78 and the worst model 95. A better forecast saves 18%.</li><li><b>Along the columns.</b> The best model with the factor 1 costs 115. The <b>worst</b> model with the factor 1.5 costs 95. A good decision with a bad forecast beats a bad decision with a good forecast.</li></ul>
+<p>Read the table twice, once along the rows and once along the columns.</p>
+<p>Take the best number of each row. With good factors, the line costs 78 and the worst model 95. A better forecast saves 18%. Now look down the columns. The best model with the factor 1 costs 115. The <b>worst</b> model with the factor 1.5 costs 95. A good decision with a bad forecast beats a bad decision with a good forecast.</p>
 <p>The factor is a setting, so it must be chosen on the validation weeks too. For the line, these weeks said 2.35.</p>
 <div data-ask="18"></div>` },
   { id: 'simple', lens: 'tech', title: 'Half a percent better, ten times the work', html: R`

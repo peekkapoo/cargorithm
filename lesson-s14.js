@@ -45,7 +45,7 @@ $$\boxed{\;\text{limits} = \bar{\bar x} \pm 3\,\frac{\hat\sigma}{\sqrt n}\;} \;=
   { id: 'chart', lens: 'data', title: 'Samples 26 to 40', html: R`
 <p>The first 25 samples come from a quiet time. They taught us what is normal. From now on we only compare. Here is the whole [[control chart::Values over time with a centre line and two limits that were calculated from a quiet time. A point outside is a signal to look for a special cause]] with the next 15 samples:</p>
 <div data-fig="rings"></div>
-<p>Go through the new samples one after the other in the figure, and say at which point you would stop the machine.</p>
+<p>Go through the new samples one after the other in the figure, and say at which point you would stop the machine. Decide before you read on.</p>
 <p>Sample 37 is outside. The machine did not break suddenly. Look at the last ten points: they climb. A tool that wears out looks like this. The rings are still fine for the customer, as you will see in part 3. This is the beauty of it: <b>the chart speaks before there is a bad ring.</b></p>
 <p>There is a second chart, for the ranges. It watches if the rings of one sample become more different from each other. The machine can be right on average and still shake more and more. For five parts, the upper limit is $2.114\,\bar R = ${fmt(2.114 * RB, 3)}$ mm. The largest range here is ${fmt(Math.max(...SPAN), 3)} mm, so the noise has not changed. Only the centre moved.</p>
 <p>Always look at the range chart first. If the noise is not stable, the limits of the means make no sense, because they were made from it.</p>
@@ -54,7 +54,7 @@ $$\boxed{\;\text{limits} = \bar{\bar x} \pm 3\,\frac{\hat\sigma}{\sqrt n}\;} \;=
   { id: 'drill1', lens: 'math', title: 'Practice: limits', html: R`<div data-drills="0-4"></div>` },
   /* ================= Part 2 ================= */
   { id: 'alarm', lens: 'math', title: 'How long does a mistake live?', html: R`
-<p>An alarm can be wrong in two ways (T11). It can ring without a reason. Or it can stay silent while something is broken. For a chart, the best question is: <b>how many samples does it take on average until the alarm rings?</b></p>
+<p>The chart rang at sample 37, and the tool had begun to wear out some samples earlier. Is this fast or slow? An alarm can be wrong in two ways (T11). It can ring without a reason. Or it can stay silent while something is broken. For a chart, the best question is: <b>how many samples does it take on average until the alarm rings?</b></p>
 <p>If each sample is outside with the probability $p$, independently, the waiting time is geometric. In T6 you saw that its mean is $1/p$. This number is called the [[average run length::The mean number of samples until a chart gives a signal. It should be long if all is well, and short if something has changed]] (ARL).</p>
 <p><b>All is well.</b> For normal values, $p = 0.0027$. So a false alarm comes every $1/0.0027 = 370$ samples on average. With a sample every hour, that is one in two weeks of day and night work.</p>
 <p><b>The centre has moved</b> by $\delta$ standard deviations of a single part. The mean of $n$ parts is $\sqrt n$ times more exact, so in its own units the shift is $\delta\sqrt n$. The upper limit is no longer 3 away, but only $3 - \delta\sqrt n$:</p>
@@ -64,7 +64,7 @@ $$p = P(Z > 3 - \delta\sqrt n) + P(Z < -3 - \delta\sqrt n), \qquad ARL = \frac1p
 <div data-ask="3"></div>
 <div data-run="1"></div>` },
   { id: 'small', lens: 'math', title: 'Remember a little', html: R`
-<p>The chart has a weakness. It looks only at the newest point and forgets all others. Ten points in a row, each a little too high: no alarm. A human sees it at once.</p>
+<p>Can we be faster for small shifts without measuring more? The chart has a weakness. It looks only at the newest point and forgets all others. Ten points in a row, each a little too high: no alarm. A human sees it at once.</p>
 <p>In 1954, E. S. Page had a simple idea: <b>add up</b> what goes beyond the normal. {{pag}} Write each mean as $z$, the number of its standard deviations from the centre. Then:</p>
 $$C_i = \max\big(0,\; C_{i-1} + z_i - k\big)$$
 <p>Each point gives its $z$ minus an allowance $k$, usually 0.5. In normal times $z - k$ is negative on average, so $C$ falls back to 0 again and again. If the centre has moved up, $C$ climbs, step by step. When it is higher than $h$ (usually 4 or 5), ring the bell. This is the [[CUSUM::Cumulative sum: a chart that adds up the differences from the target, minus an allowance. It sees small lasting shifts early]]. A second sum watches the other direction.</p>
@@ -75,7 +75,7 @@ ${tab(['Shift of the mean (in its own σ)', '0', '0.5', '1', '2', '3'], [['Usual
 <div data-ask="4"></div>
 <div data-run="2"></div>` },
   { id: 'tamper', lens: 'math', title: 'The worker who cares too much', html: R`
-<p>A careful worker measures each part. It is 0.02 mm too large, so he turns the machine 0.02 mm down. The next one is 0.01 too small, so he turns it 0.01 up. It looks like good work. What does it do?</p>
+<p>After so much talk about missed alarms, you may want to react to everything. Here is what happens then. A careful worker measures each part. It is 0.02 mm too large, so he turns the machine 0.02 mm down. The next one is 0.01 too small, so he turns it 0.01 up. It looks like good work. What does it do?</p>
 <p>The machine was right. Each part has only its noise $e_i$, with the variance $\sigma^2$. After part $i-1$, the worker has moved the machine by $-e_{i-1}$. The next part is therefore</p>
 $$x_i = e_i - e_{i-1} \qquad\Rightarrow\qquad \operatorname{Var}(x_i) = \sigma^2 + \sigma^2 = 2\sigma^2$$
 <p>The variance <b>doubles</b>. The standard deviation becomes 41% larger. He carries the noise of the last part into the next one. W. Edwards Deming showed this in his courses with a funnel and marbles, and called it "tampering".</p>
@@ -91,7 +91,7 @@ ${tab(['', 'Control limits', 'Tolerance'], [['Where do they come from?', 'From t
 <p>All four combinations exist. A process can be stable and good. It can be stable and bad: it makes 8% scrap every day, very reliably. No alarm will help here, you need another machine. It can be unstable and still good, like our rings after sample 37: a warning at the right time. And it can be unstable and bad. Then first make it stable.</p>
 <div data-ask="6"></div>` },
   { id: 'cpk', lens: 'math', title: 'How many times does it fit?', html: R`
-<p>A stable process with a normal distribution needs about $6\sigma$ of space: three to the left, three to the right. How often does this fit into the tolerance?</p>
+<p>"Stable and good" needs a number, or two people will argue about it. A stable process with a normal distribution needs about $6\sigma$ of space: three to the left, three to the right. How often does this fit into the tolerance?</p>
 $$C_p = \frac{\text{upper} - \text{lower}}{6\sigma} = \frac{0.100}{6 \cdot ${fmt(SD, 5)}} = ${fmt(cp(SD, 73.95, 74.05), 2)}$$
 <p>This asks if the machine <b>could</b> do it. It does not ask where the centre is. A car can fit into the garage and still hit the wall. So measure from the centre to the nearer wall:</p>
 $$C_{pk} = \frac{\min(\text{upper} - \mu,\; \mu - \text{lower})}{3\sigma} = ${fmt(cpk(CL, SD, 73.95, 74.05), 2)}$$
@@ -102,14 +102,14 @@ $$C_{pk} = \frac{\min(\text{upper} - \mu,\; \mu - \text{lower})}{3\sigma} = ${fm
 <div data-ask="7"></div>
 <div data-run="3"></div>` },
   { id: 'sixsig', lens: 'math', title: 'Why "Six Sigma"?', html: R`
-<p>In the 1980s, the company Motorola asked for more: the wall should be not 3 but <b>six</b> standard deviations away from the centre. This means $C_p = 2$. If you calculate the bad parts for a perfect centre, you get 0.002 per million. But the famous number is 3.4 per million. Why?</p>
+<p>A $C_p$ of 1 means that the process just fits. The nearest wall is three standard deviations away. In the 1980s, the company Motorola asked for more: the wall should be not 3 but <b>six</b> standard deviations away from the centre. This means $C_p = 2$. If you calculate the bad parts for a perfect centre, you get 0.002 per million. But the famous number is 3.4 per million. Why?</p>
 <p>The engineers knew that no process stays in its centre for years. They allowed a slow drift of 1.5σ. The nearer wall is then $6 - 1.5 = 4.5$ standard deviations away, and $P(Z > 4.5) = 3.4$ per million.</p>
 ${tab(['Wall at', '$C_p$', 'Bad per million, centred', 'Bad per million, 1.5σ drift'], [3, 4, 5, 6].map(k => [k + 'σ', fmt(k / 3, 2), fmt(2e6 * tail(k), k > 5 ? 3 : k > 4 ? 2 : 0), fmt(1e6 * tail(k - 1.5), k > 5 ? 1 : 0)]))}
 <p>The 1.5 is not a law of nature. It is a rule of thumb. Researchers criticize it, and the data for it were thin. Take the message and not the decimals: leave space for the drift.</p>
 <p>Today, [[Six Sigma::A method to improve processes with trained project leaders, clear financial goals, and five steps: define, measure, analyze, improve, control]] is more than this number. It is a way to organize improvement: trained leaders, a goal in money, and the same five steps in each project: define, measure, analyze, improve, control. Roger Schroeder and his colleagues looked at what is new in it. Most tools are old. New is the strict organization around them. {{sch6}}</p>
 <div data-ask="8"></div>` },
   { id: 'loss', lens: 'math', title: 'Is 74.049 good and 74.051 bad?', html: R`
-<p>A ring with 74.049 mm passes. One with 74.051 is scrap. For the engine, they are the same. The Japanese engineer Genichi Taguchi said: the damage does not begin at the wall. It grows with the distance from the target $T$, first slowly and then faster. The simplest curve that does this is a parabola: $\text{loss} = k\,(x - T)^2$.</p>
+<p>All our numbers count good parts and bad parts, as if there were a line between them. A ring with 74.049 mm passes. One with 74.051 is scrap. For the engine, they are the same. The Japanese engineer Genichi Taguchi said: the damage does not begin at the wall. It grows with the distance from the target $T$, first slowly and then faster. The simplest curve that does this is a parabola: $\text{loss} = k\,(x - T)^2$.</p>
 <p>What does this cost on average? You have done this calculation in K2, with another name:</p>
 $$E\big[k\,(x - T)^2\big] = k\,\big(\sigma^2 + (\mu - T)^2\big)$$
 <p>Variance plus squared bias. So there are exactly two ways to be cheaper: come closer to the target, or shake less. A factory that makes everything "just inside the tolerance" pays for it later: in assembly, where nothing fits easily, and in complaints.</p>
@@ -149,16 +149,16 @@ $$\text{one by one}:\; (\text{steps} + b - 1) \cdot t = (5 + 50 - 1) \cdot 1 = 5
 <p>Does it work? Rachna Shah and Peter Ward compared the factories of a large American survey. The lean practices came in four groups that belong together: just-in-time, quality, maintenance, and the training of people. After they had taken out the industry, the size and the age of the factory, these groups explained about 23% of the differences in performance. {{shw}} That is a lot, and it is not everything. And remember K1: good factories may be good at many things at the same time.</p>
 <div data-ask="12"></div>` },
   { id: 'chainq', lens: 'math', title: 'Twelve good steps', html: R`
-<p>A desk goes through twelve steps. Each one works in 97% of the cases without a mistake. That sounds fine. But the desk must survive all of them:</p>
+<p>Small lots show a mistake earlier. How many mistakes are there to show? A desk goes through twelve steps. Each one works in 97% of the cases without a mistake. That sounds fine. But the desk must survive all of them:</p>
 $$0.97^{12} = 69\%$$
 <p>Almost every third desk was repaired somewhere on its way. In the report of the last step you see only "97% good". The product over all steps is called the [[rolled throughput yield::The chance that a product goes through all steps without a mistake or a repair: the product of all step yields]]. It shows the hidden factory, the people and hours that only repair.</p>
 <p>A mistake becomes more expensive with each step. A wrong hole costs one board at the saw, a whole desk at the end, and a truck, an angry customer and a bad review after that. So check early, and best of all, make the mistake impossible: a holder into which the board fits in only one direction. This is called <i>poka-yoke</i>.</p>
 <p>Where do you begin? Count the mistakes by kind, and sort them. In most factories, two or three kinds make most of the damage. It is the ABC analysis again (S2). But sort by <b>cost</b> and not by number.</p>
 <div data-ask="13"></div>` },
   { id: 'doe', lens: 'math', title: 'Eight experiments', html: R`
-<p>The glue of the desks is too weak: it breaks at 56 kg. You can change the temperature, the pressure and the time. What would you do? Most people change one thing at a time:</p>
+<p>Waiting and mistakes can be seen and counted. Sometimes nobody knows what to change, and you must ask the process itself. The glue of the desks is too weak: it breaks at 56 kg. You can change the temperature, the pressure and the time. What would you do? Most people change one thing at a time:</p>
 ${tab(['', 'Strength'], [['Everything as today', '56'], ['Temperature higher', '57'], ['Pressure higher', '53'], ['Time longer', '56']])}
-<p>The result: temperature brings almost nothing, pressure makes it worse, time does nothing. "We have tried everything." Now look what happens if you try <b>all combinations</b> of low and high, $2^3 = 8$ experiments:</p>
+<p>The result: temperature brings almost nothing, pressure makes it worse, time does nothing. "We have tried everything." Now try <b>all combinations</b> of low and high, $2^3 = 8$ experiments.</p>
 <p>Click through the corners of the cube, and look for the best one. Which two settings must come together?</p>
 <div data-fig="cube"></div>
 <p>With a high temperature <b>and</b> a high pressure, the glue holds 72 kg. One at a time, nobody could see it. The pressure helps only when it is warm. This is an [[interaction::The effect of one setting depends on another one. Together they do something that the single effects do not show]].</p>
@@ -172,7 +172,7 @@ $$\frac{57 + 72 + 59 + 73}{4} - \frac{56 + 53 + 56 + 55}{4} = ${fmt(eff(g => g[0
   { id: 'drill5', lens: 'math', title: 'Practice: flow, yield, effects', html: R`<div data-drills="19-23"></div>` },
   /* ================= Part 6 ================= */
   { id: 'oee', lens: 'sc', title: 'Where did the shift go?', html: R`
-<p>The saw is the bottleneck (S13). A shift has 480 minutes, with a planned break of 30. The saw was broken for 35 minutes and was changed over for 25. A cut takes 0.5 minutes. At the end there are 620 legs, and 30 of them are scrap. Is this good?</p>
+<p>We have improved the parts and the way between the machines. What about the machine itself? The saw is the bottleneck (S13). A shift has 480 minutes, with a planned break of 30. The saw was broken for 35 minutes and was changed over for 25. A cut takes 0.5 minutes. At the end there are 620 legs, and 30 of them are scrap. Is this good?</p>
 <p>Three questions, one after the other:</p>
 ${tab(['Question', 'Calculation', 'Result'], [['Was it running? <b>Availability</b>', '(450 − 60) / 450', '86.7%'], ['Was it fast? <b>Performance</b>', '620 · 0.5 / 390', '79.5%'], ['Was it right? <b>Quality</b>', '590 / 620', '95.2%'], ['[[OEE::Overall equipment effectiveness: the part of the planned time in which a machine made good parts at full speed. Availability times performance times quality]]', '0.867 · 0.795 · 0.952', '<b>65.6%</b>']])}
 <div data-fig="shift"></div>
@@ -182,7 +182,7 @@ $$\frac{390}{450} \cdot \frac{620 \cdot 0.5}{390} \cdot \frac{590}{620} = \frac{
 <p>Two warnings. A high OEE on a machine that is <b>not</b> the bottleneck only means more stock (S13). And the number can be made nice: fewer changeovers give a better OEE, and longer waiting times for everybody.</p>
 <div data-ask="15"></div>` },
   { id: 'repair', lens: 'math', title: 'Before it breaks', html: R`
-<p>A machine runs on average 96 hours until it breaks (the mean time between failures, MTBF), and the repair takes 4 hours on average (the mean time to repair, MTTR). In the long run it is ready for</p>
+<p>The first of the three questions was: was it running? This one deserves a calculation of its own. A machine runs on average 96 hours until it breaks (the mean time between failures, MTBF), and the repair takes 4 hours on average (the mean time to repair, MTTR). In the long run it is ready for</p>
 $$\text{availability} = \frac{MTBF}{MTBF + MTTR} = \frac{96}{100} = 96\%$$
 <p>So you have two ways, and the second one is often cheaper: break less often, or <b>repair faster</b>. A spare motor on the shelf and a clear instruction can cut four hours to one.</p>
 <p>Should you change a part before it breaks? It depends on how it dies. T6 showed two kinds. If it breaks by accident, with a constant risk (exponential), then an old part is as good as a new one. To change it early is only expensive. If it wears out, the risk grows with the age. Then a planned change can pay.</p>
@@ -200,7 +200,7 @@ ${tab(['System', 'Its clock', 'What it knows', 'A question for it', 'Lesson'], [
 <p>[[MES::Manufacturing execution system: software on the shop floor that tells each machine what to do now, and writes down what was really made]] knows what is really happening. Its most important gift is the way back: this desk, this day, this batch of glue. If the glue was bad, you call back 40 desks and not 4,000.</p>
 <div data-ask="17"></div>` },
   { id: 'erp', lens: 'sc', title: 'Does it pay?', html: R`
-<p>Such systems cost a medium company millions and two years. What do they bring? Kevin Hendricks, Vinod Singhal and Jeff Stratman followed the shares and the profits of American companies after they had announced a new system: {{hss}}</p>
+<p>Such systems can cost a company a lot of money and years of work. What do they bring? Kevin Hendricks, Vinod Singhal and Jeff Stratman followed the shares and the profits of American companies after they had announced a new system: {{hss}}</p>
 ${tab(['System', 'Companies', 'Profitability', 'Share price'], [['ERP', '186', 'Some improvement, more for the early ones', 'No improvement'], ['Supply chain planning', '140', 'Improvement', 'Improvement'], ['Customer management', '80', 'No improvement found', 'No improvement found']])}
 <p>The result is not "software is useless". Without a common memory, a large company cannot be run at all today. But a system alone does not make you better than others who bought the same one. And the planning systems, which <b>decide</b> and do not only remember, showed the clearer gain.</p>
 <p>Why do so many projects bring less than was promised? Often for one boring reason: the data. Say each line of a bill of materials is right with 98%. A desk with 30 lines has a completely right list with</p>

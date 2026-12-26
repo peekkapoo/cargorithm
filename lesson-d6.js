@@ -46,7 +46,7 @@ order_report_final_2_new_MAI.py`)}
 <p>[[reproducible::Another person can take your data and your code and get the same numbers]] means: same data, same code, same numbers. It does not mean that the numbers are right. But without it, nobody can find out. When three researchers asked for data and code of 204 papers in the journal <i>Science</i>, they could repeat the results of about 26%. {{stn}}</p>
 <div data-ask="0"></div>` },
   { id: 'snap', lens: 'tech', title: 'Take a photo of the folder', html: R`
-<p>You need a memory for your work that does not depend on file names and good intentions.</p>
+<p>The five files in the folder were an attempt to remember. The attempt failed, because a file name cannot say what was changed and why. You need a memory for your work that does not depend on file names and good intentions.</p>
 <p>[[Git::A program that saves versions of a folder, with a message for each version, and can bring every version back]] solves this. You work in one folder, with one name for each file. When something is finished, you take a photo of the <b>whole folder</b>. Such a photo is called a [[commit::A saved state of all files, with an ID, a time, an author, a message, and a link to the state before]]. Git keeps all of them.</p>
 <p>Between your folder and the album there is a table. You first put on the table what shall be in the next photo (<code>git add</code>), then you press the button (<code>git commit</code>). Why two steps? So that you can change five files and still make two clean photos: "Correct the lead time" and "New colours in the chart".</p>
 <div data-fig="git1"></div>
@@ -56,9 +56,10 @@ order_report_final_2_new_MAI.py`)}
 <p>Your first commit got an ID like <code>29be47f</code>. Where does it come from? It is not a running number and not chance. It is calculated from the content, with a [[hash function::A rule that turns a text of any length into a short number of fixed length. The smallest change of the text gives a completely different number]]. Git takes the word <code>blob</code>, the length and the content of a file, and mixes all bits until 160 bits are left, written with 40 signs from 0 to f:</p>
 ${tab(['Content', 'ID'], [['<code>version 1</code>', '<code>' + gitId('blob', utf8('version 1\n')) + '</code>'], ['<code>version 2</code>', '<code>' + gitId('blob', utf8('version 2\n')) + '</code>']])}
 <p>Change one letter in your mind: would you expect a similar ID? Look at the two lines again. Nothing of the first ID has survived in the second one, and this is the whole purpose.</p>
-<p>Three things follow:</p>
-<ul><li><b>Same content, same ID.</b> If a file did not change between two photos, Git stores it only once. So 200 photos of a large folder need little space. {{pgt}}</li><li><b>Every change is visible.</b> One comma more, and the ID is different.</li><li><b>You cannot rewrite history secretly.</b> The ID of a commit contains the IDs of all files, the message, <b>and the ID of the commit before</b>. If you change something old, all IDs after it change.</li></ul>
-<p>Could two different files have the same ID by accident? With $N$ possible IDs and $n$ files there are about $n^2/2$ pairs, and each pair is equal with the probability $1/N$. (This is the birthday problem: among 23 people, two share a birthday with more than 50%.)</p>
+<p>From this one property, three useful things follow.</p>
+<p>First, <b>the same content has the same ID.</b> If a file did not change between two photos, Git stores it only once. So 200 photos of a large folder need little space. {{pgt}} Second, <b>every change is visible.</b> One comma more, and the ID is different.</p>
+<p>The third one is the most surprising: <b>you cannot rewrite history secretly.</b> The ID of a commit contains the IDs of all files, the message, <b>and the ID of the commit before</b>. If you change something old, all IDs after it change.</p>
+<p>A good student will object here. The number of files is unlimited, and the number of IDs is not. Could two different files have the same ID by accident? With $N$ possible IDs and $n$ files there are about $n^2/2$ pairs, and each pair is equal with the probability $1/N$. (This is the birthday problem: among 23 people, two share a birthday with more than 50%.)</p>
 $$P(\text{two equal}) \approx 1 - e^{-n^2/(2N)}$$
 <p>With $N = 2^{160}$ and a thousand million files, this is about $3 \cdot 10^{-31}$. Forget it. But people use only the first 7 signs. Then $N = 16^7 = 268{,}435{,}456$, and with 10,000 commits the probability is already 17%. This is why Git shows longer IDs in large projects.</p>
 <div data-ask="2"></div>
@@ -96,14 +97,14 @@ $$\text{number of tests} = \lceil \log_2 n \rceil \qquad\qquad \log_2 1000 \appr
 <div data-fig="git3"></div>
 <div data-ask="6"></div>` },
   { id: 'conflict', lens: 'math', title: 'How a merge thinks', html: R`
-<p>A merge does not compare two versions. It compares <b>three</b>: yours, theirs, and the last one that you had in common, the base. For each piece of the text:</p>
+<p>Two lines of history, one file. How can a program decide which version is right? It would be natural to put the two next to each other. But a merge does not compare two versions. It compares <b>three</b>: yours, theirs, and the last one that you had in common, the base. For each piece of the text:</p>
 ${tab(['Base', 'Mine', 'Theirs', 'Result'], [['1.65', '1.65', '2.05', '2.05 (only they changed it)'], ['1.65', '1.28', '1.65', '1.28 (only I changed it)'], ['1.65', '2.05', '2.05', '2.05 (both want the same)'], ['1.65', '1.28', '2.05', '<b>Conflict.</b> A person must decide']])}
 <p>Try the last line without the first column. You see 1.28 and 2.05, and you cannot say who has changed something.</p>
-<p>Without the base, line 1 and line 2 would look the same: "1.28 or 2.05?" The base tells who moved. This is why a common history is worth so much.</p>
+<p>The first two lines would have the same problem: two different numbers, and no reason to prefer one. The base tells who moved. This is why a common history is worth so much.</p>
 <p>In a conflict, Git writes both versions into the file, between the marks <code>&lt;&lt;&lt;&lt;&lt;&lt;&lt;</code> and <code>&gt;&gt;&gt;&gt;&gt;&gt;&gt;</code>. It is not an error. It is a question to you. And be careful in the other case too: if two people change <b>different</b> lines, Git merges without a word. But the result can be nonsense, for example if one changes the unit from days to weeks and the other adds a line that still thinks in days. Git understands lines, not meaning.</p>
 <div data-ask="7"></div>` },
   { id: 'small', lens: 'math', title: 'Why small steps are better', html: R`
-<p>Two people work on a file with $L$ lines. Each one changes $k$ lines somewhere. How likely is it that they touch the same line at least once? The second person avoids the $k$ lines of the first one $k$ times in a row:</p>
+<p>A conflict costs time, so we want few of them. What makes them likely? Two people work on a file with $L$ lines. Each one changes $k$ lines somewhere. How likely is it that they touch the same line at least once? The second person avoids the $k$ lines of the first one $k$ times in a row:</p>
 $$P(\text{conflict}) \approx 1 - \left(1 - \frac{k}{L}\right)^k \approx 1 - e^{-k^2/L}$$
 <p>Before you look at the figure, guess the risk for two people who each change 20 of 400 lines.</p>
 <div data-fig="clash"></div>
@@ -127,16 +128,16 @@ $$P(\text{conflict}) \approx 1 - \left(1 - \frac{k}{L}\right)^k \approx 1 - e^{-
 <ul><li>Give a changed value a new name: <code>sales_plan</code>, not <code>sales</code> again. Then a second run does no harm. (You know the word from D5: the cell becomes idempotent.)</li><li>Put functions that you use twice into a <code>.py</code> file, and import them. A notebook tells the story, the file does the work.</li><li>Write paths from the project folder: <code>data/sales.csv</code>. The path <code>C:\Users\Mai\Desktop\new\sales.csv</code> exists on one computer in the world.</li><li>When the exploring is over and the work must run each week, make a script of it. Nobody should click cells on Monday at five.</li></ul>
 <div data-ask="10"></div>` },
   { id: 'dice', lens: 'math', title: 'Dice that always fall the same way', html: R`
-<p>Your simulation says 94.8% service. You run it again: 95.1%. A colleague gets 94.6%. Who is right? All of them. But how can anybody check the program?</p>
+<p>You have restarted, and you have run all. The number is still different from yesterday. This can happen in a perfectly clean notebook, if it throws dice. Your simulation says 94.8% service. You run it again: 95.1%. A colleague gets 94.6%. Who is right? All of them. But how can anybody check the program?</p>
 <p>The random numbers of a computer are not random. They come from a rule that calculates the next number from the last one. A very simple rule of this kind:</p>
 $$x_{n+1} = (a\,x_n + c) \bmod m$$
 <p>With $a = 5$, $c = 3$, $m = 16$ and the start $x_0 = 7$ you get 6, 1, 8, 11, 10, … Everything follows from the start. This start is called the [[seed::The start value of a random number generator. The same seed gives the same "random" numbers]]. With <code>rng = np.random.default_rng(42)</code>, you and your colleague get exactly the same dice.</p>
-<p>But the seed is a door for cheating, often without bad intention. If you try ten seeds and report the nicest one, you have done what K2 called the best of ten monkeys. So: fix the seed before you look, and show that the <b>conclusion</b> does not depend on it. Run it with 20 seeds, and report the spread.</p>
+<p>But the seed is a door for cheating, often without bad intention. If you try ten seeds and report the nicest one, you have found the luckiest monkey of K2. So: fix the seed before you look, and show that the <b>conclusion</b> does not depend on it. Run it with 20 seeds, and report the spread.</p>
 <div data-ask="11"></div>` },
   { id: 'drill4', lens: 'math', title: 'Practice: orders and seeds', html: R`<div data-drills="14-18"></div>` },
   /* ================= Part 5 ================= */
   { id: 'versions', lens: 'tech', title: 'The same tools', html: R`
-<p>Your script runs on your laptop. On the computer of a colleague it stops: <code>AttributeError</code>. He has another version of pandas. A program is never alone. It stands on Python, and on 5 to 50 packages, and each of them changes a few times a year.</p>
+<p>Same code, same order, same dice. What else can be different? The computer. Your script runs on your laptop. On the computer of a colleague it stops: <code>AttributeError</code>. He has another version of pandas. A program is never alone. It stands on Python, and on 5 to 50 packages, and each of them changes a few times a year.</p>
 <p>Most packages use three numbers, for example <code>2.1.4</code>:</p>
 ${tab(['Part', 'Goes up if', 'Can your code break?'], [['2 (major)', 'Something old works differently or is gone', 'Yes'], ['1 (minor)', 'Something new was added', 'It should not'], ['4 (patch)', 'A mistake was repaired', 'It should not. But perhaps you had built on the mistake']])}
 <p>So write down what you use. The file is called <code>requirements.txt</code>:</p>
@@ -168,14 +169,14 @@ ${tab(['Kind', 'Example', 'Why'], [['An example that you can do by hand', '<code
 <p>How good can random testing be? If a mistake appears in a part $p$ of all inputs, $n$ random inputs find it with the probability $1 - (1 - p)^n$. For a mistake in 1% of the cases, 300 inputs find it with 95%. Remember the "rule of three": if $n$ tests found nothing, the mistake rate is probably below $3/n$.</p>
 <div data-ask="14"></div>` },
   { id: 'property', lens: 'math', title: 'Test what must always be true', html: R`
-<p>For 300 random inputs you do not know the right answers. If you did, you would not need the program. But you know something about <b>every</b> answer. Think of the ABC classes from S2 and D5. Whatever the sales are:</p>
+<p>There is a gap in the last argument. A random input finds a mistake only if you notice that the answer is wrong. And for 300 random inputs you do not know the right answers. If you did, you would not need the program. But you know something about <b>every</b> answer. Think of the ABC classes from S2 and D5. Whatever the sales are:</p>
 <ul><li>every product has exactly one class,</li><li>an A product never sells less than a B product, and a B never less than a C,</li><li>the A products together have at most 80% of the sales,</li><li>the input is the same as before.</li></ul>
 <p>Such a sentence is called a [[property::Something that must be true for every correct result, whatever the input is. It can be tested with random inputs]]. You let the computer throw random inputs at the program, and test the properties. Koen Claessen and John Hughes made this idea popular in 2000, with a tool called QuickCheck. {{qck}}</p>
 <p>You have met many properties in this course, and each one is a test: the parts of a total add up to the total. The running total ends at the total. A forecast of a constant series is the constant. A cheaper freight price never makes the best plan more expensive.</p>
 <div data-ask="15"></div>
 <div data-run="5"></div>` },
   { id: 'refactor', lens: 'tech', title: 'Change the inside, keep the outside', html: R`
-<p>Code gets old. After a year, you want to make it shorter, faster or easier to read, and nobody should notice. This is called [[refactoring::Changing how a program is written without changing what it does]]. Without tests, it is a walk in the dark. With tests, you change ten lines, press one button, and know after two seconds.</p>
+<p>Tests cost time today. They pay it back on the day when you must change something. Code gets old. After a year, you want to make it shorter, faster or easier to read, and nobody should notice. This is called [[refactoring::Changing how a program is written without changing what it does]]. Without tests, it is a walk in the dark. With tests, you change ten lines, press one button, and know after two seconds.</p>
 <p>For a large report, there is a simple trick. Save the complete output of the old version, all 500 rows. After each change, compare the new output with it. If only the rows changed that you expected, all is well. This is <code>git diff</code> again, now for results.</p>
 <p>And compare decimal numbers with a tolerance. You know from D1 that <code>0.1 + 0.2 == 0.3</code> is False. Adding the same numbers in another order can change the last digit. Write <code>abs(a - b) &lt; 1e-9</code>, or <code>np.allclose(a, b)</code>.</p>
 <p>How many tests do you need? You will never test everything. Test most where a mistake is expensive and where the code changes often. A wrong colour in a chart is a pity. A wrong unit in the order quantity is a truck.</p>
@@ -183,7 +184,7 @@ ${tab(['Kind', 'Example', 'Why'], [['An example that you can do by hand', '<code
   { id: 'drill6', lens: 'math', title: 'Practice: tests', html: R`<div data-drills="23-27"></div>` },
   /* ================= Part 7 ================= */
   { id: 'folder', lens: 'tech', title: 'A folder that explains itself', html: R`
-<p>Now you put project 1 on GitHub. [[GitHub::A website that keeps Git repositories, so that others can see them and work on them]] is a website for Git folders. For somebody who wants to work with data, it is more than a CV. It shows what you can do, and how you work.</p>
+<p>All six parts so far were for you and your team. The last one is for a stranger. Now you put project 1 on GitHub. [[GitHub::A website that keeps Git repositories, so that others can see them and work on them]] is a website for Git folders. For somebody who wants to work with data, it is more than a CV. It shows what you can do, and how you work.</p>
 <p>A stranger should find everything without asking. This order has proved itself, and it follows the advice of Greg Wilson and his colleagues, who have taught thousands of scientists. {{gep}}</p>
 ${code(`abc-xyz-analysis/
   README.md             what, why, result, how to run it

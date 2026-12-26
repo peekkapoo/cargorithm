@@ -51,12 +51,12 @@ Lessons.s12 = { code: 'S12', title: 'MRP and the bill of materials', cpim: 4, le
 $$0,\; 2{,}000,\; 0,\; 2{,}000,\; 0,\; 2{,}000,\; \dots$$
 <p>The average is 1,000 a week, and the standard deviation is also 1,000. The time to make new legs is 1 week. The formula of S7 for a service of 95% gives a reorder point of $1{,}000 + 1.64 \cdot 1{,}000 = 2{,}640$. With lots of 2,000, let it run:</p>
 <div data-fig="saw"></div>
-<p>Read off the average stock in the figure, and then switch to "Calculated".</p>
+<p>Read off the average stock in the figure, and then switch to "Calculated". What has disappeared, and what has stayed the same?</p>
 <p>The rule works. No leg is ever missing. But on average 3,640 legs lie on the shelf, for a need that everybody could have known. If you calculate, the legs are finished in the week in which they are used, and the shelf is empty at the end of every week.</p>
-<p>Where is the mistake in the formula? Not in the arithmetic. It was made for demand that is <b>random</b>. The legs are not random. They only look like it if you forget the desks. The standard deviation measures here what we have not looked up.</p>
+<p>S7 gave us this formula with a proof. Where is the mistake? Not in the arithmetic. It was made for demand that is <b>random</b>. The legs are not random. They only look like it if you forget the desks. The standard deviation measures here what we have not looked up.</p>
 <div data-ask="1"></div>` },
   { id: 'kit', lens: 'math', title: 'All parts or no desk', html: R`
-<p>There is a second reason, and it is worse. A desk needs all its parts at the same time. Assume that each part has a service of 95%, which sounds good. Our small desk is made of a top, legs and screws. If the three are independent (T4):</p>
+<p>You may answer: "3,640 legs are cheap, and nothing is ever missing. So why not live with it?" There is a second reason, and it is worse. A desk needs all its parts at the same time. Assume that each part has a service of 95%, which sounds good. Our small desk is made of a top, legs and screws. If the three are independent (T4):</p>
 $$0.95^3 = ${fmt(.95 ** 3, 3)}$$
 <p>One start in seven fails, because something is missing. And a desk is a simple thing.</p>
 ${tab(['Different parts in the product', 'Each part at 95%', 'Each part at 99%'], [3, 10, 20, 50, 200].map(n => [n, pc(.95 ** n), pc(.99 ** n)]))}
@@ -70,7 +70,7 @@ ${tab(['One piece of', 'is made of', 'Lead time'], [['Desk 120', '1 top 120, 4 l
 <p>With this family tree we can calculate. Take one part and go slowly. Everything that comes later is only a repetition.</p>
 <p>Take the legs. The desks of week 3 are assembled in week 2, so 2,000 legs are needed in week 2, and again in weeks 4, 6 and 8. On the shelf are 900 legs. Another 1,200 are in the workshop and will be ready in week 2. (Such an order that is already running is called a <b>scheduled receipt</b>. The large words of the software are only names for simple things.)</p>
 ${sheet('L')}
-<p>Go through it from left to right. In week 2: $900 + 1{,}200 - 2{,}000 = 100$. Enough. In week 4: $100 - 2{,}000 = -1{,}900$. So 1,900 are missing. This is the [[net requirement::What is missing after the stock and the orders on their way have been used]]. The whole idea in one line:</p>
+<p>Cover the lower lines and go through it from left to right. In week 2: $900 + 1{,}200 - 2{,}000 = 100$. Enough. In week 4: $100 - 2{,}000 = -1{,}900$. So 1,900 are missing. This is the [[net requirement::What is missing after the stock and the orders on their way have been used]]. The whole idea in one line:</p>
 $$\boxed{\;\text{missing}_t = \max\big(0,\; \text{needed}_t - \text{stock}_{t-1} - \text{on its way}_t\big)\;}$$
 <p>With a safety stock, add it to the needed amount. You know this table already. It is the bathtub of S11 with other names. The difference is where the first line comes from: not from customers, but from the plan of the parent.</p>
 <div data-ask="3"></div>` },
@@ -85,7 +85,7 @@ ${tab(['Item', 'Needed in week', 'Must start in week'], [['Desk 160', '7', '6'],
 <div data-fig="chain"></div>
 <div data-ask="4"></div>` },
   { id: 'today', lens: 'tech', title: 'Which of these numbers is real?', html: R`
-<p>Look at the last line of the table again. 1,900 in week 3, 2,000 in week 5, 2,000 in week 7. These are not orders. They are the intentions of a computer, and tomorrow it may intend something else. The software calls them <b>planned orders</b>.</p>
+<p>The table is full of numbers now. Which of them asks you to do something? Look at the last line again. 1,900 in week 3, 2,000 in week 5, 2,000 in week 7. These are not orders. They are the intentions of a computer, and tomorrow it may intend something else. The software calls them <b>planned orders</b>.</p>
 <p>Only the number in the <b>first week</b> asks for an action. If a planner presses the button, the planned order becomes a real one. From now on it stands in the second line ("on its way"), and the computer does not move it any more. It can only complain about it.</p>
 <p>This is the same thought as in S10: plan far, decide only the next step. The far weeks are calculated because the <b>children</b> need them. The feet for the 2,000 legs of week 5 must be ordered in week 3.</p>
 <p>Change the stock and the lead time in the figure until a start would lie in the past. What would you do on this morning?</p>
@@ -105,10 +105,10 @@ ${sheet('Q')}
 <p>And there it is. In the last line, week 1: <b>2,000 m of tube, today.</b> It is the only number in week 1 in the whole factory. Seven items, eight weeks, 56 cells, and the answer to "what do I do this morning?" is one phone call to the steel supplier. If you forget it, you will notice in week 5.</p>
 <div data-ask="6"></div>` },
   { id: 'low', lens: 'math', title: 'In which order?', html: R`
-<p>The screw is a trap. It goes into the desk directly, and it goes into the beam, which goes into the desk. If a program calculates the screws right after the desks, it finds 9,200 for week 2 and knows nothing about the beams, because they have not been calculated yet. It orders too little.</p>
+<p>"Then the same six lines again", for all items. In which order? It seems not to matter. The screw is a trap. It goes into the desk directly, and it goes into the beam, which goes into the desk. If a program calculates the screws right after the desks, it finds 9,200 for week 2 and knows nothing about the beams, because they have not been calculated yet. It orders too little.</p>
 <p>The way out: give each item a number, the length of its <b>longest</b> way down from a finished product. This is the [[low-level code::The deepest level on which a part appears in any product. MRP calculates the items in this order]].</p>
 ${tab(['Code', 'Items', 'Why'], [['0', 'desk 120, desk 160', 'Sold to customers'], ['1', 'top 120, top 160, leg, beam', 'Only in desks'], ['2', 'screw, foot, tube', 'The screw is in the desk (1 step) and in the beam (2 steps). The longest way counts']])}
-<p>Now calculate all items of code 0, then code 1, then code 2. When it is the turn of an item, all its parents are finished. You did the same in T13, where you sorted a matrix until all numbers were below the diagonal. The first book on MRP needed many pages for this. In Python it is one line of sorting.</p>
+<p>Now calculate all items of code 0, then code 1, then code 2. When it is the turn of an item, all its parents are finished. You did the same in T13, where you sorted a matrix until all numbers were below the diagonal. In Python it is one line of sorting.</p>
 ${tab(['Must start in week', ...WK], ORDER.map(k => [IT[k][0], ...bold(ALL[k].S)]))}
 <p>What if the tree has a circle, a glue that contains a little of itself? Then no order exists, and the program would run forever. Real software checks this whenever somebody saves a new parts list.</p>
 <div data-ask="7"></div>
@@ -125,7 +125,7 @@ ${tab(['Must start in week', ...WK], ORDER.map(k => [IT[k][0], ...bold(ALL[k].S)
   /* ================= Part 4 ================= */
   { id: 'blind', lens: 'math', title: 'Two departments, two perfect plans', html: R`
 <p>The calculation is complete now, and it is correct. Is it also cheap? So far we have not asked.</p>
-<p>Until now each part was started exactly when it was missing. But a start costs money. In S5 you learned the best answer for one item. Here are two items on top of each other, in a small workshop next door that makes only the small desk. The needs of eight weeks:</p>
+<p>Until now each part was started exactly when it was missing, as if a start were free. But a start costs money. In S5 you learned the best answer for one item. Here are two items on top of each other, in a small workshop next door that makes only the small desk. The needs of eight weeks:</p>
 $$${NET.join(',\\; ')}$$
 ${tab(['', 'One start costs', 'One piece on the shelf for a week'], [['Desk (assembly)', '600', '8'], ['Leg (welding)', '4,000', '1.5']])}
 <p>All in thousand VND. The assembly calculates its best plan with the method of S5. A start is cheap, a desk on the shelf is expensive. Making every week exactly what is needed costs $8 \cdot 600 = ${big(ALONE.c)}$, and no other plan is cheaper. The head of assembly is satisfied.</p>
@@ -137,7 +137,7 @@ ${tab(['', 'One start costs', 'One piece on the shelf for a week'], [['Desk (ass
 <div data-fig="two"></div>
 <p>The best plan for both: desks in every second week, ${JOINT.a.q.filter(v => v).join(', ')}. For the assembly this is <b>worse</b>, ${fmt(JOINT.a.c)} and not ${fmt(ALONE.c)}. But the legs become cheaper by ${fmt(LEG1.c - JOINT.l.c)}. In total ${fmt(JOINT.c)}, which is ${pc(1 - JOINT.c / (ALONE.c + LEG1.c))} less.</p>
 <p>Why? If the assembly takes legs in every week, the legs must lie on the shelf in between. If it takes them in larger steps, the legs move into the desks earlier, and the shelf is empty. The assembly could not see this. The cost arises in another department, and the MRP calculation goes only downwards: the child must accept what the parent has decided.</p>
-<p>You have met this sentence in other clothes. In S2 the owner looked only at his turns. In S9 each member of the chain ordered sensibly, and together they made a wave. <b>The sum of the best parts is not the best whole.</b> Whenever somebody tells you that his department has reached its optimum, ask where the costs went.</p>
+<p>You have met this sentence in other clothes. In S2 the owner looked only at his turns. In S9 each member of the chain ordered sensibly, and together they made a wave. <b>The sum of the best parts is not the best whole.</b> When somebody tells you that his department has reached its optimum, ask where the costs went.</p>
 <div data-ask="10"></div>` },
   { id: 'solve', lens: 'tech', title: 'Say it to the solver', html: R`
 <p>With two items and eight weeks you can test all plans. With 200 items you need a model. You have everything from R1: the bathtub for each item, and a yes-or-no variable $y$ for "a lot starts in this week". For the leg, the outflow of the bathtub is four times the lot of the desk:</p>
@@ -154,15 +154,14 @@ $$s^{leg}_t = s^{leg}_{t-1} + x^{leg}_t - 4\,x^{desk}_t \qquad\qquad x_t \le M\,
 <p>At 9 o'clock a café cancels 5 desks for week 2. Good, says the sales department, then the workshop has less stress.</p>
 <div data-fig="cancel"></div>
 <p>What has happened? With 5 fewer desks, nothing is missing in week 2. The first gap is now in week 3. So the lot moves to week 3, and "the need of 4 weeks" now includes week 6. The lot is ${cancel(5).lot} desks and not 305. For this we need 1,600 legs in week 2, but we have 1,220. The other 380 need ${cancel(5).tube} m of tube, <b>today</b>. The tube takes 4 weeks.</p>
-<p>So a customer wants <b>less</b>, and the computer prints a red message about missing steel. The planner thinks that the program is broken. It is not. Each single step was correct. Planners call this <b>nervousness</b>, and it worried them so much that Carlson, Jucker and Kropp developed a lot-size rule against it in 1979. {{cjk}}</p>
+<p>So a customer wants <b>less</b>, and the computer prints a red message about missing steel. The planner thinks that the program is broken. It is not. Go back through the three steps and try to find a mistake. Each single step was correct. The lot has turned a small change of the amount into a large change of the week. Planners call this <b>nervousness</b>, and it worried them so much that Carlson, Jucker and Kropp developed a lot-size rule against it in 1979. {{cjk}}</p>
 <div data-ask="12"></div>` },
   { id: 'wave', lens: 'data', title: 'How far does the wave run?', html: R`
 <p>One example proves only that it can happen. How often does it happen? Take the 50 best-selling products of the real shop again (S11). For each one, plan 12 weeks ahead, every week anew, for 28 weeks. Each product also has one part that must start one week earlier. Then compare: how much of last week's plan for the next four weeks is different today?</p>
 ${tab(['Rule for the lots', 'Product: plan changed', 'Part: plan changed', 'Delivered at once', 'Starts'], WAVE.map((w, i) => [PLANS[i][0], pc(w.c[0]), pc(w.c[1]), pc(w.ok, 1), 'every ' + fmt(1 / w.set, 1) + ' weeks']))}
-<p>(A lot that moves by one week counts twice, so more than 100% is possible.) Three things to see:</p>
-<ul><li><b>Without lots</b>, the plan is calm, and the part is even calmer than the product. A little more, a little less, but always in the same week.</li>
-<li><b>With lots</b>, everything jumps, and the part jumps more than the product. If the part also has lots, it becomes worse again. The wave grows on the way down, like the bullwhip of S9, but inside one building.</li>
-<li>The last line has <b>the same number of starts</b> as the second one, and is nearly as calm as the first. This is the next section.</li></ul>
+<p>(A lot that moves by one week counts twice, so more than 100% is possible.) Go down the table line by line.</p>
+<p><b>Without lots</b>, the plan is calm, and the part is even calmer than the product. A little more, a little less, but always in the same week. <b>With lots</b>, everything jumps, and the part jumps more than the product. If the part also has lots, it becomes worse again. The wave grows on the way down, like the bullwhip of S9, but inside one building.</p>
+<p>And then look at the last line. It has <b>the same number of starts</b> as the second one, and is nearly as calm as the first. So lots alone are not guilty. What is different there? This is the next section.</p>
 <div data-ask="13"></div>
 <div data-run="3"></div>` },
   { id: 'calm', lens: 'sc', title: 'Four cures', html: R`
@@ -178,21 +177,21 @@ ${tab(['Rule for the lots', 'Product: plan changed', 'Part: plan changed', 'Deli
   /* ================= Part 6 ================= */
   { id: 'records', lens: 'data', title: 'The program believes everything', html: R`
 <p>Suppose that the plan is calm and nobody cancels anything. The table can still be wrong, for a very simple reason.</p>
-<p>MRP subtracts. It subtracts the stock on the screen, not the stock on the shelf. If the screen says 900 legs and there are 700, then in week 2 there are 1,900 legs for 2,000 places. 25 desks stay unfinished on a Friday afternoon, and nobody was warned.</p>
+<p>The first thing that MRP does is to subtract. It subtracts the stock on the screen, not the stock on the shelf. If the screen says 900 legs and there are 700, then in week 2 there are 1,900 legs for 2,000 places. 25 desks stay unfinished on a Friday afternoon, and nobody was warned.</p>
 <p>In S4 you saw a study in which 65% of the records in shops were wrong. A shop survives this, because each product stands alone. For a desk, all records must be right at once. If 95% of them are, and the large desk needs 7 items on all levels (desk, top, leg, beam, screw, foot, tube):</p>
 $$0.95^7 = ${fmt(.95 ** 7, 2)}$$
 <p>In three cases of ten, some number in the calculation is wrong. The parts lists must also be right. If the change "20 screws, no longer 18" has not reached the computer, then 600 screws are missing for every 300 desks, again and again, and everybody blames the warehouse.</p>
 <p>So before anybody buys a better algorithm, he should count (S4, cycle counting). An error is found fastest just after the shelf was emptied for a lot, when only a few pieces are left to count. An MRP system with bad records is a very fast way to order the wrong things.</p>
 <div data-ask="15"></div>` },
   { id: 'scrap', lens: 'math', title: 'Some legs will not survive', html: R`
-<p>Of 100 legs that start, 3 are scratched during painting and thrown away. You need 1,900 good ones. How many do you start? Not $1{,}900 \cdot 1.03 = 1{,}957$. Let $q$ be the number of starts. Then $0.97\,q$ survive, so</p>
+<p>Now the records are perfect, and the parts are not. Of 100 legs that start, 3 are scratched during painting and thrown away. You need 1,900 good ones. How many do you start? Not $1{,}900 \cdot 1.03 = 1{,}957$. Let $q$ be the number of starts. Then $0.97\,q$ survive, so</p>
 $$0.97\,q = 1{,}900 \quad\Rightarrow\quad q = \frac{1{,}900}{0.97} = 1{,}958.8 \to 1{,}959$$
 <p>Here the difference is two legs. With a loss of 30% it is $1{,}900 \cdot 1.3 = 2{,}470$ against $1{,}900/0.7 = 2{,}715$. You divide by what survives.</p>
 <p>Over several levels the losses multiply. If the tube loses 5% in cutting, the leg 3% in painting and the desk 2% in the final test, then of what you bought $0.95 \cdot 0.97 \cdot 0.98 = ${fmt(.95 * .97 * .98, 3)}$ arrives at the customer. You need ${pc(1 / (.95 * .97 * .98) - 1, 1)} more tube than the drawing says.</p>
 <p>And $1/0.97$ is only the average. Of 1,959 legs, sometimes 40 fail and sometimes 75 (T6: binomial, standard deviation $\sqrt{1959 \cdot 0.03 \cdot 0.97} = ${fmt(Math.sqrt(1959 * .03 * .97), 1)}$). If exactly 1,900 must be ready on Friday, you start about 12 more, or you keep a few on the shelf. This leads to the next question.</p>
 <div data-ask="16"></div>` },
   { id: 'buffer', lens: 'data', title: 'Extra pieces, or extra days?', html: R`
-<p>For parts we know the need. But the supply can still surprise us in two ways. The truck comes in the wrong <b>week</b>. Or it comes with the wrong <b>amount</b>. There are two kinds of protection:</p>
+<p>We have said that a part needs no safety stock, because its need is known. This was too simple. For parts we know the need. But the supply can still surprise us in two ways. The truck comes in the wrong <b>week</b>. Or it comes with the wrong <b>amount</b>. There are two kinds of protection:</p>
 <ul><li><b>Safety stock</b> (S7): some pieces more than calculated, always.</li>
 <li>[[safety time::Ordering everything some days or weeks earlier than calculated]]: the right amount, but ordered one week early.</li></ul>
 <p>Whybark and Williams asked in 1976 which one is better, and let a computer play both against both problems. {{wwi}} We repeat the idea. The part is needed in irregular amounts, on average 80 a week, and the needs are known. In the first world one delivery in five comes a week late and one in five a week early. In the second world the time is right, but one in five has 20% too little and one in five 20% too much.</p>
@@ -204,7 +203,7 @@ ${tab(['', 'No protection', 'One week earlier', '75 pieces more'], [['Wrong week
 <div data-ask="17"></div>
 <div data-run="4"></div>` },
   { id: 'long', lens: 'sc', title: 'The most expensive number in the system', html: R`
-<p>A planner has trouble with late legs. In the master data of the leg stands "lead time: 1 week". He changes it to 3. Now everything starts two weeks earlier, and nothing is late. Problem solved?</p>
+<p>If an early order helps, is a very early one even better? A planner has trouble with late legs. In the master data of the leg stands "lead time: 1 week". He changes it to 3. Now everything starts two weeks earlier, and nothing is late. Problem solved?</p>
 <p>By Little's law (S2), the work in the shop is $L = \lambda W$. With 1,000 legs a week and a planned time of 1 week, there are 1,000 legs in the shop. With 3 weeks, there are 3,000. The workshop has not become slower or faster. It only has three times as much lying around. And everything that lies around waits, gets scratched, and must be counted.</p>
 <p>And it does not even help for long. With more orders in the shop, each order waits longer. The real time grows until it fills the planned time, the next planner sees "3 weeks and still late", and writes 4. This circle, which you know from S17, has a name in the literature: lead time syndrome. One study found that frequent updates can make a production system lose control, with erratic and very long times. {{sef}}</p>
 <p>So do not ask "how long does it take?" and write down the answer. Ask <b>"how long should it take, if the shop is not full of too much work?"</b> A planned lead time is a decision. It decides how much of your money lies in the workshop.</p>
@@ -215,11 +214,11 @@ ${tab(['', 'No protection', 'One week earlier', '75 pieces more'], [['Wrong week
 <p>You know the calculation and its weak points. What does the job look like on a Monday morning?</p>
 <p>Nobody reads 5,000 tables. During the night the program calculates everything, and in the morning the planner sees only the cells where the plan and the real orders do not match. There are few kinds of messages:</p>
 ${tab(['Message', 'It means', 'Typical answer'], [['Release', 'A planned order has reached week 1', 'Check that all children are there, then press the button'], ['Expedite', 'A real order is needed earlier than its date', 'Call. Can they send half of it earlier?'], ['De-expedite', 'A real order comes earlier than needed', 'Tell them! It makes room for the urgent one'], ['Cancel', 'A real order is not needed at all', 'Often a sign of a cancelled parent. Look upwards first'], ['Past due', 'The start date lies in the past', 'The normal way is closed. Ask who can solve it']])}
-<p>In most companies the second message is answered with much energy, and the third is ignored. This is a mistake with a long shadow. If you tell the supplier only when something is urgent and never when something can wait, then after some months he stops believing your dates. Then <b>every</b> order needs a phone call.</p>
+<p>In most companies the second message is answered with much energy, and the third is ignored. This is a mistake, and it hurts only later. If you tell the supplier only when something is urgent and never when something can wait, then after some months he stops believing your dates. Then <b>every</b> order needs a phone call.</p>
 <p>A planner has perhaps 200 messages and 4 hours. So he sorts. First those which stop the assembly this week. Then those with the longest lead time, because there a lost day cannot be repaired. Screws that come three days early can wait forever.</p>
 <div data-ask="19"></div>` },
   { id: 'limits', lens: 'sc', title: 'What the system does not see', html: R`
-<p>Look at the legs once more. In weeks 3, 5 and 7 the workshop must make 1,900 or 2,000 legs, in the other weeks none. Welding needs 0.12 hours for a leg. The welding shop has 160 hours a week.</p>
+<p>One weak point is left, and it is the largest one. Look at the legs once more. In weeks 3, 5 and 7 the workshop must make 1,900 or 2,000 legs, in the other weeks none. Welding needs 0.12 hours for a leg. The welding shop has 160 hours a week.</p>
 ${tab(['Week', ...WK], [['Legs that start', ...show(ALL.L.S)], ['Hours', ...show(ALL.L.S.map(v => Math.round(v * .12)))], ['Load of 160 hours', ...ALL.L.S.map(v => v ? `<b>${pc(v * .12 / 160)}</b>` : '0%')]])}
 <p>The plan is impossible, and the computer has not said a word. MRP assumes that every department can do any amount of work in its lead time. It knows <b>what</b> and <b>when</b>, but not <b>who shall do it</b>. On average the load is ${pc(1000 * .12 / 160)}, so it could be done, if half of the legs were made one week earlier. But MRP does not move anything because of capacity.</p>
 <p>In practice people close the circle by hand: calculate the material, add up the hours for each department, change the master schedule if something is too much, and calculate again. Software since the 1980s supports this circle and is called MRP II, and with accounting and personnel around it, ERP. {{jwe}} The better way is to plan material and capacity at the same time, as in your model of Part 4. This is what APS systems promise (S14).</p>
