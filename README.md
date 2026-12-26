@@ -36,7 +36,7 @@ Then open <http://localhost:8000>.
 | `index.html`, `style.css`, `logo.svg` | Page shell, design and logo |
 | `course.js` | The 67 lessons and what each one needs |
 | `core.js` | Saving, formulas, charts, questions, drills, code editor |
-| `motion.js` | Sliding charts, step-by-step players, the parcel, keyboard answers |
+| `motion.js` | How figures appear, change and play; travelling parcels (`data-go`); step-by-step players, the parcel, keyboard answers |
 | `pages.js` | Home, sources, entry test, review, routing |
 | `study.js` | Practice (2,021 kinds of problems, free Python and SQL) and progress |
 | `exam.js` | The exam of each stage (new numbers each time) and the portfolio with its export |
@@ -92,6 +92,8 @@ The storage keys still begin with `upstream`, the first name of the site. Changi
 ## Rules for motion
 
 A movement must explain a change, answer an action, or show where the reader is. Nothing moves for decoration. With `prefers-reduced-motion`, every picture jumps to its last state and loses no information.
+
+Every `plot` gets this without extra code: it is built up once when the reader reaches it, and `glide` pairs the old and the new shapes, so that each one travels to its new place, size, color and number. After the movement the drawing is exactly what the lesson drew. `alive` does the same for figures made of HTML. Each slider has a play button (hidden when a figure has three or more sliders). `data-go="seconds,color,count,size,share,mix"` on a path sends parcels along it; use it only where something really flows.
 
 ## Rules for content
 
