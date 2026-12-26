@@ -11,7 +11,7 @@ for (const [, customer, m, k, l] of d.orders) {
   if (g > 0) { w.orders++; w.goods += g; if (customer) w.who.add(customer); w.largest = Math.max(w.largest, g); const z = Z[d.countries[k]]; if (z) { w.freight += z[2]; w.o[z[1] - 1]++; w.g[z[1] - 1] += g; } }
 }
 const rows = Object.entries(W).sort().map(([k, w]) => [k, w.docs, w.orders, w.who.size, Math.round(w.goods), Math.round(w.credits), w.freight, Math.round(w.largest), w.o.join('/'), w.g.map(Math.round).join('/')].join(','));
-fs.writeFileSync(path.join(ROOT, 'store-d7.js'), `/* Real data for D7, made by tools/pack-weekly.cjs from sql/export.json: ${rows.length} weeks of export orders. The freight is invented (see D3). See the source \`ret\`. */
+fs.writeFileSync(path.join(ROOT, 'data/d7-export-weeks.js'), `/* Real data for D7, made by tools/pack-weekly.cjs from sql/export.json: ${rows.length} weeks of export orders. The freight is invented (see D3). See the source \`ret\`. */
 const Weeks = '${rows.join(' ')}'.split(' ').map(s => { const [week, docs, orders, customers, goods, credits, freight, largest, o, g] = s.split(','); return { week, docs: +docs, orders: +orders, customers: +customers, goods: +goods, credits: +credits, freight: +freight, largest: +largest, zo: o.split('/').map(Number), zg: g.split('/').map(Number) }; });
 Store.files['weeks.csv'] = 'week,orders,customers,goods,credits,freight,largest\\n' + Weeks.map(w => [w.week, w.orders, w.customers, w.goods, w.credits, w.freight, w.largest].join(',')).join('\\n') + '\\n';
 `); console.log(rows.length, 'weeks');

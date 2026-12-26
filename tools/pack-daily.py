@@ -22,6 +22,6 @@ js = f"""/* Real data for S8, made by tools/pack-daily.py: order lines and order
 const Daily = '{text}'.split(' ').map(s => {{ const [d, lines, orders] = s.split(','), date = '2011-' + d; return {{ date, weekday: new Date(date + 'T12:00:00Z').getUTCDay(), lines: +lines, orders: +orders }}; }});
 Store.files['shopdays.csv'] = 'date,weekday,lines,orders\\n' + Daily.map(d => `${{d.date}},${{['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][d.weekday]}},${{d.lines}},${{d.orders}}`).join('\\n') + '\\n';
 """
-out = pathlib.Path(__file__).parent.parent / "store-s8.js"
+out = pathlib.Path(__file__).parent.parent / "data/s8-daily-orders.js"
 out.write_text(js, encoding="utf-8")
 print(len(days), "days,", out.stat().st_size, "bytes")

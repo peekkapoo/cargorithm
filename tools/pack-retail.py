@@ -4,7 +4,7 @@
 
 1. Online Retail (Chen 2015, UCI, doi 10.24432/C5BW33, CC BY 4.0): 541,909 order lines of a British online shop.
    sql/export.json  all 46,431 lines of customers outside the United Kingdom, as four tables, unchanged
-   store-s3.js      weekly demand of 500 products in 2011, and value, orders and lines of each customer
+   data/s3-demand.js      weekly demand of 500 products in 2011, and value, orders and lines of each customer
 2. Orange juice at Dominick's (Montgomery 1997, R package bayesm): weeks 43 to 58, all stores with complete data.
 """
 import json, pathlib, sys
@@ -75,4 +75,4 @@ js = ["/* Real data for S3, made by tools/pack-retail.py. See the sources `ret` 
       "Store.files['juice.csv'] = 'week,brand,cartons,price,sales,profit,ad\\n' + Real.juice.map(x => `${x.week},${x.brand},${x.cartons},${x.price},${x.sales},${x.profit},${x.ad}`).join('\\n') + '\\n';",
       "Store.files['prices.csv'] = 'code,price\\n' + Real.products.map(p => `${p.code},${p.price}`).join('\\n') + '\\n';",
       ""]
-(OUT / "store-s3.js").write_text("\n".join(js), encoding="utf-8")
+(OUT / "data/s3-demand.js").write_text("\n".join(js), encoding="utf-8")

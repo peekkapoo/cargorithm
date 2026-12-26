@@ -25,6 +25,6 @@ const Arrive = (() => {{
   Store.files['arrivals.csv'] = 'day,minute\\n' + days.flatMap(d => d.at.map(m => `${{d.day}},${{m}}`)).join('\\n') + '\\n';
   return {{ days, hour: h => days.map(d => d.at.filter(m => Math.floor(m / 60) === h).length) }}; }})();
 """
-out = pathlib.Path(__file__).parent.parent / "store-t6.js"
+out = pathlib.Path(__file__).parent.parent / "data/t6-arrivals.js"
 out.write_text(js, encoding="utf-8")
 print(len(days), "days,", sum(map(len, days.values())), "orders,", out.stat().st_size, "bytes")

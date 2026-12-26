@@ -29,6 +29,6 @@ js = ["/* Real data for D4, made by tools/pack-week.py: all 9,395 lines that a B
       "  const q = s => /[\",]/.test(s) ? '\"' + s.replace(/\"/g, '\"\"') + '\"' : s;",
       "  Store.files['week.csv'] = 'invoice,code,name,quantity,time,price,customer,country\\n' + rows.map(r => `${r.invoice},${r.code},${q(r.name)},${r.quantity},2011-01-${r.day} ${r.time},${r.price},${r.customer},${r.country}`).join('\\n') + '\\n';",
       "  return { rows }; })();", ""]
-out = pathlib.Path(__file__).parent.parent / "store-d4.js"
+out = pathlib.Path(__file__).parent.parent / "data/d4-raw-week.js"
 out.write_text("\n".join(js), encoding="utf-8")
 print(len(rows), "lines,", len(heads), "blocks,", len(goods), "products,", out.stat().st_size, "bytes")

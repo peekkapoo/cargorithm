@@ -1,0 +1,31 @@
+# App
+
+The program around the lessons. It is plain JavaScript without a framework and without a build step. The files share one global scope, and `index.html` loads them in a fixed order.
+
+| File | Purpose |
+|---|---|
+| `core.js` | Saving, text and formulas, loading on demand, charts and sliders, questions, written answers, the Python and SQL boxes |
+| `motion.js` | How figures appear, change and play, the step-by-step player, keyboard answers |
+| `model.js` | The mathematics behind the figures of the first stages. It draws nothing |
+| `lesson.js` | The lesson page: one part at a time, contents list, progress, feedback, "Make it yours" |
+| `pages.js` | Home, sources, entry test, review, and the router |
+| `study.js` | The pages Practice and Progress |
+| `exam.js` | The exam of each stage, and the portfolio with its export |
+| `handbook.js` | Terms, formulas with examples, and the search |
+| `wave.js` | The live signal in lesson S1 |
+| `style.css`, `logo.svg` | Design and logo |
+| `generated/catalog.js` | The names and parts of all lessons. Made by a tool |
+| `generated/words.js` | The terms and the text for the search. Made by a tool |
+
+## How a page is loaded
+
+1. `index.html` loads the programs, the course plan and `generated/catalog.js`. The catalog holds a short description of each lesson, so the home page needs no lesson file.
+2. The address decides what to show. `#t1` opens the first part of T1 that is not done, `#t1-part2` a part, `#t1-sigma` a section, `#t1-check` the questions, and `#t1-all` the whole lesson on one page.
+3. `need()` in `core.js` loads the data files that `FILES` in `lessons/course.js` names for this lesson, and then the lesson itself.
+4. Python and SQL start in a worker (`py/run.js`, `sql/run.js`) when the first program runs. Large packages come only when a program imports them.
+
+## Saving
+
+Progress is kept in the browser (`localStorage`). When the site runs as a claude.ai artifact, it is also kept in the account, and section feedback goes to the artifact's database. Run from this repository, both stay in the browser.
+
+The storage keys begin with `upstream`, the first name of the site. Changing them would lose saved progress.
