@@ -30,42 +30,43 @@ Lessons.t16 = { code: 'T16', title: 'Eigenvalues and SVD', cpim: null,
   sections: [
     { id: 'pallets', lens: 'sc', title: 'Where are the pallets?', html: R`
 <p>A company has 100 blue pallets and two depots. Each week, 90% of the pallets in Hanoi stay there, and 10% travel to Hue. From Hue, 70% stay, and 30% go back. In the first week, all of them are in Hanoi. Where are they later? (Everything here is invented.)</p>
+<p>You can calculate it week by week. T12 has given you the table for it:</p>
 $$\begin{pmatrix} \text{Hanoi} \\ \text{Hue} \end{pmatrix}_{\text{next}} = \begin{pmatrix} 0.9 & 0.3 \\ 0.1 & 0.7 \end{pmatrix} \begin{pmatrix} \text{Hanoi} \\ \text{Hue} \end{pmatrix}$$
 ${tab(['Week', 0, 1, 2, 3, 4, 5, 10, 20], [['Hanoi', 100, 90, '84', '80.4', '78.2', '76.9', '75.2', '<b>75</b>'], ['Hue', 0, 10, '16', '19.6', '21.8', '23.1', '24.8', '<b>25</b>']])}
-<p>They come to rest: 75 and 25. Try to start with all pallets in Hue. You end at the same place.</p>
-<p>So there is one arrow, $(75, 25)$, that the matrix does <b>not</b> change. Check it: $0.9 \cdot 75 + 0.3 \cdot 25 = 75$. All other arrows are turned towards it. How can we find such an arrow without waiting for 20 weeks?</p>
+<p>They come to rest: 75 and 25. The pallets themselves do not rest, every week some of them travel. But as many leave Hanoi as arrive. Now try to start with all pallets in Hue. You end at the same place! After twenty weeks, the system has forgotten where it began.</p>
+<p>So there is one arrow, $(75, 25)$, that the matrix does <b>not</b> change. Check it: $0.9 \cdot 75 + 0.3 \cdot 25 = 75$. All other arrows are turned towards it. Something in the four numbers of the table must know this arrow from the beginning. How can we find it without waiting for 20 weeks? This lesson looks for such special arrows, first in small tables and then in a table with 662 products. They will tell you what a table does when it is used again and again, and what it is really about.</p>
 <div data-run="0"></div>
 <div data-ask="0"></div>` },
     { id: 'keep', lens: 'math', title: 'Turned or only stretched', html: R`
-<p>In T12 you saw that a matrix moves every arrow of the plane. Most of them change their length <b>and</b> their direction. But nearly every matrix has a few special arrows that keep their direction. They only become longer or shorter:</p>
+<p>In T12 you saw that a matrix moves every arrow of the plane. Most of them change their length <b>and</b> their direction, so it is hard to say what a matrix does. But nearly every matrix has a few special arrows that keep their direction. They only become longer or shorter:</p>
 $$\boxed{\ A v = \lambda v, \quad v \neq 0\ }$$
-<p>Such an arrow is called an [[eigenvector::An arrow that a matrix does not turn, but only makes longer or shorter]] (German "eigen": own, typical). The number $\lambda$ (lambda) is its [[eigenvalue::The number by which the matrix stretches its eigenvector. 1: unchanged. Below 1: it shrinks]]. Turn the arrow and look for the moments when both lie on one line:</p>
-<p>In the figure, the pallets have two such directions between 0° and 180°. Find both, and read the length for each. Then choose the rotation, and see why the search never ends there.</p>
+<p>Such an arrow is called an [[eigenvector::An arrow that a matrix does not turn, but only makes longer or shorter]] (German "eigen": own, typical). The number $\lambda$ (lambda) is its [[eigenvalue::The number by which the matrix stretches its eigenvector. 1: unchanged. Below 1: it shrinks]]. Our 75 and 25 is one of them, with $\lambda = 1$.</p>
+<p>Turn the arrow and look for the moments when both lie on one line. The pallets have two such directions between 0° and 180°. Find both, and read the length for each. Then choose the rotation, and see why the search never ends there.</p>
 <div data-fig="turn"></div>
 <p>If $v$ is an eigenvector, then $2v$ is one, too, and also $-v$. Only the <b>direction</b> counts. That is why we usually take the one with length 1.</p>
-<p>Why are these arrows so precious? Because for them, a whole table of numbers behaves like <b>one</b> number. $A$ is complicated. $\lambda$ is not.</p>
+<p>Why are these arrows so precious? Because for them, a whole table of numbers behaves like <b>one</b> number. $A$ is complicated. $\lambda$ is not. If we could write every arrow with the help of these few, we would never have to calculate with the table again. This is the plan.</p>
 <div data-ask="1"></div>` },
     { id: 'find', lens: 'math', title: 'How to catch them', html: R`
-<p>Bring everything to one side: $Av - \lambda v = 0$, so $(A - \lambda I)\,v = 0$. This is a system of equations (T13) with zeros on the right. It always has the boring solution $v = 0$. For another one, the lines must lie on top of each other, so the determinant must be zero:</p>
+<p>With the slider you found them by eye. How do you calculate them? The equation $Av = \lambda v$ has two unknown things, the arrow and the number. Bring everything to one side: $Av - \lambda v = 0$, so $(A - \lambda I)\,v = 0$. This is a system of equations (T13) with zeros on the right. It always has the boring solution $v = 0$. For another one, the lines must lie on top of each other, so the determinant must be zero:</p>
 $$\det(A - \lambda I) = 0$$
-<p>For the pallets:</p>
+<p>The arrow has disappeared, and only $\lambda$ is left. For the pallets:</p>
 $$(0.9 - \lambda)(0.7 - \lambda) - 0.3 \cdot 0.1 = \lambda^2 - 1.6\lambda + 0.6 = 0 \ \Rightarrow\ \lambda = 1 \ \text{or}\ \lambda = 0.6$$
 <p>There is a shortcut for 2 × 2. The two eigenvalues have the <b>sum</b> $a + d$ (the diagonal, called the [[trace::The sum of the diagonal of a matrix. It is the sum of all eigenvalues]]) and the <b>product</b> $\det A$. Here: sum 1.6, product 0.6. You see it at once: 1 and 0.6.</p>
-<p>Now the arrows. For $\lambda = 1$: $-0.1x + 0.3y = 0$, so $x = 3y$. The arrow $(3, 1)$, three quarters and one quarter. For $\lambda = 0.6$: $0.3x + 0.3y = 0$, so $(1, -1)$: one pallet more in Hanoi, one less in Hue.</p>
+<p>Now the arrows. For $\lambda = 1$: $-0.1x + 0.3y = 0$, so $x = 3y$. The arrow $(3, 1)$, three quarters and one quarter. We have found the rest without waiting for a single week. For $\lambda = 0.6$: $0.3x + 0.3y = 0$, so $(1, -1)$: one pallet more in Hanoi, one less in Hue. What this second arrow is good for, you will see in the next section.</p>
 <p>For large tables nobody solves this equation. There is a much better way in the next part. (Some matrices, for example a rotation, have no real eigenvectors at all. Of course: they turn every arrow.)</p>
 <div data-ask="2"></div>` },
     { id: 'drill1', lens: 'math', title: 'Practice: catch an arrow', html: '<div data-drills="0-4"></div>' },
     { id: 'long', lens: 'math', title: 'A thousand weeks in one line', html: R`
-<p>What happens after $n$ weeks? You would have to calculate $A \cdot A \cdot A \cdots$. But build the start from the two special arrows:</p>
+<p>What happens after $n$ weeks? You would have to calculate $A \cdot A \cdot A \cdots$. Now use the plan. Build the start from the two special arrows:</p>
 $$\begin{pmatrix} 100 \\ 0 \end{pmatrix} = 25 \begin{pmatrix} 3 \\ 1 \end{pmatrix} + 25 \begin{pmatrix} 1 \\ -1 \end{pmatrix}$$
-<p>Now let the matrix work, week after week. It multiplies the first part by 1 each time, and the second one by 0.6:</p>
+<p>Read the two parts. The first one is the rest, 75 and 25. The second one is the <b>mistake</b> at the beginning: 25 pallets too many in Hanoi, 25 too few in Hue. Now let the matrix work, week after week. It multiplies the first part by 1 each time, and the second one by 0.6:</p>
 $$A^n \begin{pmatrix} 100 \\ 0 \end{pmatrix} = 25 \cdot 1^n \begin{pmatrix} 3 \\ 1 \end{pmatrix} + 25 \cdot 0.6^n \begin{pmatrix} 1 \\ -1 \end{pmatrix}$$
-<p>Everything is visible. $1^n$ stays: this is the <b>rest</b>, 75 and 25. $0.6^n$ dies: this is the way to it. After 5 weeks, $25 \cdot 0.6^5 = 1.9$ pallets are missing. Exactly as in the table.</p>
+<p>A thousand weeks are now as easy as one, and everything is visible. $1^n$ stays. $0.6^n$ dies. After 5 weeks, $25 \cdot 0.6^5 = 1.9$ pallets are missing. Exactly as in the table. And you see why the start does not matter: it only changes the number before the part that dies.</p>
 <p class="key">The largest eigenvalue says where a system goes. The second one says how fast.</p>
-<p>With a second eigenvalue of 0.98, the same company would need 126 weeks for what now takes 5. Many things in a supply chain work like this: customers who change between two brands, machines that are in repair or not, containers in ports. You will meet them again in stage 6 as Markov chains.</p>
+<p>With a second eigenvalue of 0.98, the same company would need 126 weeks for what now takes 5. It has the same rest, and it would be of no use to anybody, because the world changes before it is reached. Many things in a supply chain work like this: customers who change between two brands, machines that are in repair or not, containers in ports. You will meet them again in stage 6 as Markov chains.</p>
 <div data-ask="3"></div>` },
     { id: 'power', lens: 'tech', title: 'Just multiply', html: R`
-<p>Read the last formula as a recipe. Take <b>any</b> arrow. Multiply it with the matrix, again and again. All parts with a small eigenvalue die out against the largest one. What remains points along the first eigenvector!</p>
+<p>Read the last formula not as a result, but as a recipe. All parts with a small eigenvalue die out against the largest one. So take <b>any</b> arrow. Multiply it with the matrix, again and again. What remains points along the first eigenvector! The company has done this with its pallets, without knowing it.</p>
 <p>So here is the method for tables of any size. It is called [[power iteration::Multiply any vector with the matrix again and again, and scale it to length 1. It turns to the eigenvector with the largest eigenvalue]]:</p>
 ${code(`x = any vector
 repeat:
@@ -73,124 +74,126 @@ repeat:
     x = x / length of x`)}
 <p>The proof is the line above. If $x = c_1 v_1 + c_2 v_2 + \dots$, then</p>
 $$A^n x = \lambda_1^n \Big( c_1 v_1 + c_2 \big(\tfrac{\lambda_2}{\lambda_1}\big)^{\!n} v_2 + \dots \Big)$$
-<p>and the fraction is smaller than 1. The error shrinks by $\left|\frac{\lambda_2}{\lambda_1}\right|$ in each round. And the length by which $x$ grows in a round becomes $\lambda_1$.</p>
+<p>and the fraction is smaller than 1. The error shrinks by $\left|\frac{\lambda_2}{\lambda_1}\right|$ in each round. And the length by which $x$ grows in a round becomes $\lambda_1$, so you get the eigenvalue as well.</p>
 <p>How many rounds does it take? Choose a ratio of 0.3, then 0.95. Before you move the slider, estimate with the formula how often you must multiply until a tenth of the error is left.</p>
 <div data-fig="iterate"></div>
-<p>Notice what it needs: only products of a table with a vector. For a sparse table with a million rows (T12), this is nothing.</p>
+<p>Notice what the method needs: only products of a table with a vector. No determinant, no equation of high degree. For a sparse table with a million rows (T12), this is nothing. The next section uses it for a question that does not look like mathematics at all.</p>
 <div data-run="1"></div>
 <div data-ask="4"></div>` },
     { id: 'important', lens: 'sc', title: 'Who is important?', html: R`
 <p>Five companies buy from each other. A bank asks: which one is the most <b>important</b>? If it stops, who suffers? The simple answer: count the customers. But a customer who is important himself should count more. So:</p>
 <p class="key">A company is important if important companies buy from it.</p>
-<p>This sounds like a dog that chases its tail. But write it down. Each company divides its importance equally among its suppliers. Ships are built with pumps, motors and steel. So the shipyard gives a third of its importance to each of them:</p>
+<p>This sounds like a dog that chases its tail. To know the importance of one, you need the importance of the others. But write it down. Each company divides its importance equally among its suppliers. Ships are built with pumps, motors and steel. So the shipyard gives a third of its importance to each of them:</p>
 $$\text{importance of steel} = \tfrac13\,\text{ships} + \tfrac13\,\text{pumps} + \tfrac12\,\text{motors} + 1 \cdot \text{screws}$$
-<p>One such line for each company, and you have $x = Mx$. An eigenvector with the eigenvalue 1!</p>
+<p>One such line for each company, and you have $x = Mx$. The dog has caught its tail: this is an eigenvector with the eigenvalue 1! And you know how to find it. Give everybody the same importance, and let it flow along the lines until nothing changes any more.</p>
 ${tab(['', 'Steel', 'Pumps', 'Ships', 'Screws', 'Motors'], [['Buys from', 'pumps, ships', 'motors, screws, steel', 'pumps, motors, steel', 'steel', 'steel, screws'], ['Customers', 4, 2, 1, 2, 2], ['Importance', '<b>33.6%</b>', '22.4%', '<b>16.8%</b>', '14.0%', '13.1%']])}
+<p>Before you press the slider: who should be more important, the shipyard with one customer or the maker of screws with two?</p>
 <div data-fig="web"></div>
-<p>The shipyard has only one customer, but it is the steel company. So it is more important than screws and motors with two customers each. No list of customers shows you this.</p>
+<p>The shipyard has only one customer, but it is the steel company. So it is more important than screws and motors with two customers each. No list of customers shows you this. The circle in the definition was not a mistake. It was the reason why the answer is better than a list.</p>
 <p>Two students in California used this idea for pages of the web in 1998. A link was a customer. Kurt Bryan and Tanya Leise tell the mathematics in an article with the title "The &#36;25,000,000,000 eigenvector". {{blg}} That was about the value of Google when it went to the stock market in 2004.</p>
 <div data-run="2"></div>
 <div data-ask="5"></div>
 <div data-ask="20"></div>` },
     { id: 'drill2', lens: 'math', title: 'Practice: the long run', html: '<div data-drills="5-9"></div>' },
     { id: 'mirror', lens: 'math', title: 'If the table is its own mirror', html: R`
-<p>Many of our tables are <b>symmetric</b>: row 3, column 5 is the same as row 5, column 3. Distances, correlations, covariances (T12), the second derivatives of T14, and $X^{\mathsf T}X$ from K1. For them, everything becomes beautiful.</p>
-<p><b>Eigenvectors with different eigenvalues stand at a right angle.</b> The proof has three lines. Let $Av = \lambda v$ and $Aw = \mu w$. Calculate $v^{\mathsf T} A w$ in two ways:</p>
+<p>Our tables until now were not symmetric. What flows from Hanoi to Hue is not what flows back. But many tables of this course are <b>symmetric</b>: row 3, column 5 is the same as row 5, column 3. Distances, correlations, covariances (T12), the second derivatives of T14, and $X^{\mathsf T}X$ from K1. For them, everything becomes beautiful.</p>
+<p>Look at the arrows of the pallets again, $(3, 1)$ and $(1, -1)$. The angle between them is nothing special. For a symmetric table it is always the same. <b>Eigenvectors with different eigenvalues stand at a right angle.</b> The proof has three lines. Let $Av = \lambda v$ and $Aw = \mu w$. Calculate $v^{\mathsf T} A w$ in two ways:</p>
 $$v^{\mathsf T}(Aw) = \mu\, v^{\mathsf T} w, \qquad (Av)^{\mathsf T} w = \lambda\, v^{\mathsf T} w$$
 <p>Because $A$ is its own mirror, both are the same number. So $(\lambda - \mu)\, v^{\mathsf T} w = 0$. The eigenvalues are different, so $v^{\mathsf T} w = 0$. $\blacksquare$</p>
-<p>And there is more (the proof needs more steps): a symmetric table with $n$ rows has always $n$ real eigenvectors, all at right angles to each other. They are a new set of axes, turned so that the table becomes simple.</p>
-<p>So you can write the table as a sum. Each part has one direction and one weight:</p>
+<p>And there is more (the proof needs more steps): a symmetric table with $n$ rows has always $n$ real eigenvectors, all at right angles to each other. So they are a new set of axes, turned so that the table becomes simple. Along each axis it only stretches. And you can write the table as a sum, in which each part has one direction and one weight:</p>
 $$A = \lambda_1 q_1 q_1^{\mathsf T} + \lambda_2 q_2 q_2^{\mathsf T} + \dots + \lambda_n q_n q_n^{\mathsf T}$$
-<p>An example: $A = \begin{pmatrix} 5 & 2 \\ 2 & 2 \end{pmatrix}$. Sum 7, product 6, so $\lambda = 6$ and $1$. The arrows are $(2, 1)$ and $(1, -2)$. Their dot product is $2 - 2 = 0$. A right angle, as promised.</p>
+<p>An example: $A = \begin{pmatrix} 5 & 2 \\ 2 & 2 \end{pmatrix}$. Sum 7, product 6, so $\lambda = 6$ and $1$. The arrows are $(2, 1)$ and $(1, -2)$. Their dot product is $2 - 2 = 0$. A right angle, as promised. Keep this table. You will use it in the next two sections.</p>
 <div data-ask="6"></div>` },
     { id: 'square', lens: 'math', title: 'The hill and its two roads', html: R`
-<p>A symmetric table $A$ makes a number from each arrow: $x^{\mathsf T} A x$. For our example it is $5x^2 + 4xy + 2y^2$. In T14, you had such a formula for the bend of a hill.</p>
+<p>What do the eigenvalues of a symmetric table <b>mean</b>? For this we need another way to use a table. A symmetric table $A$ makes a number from each arrow: $x^{\mathsf T} A x$. For our example it is $5x^2 + 4xy + 2y^2$. In T14, you had such a formula for the bend of a hill, and in T12 one for the variance of a mixture.</p>
 <p>Now look at all arrows with length 1. For which one is this number largest? It is a question with a rule (T15): make $x^{\mathsf T} A x$ large, with $x^{\mathsf T} x = 1$. The recipe of Lagrange: the slope of the goal is a multiple of the slope of the rule:</p>
 $$2Ax = \lambda \cdot 2x \quad\Rightarrow\quad Ax = \lambda x$$
-<p><b>There it is again.</b> The candidates are exactly the eigenvectors. And the value there is $x^{\mathsf T} A x = \lambda\, x^{\mathsf T} x = \lambda$. So:</p>
+<p><b>There it is again.</b> We did not ask for an eigenvector. We asked for the largest value, and the eigenvectors are the only candidates. And the value there is $x^{\mathsf T} A x = \lambda\, x^{\mathsf T} x = \lambda$. So:</p>
 $$\boxed{\ \max_{\lVert x \rVert = 1} x^{\mathsf T} A x = \lambda_1, \text{ reached at } q_1\ }$$
-<p>The price $\lambda$ of T15 and the eigenvalue of this lesson have the same letter, and now you know why. And you can finish the test of T14: a flat point is a valley if <b>all</b> eigenvalues of the second derivatives are positive, a top if all are negative, and a saddle if both kinds are there.</p>
+<p>The price $\lambda$ of T15 and the eigenvalue of this lesson have the same letter, and now you know why. They are the same number.</p>
+<p>And you can finish the test of T14, which we had to leave open for many variables. A flat point is a valley if <b>all</b> eigenvalues of the second derivatives are positive, because then every direction goes up. It is a top if all are negative, and a saddle if both kinds are there.</p>
 <div data-ask="7"></div>` },
     { id: 'risk', lens: 'sc', title: 'The most dangerous mixture', html: R`
-<p>Use it. Two products share a warehouse. Their weekly demand has the variances 5 and 2, and the covariance 2 (in thousand pieces squared). It is the table $A$ from above. A mixture with the weights $x$ has the variance $x^{\mathsf T} A x$ (T12).</p>
+<p>Let us give the table a meaning. Two products share a warehouse. Their weekly demand has the variances 5 and 2, and the covariance 2 (in thousand pieces squared). It is the table $A$ from above. A mixture with the weights $x$ has the variance $x^{\mathsf T} A x$ (T12). So the question of the last section becomes a question of a manager: in which <b>direction</b> does the demand of these two move most?</p>
+<p>Turn the red line until the variance along it is as large as possible, and then as small as possible:</p>
 <div data-fig="ellipse"></div>
 <p>The cloud of weeks is an ellipse. Its long axis is $q_1 = (2, 1)/\sqrt5$, and in this direction the variance is <b>6</b>: more than each product alone. If something happens, it happens there: product 1 goes up by 2, product 2 goes up by 1. The short axis has the variance 1. So the demand "minus one of the first, plus two of the second" is nearly constant.</p>
-<p>And the sum of all variances stays the same, whichever axes you take: $5 + 2 = 6 + 1$. The trace does not care about the axes. So 86% of all movement of these two products lies in <b>one</b> direction. If you know where a week lies on this axis, you know nearly everything about it.</p>
-<p>This is the whole idea of principal components. In K7 you will use it for 4,220 customers.</p>
+<p>And the sum of all variances stays the same, whichever axes you take: $5 + 2 = 6 + 1$. The trace does not care about the axes. So we have not made the movement smaller. We have <b>sorted</b> it: 86% of all movement of these two products lies in <b>one</b> direction. If you know where a week lies on this axis, you know nearly everything about it.</p>
+<p>This is the whole idea of principal components. Two products become nearly one number. In K7 you will use it for 4,220 customers.</p>
 <div data-run="3"></div>
 <div data-ask="8"></div>` },
     { id: 'drill3', lens: 'math', title: 'Practice: right angles', html: '<div data-drills="10-14"></div>' },
     { id: 'any', lens: 'math', title: 'But my table is not square', html: R`
-<p>662 products, 102 weeks. This table has no eigenvectors: it takes an arrow with 102 numbers and gives one with 662. It cannot "keep the direction". Are all the nice things lost?</p>
+<p>With two products, the direction is easy to see. We want it for a whole shop: 662 products, 102 weeks. And here is a problem. This table has no eigenvectors: it takes an arrow with 102 numbers and gives one with 662. It cannot "keep the direction", because the two arrows live in different spaces. Are all the nice things lost?</p>
 <p>No. There is a trick that you know from K1. $X$ is not symmetric, but $X^{\mathsf T} X$ is. It is 102 × 102: each week with each week. So it has 102 eigenvectors $v_i$ at right angles. Its eigenvalues are never negative, because $v^{\mathsf T} X^{\mathsf T} X v = \lVert Xv \rVert^2$ is a squared length. So we may call them $\sigma_i^2$.</p>
-<p>Now send these special arrows through the table. What are their images $Xv_i$?</p>
+<p>But we wanted to know something about $X$, and not about $X^{\mathsf T}X$. So send these special arrows through the table itself. What are their images $Xv_i$?</p>
 $$(Xv_i)^{\mathsf T}(Xv_j) = v_i^{\mathsf T}\, X^{\mathsf T}X\, v_j = \sigma_j^2\, v_i^{\mathsf T} v_j = 0 \quad (i \neq j)$$
 <p><b>They stand at right angles again!</b> And each image has the length $\sigma_i$. So write $Xv_i = \sigma_i u_i$ with arrows $u_i$ of length 1.</p>
-<p>Read what this says. Every table, of any shape, does the same simple thing: it takes a set of right-angled axes $v_i$ (in the space of weeks), and turns them into another set of right-angled axes $u_i$ (in the space of products). On the way, it stretches each one by $\sigma_i$. Nothing else ever happens in a table.</p>
+<p>Read what this says. An arrow cannot keep its direction any more, but a whole set of right-angled axes can keep its right angles. Every table, of any shape, does the same simple thing: it takes a set of right-angled axes $v_i$ (in the space of weeks), and turns them into another set of right-angled axes $u_i$ (in the space of products). On the way, it stretches each one by $\sigma_i$. Nothing else ever happens in a table.</p>
 <div data-ask="9"></div>` },
     { id: 'layers', lens: 'math', title: 'A table is a stack of layers', html: R`
-<p>Put these lines together, and every table splits into a sum:</p>
+<p>Put these lines together, and every table splits into a sum, as the symmetric ones did:</p>
 $$\boxed{\ X = \sigma_1 u_1 v_1^{\mathsf T} + \sigma_2 u_2 v_2^{\mathsf T} + \sigma_3 u_3 v_3^{\mathsf T} + \dots\ } \qquad \sigma_1 \ge \sigma_2 \ge \dots \ge 0$$
 <p>This is the [[singular value decomposition::Every table is a sum of simple layers: one list for the rows, one list for the columns, and a weight. Short: SVD]], or SVD. The weights $\sigma_i$ are the [[singular values::The weights of the layers of a table, from large to small]].</p>
-<p>What is one layer? A column of 662 numbers times a row of 102 numbers. In words: <b>one rhythm</b> $v$ over the weeks, and for each product <b>how strongly</b> it follows this rhythm, $u$. If all products sold with the same rhythm, one would like ten times the other, one single layer would be the whole table.</p>
-<p>The number of layers with $\sigma > 0$ is the <b>rank</b>: how many different rhythms are there at all? In T13 you met a row that was the double of another one, and you saw that it "proves nothing". It adds no rank. With noise, no row is ever exactly the double. So the rank is always full, and useless. The $\sigma_i$ tell you more: which layers are <b>large</b>.</p>
+<p>What is one layer? A column of 662 numbers times a row of 102 numbers. In words: <b>one rhythm</b> $v$ over the weeks, and for each product <b>how strongly</b> it follows this rhythm, $u$. If all products sold with the same rhythm, one with ten times as many pieces as the other, one single layer would be the whole table. So the formula says: the shop is a choir, and each layer is one melody that some products sing loudly and others softly.</p>
+<p>How many melodies are there? The number of layers with $\sigma > 0$ is the <b>rank</b>. In T13 you met a row that was the double of another one, and you saw that it "proves nothing". It adds no rank, because it only sings the same melody louder. With noise, no row is ever exactly the double. So the rank is always full, and useless. The $\sigma_i$ tell you more: which layers are <b>large</b>.</p>
 <div data-ask="10"></div>` },
     { id: 'hand', lens: 'math', title: 'Once by hand', html: R`
-<p>Do it once, and then never again. $X = \begin{pmatrix} 3 & 0 \\ 4 & 5 \end{pmatrix}$.</p>
-<p><b>1.</b> $X^{\mathsf T}X = \begin{pmatrix} 25 & 20 \\ 20 & 25 \end{pmatrix}$. Sum 50, product $625 - 400 = 225$. So the eigenvalues are 45 and 5, and $\sigma_1 = \sqrt{45} = 6.71$, $\sigma_2 = \sqrt5 = 2.24$.</p>
-<p><b>2.</b> The arrows: $v_1 = \frac{1}{\sqrt2}(1, 1)$ and $v_2 = \frac{1}{\sqrt2}(1, -1)$.</p>
-<p><b>3.</b> Send them through: $Xv_1 = \frac{1}{\sqrt2}(3, 9)$. Its length is $\sqrt{45}$, of course. Divide: $u_1 = \frac{1}{\sqrt{10}}(1, 3)$. In the same way, $u_2 = \frac{1}{\sqrt{10}}(3, -1)$.</p>
-<p><b>4.</b> The first layer: $\sigma_1 u_1 v_1^{\mathsf T} = \begin{pmatrix} 1.5 & 1.5 \\ 4.5 & 4.5 \end{pmatrix}$. The second: $\begin{pmatrix} 1.5 & -1.5 \\ -0.5 & 0.5 \end{pmatrix}$. Add them: $\begin{pmatrix} 3 & 0 \\ 4 & 5 \end{pmatrix}$. It works.</p>
-<p>And count the squares. All four numbers: $9 + 0 + 16 + 25 = 50$. The singular values: $45 + 5 = 50$. This is always so, because the layers stand at right angles, and Pythagoras (K1) adds them up. So the first layer holds $\frac{45}{50} = 90\%$ of the table.</p>
+<p>Do it once by hand, and then never again. The four steps are only what we have just derived, in the same order. $X = \begin{pmatrix} 3 & 0 \\ 4 & 5 \end{pmatrix}$.</p>
+<p><b>Make it symmetric.</b> $X^{\mathsf T}X = \begin{pmatrix} 25 & 20 \\ 20 & 25 \end{pmatrix}$. Sum 50, product $625 - 400 = 225$. So the eigenvalues are 45 and 5, and $\sigma_1 = \sqrt{45} = 6.71$, $\sigma_2 = \sqrt5 = 2.24$.</p>
+<p><b>Find its arrows.</b> $v_1 = \frac{1}{\sqrt2}(1, 1)$ and $v_2 = \frac{1}{\sqrt2}(1, -1)$. A right angle, of course.</p>
+<p><b>Send them through the table.</b> $Xv_1 = \frac{1}{\sqrt2}(3, 9)$. Its length is $\sqrt{45}$, as it must be. Divide: $u_1 = \frac{1}{\sqrt{10}}(1, 3)$. In the same way, $u_2 = \frac{1}{\sqrt{10}}(3, -1)$.</p>
+<p><b>Build the layers.</b> The first one is $\sigma_1 u_1 v_1^{\mathsf T} = \begin{pmatrix} 1.5 & 1.5 \\ 4.5 & 4.5 \end{pmatrix}$, the second one $\begin{pmatrix} 1.5 & -1.5 \\ -0.5 & 0.5 \end{pmatrix}$. Add them: $\begin{pmatrix} 3 & 0 \\ 4 & 5 \end{pmatrix}$. It works.</p>
+<p>Now count the squares, because this will be our measure from here on. All four numbers: $9 + 0 + 16 + 25 = 50$. The singular values: $45 + 5 = 50$. This is always so, because the layers stand at right angles, and Pythagoras (K1) adds them up. So the first layer holds $\frac{45}{50} = 90\%$ of the table.</p>
 <div data-run="4"></div>
 <div data-ask="11"></div>` },
     { id: 'drill4', lens: 'math', title: 'Practice: layers', html: '<div data-drills="15-19"></div>' },
     { id: 'best', lens: 'math', title: 'The best short version', html: R`
-<p>Now the great question. You may keep only $k$ layers. Which ones? And could another table with only $k$ rhythms, made in a completely different way, be nearer to $X$?</p>
+<p>If one layer holds 90%, we could keep only this one and forget the other. This is the great question. You may keep only $k$ layers. Which ones? The large ones, of course. But perhaps there is something better. Could another table with only $k$ rhythms, made in a completely different way, be nearer to $X$?</p>
 <p>In 1936, Carl Eckart and Gale Young gave the answer in a journal for psychology. {{eky}} No other table is better:</p>
 $$\min_{\text{rank } B \,\le\, k}\ \sum_{ij}(X_{ij} - B_{ij})^2 = \sigma_{k+1}^2 + \sigma_{k+2}^2 + \dots$$
 <p class="key">Cut the stack after the first k layers. Nothing with k rhythms is closer to the truth, and the error is exactly what you threw away.</p>
-<p>And you know the size of the loss before you start. If the squares of the first $k$ singular values are 80% of all squares, the short version explains 80%.</p>
-<p>Check the two ends. With no layer at all, the error is the sum of all squares: you have said "nothing happens". With all layers, the error is zero, and you have saved no space. Every choice between them is a trade, and now you know the exact price of each step.</p>
+<p>So you know the size of the loss before you start. If the squares of the first $k$ singular values are 80% of all squares, the short version explains 80%.</p>
+<p>Check the two ends. With no layer at all, the error is the sum of all squares: you have said "nothing happens". With all layers, the error is zero, and you have saved no space. Every choice between them is a trade, and now you know the exact price of each step. What you do not know yet is where to stop, and this will be the question of Part 6.</p>
 <div data-ask="12"></div>` },
     { id: 'proof', lens: 'math', title: 'Why nothing is better', html: R`
-<p>For one layer you can prove it with what you have. Look for a rhythm $v$ of length 1 so that all rows of $X$ are as near as possible to multiples of it. For each row $x_i$ (a product), the nearest multiple is its <b>shadow</b> on $v$ (K1), with the length $x_i^{\mathsf T} v$. Pythagoras:</p>
+<p>"Nothing is better" is a strong sentence. For one layer you can prove it with what you have. Look for a rhythm $v$ of length 1 so that all rows of $X$ are as near as possible to multiples of it. For each row $x_i$ (a product), the nearest multiple is its <b>shadow</b> on $v$ (K1), with the length $x_i^{\mathsf T} v$. Pythagoras:</p>
 $$\underbrace{\lVert x_i \rVert^2}_{\text{fixed}} = \underbrace{(x_i^{\mathsf T} v)^2}_{\text{shadow}} + \underbrace{\text{distance}_i^2}_{\text{error}}$$
 <p>Add up all products. The left side does not depend on $v$. So the error is smallest when the shadows are <b>largest</b>:</p>
 $$\max_{\lVert v \rVert = 1} \sum_i (x_i^{\mathsf T} v)^2 = \max_{\lVert v \rVert = 1} v^{\mathsf T} (X^{\mathsf T}X)\, v$$
-<p>And this is the hill of Part 3. The answer is the first eigenvector of $X^{\mathsf T}X$, so $v_1$, and the value is $\sigma_1^2$. $\blacksquare$</p>
+<p>And this is the hill of Part 3. The answer is the first eigenvector of $X^{\mathsf T}X$, so $v_1$, and the value is $\sigma_1^2$. $\blacksquare$ Three lessons have come together here: the shadow of K1, the price of T15 and the arrow of this one.</p>
 <p>For the second rhythm, look only at right angles to the first one, and the same argument gives $v_2$. (That $k$ steps one after the other are also the best <b>together</b> needs one more page. It is true, and it is rare: greedy ways are seldom the best, as you know from R7.)</p>
 <div data-ask="13"></div>` },
     { id: 'shop', lens: 'data', title: 'Shorten the shop', html: R`
 <p>Now the real table: 662 products that were on sale from the beginning, and 102 weeks (without the two weeks around New Year when the shop was closed). {{rt2}} 67,524 numbers. How many layers do we need?</p>
 ${tab(['Layers', 'Numbers to store', 'Share of the squares'], [[1, 765, '37%'], [2, '1,530', '51%'], [8, '6,120', '80%'], [20, '15,300', '90%'], [102, '(all)', '100%']])}
-<p>Eight layers hold 80%, with a tenth of the numbers. Sounds wonderful. But look at the name of the column: share of the <b>squares</b>. Which products have large squares? The glider with 1,000 pieces a week. Eight layers draw the glider and a few other giants nearly perfectly, and most small products not at all. Only 2% of the products are drawn well.</p>
-<p>So decide <b>before</b> what a unit is (T12, "grams, kilos and nonsense"). We want rhythms, not sizes. Take logarithms, so that factors become steps (T2). Then give each product the mean 0 and the standard deviation 1. Now each one has the same voice:</p>
+<p>Eight layers hold 80%, with a tenth of the numbers. It sounds wonderful, and in many reports the analysis ends here. But look at the name of the column: share of the <b>squares</b>. Which products have large squares? The glider with 1,000 pieces a week. Eight layers draw the glider and a few other giants nearly perfectly, and most small products not at all. Only 2% of the products are drawn well.</p>
+<p>The theorem has kept its promise. It has found the best short version <b>for squares of pieces</b>, and nobody had asked whether we want this. So decide <b>before</b> what a unit is (T12, "grams, kilos and nonsense"). We want rhythms, not sizes. Take logarithms, so that factors become steps (T2). Then give each product the mean 0 and the standard deviation 1. Now each one has the same voice in the choir:</p>
 <div data-fig="stack"></div>
-<p>And now the picture is another one. Eight layers hold only 34%. The rest is the noise of single weeks and products. Which number is "the" answer? Both are right. They answer different questions.</p>
+<p>And now the picture is another one. Eight layers hold only 34%. The rest is the noise of single weeks and products. Which number is "the" answer, 80 or 34? Both are right. They answer different questions, and you must say which one you have asked.</p>
 <div data-run="5"></div>
 <div data-ask="14"></div>` },
     { id: 'drill5', lens: 'math', title: 'Practice: cut the stack', html: '<div data-drills="20-23"></div>' },
     { id: 'names', lens: 'data', title: 'It does not know what Christmas is', html: R`
-<p>The program has seen 662 rows of numbers. No names, no dates, no families. It found directions, one after the other. Look at the rhythm $v$ of each, and at the products with the largest and the smallest $u$:</p>
+<p>What are these layers? The program has seen 662 rows of numbers. No names, no dates, no families. It found directions, one after the other. We know the names of the products, so we can look at what it has found. Look at the rhythm $v$ of each, and at the products with the largest and the smallest $u$. Try to give each direction a name before you read on:</p>
 <div data-fig="rhythm"></div>
 <ul><li><b>Direction 1:</b> high in November and December, low in May and June. At one end stand glitter Christmas trees and hot water bottles. At the other end: a beach spade, a citronella candle against mosquitoes, an ice cream parasol. The program has discovered <b>winter and summer</b>.</li>
 <li><b>Direction 2:</b> low in the first spring, highest in the last autumn. A red spotty bag and fridge magnets against new cushions and notebooks. <b>Old fashion and new fashion.</b></li>
 <li><b>Direction 3:</b> high around January, low from summer to autumn. Felt rabbits, chicks, bunnies, and hearts for lovers. <b>Valentine and Easter.</b> In January? Yes: many customers of this company are shops themselves. {{rt2}} They fill their shelves early.</li></ul>
-<p>Remember: nobody told it. This is what "unsupervised learning" means, and it is the subject of K7.</p>
-<p>Two warnings. A direction has no sign: the program may give you summer as plus and winter as minus. And later directions are harder to name. They must be at right angles to the first ones, and real life has no right angles. If a direction has no name, do not invent one.</p>
+<p>Remember: nobody told it. It does not know what Christmas is. It has only noticed that some rows rise and fall together. This is what "unsupervised learning" means, and it is the subject of K7.</p>
+<p>It is a fine moment, and it makes people careless. So two warnings. A direction has no sign: the program may give you summer as plus and winter as minus. And later directions are harder to name. They must be at right angles to the first ones, and real life has no right angles. If a direction has no name, do not invent one. The human mind finds a story for everything, as you saw with the random walk in K5.</p>
 <div data-ask="15"></div>` },
     { id: 'luck', lens: 'data', title: 'How many are real?', html: R`
-<p>102 directions came out. A computer always gives you all of them. Which ones are a rhythm, and which ones are only noise that looks like one?</p>
-<p>John Horn had a simple idea in 1965. {{hrn}} Destroy the rhythm, and look again. <b>Shuffle the weeks of each product on its own.</b> Now nothing is common any more. Calculate the directions of this nonsense table. The first one still holds 1.9% of the squares, by pure luck. That is the bar that a real direction must jump over:</p>
+<p>102 directions came out. A computer always gives you all of them. Which ones are a rhythm, and which ones are only noise that looks like one? A name does not prove anything, since we find names for everything.</p>
+<p>John Horn had a simple idea in 1965. {{hrn}} Destroy the rhythm, and look again. <b>Shuffle the weeks of each product on its own.</b> Each product keeps its good and bad weeks, but now nothing is common any more. Calculate the directions of this nonsense table. The first one still holds 1.9% of the squares, by pure luck. That is the bar that a real direction must jump over:</p>
 <div data-fig="scree"></div>
-<p><b>Seven</b> directions are higher than the best direction of nonsense: 9.5%, 6.8%, 4.5%, 3.4%, 3.3%, 2.4%, 2.3%. The eighth has 1.7%. (You know this way of thinking from T11: compare with a world in which nothing is going on.)</p>
+<p><b>Seven</b> directions are higher than the best direction of nonsense: 9.5%, 6.8%, 4.5%, 3.4%, 3.3%, 2.4%, 2.3%. The eighth has 1.7%. You know this way of thinking from T11: compare with a world in which nothing is going on. And you can use it for many methods for which nobody has a formula. You only have to know what to shuffle.</p>
 <div data-run="6"></div>
 <div data-ask="16"></div>` },
     { id: 'holes', lens: 'data', title: 'Hide it, and guess', html: R`
-<p>A second judge, from K2: can the layers say something about numbers that they have <b>not</b> seen? Hide one cell of ten, at random, 6,774 cells. Fill the holes with the first $k$ layers, and compare with the truth. (To calculate the layers with holes: fill them with 0, calculate, fill them with the result, and repeat until nothing changes.)</p>
+<p>One judge is good, two are better, if they do not know each other. A second one comes from K2: can the layers say something about numbers that they have <b>not</b> seen? Hide one cell of ten, at random, 6,774 cells. Fill the holes with the first $k$ layers, and compare with the truth. (To calculate the layers with holes: fill them with 0, calculate, fill them with the result, and repeat until nothing changes.)</p>
 <div data-fig="holes"></div>
-<p>Between 5 and 7 layers are best. Then it becomes worse: more layers learn the noise of the visible cells. It is the same curve as in K2 and K4. Horn says 7, the hidden cells say 5 to 7. The two judges do not know each other. So this table of 102 weeks says about <b>six or seven different things</b>.</p>
+<p>Between 5 and 7 layers are best. Then it becomes worse: more layers learn the noise of the visible cells. It is the same curve as in K2 and K4. Horn says 7, the hidden cells say 5 to 7. So this table of 102 weeks says about <b>six or seven different things</b>.</p>
 <p>But see how small the win is: 1.01 to 0.91. In squares, the rhythms explain 18% of the ups and downs of a hidden cell. The rest, more than four fifths, belongs to single products in single weeks. Nobody will ever find a rhythm in them. This is an honest number, and good to know <b>before</b> somebody promises you a forecast with an error of 5%.</p>
 <p>The same method fills holes everywhere. The most famous example: which film would this person like? A table of people and films is nearly empty, and a few layers fill it.</p>
 <div data-run="7"></div>
@@ -198,24 +201,25 @@ ${tab(['Layers', 'Numbers to store', 'Share of the squares'], [[1, 765, '37%'], 
 <div data-ask="21"></div>` },
     { id: 'drill6', lens: 'data', title: 'Practice: read the directions', html: '<div data-drills="24-27"></div>' },
     { id: 'shaky', lens: 'math', title: 'Why some equations explode', html: R`
-<p>In T13 you met shaky systems: a tiny change on the right, and the solution jumps. Now you can see why. Take</p>
+<p>We have used the large layers. The small ones have a story of their own, and it explains two riddles from earlier lessons. In T13 you met shaky systems: a tiny change on the right, and the solution jumps. Now you can see why. Take</p>
 $$\begin{pmatrix} 1 & 1 \\ 1 & 1.01 \end{pmatrix} \begin{pmatrix} x \\ y \end{pmatrix} = \begin{pmatrix} 2 \\ 2.01 \end{pmatrix} \Rightarrow (1, 1), \qquad \begin{pmatrix} 2 \\ 2.02 \end{pmatrix} \Rightarrow (0, 2)$$
-<p>Half a percent on the right, and everything is different. The singular values are $\sigma_1 = 2.005$ and $\sigma_2 = 0.005$. The table stretches one direction by 2, and nearly <b>destroys</b> the other one. If you want to go back, you must divide:</p>
+<p>Half a percent on the right, and everything is different. The singular values are $\sigma_1 = 2.005$ and $\sigma_2 = 0.005$. The table stretches one direction by 2, and nearly <b>destroys</b> the other one. What is nearly destroyed is hard to get back. If you want to go back, you must divide:</p>
 $$x = \frac{u_1^{\mathsf T} b}{\sigma_1}\,v_1 + \frac{u_2^{\mathsf T} b}{\sigma_2}\,v_2$$
 <p>A small mistake in $b$ is divided by 0.005. So it becomes 200 times larger. The [[condition number::The largest singular value divided by the smallest. It says how much a small relative error can grow when you solve the equations]] $\frac{\sigma_1}{\sigma_n}$ is 402 here. It is the largest factor by which a <b>relative</b> mistake can grow.</p>
-<p>In a regression (K1) the same happens with twins, two columns that walk together. The direction "a little more of one, a little less of the other" has a tiny $\sigma$. The data say almost nothing about it, and the formula divides by it. That is why the coefficients of twins jump.</p>
+<p>The second riddle is from K1. In a regression, two columns that walk together have wild coefficients. It is the same thing. The direction "a little more of one, a little less of the other" has a tiny $\sigma$, because in the data it hardly ever happens. The data say almost nothing about it, and the formula divides by it. That is why the coefficients of twins jump.</p>
 <div data-ask="18"></div>` },
     { id: 'filter', lens: 'math', title: 'What ridge really does', html: R`
-<p>Ridge (K2) adds $\lambda$ to the diagonal: $w = (X^{\mathsf T}X + \lambda I)^{-1} X^{\mathsf T} y$. It looked like a trick. Put in the layers, and it becomes clear. $X^{\mathsf T}X$ has the eigenvalues $\sigma_i^2$. Adding $\lambda I$ keeps all arrows and adds $\lambda$ to each eigenvalue. So:</p>
+<p>If dividing by a tiny $\sigma$ is the illness, you can guess the medicine. In K2 it was ridge: add $\lambda$ to the diagonal, $w = (X^{\mathsf T}X + \lambda I)^{-1} X^{\mathsf T} y$. It worked, and it looked like a trick. Put in the layers, and it becomes clear. $X^{\mathsf T}X$ has the eigenvalues $\sigma_i^2$. Adding $\lambda I$ keeps all arrows and adds $\lambda$ to each eigenvalue. So:</p>
 $$w = \sum_i \underbrace{\frac{\sigma_i^2}{\sigma_i^2 + \lambda}}_{\text{filter}} \cdot \frac{u_i^{\mathsf T} y}{\sigma_i}\, v_i$$
 <p>Without ridge, the filter is 1 everywhere. With ridge, look at two directions, $\lambda = 1$:</p>
 ${tab(['Direction', 'σ', 'Filter σ²/(σ² + 1)', 'What it means'], [['strong', 10, '100/101 = 0.99', 'The data know this. Leave it alone.'], ['weak', .1, '0.01/1.01 = 0.01', 'The data know nothing. Forget it.']])}
-<p><b>Ridge trusts each direction as much as the data support it.</b> It does not pull all coefficients in the same way. It pulls the weak directions.</p>
+<p><b>Ridge trusts each direction as much as the data support it.</b> It does not pull all coefficients in the same way, as one might think from its formula. It pulls the weak directions, exactly those in which the division is dangerous, and leaves the strong ones alone.</p>
 <div data-fig="filter"></div>
-<p>There is a brother with a hard hand: keep the first $k$ directions, and throw away the others. This is called principal component regression. Ridge turns the volume down slowly, this one cuts the cable.</p>
+<p>There is a brother with a hard hand: keep the first $k$ directions, and throw away the others. This is called principal component regression. Ridge turns the volume down slowly, this one cuts the cable. Both do the same as we did with the shop. They keep what the data really say, and distrust the rest.</p>
 <div data-run="8"></div>
 <div data-ask="19"></div>` },
     { id: 'report', lens: 'sc', title: 'Three letters', html: R`
+<p>Three letters. In each of them, somebody has taken a correct number of this lesson and gone one step too far.</p>
 <p>The marketing manager has heard about your work: "You say that our 662 products are only 7 dimensions. So can we throw 655 products away?"</p>
 <div data-essay="0"></div>
 <p>A colleague writes: "I kept 8 layers of our sales table. They explain 80%. The analysis is excellent, let us stop here."</p>

@@ -34,180 +34,180 @@ Lessons.k5 = { code: 'K5', title: 'Advanced forecasting', cpim: 3,
     ['The race', ['start', 'result', 'groups', 'report', 'drill7'], 60, 'You will let five methods compete on 531 series, and decide what a company should really use.']],
   sections: [
     { id: 'order', lens: 'data', title: 'Shuffle it, and it is gone', html: R`
-<p>In K4, a table had rows, and it did not matter in which order they came. You could shuffle 18,000 flights, and the trees learned the same.</p>
-<p>Now look at a <b>time series</b>: the monthly sales of a maker of plastics, five years long. You know them from S10. {{fma}} Shuffle the months, and the mean and the spread stay the same. But everything that is useful is destroyed. In a time series, the <b>order</b> is the information.</p>
-<p>So we need new tools that look at the order. And we must be careful with the old ones. Nearly all formulas of T10 and K1 believe that the rows are independent. Here they are not, and that is exactly why we can forecast.</p>
-<p>In S6 you already met smoothing, a trend, and a season. This lesson goes deeper. Why do these formulas work? When do they fail? And what is behind the three names that every planning system offers you in a list?</p>
+<p>In K4, a table had rows, and it did not matter in which order they came. You could shuffle 18,000 flights, and the trees learned the same. Now look at a <b>time series</b>: the monthly sales of a maker of plastics, five years long. You know them from S10. {{fma}} Shuffle the months. The mean stays the same, and the spread, too. But what is useful is destroyed. Nobody could say any more whether next August will be good. In a time series, the <b>order</b> is the information.</p>
+<p>This changes our tools in two ways. We need new ones that look at the order. And we must be careful with the old ones. Nearly all formulas of T10 and K1 believe that the rows are independent. Here they are not. You could see this as a problem. In fact it is a present: if this month did not depend on the last one, the past could tell us nothing, and there would be no forecast at all.</p>
+<p>In S6 you already met smoothing, a trend, and a season. There you used them like recipes. This lesson asks the three questions that a cook does not ask. Why do these formulas work? When do they fail? And what is behind the three names that every planning system offers you in a list, Holt-Winters, ARIMA and Croston?</p>
 <div data-ask="0"></div>` },
     { id: 'echo', lens: 'math', title: 'Does the past have an echo?', html: R`
-<p>Put the sales next to themselves, moved by one month. January next to February, February next to March. Now calculate the correlation (K1). It is <b>0.87</b>. A high month is usually followed by a high month.</p>
+<p>If the order carries information, we should be able to measure how much. How much does last month know about this one? Put the sales next to themselves, moved by one month: January next to February, February next to March. Now you have two columns, and you can calculate their correlation (K1). It is <b>0.87</b>. A high month is usually followed by a high month.</p>
 <p>Do the same with a distance of 2, 3, 4 … months. The numbers are called the [[autocorrelation::The correlation of a series with itself, moved by k steps]] at lag $k$:</p>
 $$r_k = \frac{\sum_{t=k+1}^{n} (y_t - \bar y)(y_{t-k} - \bar y)}{\sum_{t=1}^{n} (y_t - \bar y)^2}$$
-<p>A small example. Five weeks: 4, 6, 8, 6, 6. The mean is 6, the distances are −2, 0, 2, 0, 0. Below: $4 + 0 + 4 + 0 + 0 = 8$. Above, for lag 1: $0 \cdot (-2) + 2 \cdot 0 + 0 \cdot 2 + 0 \cdot 0 = 0$. For lag 2: $2 \cdot (-2) + 0 + 0 = -4$, so $r_2 = -0.5$.</p>
+<p>It is the formula of the correlation, only with the same series twice. A small example. Five weeks: 4, 6, 8, 6, 6. The mean is 6, the distances are −2, 0, 2, 0, 0. Below: $4 + 0 + 4 + 0 + 0 = 8$. Above, for lag 1: $0 \cdot (-2) + 2 \cdot 0 + 0 \cdot 2 + 0 \cdot 0 = 0$. For lag 2: $2 \cdot (-2) + 0 + 0 = -4$, so $r_2 = -0.5$.</p>
 <p>Look at the figure for the sales first. Then switch to the changes and to the noise, and say what each picture would tell you if you did not know the series.</p>
 <div data-fig="echo"></div>
-<p>The picture of our plastics tells the whole story. At lag 6 the bar is negative: half a year after a high month comes a low one. At lag 12 it is high again (0.68). Here is a season. No other test shows it so clearly.</p>
+<p>The picture of our plastics tells the whole story. At lag 6 the bar is negative: half a year after a high month comes a low one. At lag 12 it is high again (0.68). Here is a season, and you can read its length from the picture. So an echo is more than a number. It is a portrait of the memory.</p>
 <div data-run="0"></div>
 <div data-ask="1"></div>` },
     { id: 'quiet', lens: 'math', title: 'When nothing is left', html: R`
-<p>What does a series look like that <b>cannot</b> be forecast? Throw a coin each week. Then no lag has an echo. Such a series is called [[white noise::A series without any memory. All autocorrelations are zero, apart from chance]].</p>
-<p>But even with coins, the bars are not exactly zero. By chance alone, an $r_k$ from $n$ values has a standard error of about $\frac{1}{\sqrt n}$. So with 60 months, everything between −0.26 and +0.26 may be luck: $\pm \frac{2}{\sqrt{60}}$. That is the band in the figure. (And if you look at 14 bars, one of 20 leaves the band by chance. You know this from T11.)</p>
-<p>This gives you the best test for any forecasting method. Do not look at the sales. Look at the <b>errors</b> that the method made, and calculate <b>their</b> autocorrelations:</p>
-<p>If all bars are inside the band, the errors are noise. The method has taken out everything that the past knows, and you can stop. If the bar at lag 1 is high, a mistake upwards is followed by another one, so the method learns too slowly. If the bar at lag 12 is high, it has not understood the season. So the picture does not only say that something is wrong. It says what.</p>
+<p>What does a series look like that <b>cannot</b> be forecast? Throw a coin each week. Then no lag has an echo. Such a series is called [[white noise::A series without any memory. All autocorrelations are zero, apart from chance]]. It sounds like the most boring series in the world, and it will be the most useful one of this lesson.</p>
+<p>First a warning. Even with coins, the bars are not exactly zero. By chance alone, an $r_k$ from $n$ values has a standard error of about $\frac{1}{\sqrt n}$. So with 60 months, everything between −0.26 and +0.26 may be luck: $\pm \frac{2}{\sqrt{60}}$. That is the band in the figure. (And if you look at 14 bars, one of 20 leaves the band by chance. You know this from T11.)</p>
+<p>Now the use. How can you know whether a forecasting method has learned everything? You cannot look at the size of its errors, because perhaps the series is simply wild. Look at the <b>errors</b> as a series of their own, and calculate <b>their</b> autocorrelations. If all bars are inside the band, the errors are noise. The method has taken out everything that the past knows, and you can stop. If the bar at lag 1 is high, a mistake upwards is followed by another one, so the method learns too slowly. If the bar at lag 12 is high, it has not understood the season. So the picture does not only say that something is wrong. It says what.</p>
 <p class="key">A good forecast does not have small errors. It has errors without an echo.</p>
 <p>(The first is luck, the second is skill. A series of pure noise has large errors for everybody.)</p>
 <div data-ask="2"></div>` },
     { id: 'drill1', lens: 'math', title: 'Practice: echoes', html: '<div data-drills="0-4"></div>' },
     { id: 'parts', lens: 'data', title: 'Take the curve apart', html: R`
-<p>A planner looks at the plastics and says: "It grows, and in summer we sell more." So she sees three things: a <b>level</b>, a <b>trend</b>, and a <b>season</b>. How do you take them apart, if you only see the sum?</p>
-<p>One trick does it. Take the mean of <b>twelve</b> months. Each month of the year is in it exactly once, so the season disappears. What remains is level and trend. (Twelve is an even number, so the middle lies between two months. Therefore take the mean of two neighbors: half of the first and half of the 13th month.)</p>
-<p>Now divide each month by this calm line. A ratio of 1.24 says: this August was 24% above its surroundings. Take the mean of all Augusts, and you have the [[seasonal factor::How much a month is above or below the calm line, as a mean over the years. 1.24 means 24% above]]:</p>
+<p>Now build something that understands the plastics. A planner looks at the curve and says: "It grows, and in summer we sell more." So she sees three things: a <b>level</b>, a <b>trend</b>, and a <b>season</b>. But the file contains only one number per month, their mixture. How do you take apart what you only see together?</p>
+<p>One trick does it. Take the mean of <b>twelve</b> months. Each month of the year is in it exactly once, so the season disappears, whatever it looks like. What remains is level and trend. (Twelve is an even number, so the middle lies between two months. Therefore take the mean of two neighbors: half of the first and half of the 13th month.)</p>
+<p>Now divide each month by this calm line. A ratio of 1.24 says: this August was 24% above its surroundings. One August can be an accident. Take the mean of all Augusts, and you have the [[seasonal factor::How much a month is above or below the calm line, as a mean over the years. 1.24 means 24% above]]:</p>
 ${tab(['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], [[.779, .704, .770, .908, 1.039, 1.142, 1.176, 1.244, 1.244, 1.193, .982, .821].map(v => fmt(v, 2))])}
 <p>(From the first four years.) So the maker sells 77% more in August than in February.</p>
-<p>Why divide, and not subtract? Because the swing grows with the sales. In year 1, August was 519 tons above February, in year 4 it was 694. If the swing stays the same, subtract. For most sales, dividing is right.</p>
+<p>Why did we divide, and not subtract? Because the swing grows with the sales. In year 1, August was 519 tons above February, in year 4 it was 694. A company that sells twice as much has a summer that is twice as large. If the swing stays the same, subtract. For most sales, dividing is right.</p>
 <div data-run="1"></div>
 <div data-ask="3"></div>` },
     { id: 'three', lens: 'math', title: 'Three numbers that learn', html: R`
-<p>The table of factors has a weakness. It treats the first year like the last one. But fashions change, and so do seasons. Charles Holt had an idea in 1957, and Peter Winters tested it on real sales in 1960. {{wnt}} Let <b>all three</b> parts learn, each at its own speed. You know the form from S6: new = a part of the news + the rest of the old opinion.</p>
+<p>The table of factors has a weakness. It treats the first year like the last one. But fashions change, and so do seasons. You have solved this problem for the level already. In S6, smoothing trusted the new values more than the old ones. Charles Holt and Peter Winters had the natural idea. Holt extended smoothing in 1957, and Winters tested it on real sales in 1960. {{wnt}} Let <b>all three</b> parts learn, each at its own speed. The form is always the same: new = a part of the news + the rest of the old opinion.</p>
 $$\begin{aligned} \ell_t &= \alpha\,\frac{y_t}{s_{t-12}} + (1-\alpha)(\ell_{t-1} + g_{t-1}) \\ g_t &= \beta\,(\ell_t - \ell_{t-1}) + (1-\beta)\,g_{t-1} \\ s_t &= \gamma\,\frac{y_t}{\ell_t} + (1-\gamma)\,s_{t-12} \end{aligned}$$
-<p>Read each line as "news" and "old opinion":</p>
+<p>It looks difficult only because there are three lines at once. For each line ask two questions: what is the news, and what is the old opinion?</p>
 <ul><li><b>Level:</b> the news is the sale <b>without</b> its season. The old opinion is the last level plus the growth.</li>
 <li><b>Growth:</b> the news is how much the level has just moved.</li>
 <li><b>Season:</b> the news is how far this month was from the level. The old opinion is the factor of the same month <b>last year</b>.</li></ul>
-<p>And the forecast for $h$ months ahead is $(\ell_t + h\,g_t)\cdot s$, with the last factor of that month.</p>
-<p>One step by hand. The level was 1,200, the growth 10, the factor of July 1.15. So we forecast $1{,}210 \cdot 1.15 = 1{,}391.5$. July brings 1,449. With $\alpha = 0.5$, $\beta = 0.1$, $\gamma = 0.2$:</p>
+<p>Look at why each line needs the others. To see the level, you must first take the season out. To see the season, you must know the level. So they help each other forward, month by month. And the forecast for $h$ months ahead is $(\ell_t + h\,g_t)\cdot s$, with the last factor of that month.</p>
+<p>Do one step by hand, and the formulas become harmless. The level was 1,200, the growth 10, the factor of July 1.15. So we forecast $1{,}210 \cdot 1.15 = 1{,}391.5$. July brings 1,449, more than we expected. With $\alpha = 0.5$, $\beta = 0.1$, $\gamma = 0.2$:</p>
 <ul><li>Level: $0.5 \cdot \frac{1449}{1.15} + 0.5 \cdot 1210 = 630 + 605 = 1{,}235$</li>
 <li>Growth: $0.1 \cdot 35 + 0.9 \cdot 10 = 12.5$</li>
 <li>Factor: $0.2 \cdot \frac{1449}{1235} + 0.8 \cdot 1.15 = 0.235 + 0.92 = 1.155$</li></ul>
+<p>The good July was divided among three explanations: a higher level, a little more growth, and a stronger July. The method does not know which one is true. The three numbers say how much it believes each of them.</p>
 <div data-ask="4"></div>` },
     { id: 'tune', lens: 'data', title: 'The best fit, the worst forecast', html: R`
-<p>Which $\alpha$, $\beta$ and $\gamma$ are the best? Let a computer try, as in S6: choose the three numbers with the smallest errors one month ahead. For the first four years of our plastics, it finds $\alpha = 0.79$, $\beta = 0.03$, $\gamma = 0.99$. The typical error is only 40 tons, 3% of the sales. Wonderful!</p>
-<p>Now forecast the fifth year, all twelve months at once:</p>
+<p>Which $\alpha$, $\beta$ and $\gamma$ are the best? Let a computer try, as in S6: choose the three numbers with the smallest errors one month ahead. For the first four years of our plastics, it finds $\alpha = 0.79$, $\beta = 0.03$, $\gamma = 0.99$. The typical error is only 40 tons, 3% of the sales. Wonderful! Would you sign a plan for the next year with it?</p>
+<p>Forecast the fifth year, all twelve months at once:</p>
 <div data-fig="wheel"></div>
-<p>The error is <b>244 tons</b>. The free rule "the same month as last year" has 161. What happened?</p>
-<p>The method learned to be right <b>one</b> month ahead. With $\alpha = 0.79$ it jumps after the last value. That is good for tomorrow, and dangerous for next August. And it jumped at a bad moment. In the last months of year 4, sales were strong, so the level went up. In year 5 the growth ended, and nobody could know this. The season has the same weakness. $\gamma = 0.99$ means that only the last year counts, so the method believes each accident of that year.</p>
-<p>So this is overfitting (K2) with only three numbers. The repairs: choose the numbers by the errors at the <b>distance that you need</b> (12 months, not 1), keep $\beta$ and $\gamma$ small, and let the trend fade (S6).</p>
-<p>But careful. This is <b>one</b> product and <b>one</b> year. An anecdote. In Part 7, 531 series will tell us what is usual.</p>
+<p>The error is <b>244 tons</b>. The free rule "the same month as last year" has 161. How can a method that is only 3% wrong lose against no method at all?</p>
+<p>It was asked another question. It learned to be right <b>one</b> month ahead. With $\alpha = 0.79$ it jumps after the last value. That is good for tomorrow, and dangerous for next August. And it jumped at a bad moment. In the last months of year 4, sales were strong, so the level went up. In year 5 the growth ended, and nobody could know this. The season has the same weakness. $\gamma = 0.99$ means that only the last year counts, so the method believes each accident of that year.</p>
+<p>So this is overfitting (K2) with only three numbers. You need not have 3,000 leaves for it. The repairs follow from the reason: choose the numbers by the errors at the <b>distance that you need</b> (12 months, not 1), keep $\beta$ and $\gamma$ small, and let the trend fade (S6). Try it in the figure. Can you beat 161?</p>
+<p>But careful. This is <b>one</b> product and <b>one</b> year. An anecdote. If you turn the knobs until year 5 is right, you have only learned year 5. In Part 7, 531 series will tell us what is usual.</p>
 <div data-run="2"></div>
 <div data-ask="5"></div>` },
     { id: 'drill2', lens: 'math', title: 'Practice: level, trend, season', html: '<div data-drills="5-10"></div>' },
     { id: 'pull', lens: 'math', title: 'A spring that pulls back', html: R`
-<p>Holt and Winters asked: what does a sales curve <b>look like</b>? Another group of people asked something else: what kind of machine <b>produces</b> such a curve? If you know the machine, the best forecast follows by itself.</p>
-<p>The simplest machine with a memory: a repair shop has 40 devices waiting on a normal day (invented). If there are more today, there will probably be more tomorrow, but not quite as many. People work a little faster:</p>
+<p>Holt and Winters asked: what does a sales curve <b>look like</b>? Another group of people asked something else: what kind of machine <b>produces</b> such a curve? This is a deeper question. If you know the machine, the best forecast follows by itself, and you know also when it cannot work.</p>
+<p>So let us build machines, and begin with the simplest one that has a memory. A repair shop has 40 devices waiting on a normal day (invented). If there are more today, there will probably be more tomorrow, but not quite as many. People work a little faster:</p>
 $$y_t - 40 = \varphi\,(y_{t-1} - 40) + e_t$$
-<p>$e_t$ is the surprise of the day, white noise. $\varphi$ (phi) says which part of yesterday's distance is still there today. With $\varphi = 0.8$: yesterday 60, so 20 too many. Today we expect 16 too many, so 56.</p>
+<p>$e_t$ is the surprise of the day, white noise. $\varphi$ (phi) says which part of yesterday's distance is still there today. With $\varphi = 0.8$: yesterday 60, so 20 too many. Today we expect 16 too many, so 56. It is a spring. The further you pull it away from 40, the more strongly it pulls back.</p>
 <p>This is the [[AR(1) model::Today is a part of yesterday's distance from the mean, plus a new surprise]]. AR means "autoregressive": a regression on itself. And this is meant literally. Write the column "yesterday" next to the column "today", and use K1. The slope is $\varphi$.</p>
+<p>Move $\varphi$ from 0 to nearly 1, and look at two things: how long the shop stays away from 40, and how wide the red range becomes.</p>
 <div data-fig="pull"></div>
 <div data-ask="6"></div>` },
     { id: 'forget', lens: 'math', title: 'How fast does it forget?', html: R`
-<p>Today the shop has 60 devices. What do we expect in $h$ days? Each day, the part $\varphi$ remains. After $h$ days, $\varphi^h$ remains:</p>
+<p>You have seen that a large $\varphi$ makes the shop slow. How slow exactly? Today the shop has 60 devices. What do we expect in $h$ days? Each day, the part $\varphi$ remains. After $h$ days, $\varphi^h$ remains:</p>
 $$\hat y_{t+h} = 40 + \varphi^h\,(y_t - 40)$$
-<p>With $\varphi = 0.8$: 56, 52.8, 50.2 … and after three weeks nearly 40. <b>The forecast returns to the mean.</b> And the autocorrelation follows the same law: $r_k = \varphi^k$. (Multiply the machine by $y_{t-k} - 40$ and take the mean. The surprise is new, so its mean with the past is zero. What remains is $r_k = \varphi \cdot r_{k-1}$.)</p>
-<p>And how much does the number of devices swing? The machine is in balance if the variance today is the same as yesterday. Call it $V$. The surprise is independent of yesterday, so variances add (T5):</p>
+<p>With $\varphi = 0.8$: 56, 52.8, 50.2 … and after three weeks nearly 40. <b>The forecast returns to the mean.</b> For a far future, the present does not count any more. And the autocorrelation follows the same law: $r_k = \varphi^k$. (Multiply the machine by $y_{t-k} - 40$ and take the mean. The surprise is new, so its mean with the past is zero. What remains is $r_k = \varphi \cdot r_{k-1}$.)</p>
+<p>And how much does the number of devices swing? Each day brings new surprises, and each day a part of the old ones is forgotten. The machine is in balance if the variance today is the same as yesterday. Call it $V$. The surprise is independent of yesterday, so variances add (T5):</p>
 $$V = \varphi^2 V + \sigma^2 \ \Rightarrow\ \boxed{\,V = \frac{\sigma^2}{1 - \varphi^2}\,}$$
-<p>The formula knows its limits. With $\varphi = 0$ there is no memory, and $V = \sigma^2$: the swing is only the surprise of the day. The nearer $\varphi$ comes to 1, the smaller the number below the line, and the larger the swing.</p>
-<p>With $\varphi = 0.8$, this is $\frac{\sigma^2}{0.36}$: the swing (standard deviation) is 1.67 times as large as the daily surprise. With 0.95 it is 3.2 times. A shop that forgets slowly has long good times and long bad times, without any reason. People then look for reasons, and always find some.</p>
+<p>The formula knows its limits. With $\varphi = 0$ there is no memory, and $V = \sigma^2$: the swing is only the surprise of the day. The nearer $\varphi$ comes to 1, the smaller the number below the line, and the larger the swing. With $\varphi = 0.8$, this is $\frac{\sigma^2}{0.36}$: the swing (standard deviation) is 1.67 times as large as the daily surprise. With 0.95 it is 3.2 times.</p>
+<p>Think about what this means for a manager. A shop that forgets slowly has long good times and long bad times, <b>without any reason</b>. The machine is the same all the time, and the surprises are small. People then look for reasons, and always find some.</p>
 <div data-run="3"></div>
 <div data-ask="7"></div>` },
     { id: 'drunk', lens: 'math', title: 'And if it never forgets?', html: R`
-<p>What happens with $\varphi = 1$? The formula says $V = \frac{\sigma^2}{0}$. There is no balance any more. Today is yesterday plus a surprise:</p>
+<p>What happens with $\varphi = 1$? The formula says $V = \frac{\sigma^2}{0}$. When a formula breaks, something has changed in the world that it describes. There is no spring any more. Nothing is forgotten. Today is yesterday plus a surprise:</p>
 $$y_t = y_{t-1} + e_t$$
 <p>This is the [[random walk::Today is yesterday plus a surprise. There is no mean to which it returns]]. Each surprise stays forever. After $h$ steps, the variance is $h\,\sigma^2$, without a limit. The best forecast for next month and for next year is the same: the last value. So the naive forecast of S6 is not lazy. For a random walk, it is <b>perfect</b>.</p>
-<p>Such a series tells stories. It rises for months, it falls for months, and you see trends that do not exist. Set $\varphi = 1$ in the figure above and press "Another one" a few times.</p>
-<p>A series whose mean and spread stay the same over time is called [[stationary::Mean, spread and autocorrelations do not change over time]]. With $|\varphi| < 1$ it is stationary, with $\varphi = 1$ it is not. This word stands in every book, because the formulas of AR models are only true for stationary series. Sales that grow are not stationary. In the next part we repair this with one subtraction.</p>
+<p>Such a series tells stories. It rises for months, it falls for months, and you see trends that do not exist. Set $\varphi = 1$ in the figure above and press "Another one" a few times. Try to explain one of the curves to yourself, "here the new manager came", and you will notice how easy it is.</p>
+<p>So there is a border between two worlds. A series whose mean and spread stay the same over time is called [[stationary::Mean, spread and autocorrelations do not change over time]]. With $|\varphi| < 1$ it is stationary, with $\varphi = 1$ it is not. This word stands in every book, and here is the reason. The formulas of AR models rest on a balance, and a random walk has none. Sales that grow are not stationary either. In the next part we repair this with one subtraction.</p>
 <div data-ask="8"></div>` },
     { id: 'shock', lens: 'math', title: 'A memory of one step', html: R`
-<p>There is a second simple machine. A customer orders 100 pieces for May. By mistake, a part of the order arrives already in April. So April is too high and May too low. The surprise of one month has an effect on the next, and <b>only</b> on the next:</p>
+<p>In the first machine, a surprise fades slowly. There is a second simple machine, in which it disappears at once. A customer orders 100 pieces for May. By mistake, a part of the order arrives already in April. So April is too high and May too low, and in June everything is forgotten. The surprise of one month has an effect on the next, and <b>only</b> on the next:</p>
 $$y_t = \mu + e_t - \theta\,e_{t-1}$$
-<p>This is the [[MA(1) model::Today is a surprise plus a part of the last surprise. The memory is exactly one step long]]. (MA for "moving average", a bad name.) How does it look in the picture of echoes? $y_t$ and $y_{t-1}$ share the surprise $e_{t-1}$, once with the factor $-\theta$, once with 1. So their covariance is $-\theta\sigma^2$, and the variance is $(1 + \theta^2)\sigma^2$:</p>
+<p>This is the [[MA(1) model::Today is a surprise plus a part of the last surprise. The memory is exactly one step long]]. (MA for "moving average", a bad name.) How does it look in the picture of echoes? $y_t$ and $y_{t-1}$ share the surprise $e_{t-1}$, once with the factor $-\theta$, once with 1. So their covariance is $-\theta\sigma^2$, and the variance is $(1 + \theta^2)\sigma^2$. Two months that lie further apart share nothing:</p>
 $$r_1 = \frac{-\theta}{1 + \theta^2}, \qquad r_2 = r_3 = \dots = 0$$
-<p>So you can recognize the two machines by their echo. AR: the bars become smaller and smaller, $\varphi, \varphi^2, \varphi^3$. MA: one bar, and then nothing.</p>
-<p>Notice something strange. $r_1$ can never be below $-0.5$, because $\frac{\theta}{1+\theta^2}$ has its maximum at $\theta = 1$ (T8). Remember this number.</p>
+<p>Now you can recognize the two machines by their echo, without opening them. AR: the bars become smaller and smaller, $\varphi, \varphi^2, \varphi^3$. MA: one bar, and then nothing. This is what the picture of Part 1 is really for.</p>
+<p>Notice something strange. $r_1$ can never be below $-0.5$, because $\frac{\theta}{1+\theta^2}$ has its maximum at $\theta = 1$ (T8). It looks like a small curiosity. Remember this number. It will come back twice.</p>
 <div data-ask="9"></div>` },
     { id: 'drill3', lens: 'math', title: 'Practice: two machines', html: '<div data-drills="11-16"></div>' },
     { id: 'change', lens: 'math', title: 'Do not ask how much. Ask how much more.', html: R`
-<p>Sales grow, so they are not stationary. But their <b>changes</b> often are. Take the differences: $w_t = y_t - y_{t-1}$. A line becomes a constant. A random walk becomes white noise. This is called [[differencing::Replace each value by its change from the one before. A trend becomes a constant]].</p>
+<p>Our machines need a balance, and sales grow. The way out is to ask another question. The sales are not stationary, but their <b>changes</b> often are. Take the differences: $w_t = y_t - y_{t-1}$. A line becomes a constant. A random walk becomes white noise. This is called [[differencing::Replace each value by its change from the one before. A trend becomes a constant]]. In K4 you used the same trick for the trees that could not look above their roof.</p>
 <p>And the season? Subtract the same month of last year: $y_t - y_{t-12}$. Or do both, one after the other.</p>
-<p>Now you can read the famous name. In 1970, George Box and Gwilym Jenkins put everything together:</p>
+<p>Now you can read the famous name. In 1970, George Box and Gwilym Jenkins put everything together, the spring, the difference and the short shock:</p>
 ${tab(['Letters', 'Number', 'What it says'], [['AR', 'p', 'How many past values pull?'], ['I', 'd', 'How often did you take differences?'], ['MA', 'q', 'How many past surprises count?']])}
 <p>So ARIMA(1,0,0) is our repair shop. ARIMA(0,1,0) is the random walk. That is all the magic of the name.</p>
-<p>Do not take too many differences. Each one makes the noise larger. If you take the difference of pure noise, the variance doubles, and you get $r_1 = -0.5$ exactly (it is an MA(1) with $\theta = 1$). So a bar near $-0.5$ at lag 1 is a warning: one difference too many.</p>
+<p>If differences are so good, why not take more of them? Because each one makes the noise larger. If you take the difference of pure noise, the variance doubles, and you get $r_1 = -0.5$ exactly (it is an MA(1) with $\theta = 1$). Here is the number for the first time. A bar near $-0.5$ at lag 1 is a warning: one difference too many. You have taken a trend out that was not there.</p>
 <div data-ask="10"></div>` },
     { id: 'same', lens: 'math', title: 'Two enemies are the same person', html: R`
-<p>For decades, there were two camps. Practical people used exponential smoothing. Statisticians used ARIMA and laughed about smoothing: "a recipe without a theory". Now watch.</p>
+<p>For decades, there were two camps. Practical people used exponential smoothing. Statisticians used ARIMA and laughed about smoothing: "a recipe without a theory". Now watch what happens if you take one of the machines and only ask for its best forecast.</p>
 <p>Take ARIMA(0,1,1): one difference, one past surprise.</p>
 $$y_t - y_{t-1} = e_t - \theta\,e_{t-1}$$
-<p>What is the best forecast for $t+1$? We know $y_t$ and the last surprise $e_t = y_t - \hat y_t$. The new surprise has the mean 0. So</p>
+<p>What do we know at time $t$ about the next value? We know $y_t$ and the last surprise $e_t = y_t - \hat y_t$. The new surprise has the mean 0. So</p>
 $$\hat y_{t+1} = y_t - \theta\,e_t = y_t - \theta\,(y_t - \hat y_t) = (1-\theta)\,y_t + \theta\,\hat y_t$$
 <p>Now write $\alpha = 1 - \theta$:</p>
 $$\boxed{\ \hat y_{t+1} = \alpha\,y_t + (1-\alpha)\,\hat y_t\ } \quad\blacksquare$$
-<p><b>This is exponential smoothing.</b> Letter by letter. John Muth showed in 1960 for which kind of process it is the best possible forecast: a level that walks at random, seen through noise. {{mth}} The recipe had a theory all the time.</p>
-<p>The two ends are old friends. With $\theta = 0$ we get $\alpha = 1$: the last value is the forecast, and the series is a random walk. With $\theta$ near 1, $\alpha$ is near 0: the level hardly moves, and the forecast is nearly the mean of everything. So the best $\alpha$ is not a matter of taste. It measures how much of a jump stays.</p>
-<p>And there is a present. The proof tells us how the <b>changes</b> of such a series must look. They are an MA(1). So $r_1 = \frac{-(1-\alpha)}{1 + (1-\alpha)^2}$, and all other bars are zero.</p>
+<p><b>This is exponential smoothing.</b> Letter by letter. John Muth showed in 1960 for which kind of process it is the best possible forecast: a level that walks at random, seen through noise. {{mth}} The recipe had a theory all the time. The two camps had fought about the same formula.</p>
+<p>The two ends are old friends. With $\theta = 0$ we get $\alpha = 1$: the last value is the forecast, and the series is a random walk. With $\theta$ near 1, $\alpha$ is near 0: the level hardly moves, and the forecast is nearly the mean of everything. So the best $\alpha$ is not a matter of taste. It measures <b>how much of a jump stays</b>. If you choose $\alpha = 0.3$, you say: of each surprise, 30% are news and 70% are noise.</p>
+<p>And there is a present. The proof tells us how the <b>changes</b> of such a series must look. They are an MA(1). So $r_1 = \frac{-(1-\alpha)}{1 + (1-\alpha)^2}$, and all other bars are zero. This is something that one can check.</p>
 <div data-ask="11"></div>` },
     { id: 'proof', lens: 'data', title: 'Is it true out there?', html: R`
-<p>A formula is a promise. Let us see if real companies keep it.</p>
+<p>A proof about a machine is always true for the machine. Are there such machines in the world? A formula is a promise. Let us see if real companies keep it.</p>
 <p>At the end of the 1990s, Spyros Makridakis and Michèle Hibon collected 3,003 real series for a large competition, the M3. {{m3c}} We take the 531 monthly ones from companies and industries that are at least seven years long: 197 are shipments of single companies, 334 are whole industries.</p>
-<p>For each series, take the season out. Then do two things that know nothing of each other. <b>One:</b> let smoothing find its best $\alpha$. <b>Two:</b> take the changes from month to month and calculate $r_1$. If our proof is true for the world, the points lie on the curve:</p>
+<p>For each series, take the season out. Then do two things that know nothing of each other. First let smoothing find its best $\alpha$, by trying which one makes the smallest errors. Then take the changes from month to month and calculate $r_1$. The first is a search for a forecast, the second is only a correlation. There is no reason why they should have anything to do with each other, except our proof. If it is true for the world, the points lie on the curve:</p>
 <div data-fig="promise"></div>
 ${tab(['Best α', 'Series', 'r₁, measured', 'r₁, by the formula'], [['up to 0.2', 155, '−0.48', '−0.49'], ['0.2 to 0.4', 166, '−0.44', '−0.47'], ['0.4 to 0.6', 88, '−0.37', '−0.39'], ['above 0.6', 122, '−0.07', '−0.16']])}
-<p>This is a beautiful result. In 94% of all series, the changes have a <b>negative</b> echo: after a jump up comes a step down. That is the noise, going back. And it explains the success of smoothing: many demand series in the world <b>are</b> a slowly walking level, seen through noise.</p>
+<p>They do, except at the right end, where some series have a real trend and our machine has none. In 94% of all series, the changes have a <b>negative</b> echo: after a jump up comes a step down. That is the noise, going back. And here is the number for the second time: most points lie near $-0.5$, where nearly the whole jump is noise. So this explains the success of smoothing. Many demand series in the world <b>are</b> a slowly walking level, seen through noise.</p>
 <div data-run="4"></div>
 <div data-ask="12"></div>` },
     { id: 'airline', lens: 'math', title: 'The airline model', html: R`
-<p>With a season you need two steps. First look at the changes from month to month, then at the difference from the same change last year. Take logarithms before, because the swing grows with the sales (T2). Box and Jenkins used this for the number of airline passengers, and so it has its name: the [[airline model::ARIMA(0,1,1)(0,1,1) with 12 months: one difference for the month, one for the year, and one past surprise for each]].</p>
+<p>Our machine has no season yet. With a season you need two steps. First look at the changes from month to month, then at the difference from the same change last year. Take logarithms before, because the swing grows with the sales (T2). Box and Jenkins used this for the number of airline passengers, and so it has its name: the [[airline model::ARIMA(0,1,1)(0,1,1) with 12 months: one difference for the month, one for the year, and one past surprise for each]].</p>
 $$w_t = (z_t - z_{t-1}) - (z_{t-12} - z_{t-13}), \quad z = \ln y$$
 $$w_t = e_t - \theta\,e_{t-1} - \Theta\,e_{t-12} + \theta\Theta\,e_{t-13}$$
-<p>It looks terrible, and it is only two smoothings, one inside the other: one from month to month, one from year to year. Two numbers, $\theta$ and $\Theta$ (capital theta), do the whole work. How do you find them? Turn the second line around, and you get the surprises one after the other, for any $\theta$ and $\Theta$:</p>
+<p>It looks terrible, and with the last section you can see through it. It is only two smoothings, one inside the other: one from month to month, one from year to year. Two numbers, $\theta$ and $\Theta$ (capital theta), do the whole work. How do you find them? Turn the second line around, and you get the surprises one after the other, for any $\theta$ and $\Theta$:</p>
 $$e_t = w_t + \theta\,e_{t-1} + \Theta\,e_{t-12} - \theta\Theta\,e_{t-13}$$
 <p>Try 190 pairs. Take the one with the smallest sum of squares. No library needed.</p>
-<p>For four years of plastics: $\theta = 0.2$, $\Theta = 0.5$, a typical error of 3.3%, and no echo in the errors: all twelve bars lie between −0.13 and +0.11. By our test of Part 1, the model is <b>perfect</b>. And its forecast for the fifth year? 211 tons wrong. Worse than "same as last year". Perfect errors in the past, and a wrong future. Both are possible at the same time, because the world changed.</p>
+<p>For four years of plastics: $\theta = 0.2$, $\Theta = 0.5$, a typical error of 3.3%, and no echo in the errors: all twelve bars lie between −0.13 and +0.11. By our test of Part 1, the model is <b>perfect</b>. And its forecast for the fifth year? 211 tons wrong. Worse than "same as last year". Is the test wrong, then? No. It says that nothing more can be learned from the <b>past</b>. It cannot say that the future will be like the past. Perfect errors behind you and a wrong forecast before you are possible at the same time, because the world changed.</p>
 <p>Which model should you try first for a new series? There are automatic searches, and they all follow one idea of K2: a price for each additional number. You will find it as AIC: $n \ln(\text{mean squared error}) + 2 \cdot (\text{number of parameters})$. Smallest wins.</p>
 <div data-run="5"></div>
 <div data-ask="13"></div>` },
     { id: 'drill4', lens: 'math', title: 'Practice: differences and surprises', html: '<div data-drills="17-20"></div>' },
     { id: 'wide', lens: 'math', title: 'A forecast without a range is half a forecast', html: R`
-<p>"We will sell 1,400 tons in August." Good. But S7 taught you that the warehouse does not need the 1,400. It needs to know how <b>wrong</b> the 1,400 may be. A model gives you this for free, if you ask it.</p>
+<p>"We will sell 1,400 tons in August." Good. But S7 taught you that the warehouse does not need the 1,400. It needs to know how <b>wrong</b> the 1,400 may be. Until now we could only measure it afterwards. A machine can tell us before, because we know where its surprises go.</p>
 <p>Take smoothing, in its new clothes. One month ahead, only one surprise is unknown: $\sigma^2$. Two months ahead, there are two. The first one moves the level by $\alpha e_{t+1}$, and this stays. The second one comes on top:</p>
 $$y_{t+2} - \hat y_{t+2} = \alpha\,e_{t+1} + e_{t+2}$$
 <p>And $h$ months ahead, there are $h - 1$ surprises that moved the level, and the last one. They are independent, so variances add:</p>
 $$\boxed{\ \text{Var}_h = \sigma^2\,\big(1 + (h-1)\,\alpha^2\big)\ }$$
-<p>With $\alpha = 0.3$ and $h = 12$: $1 + 11 \cdot 0.09 = 1.99$, so the range is 1.41 times as wide as for next month. With $\alpha = 1$ (random walk) it is $\sqrt{12} = 3.5$ times. <b>The more your method believes the last value, the less it knows about next year.</b></p>
+<p>With $\alpha = 0.3$ and $h = 12$: $1 + 11 \cdot 0.09 = 1.99$, so the range is 1.41 times as wide as for next month. With $\alpha = 1$ (random walk) it is $\sqrt{12} = 3.5$ times. With $\alpha = 0$ nothing ever moves the level, and the range is always the same. <b>The more your method believes the last value, the less it knows about next year.</b> This is the price of being quick.</p>
 <p>For 95%, take 1.96 standard deviations on both sides (T6). The result is a fan. (Do you see the connection to S6? There, the error over a lead time was not simply $\sqrt{L}$ times as large. Now you know why.)</p>
 <div data-ask="14"></div>` },
     { id: 'fan', lens: 'data', title: 'Now count', html: R`
-<p>A range is a promise again: "in 95 of 100 cases, the truth is inside". With 531 series and 12 months, we can count 6,372 cases. Look at some of them:</p>
+<p>A range is a promise again: "in 95 of 100 cases, the truth is inside". Most people print this sentence and never look back. We have 531 series and 12 months, so we can count 6,372 cases. What do you expect: more than 95%, or fewer? Look at some of them:</p>
 <div data-fig="fan"></div>
-<p>The result over all series: <b>90%</b> are inside, and not 95%. So 10% are outside, twice as many as promised. If you forget that the range grows, it becomes much worse: after 12 months, only 73% are inside.</p>
-<p>Now think of the warehouse. Someone reads "95%" and plans for 1 shortage in 20. He gets 1 in 10.</p>
+<p>The result over all series: <b>90%</b> are inside, and not 95%. It sounds nearly right, but look at the other side. 10% are outside, twice as many as promised. If you forget that the range grows, it becomes much worse: after 12 months, only 73% are inside.</p>
+<p>Now think of the warehouse. Somebody reads "95%" and plans for 1 shortage in 20. He gets 1 in 10. He will not blame the bell curve. He will blame you.</p>
 <div data-ask="15"></div>` },
     { id: 'honest', lens: 'data', title: 'Why too narrow, and how to repair it', html: R`
-<p>Nearly every method gives ranges that are too narrow. The reasons are always the same:</p>
-<p>The formula believes that the model is <b>true</b>. It only counts the surprises, and not the chance that the world changes its rules. It believes that $\alpha$, the season and $\sigma$ are known exactly, but they are estimates. And it believes in the bell curve, while real surprises have thicker ends (T6): a strike, a new competitor, a pandemic. All three mistakes go in the same direction. Each one makes the range too narrow, and none makes it too wide.</p>
-<p>The repair does not need a better formula. It needs honesty. Go back one year and do as if you did not know it. Forecast it, and measure for each series and month: how many standard deviations was the truth away? Then take the number that 95% of the cases did not exceed. For our data it is not 1.96, but <b>2.59</b>.</p>
-<p>Use this number for the next year. Now <b>95.2%</b> are inside. The promise is true.</p>
+<p>Is this bad luck with our 531 series? No. Nearly every method gives ranges that are too narrow, and the reasons are always the same. Our formula has counted the surprises of the machine. What has it forgotten?</p>
+<p>It believes that the model is <b>true</b>. It does not count the chance that the world changes its rules, as it did in year 5. It believes that $\alpha$, the season and $\sigma$ are known exactly, but they are estimates from a few years. And it believes in the bell curve, while real surprises have thicker ends (T6): a strike, a new competitor, a pandemic. All three mistakes go in the same direction. Each one makes the range too narrow, and none makes it too wide.</p>
+<p>You could try to put all three into a better formula. The repair is simpler, and it only needs honesty. Go back one year and do as if you did not know it. Forecast it, and measure for each series and month: how many standard deviations was the truth away? Then take the number that 95% of the cases did not exceed. For our data it is not 1.96, but <b>2.59</b>. Use this number for the next year. Now <b>95.2%</b> are inside. The promise is true.</p>
 <p class="key">Do not calculate how wrong you should be. Measure how wrong you were, at the same distance.</p>
+<p>The idea works for every method, also for one that you do not understand, because it looks only at what the method said and what came.</p>
 <div data-run="6"></div>
 <div data-ask="16"></div>` },
     { id: 'drill5', lens: 'math', title: 'Practice: ranges', html: '<div data-drills="21-24"></div>' },
     { id: 'sleep', lens: 'sc', title: 'Zero, zero, zero, twelve', html: R`
-<p>Until now, something was sold every month. But remember the map of S3: 252 of the 500 products of the British shop sell nothing in most weeks, or with wild jumps. In a warehouse for spare parts, it is often 80%.</p>
-<p>A pump (invented) is ordered by chance in one of four weeks, and then always 10 pieces. So on average 2.5 per week. What does smoothing with $\alpha = 0.2$ say? In the weeks without an order, it falls slowly: 2.5, 2.0, 1.6, 1.3 … Then an order of 10 comes, and it jumps: $0.2 \cdot 10 + 0.8 \cdot 1.3 = 3.0$.</p>
-<p>On average, it is right. But when do you <b>use</b> the forecast? Not in a quiet week. You use it when the stock has just become smaller, so directly <b>after an order</b>. And exactly then, smoothing is always too high. The expected value after an order is</p>
+<p>Until now, something was sold every month. But remember the map of S3: 252 of the 500 products of the British shop sell nothing in most weeks, or with wild jumps. In a warehouse for spare parts, it is often 80%. What do our methods do with zeros?</p>
+<p>A pump (invented) is ordered by chance in one of four weeks, and then always 10 pieces. So on average 2.5 per week. What does smoothing with $\alpha = 0.2$ say? In the weeks without an order, it falls slowly: 2.5, 2.0, 1.6, 1.3 … Then an order of 10 comes, and it jumps: $0.2 \cdot 10 + 0.8 \cdot 1.3 = 3.0$. On average, it is right. So where is the problem?</p>
+<p>Ask when you <b>use</b> the forecast. Not in a quiet week, because then you do nothing. You use it when the stock has just become smaller, so directly <b>after an order</b>. And exactly then, smoothing is always too high. The expected value after an order is</p>
 $$\alpha \cdot 10 + (1 - \alpha) \cdot 2.5 = 2 + 2 = 4.0$$
-<p>60% too much, each time when you order. A warehouse full of pumps, and a method that is "right on average".</p>
+<p>That is 60% too much, each time when you order. A warehouse full of pumps, and a method that is "right on average". It is the same trap as with the center of S16: an average over all weeks is no answer for the weeks that count.</p>
 <div data-fig="sleep"></div>
 <div data-ask="17"></div>` },
     { id: 'croston', lens: 'math', title: 'Two questions, two smoothers', html: R`
-<p>In 1972, J. D. Croston suggested to keep the two questions apart, just like S3 did with ADI and CV². <b>How much, if somebody buys? And how long until the next one?</b> Smooth both, but <b>only in weeks with an order</b>. In all other weeks, change nothing:</p>
+<p>Smoothing puts two different things into one number, and a zero disturbs both. In 1972, J. D. Croston suggested to keep them apart, just as S3 did with ADI and CV². <b>How much, if somebody buys? And how long until the next one?</b> Smooth both, but <b>only in weeks with an order</b>. In all other weeks, change nothing:</p>
 $$\hat z \leftarrow \hat z + \alpha\,(y - \hat z), \qquad \hat p \leftarrow \hat p + \alpha\,(q - \hat p), \qquad \hat y = \frac{\hat z}{\hat p}$$
 <p>$\hat z$ is the size of an order, $\hat p$ the distance between two orders, and $q$ the number of weeks since the last one. For the pump: $\hat z = 10$, $\hat p$ near 4, so the forecast stays near 2.5, also directly after an order. The saw in the figure is gone.</p>
-<p>An example. $\hat z = 10$, $\hat p = 4$, $\alpha = 0.2$. After 6 weeks an order of 15 comes: $\hat z = 10 + 0.2 \cdot 5 = 11$, $\hat p = 4 + 0.2 \cdot 2 = 4.4$, and the forecast is $\frac{11}{4.4} = 2.5$ per week.</p>
-<p>You will find [[Croston's method::Smooth the size of an order and the distance between two orders apart from each other, only when an order comes. The forecast is size divided by distance]] in SAP and in nearly every program for spare parts. {{tsb}}</p>
+<p>An example. $\hat z = 10$, $\hat p = 4$, $\alpha = 0.2$. After 6 weeks an order of 15 comes: $\hat z = 10 + 0.2 \cdot 5 = 11$, $\hat p = 4 + 0.2 \cdot 2 = 4.4$, and the forecast is $\frac{11}{4.4} = 2.5$ per week. A larger order and a longer wait have canceled each other, and this is sensible.</p>
+<p>You will find [[Croston's method::Smooth the size of an order and the distance between two orders apart from each other, only when an order comes. The forecast is size divided by distance]] in SAP and in nearly every program for spare parts. {{tsb}} It is clever, it has a clear reason, and it is used everywhere. So it must be right. The next two sections test this sentence, first with mathematics and then with data.</p>
 <div data-ask="18"></div>` },
     { id: 'jensen', lens: 'math', title: 'The mean of a fraction', html: R`
 <p>Thirty years later, somebody looked closely. Aris Syntetos and John Boylan showed in 2001 that the method is <b>always a little too high</b>. {{syb}} The mistake is a jewel of mathematics.</p>
-<p>$\hat p$ is right on average: 4. Then $\frac{10}{\hat p}$ is right on average, too: 2.5. Is it not? <b>No.</b> Suppose that $\hat p$ is 3 half of the time and 5 half of the time. The mean of $\frac{10}{3} = 3.33$ and $\frac{10}{5} = 2$ is 2.67, and not 2.5. The curve $\frac1p$ bends upwards (T8), so a swing to the left brings more than a swing to the right takes away. This is Jensen's inequality.</p>
+<p>$\hat z$ is right on average, and $\hat p$ is right on average: 4. Then $\frac{10}{\hat p}$ is right on average, too: 2.5. Is it not? <b>No.</b> Suppose that $\hat p$ is 3 half of the time and 5 half of the time. The mean of $\frac{10}{3} = 3.33$ and $\frac{10}{5} = 2$ is 2.67, and not 2.5. The curve $\frac1p$ bends upwards (T8), so a swing to the left brings more than a swing to the right takes away. This is Jensen's inequality. The mean of a fraction is not the fraction of the means.</p>
 <p>How large is it? Take the curve near $p$, up to the second derivative (T8): $\frac1{\hat p} \approx \frac1p - \frac{\hat p - p}{p^2} + \frac{(\hat p - p)^2}{p^3}$. In the mean, the middle part disappears, and the last one becomes $\frac{\text{Var}(\hat p)}{p^3}$. The distance between two orders has the variance $p(p-1)$ if each week has the same chance, and smoothing leaves the part $\frac{\alpha}{2-\alpha}$ of a variance. Together:</p>
 $$\text{too high by} \approx \frac{\alpha}{2-\alpha}\cdot\frac{z\,(p-1)}{p^2}$$
 <p>The formula also says when there is no mistake. If something is ordered every week, $p = 1$, and the part $(p - 1)$ is zero. Then Croston is ordinary smoothing. The longer the pauses and the larger $\alpha$, the more the swings of $\hat p$ count.</p>
@@ -215,48 +215,49 @@ $$\text{too high by} \approx \frac{\alpha}{2-\alpha}\cdot\frac{z\,(p-1)}{p^2}$$
 <div data-run="7"></div>
 <div data-ask="19"></div>` },
     { id: 'clump', lens: 'data', title: 'The assumption that nobody checks', html: R`
-<p>Now real products: the 252 slow ones of the British shop, 24 weeks to start, 23 weeks to test. We ask Croston's question: how good is the forecast directly after a sale?</p>
+<p>The mathematics is repaired. Now real products: the 252 slow ones of the British shop, 24 weeks to start, 23 weeks to test. We ask Croston's question: how good is the forecast directly after a sale? By everything that we have said, smoothing should be too high.</p>
 <div data-fig="clump"></div>
 <p>A surprise. After a week with a sale, smoothing says 14.9 pieces, Croston 12.8. And what really came? <b>18.6</b>. After a week without a sale, 4.8. So smoothing was not too high. It was too <b>low</b>, and Croston was even lower!</p>
-<p>Look back at the small print: "if each week has the same chance". Croston believes that the orders come independently, like coins. Test it. In this shop, a week with a sale follows with a chance of <b>61%</b> after a sale, and with 38% after a quiet week. If you shuffle the weeks of each product, it is 54% and 44%. (These are not equal either, because some products simply sell more often.) So sales come in <b>clumps</b>. Christmas candles sell in November, and then not at all. A gift is in fashion, and then it is not.</p>
-<p>For clumps, the "stupid" jump of smoothing after a sale is just right. For real spare parts, where machines break independently, Croston's idea is right. <b>The best method depends on the reason for the zeros.</b> And you can test the reason with one line of code, before you choose.</p>
+<p>When a proved result fails, one of its conditions is broken. Look back at the small print: "if each week has the same chance". Croston believes that the orders come independently, like coins. Test it. In this shop, a week with a sale follows with a chance of <b>61%</b> after a sale, and with 38% after a quiet week. If you shuffle the weeks of each product, it is 54% and 44%. (These are not equal either, because some products simply sell more often.) So sales come in <b>clumps</b>. Christmas candles sell in November, and then not at all. A gift is in fashion, and then it is not.</p>
+<p>For clumps, the "stupid" jump of smoothing after a sale is just right. A sale is news. For real spare parts, where machines break independently, Croston's idea is right. There a sale is no news at all. <b>The best method depends on the reason for the zeros.</b> And you can test the reason with one line of code, before you choose.</p>
 <div data-run="8"></div>
 <div data-ask="20"></div>` },
     { id: 'zero', lens: 'data', title: 'The champion who sells nothing', html: R`
-<p>One more trap. Judge the methods as in S6, by the WAPE: how many of 100 pieces were forecast wrongly?</p>
+<p>How would you have noticed all this without looking so closely? By comparing the methods in a table, of course. Do it as in S6, by the WAPE: how many of 100 pieces were forecast wrongly?</p>
 ${tab(['252 slow products', 'WAPE', 'Bias'], [['Always zero', '<b>100%</b>', '−100%'], ['Smoothing, α = 0.2', '94.6%', '−18%'], ['Croston, α = 0.1', '104.3%', '−32%'], ['Croston, α = 0.2', '98.2%', '−20%'], ['Corrected, α = 0.2', '96.3%', '−28%']])}
-<p>The forecast "nobody will ever buy anything" is better than Croston with $\alpha = 0.1$! You know why from S6: the absolute error rewards the <b>median</b>. If a product sells in fewer than half of the weeks, its median is zero. This is true for 42% of these products.</p>
+<p>The forecast "nobody will ever buy anything" is better than Croston with $\alpha = 0.1$! If you had trusted this table, you would have thrown away all your work and ordered nothing. You know the reason from S6: the absolute error rewards the <b>median</b>. If a product sells in fewer than half of the weeks, its median is zero. This is true for 42% of these products. The judge is not broken. He judges something that you do not want.</p>
 <p>So never use WAPE or MAE for products that sleep. Look at the bias. Use squared errors, which reward the mean. Or best: ask what you really need. For stock you do not need <b>one</b> number. You need the chance that 1, 2, 3 pieces are ordered during the lead time. For slow parts, this is the Poisson distribution of S18, and the forecast only brings its mean.</p>
-<p>And one last case: a product that <b>dies</b>. Croston only learns when an order comes. If nobody ever orders again, the forecast stays at 2.5 forever. Teunter, Syntetos and Babai therefore smooth the <b>chance</b> of an order in every week, also in the quiet ones. {{tsb}} Then the forecast goes to zero, and an alarm can ask: shall we still keep it?</p>
+<p>And one last case: a product that <b>dies</b>. Croston only learns when an order comes. If nobody ever orders again, he never learns it, and the forecast stays at 2.5 forever. Teunter, Syntetos and Babai therefore smooth the <b>chance</b> of an order in every week, also in the quiet ones. {{tsb}} Then the forecast goes to zero, and an alarm can ask: shall we still keep it?</p>
 <div data-ask="21"></div>` },
     { id: 'drill6', lens: 'math', title: 'Practice: slow products', html: '<div data-drills="25-28"></div>' },
     { id: 'start', lens: 'data', title: 'Five at the start', html: R`
-<p>You have built everything. Now the 531 series, and five methods. All of them get 72 months and must forecast the next 12 at once:</p>
+<p>You have built everything that stands in the list of a planning system. Which one should you choose? One product in one year could not tell us. Now take the 531 series, and five methods. All of them get 72 months and must forecast the next 12 at once:</p>
 <ul><li><b>Same month last year.</b> Free.</li>
 <li><b>Season and smoothing.</b> Take the season out with the table of factors, smooth, put it back. S6 in ten lines.</li>
 <li><b>Theta.</b> The same, plus <b>half</b> of the slope of a straight line. This method won the M3 competition, and nobody understood why, until Hyndman and Billah showed in 2003 that it is only smoothing with a small drift. {{hbl}}</li>
 <li><b>Holt-Winters</b> with a fading trend, 600 combinations of its four numbers for each series.</li>
 <li><b>ARIMA</b>, the airline model, 190 combinations.</li></ul>
-<p>The judge: the mean error, divided by the error of "same month last year" in the past. This is the MASE of S6 with a yearly step. Below 1 is better than the free method was. And we do it three times, with three different test years.</p>
-<p>What do you bet?</p>
+<p>The judge is the mean error, divided by the error of "same month last year" in the past. This is the MASE of S6 with a yearly step. Below 1 is better than the free method was. And we do it three times, with three different test years, because K4 has shown how much one test is worth.</p>
+<p>You have seen that Holt-Winters contains smoothing as a special case, and that the airline model understands more than both. So more knowledge stands at the bottom of the list. What do you bet?</p>
 <div data-ask="22"></div>` },
     { id: 'result', lens: 'data', title: 'The result', html: R`
 <p>Look at year 1, then at year 2 and year 3. Which method is never the best and never bad?</p>
 <div data-fig="race"></div>
-<p>The old story again. The two <b>simplest</b> serious methods win: season and smoothing, and theta. Holt-Winters and ARIMA are more clever, and 4 to 8% worse. With 60 or 72 numbers for each series, they learn too much noise. And the difference is real: over 531 series, smoothing is 0.038 better than Holt-Winters, with a standard error of 0.012.</p>
-<p>In the M3 competition with 3,003 series, the organizers came to the same conclusion in the year 2000: methods that are statistically more complex are not necessarily more accurate. {{m3c}}</p>
+<p>The old story again. The two <b>simplest</b> serious methods win: season and smoothing, and theta. Holt-Winters and ARIMA are more clever, and 4 to 8% worse. How can a method lose against its own special case? It could always choose the simple version, but it must <b>find out</b> from 60 or 72 numbers that this is the best one. While it searches, it learns noise. And the difference is real: over 531 series, smoothing is 0.038 better than Holt-Winters, with a standard error of 0.012. In the M3 competition with 3,003 series, the organizers came to the same conclusion in the year 2000: methods that are statistically more complex are not necessarily more accurate. {{m3c}}</p>
 <p>But look at the last line. The mean of the four is <b>better than each of them</b>, in all three years. In the last one, it beats smoothing for 61% of the series. The clever methods are not useless. They make <b>other</b> mistakes, and this is all that a mean needs (K4).</p>
-<p>And what about choosing the best method for each series, the one that won last year? Error 0.887, worse than always taking the simple one (0.845). You know this from S6: last year's winner was mostly lucky. Only for 19% of the series, the winner of last year wins again. With five methods, pure luck would give 20%.</p>
+<p>And what about choosing the best method for each series, the one that won last year? It sounds more intelligent than a mean. Its error is 0.887, worse than always taking the simple one (0.845). You know this from S6: last year's winner was mostly lucky. Only for 19% of the series, the winner of last year wins again. With five methods, pure luck would give 20%.</p>
 <div data-run="9"></div>
 <div data-ask="23"></div>` },
     { id: 'groups', lens: 'sc', title: 'One method for each kind of product?', html: R`
-<p>Back to the four groups of S3. Weekly sales of 500 products, one week ahead, all with $\alpha = 0.2$. WAPE, and for the two sleepy groups you know now how careful you must be with it:</p>
+<p>Perhaps the best method depends on the kind of product? This was the hope of S3. Back to its four groups. Weekly sales of 500 products, one week ahead, all with $\alpha = 0.2$. WAPE, and for the two sleepy groups you know now how careful you must be with it:</p>
 ${tab(['Group', 'Products', 'Last week again', 'Smoothing', 'Croston', 'Corrected'], [['Smooth', 31, '58%', '45%', '45%', '45%'], ['Erratic', 217, '81%', '66%', '67%', '65%'], ['Intermittent', 46, '114%', '97%', '100%', '98%'], ['Lumpy', 206, '106%', '95%', '98%', '96%']])}
-<p>The columns are nearly the same. The <b>rows</b> are very different. This is the most important table of the lesson. A better formula wins one or two points. The kind of product decides about fifty.</p>
-<p>So this is what you really do with the groups:</p>
+<p>Read it along the rows, and then down the columns. Along a row, the last three numbers are nearly the same. Down a column, they are very different. This is the most important table of the lesson. A better formula wins one or two points. The <b>kind of product</b> decides about fifty.</p>
+<p>So are the groups useless, if they do not change the formula? On the contrary. They tell you where your <b>time</b> should go:</p>
 ${tab(['Group', 'What to do'], [['Smooth', 'Season and smoothing, or the mean of a few methods. Automatic.'], ['Erratic', 'The same formula. Your time goes into the <b>reasons</b>: promotions, large customers (S3).'], ['Intermittent', 'First test for clumps. Independent: Croston, corrected. And plan the stock with the Poisson distribution (S18).'], ['Lumpy', 'No formula helps. Ask the customer, or make to order.']])}
+<p>A formula can only find what the past knows. For the smooth products this is a lot, so let the formula work and go away. For the lumpy ones it is nearly nothing. There, one telephone call to the largest customer knows more than all the methods of this lesson.</p>
 <div data-ask="24"></div>` },
     { id: 'report', lens: 'sc', title: 'Three letters', html: R`
+<p>Three letters. Each of them uses a word of this lesson, and none of them uses it as you do now.</p>
 <p>A software company writes to your boss: "Our new system uses ARIMA with artificial intelligence. It chooses the best of 40 models for each of your 531 products. Your simple smoothing is from the 1950s. The price is 60,000 dollars a year."</p>
 <div data-essay="0"></div>
 <p>The head of the warehouse is angry: "You promised 95%. I planned with it. In 60 of 531 cases last month, the demand was outside of your range!"</p>
