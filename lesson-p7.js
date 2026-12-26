@@ -27,7 +27,7 @@ Lessons.p7 = { code: 'P7', title: 'Final project: repeat a published paper', lea
     ['One click for a stranger', ['folder', 'script', 'grade', 'end'], 120, 'You will put everything into a folder that anybody can check, and finish the course.']],
   sections: [
   { id: 'brief', lens: 'sc', title: 'The assignment', html: R`
-<p>In all other projects, somebody asked you for a decision. This time, you ask yourself: <b>is it true?</b></p>
+<p>In all other projects, somebody asked you for a decision. This time, you ask yourself: <b>is it true?</b> For seven stages you have believed the papers that this course has quoted, and you have believed the course. That is normal, nobody can check everything. But a person who has never checked anything does not know how much he should believe. So once, with one famous paper, you will go down to the ground.</p>
 <p>The paper: William Jordan (General Motors) and Stephen Graves (MIT), "Principles on the benefits of manufacturing process flexibility", <i>Management Science</i>, 1995. {{jdg}} You met its idea in R11, with packing teams. Now you go to the source. A free version from 1991 is on the server of MIT. Open it in a second window. You will need it.</p>
 <p>The question of the paper: a car company has ten models and ten plants. The demand for each model is uncertain. If each plant can build only one model, some plants stand still while others cannot deliver. If each plant can build <b>every</b> model, this never happens, but it costs a fortune. <b>How much flexibility is enough?</b></p>
 <p>Your result at the end:</p>
@@ -35,145 +35,145 @@ Lessons.p7 = { code: 'P7', title: 'Final project: repeat a published paper', lea
 <p>It needs about 20 hours. Take three or four weeks. You can stop after each part.</p>
 <div data-ask="0"></div>` },
   { id: 'words', lens: 'tech', title: '1. Two words that sound the same', html: R`
-<p>The National Academies of the United States suggest two different words: {{nas}}</p>
+<p>What does it mean to check a paper? Two people can mean two different things by it, so begin with the words. The National Academies of the United States suggest two of them: {{nas}}</p>
 <ul><li>[[Reproducibility::Same data, same code, same steps: the same numbers come out again]]: you take the data and the program of the authors, press the button, and get their numbers.</li>
 <li>[[Replicability::A new study asks the same question with its own data or its own program, and finds a consistent answer]]: you ask the same question with <b>your own</b> work, and your answer agrees.</li></ul>
-<p>We have no program from 1991. So we write our own, only from the words of the paper. This is harder, and it tests more: also if the <b>description</b> is good enough. An attempt to repeat a study can fail exactly here: not because the authors were wrong, but because a detail is missing.</p>
+<p>We have no program from 1991. So we write our own, only from the words of the paper. This is harder, and it tests more. If you press the button of the authors, a mistake in their program will be in your numbers, too. If you write your own, it will not. And you test one more thing: if the <b>description</b> is good enough. An attempt to repeat a study can fail exactly here: not because the authors were wrong, but because a detail is missing.</p>
 <p>And why should anybody do this? Because one paper is one voice. In project 5, you saw how easily a difference is only luck. A result that stands after an independent repetition is something that you can build a factory on.</p>
 <div data-ask="1"></div>` },
   { id: 'rounds', lens: 'sc', title: '2. Read in three rounds', html: R`
-<p>Do not read a paper like a novel, from the first line to the last. Read it three times.</p>
+<p>So everything depends on how you read. Do not read a paper like a novel, from the first line to the last. You would be tired before the important page. Read it three times, each time with another question:</p>
 ${tab(['Round', 'Time', 'What you read', 'What you write down'], [['1. From above', '10 minutes', 'Title, abstract, headings, figures, last page', 'One sentence: what do they claim?'], ['2. For the content', '1 hour', 'Everything except proofs. A pencil in your hand', 'The assumptions, the main table, words that you do not know'], ['3. To rebuild it', 'several hours', 'Only the method and the numbers, line by line', 'Each number that you need for a program. And each number that is <b>missing</b>']])}
-<p>Do rounds 1 and 2 now, before you go on. (The working paper has about 30 pages, with a lot of space.) Then compare with our notes for round 3:</p>
+<p>Do rounds 1 and 2 now, before you go on. (The working paper has about 30 pages, with a lot of space.) Then do round 3, and write your own list of what a program needs. Only then compare it with our notes:</p>
 <ul><li>10 products, 10 plants, each plant with a capacity of 100.</li>
 <li>Each demand: "truncated Normal", mean 100, standard deviation 40, between 20 and 180. Independent.</li>
 <li>In each future: divide the demand among the plants so that the sales are as large as possible.</li>
 <li>Repeat this "a sufficient number of times". <b>No number.</b></li>
 <li>Costs are not part of the model. The authors say so themselves.</li></ul>
+<p>Look at the fourth line. A good reader does not only collect what is there. He also hears what is <b>not</b> said. This missing number will keep us busy in Part 4.</p>
 <div data-ask="2"></div>` },
   { id: 'claims', lens: 'data', title: '3. A list of claims', html: R`
-<p>Now the most important page of your notebook. Translate the paper into sentences that can be <b>true or false</b>, with a number and a place:</p>
+<p>Now the most important page of your notebook. "The paper is right" is not something that you can test. Translate it into sentences that can be <b>true or false</b>, with a number and a place:</p>
 ${tab(['', 'Claim', 'Where', 'How can I test it?'], [['1', 'Two products, two plants: 167 sales without flexibility, 178 with', 'First example', 'Exactly, with nine futures'], ['2', 'Own plants 853, five pairs 896, one chain 950, all links 954', 'Table 2', 'Simulation'], ['3', 'After the tenth link, more than 95% of the benefit is reached', 'Figure 5', 'Simulation, link by link'], ['4', 'The benefit stays about the same if the capacity is 25% larger or smaller', 'Two-plant example', 'Exactly, and then for ten plants'], ['5', 'The benefit becomes smaller if the demands are correlated', 'Appendix', 'Simulation with dependent demands']])}
-<p>Decide <b>now</b> what counts as "confirmed". For claim 2, for example: each of the four numbers differs by less than 1%. If you choose the limit after you have seen your numbers, you will always be satisfied. (It is the envelope of project 5, for science.)</p>
+<p>Decide <b>now</b> what counts as "confirmed". For claim 2, for example: each of the four numbers differs by less than 1%. Why now? If you choose the limit after you have seen your numbers, you will always be satisfied. (It is the envelope of project 5, for science.)</p>
 <div data-essay="0"></div>` },
   { id: 'two', lens: 'math', title: '4. Nine futures', html: R`
-<p>Every simulation should begin with a case that you can calculate by hand. The authors give you one. Two products, two plants with a capacity of 100. Each demand is 50, 100 or 150 with the same chance. So there are nine futures.</p>
+<p>You want to begin with the table, of course. Do not. Every simulation should begin with a case that you can calculate by hand, or you will never know if a difference is in the world or in your program. The authors give you one. Two products, two plants with a capacity of 100. Each demand is 50, 100 or 150 with the same chance. So there are nine futures.</p>
 <div data-fig="two"></div>
 <p>If each plant builds its own product: a demand of 150 meets a capacity of 100, and 50 are lost. The average sales of one product are $\frac{50 + 100 + 100}{3} = 83.3$, for both 166.7. With flexible plants, only the sum counts. It is 100, 150, 200, 250 or 300, with $\frac19, \frac29, \frac39, \frac29, \frac19$:</p>
 $$\tfrac{1}{9} \cdot 100 + \tfrac{2}{9} \cdot 150 + \tfrac{3}{9} \cdot 200 + \tfrac{2}{9} \cdot 200 + \tfrac{1}{9} \cdot 200 = 177.8$$
-<p>The paper says 167 and 178. Claim 1 is confirmed, without any simulation.</p>
+<p>The paper says 167 and 178. Claim 1 is confirmed, without any simulation. It is a small moment, but notice what it tells you: you have understood the model in the same way as the authors.</p>
 <div data-run="0"></div>
 <div data-ask="3"></div>` },
   { id: 'fair', lens: 'sc', title: '5. What does 11 mean?', html: R`
-<p>Flexibility brings 11 more sales, 6.7%. Is this much? The authors compare it with another way to the same goal: build larger plants. Without flexibility, each plant needs about <b>15 more</b> to reach nearly the same sales. That is 15% more capacity, which then stands still on most days: the use falls from 83% to 77%. With flexibility, it rises to 89%.</p>
-<p>This is the reason why the paper became famous. It does not say "flexibility is good". It says: flexibility and capacity are two ways to buy the same safety, and one of them may be cheaper. (You know such a pair from S7: more stock, or shorter delivery times.)</p>
-<p>Notice the style, too. A small example, with numbers that the reader can check, comes <b>before</b> the large simulation. Copy this in your report.</p>
+<p>Before you go on, ask what the number means. Flexibility brings 11 more sales, 6.7%. Is this much? A number alone cannot answer this. The authors compare it with another way to the same goal: build larger plants. Without flexibility, each plant needs about <b>15 more</b> to reach nearly the same sales. That is 15% more capacity, which then stands still on most days: the use falls from 83% to 77%. With flexibility, it rises to 89%.</p>
+<p>This comparison makes the paper strong. It does not say "flexibility is good". It says: flexibility and capacity are two ways to buy the same safety, and one of them may be cheaper. (You know such a pair from S7: more stock, or shorter delivery times.)</p>
+<p>Notice the style, too. A small example, with numbers that the reader can check, comes <b>before</b> the large simulation. You have just felt why: now you trust them a little. Copy this in your report.</p>
 <div data-ask="4"></div>` },
   { id: 'flow', lens: 'math', title: '6. The best plan for one future', html: R`
-<p>Now ten products and ten plants. In one future, all demands are known. Which plant builds what? With $x_{ij}$ for the pieces of product $i$ from plant $j$, only for the links that exist:</p>
+<p>Now ten products and ten plants. Nine futures were enough for two demands. Here there are endlessly many, so we must draw them. But first, stay with one. In one future, all demands are known. Which plant builds what? With $x_{ij}$ for the pieces of product $i$ from plant $j$, only for the links that exist:</p>
 $$\max \sum_{(i,j)} x_{ij} \qquad \sum_j x_{ij} \le d_i, \qquad \sum_i x_{ij} \le 100, \qquad x_{ij} \ge 0$$
 <p>It is a linear model (R2), and more exactly a <b>largest flow</b> (R5): from the products through the links into the plants.</p>
 <div data-fig="design"></div>
-<p>Play with it. In the ring, watch how the help travels. Product 3 is short, and its second plant is full. So this plant gives away a part of its own product to <b>its</b> neighbour, and has hands free. The help can go once around the whole ring. In the pairs, it stops after one step.</p>
+<p>Play with it. In the ring, watch how the help travels. Take a product that is short, and whose second plant is full, too. Is it lost? This plant gives away a part of its own product to <b>its</b> neighbour, and has hands free. The help can go once around the whole ring. In the pairs, it stops after one step.</p>
 <div data-run="1"></div>
 <div data-ask="5"></div>` },
   { id: 'cut', lens: 'math', title: '7. Two ways, one number', html: R`
-<p>We need 20,000 futures for five designs. 100,000 linear models would take too long in the browser. But R5 gave you a second way: the largest flow is equal to the <b>smallest cut</b>.</p>
-<p>In words: choose any group $M$ of products. The products outside of $M$ can sell at most their demand. The products inside can sell at most the capacity of all the plants that they can use, $P(M)$. So</p>
+<p>We need 20,000 futures for five designs. 100,000 linear models would take too long in the browser. But R5 gave you a second way: the largest flow is equal to the <b>smallest cut</b>. In words: choose any group $M$ of products. The products outside of $M$ can sell at most their demand. The products inside can sell at most the capacity of all the plants that they can use, $P(M)$. So</p>
 $$\text{sales} \;\le\; \sum_{i \notin M} d_i + 100 \cdot |P(M)| \qquad \text{for every group } M$$
 <p>and for the best group, it is an equality. There are $2^{10} = 1{,}024$ groups, and a computer can do this for all futures at once.</p>
-<p>Check it with the two ends. If $M$ is empty, the formula says: you cannot sell more than all demands together. If $M$ holds all ten products, it says: you cannot sell more than all plants can build, 1,000. These two limits are the same for every design. What makes one design better than another are the groups between them.</p>
+<p>Check it with the two ends. If $M$ is empty, the formula says: you cannot sell more than all demands together. If $M$ holds all ten products, it says: you cannot sell more than all plants can build, 1,000. These two limits are the same for every design. What makes one design better than another are the groups between them. Keep this sentence for the moment when you must explain the result.</p>
 <p>And this is more than a trick for speed. You now have <b>two independent programs</b> for the same number. If they agree in many futures, both are probably right. In research, nobody checks your code. So check yourself, in a second way.</p>
 <div data-run="2"></div>
 <div data-ask="6"></div>` },
   { id: 'table', lens: 'data', title: '8. Table 2', html: R`
-<p>The moment of truth. Four designs, 20,000 futures, the numbers of the paper beside yours.</p>
+<p>Everything is ready, and only now you may press the button. Four designs, 20,000 futures, the numbers of the paper beside yours. Take out your limit from claim 2 first.</p>
 <div data-run="3"></div>
 ${tab(['Design', 'Links', 'Paper', 'Ours'], [['Own plant only', '10', '853', '855.5'], ['Five pairs', '20', '896', '899.5'], ['One ring', '20', '<b>950</b>', '<b>951.9</b>'], ['Everything', '100', '954', '955.7']])}
 <p>(Our numbers here are averages of 200,000 futures. Your run with 20,000 may differ by one.)</p>
 <p>All four numbers differ by less than 0.5%. And the share of the benefit: $\frac{950 - 853}{954 - 853} = 96.0\%$ in the paper, 96.2% here. <b>Twenty links are as good as a hundred, if they form one ring. The same twenty links in five pairs bring less than half.</b> The central claim holds, 30 years later, in a program that was written only from the text.</p>
-<p>Enjoy this moment. Then become suspicious: our numbers are <b>all</b> a little higher. Why?</p>
+<p>Enjoy this moment. Then become suspicious: our numbers are <b>all</b> a little higher. Luck would be sometimes above and sometimes below. So why?</p>
 <div data-ask="7"></div>` },
   { id: 'fog', lens: 'data', title: '9. A sentence with two meanings', html: R`
-<p>"A truncated Normal, with a minimum of 20 and a maximum of 180." What do you do if the random number is 195?</p>
+<p>One candidate is the text itself. Read this sentence of the paper again: "A truncated Normal, with a minimum of 20 and a maximum of 180." What do you do if the random number is 195? You have probably done something without noticing that you made a choice. There are two:</p>
 <ul><li><b>Draw again</b>, until it lies inside. (This is what statisticians mean by "truncated".)</li>
 <li><b>Put it on the edge</b>: 195 becomes 180. (This is called "censored" or "clipped". Many programmers do it, because it is one short command.)</li></ul>
-<p>Both keep the mean at 100. But the spread is different: 35.1 for "again", 38.4 for "edge". Neither is 40!</p>
+<p>Both keep the mean at 100. But the spread is different: 35.1 for "again", 38.4 for "edge". Neither is 40! More spread means more lost sales. So the two readings must give different tables, and we can look which one is nearer to the paper:</p>
 <div data-fig="gap"></div>
 <p>With "edge", all five numbers are too low, three of them by 5 to 9 pieces. With "again", none is further away than 4. So the authors probably drew again. We cannot prove it. But we can <b>write it down</b>: "The paper does not say how it was done. We tested both readings. The conclusions are the same in both." These three sentences are worth a lot in a report. They show the reader that the doubt does not matter for the result.</p>
 <div data-run="4"></div>
 <div data-ask="8"></div>` },
   { id: 'noise', lens: 'math', title: '10. How many futures did they have?', html: R`
-<p>There is still a difference of 2 or 3. Is it luck? The sales of one future have a standard deviation of 64. So the average of $n$ futures has the standard error $\frac{64}{\sqrt n}$ (T10). The paper is 2.5 below our long run:</p>
+<p>There is still a difference of 2 or 3. Is it luck? Then it must have the size of luck. The sales of one future have a standard deviation of 64. So the average of $n$ futures has the standard error $\frac{64}{\sqrt n}$ (T10). And here comes the missing number of our notes. The paper is 2.5 below our long run:</p>
 ${tab(['If they had n futures', '100', '1,000', '2,500', '10,000'], [['Standard error', '6.4', '2.0', '1.3', '0.6'], ['Distance of the paper', '0.4', '1.2', '1.9', '<b>3.9</b> standard errors']])}
 <p>With 1,000 futures, a difference of 2.5 is quite normal. With 10,000, it would be strange. So "a sufficient number" was probably one or two thousand. In 1991, computers were slow, and this was not little. (Another reading is possible, too: something else is slightly different in their program. We cannot know.)</p>
-<p>And why are <b>four</b> of the five numbers too low together? Because the same futures were probably used for all designs. Then the luck is the same luck. This is no mistake. It is clever: the <b>difference</b> between two designs has a standard deviation of only 36, and not 90. For the same precision, you need six times fewer futures (R9).</p>
+<p>But one thing does not fit yet. Luck should go up and down. Why are <b>four</b> of the five numbers too low together? Because the same futures were probably used for all designs. Then the luck is the same luck. This is no mistake. It is clever: the <b>difference</b> between two designs has a standard deviation of only 36, and not 90. For the same precision, you need six times fewer futures (R9).</p>
 <div data-run="5"></div>
 <div data-ask="9"></div>` },
   { id: 'steps', lens: 'data', title: '11. The tenth link', html: R`
-<p>Claim 3 is about the way to the ring. Add the links one after the other: product 1 to plant 2, product 2 to plant 3, … What does each one bring?</p>
+<p>The table is explained. Now claim 3, about the way to the ring. Add the links one after the other: product 1 to plant 2, product 2 to plant 3, … What does each one bring? In this course, additional pieces have nearly always brought less and less. Expect the same here, and look:</p>
 <div data-fig="steps"></div>
 <div data-run="6"></div>
 <p>After nine links, you have 72% of the benefit. The tenth one <b>closes the ring</b>, and you jump to 96%. It brings 24 pieces. No other link brings even 10. And then the other 80 links together bring 4.</p>
 <p>This is dangerous in practice. A manager who builds step by step sees a slowly growing benefit: 4, 6, 7, 8, … After nine steps he says: "We know now what a link brings. We stop here." And he misses the best one. David Simchi-Levi and Yehua Wei proved in 2012 that this is no accident: along a long chain, the benefit of each new link grows, and the last one is the largest. {{swe}}</p>
 <div data-ask="10"></div>` },
   { id: 'reason', lens: 'sc', title: '12. Explain it to your grandmother', html: R`
-<p>A number is not yet an explanation. A good report says <b>why</b>, in two or three sentences without symbols. Try it for the ring, before you read on.</p>
+<p>You can now repeat every number. Do you understand them? A number is not yet an explanation. A good report says <b>why</b>, in two or three sentences without symbols. Imagine that you explain it to your grandmother. Try it for the ring, before you read on.</p>
 <p>One possible answer: "Lost sales happen when a <b>group</b> of products wants more than all plants that can build them. A single product with two plants is rarely in trouble. But in the five pairs, a group of two products has only two plants, and it is easy for two products to be strong together. In the ring, a group of two neighbours has <b>three</b> plants, a group of three has four, and so on. There is always one plant more. For everybody together, there are ten plants, as many as with full flexibility."</p>
-<p>Look at the formula of the cut again: it says exactly this. $|P(M)|$ is the number of plants for a group. In the ring, it is one more than the size of the group, for every group of neighbours, until the ring is closed.</p>
+<p>Look at the formula of the cut again: it says exactly this. $|P(M)|$ is the number of plants for a group. In the ring, it is one more than the size of the group, for every group of neighbours, until the ring is closed. The formula that made your program fast has also explained the result.</p>
 <p>And why is the last link so valuable? Without it, the group that begins at the open end has no additional plant. The chain has a weak end. Closing it helps <b>all</b> groups at the same time.</p>
 <div data-ask="11"></div>` },
   { id: 'ask', lens: 'sc', title: '13. A question of your own', html: R`
-<p>You have repeated a paper. Now add something. The safest way in research: <b>keep everything, and change one assumption.</b> Then every difference has one cause. Here are six questions. Choose one, or invent your own.</p>
+<p>You have repeated a paper. Now add something. Where do you find a question? The safest way in research: <b>keep everything, and change one assumption.</b> Then every difference has one cause. Your list of assumptions from round 3 is at the same time a list of questions. Here are six. Choose one, or invent your own.</p>
 ${tab(['Question', 'What changes', 'Difficulty'], [['What if the demands rise and fall together?', 'Correlation', '★ (example below)'], ['What if the plants are too small or too large?', 'Capacity', '★ (example below)'], ['What if one plant is closed for a year?', 'Capacity of one plant', '★ (template below)'], ['What if two products are much larger than the others? Should they get more links?', 'Different means, your own design', '★★'], ['If a link costs money, how many links are best?', 'A price per link and per lost sale', '★★'], ['Is there a design with 20 links that is better than the ring? And with 25?', 'A search over designs', '★★★']])}
 <p>A good question has three properties. You can write down the answer that you <b>expect</b>. You can be <b>wrong</b>. And somebody would do something different, depending on the answer.</p>
 <div data-essay="1"></div>
 <div data-ask="12"></div>` },
   { id: 'move', lens: 'data', title: '14. Example: demands that move together', html: R`
-<p>In the paper, a bad year for one car is no bad year for the others. In reality, there are crises: all products fall together. So we give all demands a common part. (For ρ = 0.4, 40% of the variance is common. How this is made: T14 and R11.)</p>
-<p>Write the prediction into the program <b>before</b> you press Run.</p>
+<p>Here is a complete example, so that you see the form. In the paper, a bad year for one car is no bad year for the others. In reality, there are crises: all products fall together. So we give all demands a common part. (For ρ = 0.4, 40% of the variance is common. How this is made: T14 and R11.)</p>
+<p>What do you expect? Write the prediction into the program <b>before</b> you press Run.</p>
 <div data-run="7"></div>
 <div data-fig="what"></div>
 <p>The benefit of the ring falls from 96 pieces to 18. If everybody is strong at the same time, nobody has free hands. Claim 5 is confirmed.</p>
-<p>And there is a second, less expected sentence: the <b>share</b> that the ring reaches rises to 100%. In a world of crises, flexibility is worth less. But the little that it is worth, you get completely from the ring. So the advice of the paper becomes even stronger: never buy full flexibility.</p>
+<p>And there is a second, less expected sentence: the <b>share</b> that the ring reaches rises to 100%. In a world of crises, flexibility is worth less. But the little that it is worth, you get completely from the ring. So the advice of the paper becomes even stronger: never buy full flexibility. Without the prediction, you might have read over this. It is easier to be surprised if you have written down what you expected.</p>
 <div data-ask="13"></div>` },
   { id: 'small', lens: 'math', title: '15. Example: a sentence that does not travel', html: R`
-<p>Claim 4: the benefit of flexibility stays about the same, even if the capacity is 25% larger or smaller. The authors write this about their example with <b>two</b> plants. Is it true there? And is it true for ten plants?</p>
+<p>The second example shows another kind of result. Claim 4: the benefit of flexibility stays about the same, even if the capacity is 25% larger or smaller. The authors write this about their example with <b>two</b> plants. Is it true there? And is it true for ten plants?</p>
 <div data-run="8"></div>
 <p>For two plants, it is <b>exactly</b> true: always 11.1. But for ten plants, the benefit falls from 96 to about 50. So the sentence is right, and it is a sentence about a small example with three possible demands.</p>
-<p>How do you write this in a report? Not: "The authors are wrong." They never said it about ten plants. Write: "This statement holds for the example for which it was made. In our simulation with ten plants, the benefit falls by about one half when the capacity changes by 25%." Exact, and fair. Write every sentence as if the authors will read it. Sometimes, they do.</p>
+<p>You have found something, and it is tempting to write: "The authors are wrong." They are not. They never said it about ten plants. Write: "This statement holds for the example for which it was made. In our simulation with ten plants, the benefit falls by about one half when the capacity changes by 25%." Exact, and fair. Write every sentence as if the authors will read it. Sometimes, they do.</p>
 <div data-ask="14"></div>` },
   { id: 'own', lens: 'tech', title: '16. Your turn', html: R`
-<p>Here is a template with a complete small study: one plant is closed for a year. Run it, understand it, and then change it for your question. Keep its four parts:</p>
+<p>Now you. Here is a template with a complete small study: one plant is closed for a year. Run it, understand it, and then change it for your question. Keep its four parts, because each of them protects you from a mistake that you know:</p>
 <ol><li>the question and the <b>prediction</b>, in words,</li>
 <li>several repetitions with different <b>seeds</b>,</li>
 <li>a table with <b>intervals</b>,</li>
 <li>one sentence for the result. Also if it is "I was wrong".</li></ol>
 <div data-run="9"></div>
-<p>Give yourself time for this part, perhaps four evenings. You will try things that do not work. Keep a <b>diary</b>: date, what you tried, what came out. In two weeks, you will not remember why you have thrown away version 3.</p>
+<p>Give yourself time for this part, perhaps four evenings. You will try things that do not work. This is not a sign that you are bad at it. It is what the work looks like from inside. Keep a <b>diary</b>: date, what you tried, what came out. In two weeks, you will not remember why you have thrown away version 3.</p>
 <p>If you get lost, go back to the last version that agreed with the paper, and change <b>one</b> thing.</p>
 <div data-ask="15"></div>` },
   { id: 'shape', lens: 'sc', title: '17. The shape of a paper', html: R`
-<p>A scientific report has a fixed form, so that the reader finds everything at once. Six to eight pages, about 2,000 to 2,500 words:</p>
+<p>You have results. For others, they do not exist yet. A scientific report has a fixed form, so that the reader finds everything at once. In round 1 you have used it yourself, when you read only the title, the figures and the last page. Six to eight pages, about 2,000 to 2,500 words:</p>
 ${tab(['Part', 'Length', 'It answers'], [['Title and abstract', '150 words', 'What did you do, what came out, with the two most important numbers'], ['1. Introduction', '1 page', 'Why is the question important? What did the paper claim? What do you add?'], ['2. The model', '1 page', 'All assumptions, so exact that a stranger can program it'], ['3. Replication', '1.5 pages', 'Your table beside theirs. Every difference explained. The two readings of "truncated"'], ['4. Your question', '2 pages', 'Prediction, method, result, with intervals'], ['5. Discussion', '1 page', 'What does it mean for a company? What do you <b>not</b> know?'], ['References and code', 'half a page', 'The papers, and the address of your folder']])}
 <p>Do not write in this order. Write the tables and figures first, then parts 3 and 4, then 2, then 5 and 1. The abstract is written last, when you know what you have found.</p>
 <p>Three rules for sentences. One idea in each. Say who does what ("We draw 20,000 futures", not "Simulations were performed"). And use the careful words correctly: "shows" for something that you have calculated, "suggests" for something that you believe because of it.</p>
 <div data-ask="16"></div>` },
   { id: 'figure', lens: 'data', title: '18. One figure that carries the paper', html: R`
-<p>Most readers look at the title, the abstract and the figures, and then they decide. So your main figure must work alone. This one has everything that it needs: both studies, intervals, names on the axes, and a title that is a sentence.</p>
+<p>If tables and figures come first, which figure comes first? Many readers look at the title, the abstract and the figures, and then they decide. So your main figure must work alone. This one has everything that it needs: both studies, intervals, names on the axes, and a title that is a sentence.</p>
 <div data-run="10"></div>
 <p>Under a figure in a paper stands a caption. It says what the points are, how many futures, and what the bars mean. "Average sales of 20,000 futures for the ring with 0 to 10 additional links. Bars: 95% intervals. Diamonds: values of Jordan and Graves."</p>
 <div data-ask="17"></div>` },
   { id: 'write', lens: 'sc', title: '19. Write', html: R`
-<p>Take five or six sessions. Write here, or in your own text program. The text is saved in this browser while you type. (Make a copy from time to time with the button on the Progress page.)</p>
+<p>Take five or six sessions. The first version will be bad, and it must exist before a better one can. Write here, or in your own text program. The text is saved in this browser while you type. (Make a copy from time to time with the button on the Progress page.)</p>
 <div data-fig="paper"></div>
 <p>You can send it to Claude and ask for a strict referee: "Which sentence is not supported by a number? Which step could a stranger not repeat?" But let the sentences be your own. In a journal, and in an interview, you must be able to explain each one.</p>` },
   { id: 'referee', lens: 'sc', title: '20. The second referee', html: R`
-<p>Every paper is read by two or three unknown colleagues before it is printed. The second one is famous for being difficult. For each of his sentences, choose the answer that you would give.</p>
+<p>Before a journal prints a paper, two or three unknown colleagues usually read it. The second one is famous for being difficult. He is not your enemy. He asks what your future readers will only think. For each of his sentences, choose the answer that you would give.</p>
 <div data-fig="talk"></div>
 <div data-essay="2"></div>` },
   { id: 'folder', lens: 'tech', title: '21. The folder', html: R`
-<p>A result that nobody can check is a rumour. So put everything into a public folder (D6):</p>
+<p>The referee has believed your answers. But why should anybody believe your numbers? You have seen how much work it was to repeat a paper without its program, and how much a single missing sentence can cost. Do not do this to the next person. A result that nobody can check is a rumour. So put everything into a public folder (D6):</p>
 ${code(`flexibility-replication/
   README.md          what it is, the main result in two sentences, how to run it
   plants.py          the model (from this project, with the source)
@@ -186,11 +186,12 @@ ${code(`flexibility-replication/
 <p>Then ask a friend to download it on <b>his</b> computer and to press the button. Do not help him. Watch what goes wrong. There is always something.</p>
 <div data-ask="18"></div>` },
   { id: 'script', lens: 'tech', title: '22. One click', html: R`
+<p>This is the button:</p>
 <div data-run="11"></div>
 <p>Look at its last lines. For each claim, it prints a verdict, and the limits were chosen in Part 1. If one of them were "NOT confirmed", you would not change the limit. You would write about it. A failed replication is a result, too, and often a more important one.</p>
 <div data-ask="19"></div>` },
   { id: 'grade', lens: 'sc', title: '23. Check yourself', html: R`
-<p>Put the report away for three days. Then read it as a stranger, and tick what is really there.</p>
+<p>Put the report away for three days. Today, you read what you wanted to write. In three days, you will read what is there. Read it as a stranger, and tick what is really there.</p>
 <div data-fig="rubric"></div>` },
   { id: 'end', lens: 'sc', title: '24. The end, and what comes next', html: R`
 <p>You began this course with letters in place of numbers. On the way, you have proved the EOQ, planned a factory, routed trucks, trained trees, simulated harbours, and ordered 1,000 products under uncertainty. And now you have taken the work of two famous people, built it again from nothing, and found out something that they did not write.</p>
@@ -198,7 +199,7 @@ ${code(`flexibility-replication/
 <ol><li><b>Show it.</b> The seven projects and this report are a portfolio. Put the folder into your application, and be ready to explain one decision in each project.</li>
 <li><b>Do it again.</b> Two more papers that work well, and that we have repeated ourselves as a test: the Theta method on 3,003 series of the M3 competition (Assimakopoulos and Nikolopoulos, 2000), and the shortest tour through 49 cities (Dantzig, Fulkerson and Johnson, 1954; they calculated with 42 of them, and so did we). {{dfj}}</li>
 <li><b>Ask a real company.</b> The best question of all is the one that somebody in a warehouse asks you on a Tuesday.</li></ol>
-<p>And keep the two sentences that were in every lesson, in one form or another. <b>What decision will change?</b> And: <b>how do you know?</b></p>` }],
+<p>And keep the two questions that were in every lesson, in one form or another. <b>What decision will change?</b> And: <b>how do you know?</b></p>` }],
   mine: [[R`Explain it`, R`Explain the main result of the paper to somebody who has never seen a factory. Say why the last link is the most valuable one, without any number.`], [R`Use it`, R`Look back at all your projects. Which one would you show first in an interview? Say in two sentences which decision it changed, and in one sentence how you know that it is right.`], [R`Doubt it`, R`Choose the claim in your own report of which you are least sure. What would you have to see to give it up? Write this sentence into the discussion.`]],
   asks: [
     { q: 'What is the question of the paper?', opts: [['How much flexibility is enough, and in which form?', 'Not "if", but "how much".'], ['How can a plant build more cars?', 'The capacity stays the same.'], ['Which car will be sold most?', 'The demand is uncertain, and it stays so.']] },

@@ -27,64 +27,64 @@ Lessons.k9 = { code: 'K9', title: 'Models in daily operation', cpim: 9,
     ['A model changes its world', ['spiral', 'ladder', 'card', 'answers', 'drill7'], 80, 'You will stop a dangerous circle, plan the bad day, and write three letters.']],
   sections: [
     { id: 'monday', lens: 'tech', title: 'Monday number 57', html: R`
-<p>In the projects, a story ended when the page for the owner was written. In a company, the story begins there. The model runs every Monday. After one year, the colleague who built it has a new job. After two years, nobody remembers why the factor is 1.4.</p>
-<p>Engineers at Google described this in 2015: in a real system, the model itself is only a small box in the middle. {{scu}} Around it are much larger boxes: collecting data, checking data, serving results, watching everything. And each of them can break.</p>
-<p>This lesson uses the online shop once more. {{rt2}} You know its data, its trees and its bill from R12: a missing piece costs 40% of the price, a piece too many 10%. So for each problem, we can ask the only question that counts: <b>how many pounds a year does it cost?</b></p>
+<p>In the projects, a story ended when the page for the owner was written. In a company, the story begins there. The model runs every Monday. After one year, the colleague who built it has a new job. After two years, nobody remembers why the factor is 1.4. And on Monday number 57, something is different, and nobody notices.</p>
+<p>Engineers at Google described this in 2015: in a real system, the model itself is only a small box in the middle. {{scu}} Around it are much larger boxes: collecting data, checking data, serving results, watching everything. We have spent six stages on the small box. This lesson is about the others, because each of them can break.</p>
+<p>What should you be afraid of? There is much advice about it, and most of it is a list of fears. We want to do better. We use the online shop once more. {{rt2}} You know its data, its trees and its bill from R12: a missing piece costs 40% of the price, a piece too many 10%. So for each problem, we can break something on purpose, and ask the only question that counts: <b>how many pounds a year does it cost?</b></p>
 <div data-ask="0"></div>` },
     { id: 'freeze', lens: 'data', title: 'A model that nobody touches', html: R`
-<p>Everybody says: "Models get old. You must train them again and again." Is it true? Let us test it. We train the 80% trees of R12 once, and then leave them alone. Each Monday, they get <b>fresh data</b>, but they never learn again. We compare them on eight Mondays, from April to November 2011.</p>
+<p>Begin with the most common fear. "Models get old. You must train them again and again." Is it true? Let us test it. We train the 80% trees of R12 once, and then leave them alone. Each Monday, they get <b>fresh data</b>, but they never learn again. We compare them on eight Mondays, from April to November 2011. Before you read the table: how much will the model from April have lost in November?</p>
 ${tab(['The model was trained', 'Bill, pounds a year', 'More than trained every month'], [['every month', '439,000', ''], ['once, on 25 April 2011', '442,000', '<b>2,600</b>'], ['once, on 28 February', '450,000', '10,800'], ['once, on 31 January', '553,000', '113,600'], ['once, on 3 January', '481,000', '42,200']])}
-<p>Two surprises. The model from April is <b>seven months old</b> in November, and it is still almost as good as new. Why? Because it does not know "the red bowl sells 90 a week". It has learned rules about <b>ratios</b>, for example: "If the last weeks were twice the usual, the next weeks are 1.6 times the usual." Such rules change slowly.</p>
+<p>Two surprises. The model from April is <b>seven months old</b> in November, and it is still almost as good as new. Why? Because it does not know "the red bowl sells 90 a week". Such a sentence would be old after a month. It has learned rules about <b>ratios</b>, for example: "If the last weeks were twice the usual, the next weeks are 1.6 times the usual." Such rules change slowly. What changes quickly comes in through the data, every Monday.</p>
 <p>And the models from January are bad, but not because they are old. They were bad from the first day. They had seen only one year, with one Christmas. The last thing that they had learned was a wild December and an empty January. A model is not like milk, it is like an employee: more dangerous in the first month than after a year.</p>
 <div data-ask="1"></div>` },
     { id: 'stale', lens: 'data', title: 'What really gets old', html: R`
 <p>Now the other test. The model is healthy, but the <b>data</b> comes late. The file of last week did not arrive, and nobody noticed.</p>
 <div data-fig="aging"></div>
-<p>One week without new data costs 35,700 pounds a year with the trees. A model that is seven months old costs 2,600. So a week of old data is worse than a year of an old model.</p>
+<p>One week without new data costs 35,700 pounds a year with the trees. A model that is seven months old costs 2,600. So a week of old data is worse than half a year of an old model. The advice "train more often" looks at the wrong clock.</p>
 <p>This is good news, because a late file is easy to see, if somebody looks. The first number on every dashboard for a model should not be its accuracy. It should be <b>"Data until: Sunday, 23:59"</b>.</p>
-<p>When does a model get old quickly? When the <b>rule</b> between input and answer changes, not only the input. This is called [[concept drift::The rule between the input and the answer changes over time, so that a trained model becomes wrong although its data are right]]. {{gma}} A new competitor, a law, a virus: then "twice the usual" suddenly means something else. If only the input moves (more large customers, more Christmas), a good model often survives it.</p>
+<p>Then can we forget the age of the model? No. When does a model get old quickly? When the <b>rule</b> between input and answer changes, not only the input. This is called [[concept drift::The rule between the input and the answer changes over time, so that a trained model becomes wrong although its data are right]]. {{gma}} A new competitor, a law, a virus: then "twice the usual" suddenly means something else. If only the input moves (more large customers, more Christmas), a good model often survives it.</p>
 <div data-run="0"></div>
 <div data-ask="2"></div>` },
     { id: 'drill1', lens: 'data', title: 'Practice: old models, old data', html: '<div data-drills="0-4"></div>' },
     { id: 'doors', lens: 'tech', title: 'Five ways to break a file', html: R`
-<p>Data does not only come late. It comes wrong. Here are five mistakes that happen in real companies. We put each one into the sales table on all eight Mondays, and gave the table to the healthy model.</p>
+<p>Data does not only come late. It comes wrong. Here are five mistakes that can happen in any company. We put each one into the sales table on all eight Mondays, and gave the table to the healthy model. Cover the last column, and sort the five by the damage that you expect.</p>
 ${tab(['What happened', 'Total of last week', 'More, pounds a year'], [['<b>Dozens.</b> The kitchen team reports boxes of 12, and not pieces, for four weeks', 'looks normal', '<b>94,000</b>'], ['<b>One row down.</b> Somebody sorted one column. Each product has the sales of its neighbour', '<b>exactly right</b>', '<b>80,000</b>'], ['<b>Empty file.</b> All zeros', '0', '48,000'], ['<b>Loaded twice.</b> Each sale counts double', 'double', '32,000'], ['<b>Two days missing.</b> The export stopped on Friday', '60%', '7,000']])}
-<p>The program never stopped. No error message, no red light. A model always gives an answer, also to nonsense.</p>
+<p>The program never stopped. No error message, no red light. A model always gives an answer, also to nonsense. (You have met this sentence in K7. It has followed us here.)</p>
 <p>And notice the order. The mistakes that everybody would see at once (an empty file!) are not the expensive ones. The expensive ones look healthy. "One row down" has a <b>perfect total</b>. Every manager who checks the sum at the bottom will sign it.</p>
 <div data-fig="faults"></div>
 <div data-run="1"></div>
 <div data-ask="3"></div>` },
     { id: 'guard', lens: 'tech', title: 'Three questions at the door', html: R`
-<p>So put a guard in front of the model. He asks simple questions, each week, before anything is calculated:</p>
+<p>So put a guard in front of the model. What should he look at? He cannot know the right numbers, or we would not need the file. But he knows how a healthy file <b>usually</b> looks. The last section tells us that one question is not enough. He asks three, each week, before anything is calculated:</p>
 <ol><li><b>How much?</b> Is the total between 0.6 and 1.9 times the usual?</li>
 <li><b>Who?</b> Do the same products sell well as before? The correlation (T14) between last week and the eight weeks before, on a log scale, is about 0.75. If it falls below 0.6, something is wrong with the <b>rows</b>.</li>
 <li><b>Is a part missing?</b> Has any family less than 20% of its usual sales?</li></ol>
 <p>How did we choose the limits? We looked at the healthy weeks of the past, and put the limits a little outside. This is the control chart of S14, for a file. Without the past, every limit is a feeling.</p>
 <div data-run="2"></div>
-<p>The guard catches the three expensive mistakes on all eight Mondays, and the double file on six of eight. "Two days missing" passes on six of eight. It looks like a quiet week, and it costs little. And in 32 healthy weeks, he raises <b>no</b> false alarm.</p>
+<p>The guard catches the three expensive mistakes on all eight Mondays, and the double file on six of eight. "Two days missing" passes on six of eight. It looks like a quiet week, and it costs little. That is how it should be: he is strict where it is expensive. And in 32 healthy weeks, he raises <b>no</b> false alarm.</p>
 <p>Honestly, one more thing. From Christmas 2010 to the middle of February, he would have shouted every week, because nobody buys Christmas articles in January. A guard must know the calendar, or somebody will switch him off.</p>
 <div data-ask="4"></div>` },
     { id: 'silent', lens: 'tech', title: 'What does the guard do?', html: R`
-<p>A check without a consequence is decoration. For each check, write down <b>before</b> it happens what the program does:</p>
+<p>The guard has shouted. And now? If nobody has decided this before, somebody will decide it at six in the morning, tired and alone. A check without a consequence is decoration. For each check, write down <b>before</b> it happens what the program does:</p>
 ${tab(['Level', 'Example', 'Reaction'], [['<b>Stop</b>', 'Empty file, pattern below 0.6', 'No order from the model. The rule for the bad day runs (Part 7). Somebody gets a call'], ['<b>Ask</b>', 'A family below 20%, total outside the limits', 'The order waits until 10 o\'clock. A person looks at the family, and says yes or no'], ['<b>Write down</b>', 'Two new products without a price', 'The order goes out. The list is checked once a week']])}
-<p>Two rules from experience. First: <b>stop loudly.</b> The worst program is one that repairs a file silently, with zeros. Second: check at the <b>door</b>, not at the end. If you see a strange order, you must search in ten places. If you see a strange file, you know the place.</p>
+<p>Why not simply let the program repair the file? It could put zeros into the holes, and everything would run. This is the worst program of all. The mistake is still there, only now nobody can see it. So the first rule is: <b>stop loudly.</b> And the second: check at the <b>door</b>, not at the end. If you see a strange order, you must search in ten places. If you see a strange file, you know the place.</p>
 <p>This is the oldest idea of quality management (S14): it is cheap to find a mistake where it is made, and expensive to find it at the customer.</p>
 <div data-ask="5"></div>` },
     { id: 'drill2', lens: 'tech', title: 'Practice: checks for a file', html: '<div data-drills="5-9"></div>' },
     { id: 'cusum', lens: 'math', title: 'Many small errors in one direction', html: R`
-<p>The file is healthy. Is the model? A single large error says nothing. Demand is noisy. But if the errors point in the <b>same direction</b> week after week, the world has moved. You know the tool from S14, the CUSUM of Ewan Page. {{pag}} Divide each error by its usual size (standard deviation), then collect:</p>
+<p>The file is healthy. Is the model? Now it is more difficult, because a healthy model makes errors, too. A single large error says nothing. Demand is noisy. But if the errors point in the <b>same direction</b> week after week, the world has moved. So we should not look at the errors one by one, but add them. You know the tool from S14, the CUSUM of Ewan Page. {{pag}} Divide each error by its usual size (standard deviation), then collect:</p>
 $$S_t = \max\,(0,\; S_{t-1} + e_t - k), \qquad \text{alarm if } S_t > h$$
 <p>The allowance $k = 0.5$ eats up the noise. A change that pushes the errors up by 1 adds 0.5 per week on average, so a limit of $h = 4$ is reached after about eight weeks. A second sum, with $-e_t$, watches the other direction.</p>
 <p>The two numbers have different jobs. $k$ decides <b>which</b> changes you want to see. A change smaller than 0.5 is eaten up completely in most weeks, and you will find it late, or never. $h$ decides <b>how sure</b> you want to be. So first ask which change would cost you money, and then choose $k$ as half of it.</p>
 <div data-fig="cusum"></div>
-<p>How good is an alarm? Two numbers describe it: how long until a <b>false</b> alarm, and how long until a <b>real</b> change is found.</p>
+<p>How good is an alarm? Two numbers describe it: how long until a <b>false</b> alarm, and how long until a <b>real</b> change is found. You want the first one long and the second one short, and they pull against each other:</p>
 ${tab(['Limit h', 'Weeks until a false alarm', 'Weeks to find a change of 0.5', 'of 1', 'of 2'], [['3', '118', '17', '6.4', '2.7'], ['4', '335', '27', '<b>8.4</b>', '3.3'], ['5', '931', '38', '10.4', '4.0'], ['6', '2,552', '51', '12.4', '4.7'], ['One single error above 3', '741', '161', '44', '6.3']])}
-<p>(One direction only. The numbers can be calculated with a Markov chain, as in T17: the states are the values of $S$.) Look at the last row: an alarm for single large errors needs <b>44 weeks</b> to see what the CUSUM sees in 8.</p>
+<p>(One direction only. The numbers can be calculated with a Markov chain, as in T17: the states are the values of $S$.) Look at the last row: an alarm for single large errors needs <b>44 weeks</b> to see what the CUSUM sees in 8. It throws away everything that it has seen last week.</p>
 <div data-run="3"></div>
 <div data-ask="6"></div>` },
     { id: 'thousand', lens: 'data', title: 'A thousand alarms', html: R`
-<p>A false alarm every 335 weeks: that is once in six years. Wonderful! But you have 1,000 products, and two directions. Then there are $\frac{2 \cdot 1{,}000}{335} \approx$ <b>6 false alarms every week</b>. After a month, nobody opens the mail any more. And then comes the real one.</p>
-<p>It is the problem of T11: whoever asks a thousand questions gets some strange answers by luck alone. Three ways out:</p>
+<p>A false alarm every 335 weeks: that is once in six years. Wonderful! You install it for the shop, and on the first Monday there are six mails. What has happened? You have 1,000 products, and two directions. Then there are $\frac{2 \cdot 1{,}000}{335} \approx$ <b>6 false alarms every week</b>. After a month, nobody opens the mail any more. And then comes the real one.</p>
+<p>It is the problem of T11: whoever asks a thousand questions gets some strange answers by luck alone. An alarm is not only a formula. It speaks to a person, and this person has a limited patience. There are three ways out, and the last one is the best:</p>
 <ol><li><b>A higher limit.</b> With $h = 6$, less than one false alarm a week, and four weeks later for a real change.</li>
 <li><b>Sort by money.</b> The list shows only the 20 alarms with the most pounds behind them.</li>
 <li><b>Ask the family first.</b> Usually, products do not change alone. Something happens to a supplier, a season, a group of customers. If 20 of 50 products of a family move by 1, the sum of the family moves by $\frac{20}{\sqrt{50}} = 2.8$ standard deviations. This is seen in two or three weeks, with only 20 alarms to watch, not 1,000.</li></ol>
@@ -92,56 +92,56 @@ ${tab(['Limit h', 'Weeks until a false alarm', 'Weeks to find a change of 0.5', 
 <div data-run="4"></div>
 <div data-ask="7"></div>` },
     { id: 'price', lens: 'sc', title: 'Watch the decision, not only the error', html: R`
-<p>Which number should the alarm watch? You know the answer from R12. The error in pieces is one candidate. But for the shop, these are better:</p>
+<p>We have an alarm. But which number should it watch? We have fed it with errors, as if this were clear. You know from R12 that it is not. The error in pieces is one candidate. For the shop, others are better.</p>
 <p>Watch <b>the bill</b>: missing and left-over goods in pounds, each week, compared with the simple rule on the same data. Watch <b>the promise</b>: 80% were promised, so how many products really had enough? And watch <b>the direction</b>: the sum of all orders minus the sum of all sales.</p>
-<p>The comparison with the <b>simple rule</b> is the most important one. In November, every bill rises, because everything is larger and wilder. A chart of the bill alone would shout. But if the simple rule suffers in the same way, the model is not sick. It is only winter.</p>
-<p>And remember that the truth comes late. If the order is for four weeks, you know its quality after four weeks. In R12's words: the outcome has a delivery time, too. So the guard at the door (today) and the alarm (in four weeks) do different jobs. You need both.</p>
+<p>The comparison with the <b>simple rule</b> is the most important one. In November, every bill rises, because everything is larger and wilder. A chart of the bill alone would shout. But if the simple rule suffers in the same way, the model is not sick. It is only winter. The simple rule is our second group, as in the experiments of K8: it lives in the same weather, and only the model is different.</p>
+<p>And remember that the truth comes late. If the order is for four weeks, you know its quality after four weeks. The outcome has a delivery time, too. So the guard at the door (today) and the alarm (in four weeks) do different jobs. You need both.</p>
 <div data-ask="8"></div>` },
     { id: 'drill3', lens: 'math', title: 'Practice: alarms', html: '<div data-drills="10-13"></div>' },
     { id: 'renew', lens: 'math', title: 'How often do you train?', html: R`
-<p>Every night? Every year? You have seen this question before. To train and check a model costs a fixed amount $K$, for example 300 pounds for half a day of work. An old model costs a little more each week: after $a$ weeks, $d \cdot a$ pounds a week. If you train every $T$ weeks, the average cost per week is</p>
+<p>We can now say how old a model may become. Every night? Every year? You have seen this question before, in another dress. To train and check a model costs a fixed amount $K$, for example 300 pounds for half a day of work. An old model costs a little more each week: after $a$ weeks, $d \cdot a$ pounds a week. If you train every $T$ weeks, the average cost per week is</p>
 $$C(T) = \frac{K}{T} + \frac{d\,T}{2} \qquad\Rightarrow\qquad T^* = \sqrt{\frac{2K}{d}}$$
-<p>It is the <b>EOQ of S5</b>! The order cost is the training, and the stock is the age of the model.</p>
+<p>It is the <b>EOQ of S5</b>! The order cost is the training, and the stock is the age of the model. Between two trainings, the age grows from 0 to $T$, so on average it is $\frac T2$.</p>
 <p>For our shop: the April model cost 2,600 pounds a year more, with an average age of 14 weeks. So $d = \frac{2{,}600}{52 \cdot 14} \approx 3.50$ pounds a week for each week of age. Then $T^* = \sqrt{2 \cdot 300 / 3.5} \approx$ <b>13 weeks</b>. Once in a quarter.</p>
 <div data-fig="renew"></div>
-<p>As for the EOQ, the curve is flat around the best point. Between 7 and 26 weeks, you lose less than 25%. So choose what fits into the calendar. And if the training costs nothing because everything runs alone? Then $T^*$ is short. But "costs nothing" is rarely true: each new model must be checked, and each one can be worse than the old one.</p>
+<p>As for the EOQ, the curve is flat around the best point. Between 7 and 26 weeks, you lose less than 25%. So choose what fits into the calendar. And if the training costs nothing because everything runs alone? Then $T^*$ is short. But "costs nothing" is rarely true: each new model must be checked, and each one can be worse than the old one. Remember January.</p>
 <p>One rule does not follow the calendar: if the alarm rings, look immediately.</p>
 <div data-ask="9"></div>` },
     { id: 'beside', lens: 'data', title: 'Side by side', html: R`
-<p>A colleague has a new model. In his test it is better. Tests can be wrong (K2). So before it may order anything, let it run <b>beside</b> the old one: same Monday, same data. The old one decides, the new one only writes down what it would have done. This is called [[shadow mode::A new model calculates every day with real data, but its results are only stored and compared, not used]]. It costs almost nothing, and it finds the stupid mistakes: wrong units, missing products, 40 minutes of computing time.</p>
-<p>And then, who has won? Compare in <b>pairs</b>, product by product and week by week (T11). But do not look every Friday and stop when the new one is in front! Look at the experiment: two models that are equally good, 12 weeks, one look every week.</p>
+<p>So a new model is a risk, and not only a gift. A colleague has one. In his test it is better. Tests can be wrong (K2). So before it may order anything, let it run <b>beside</b> the old one: same Monday, same data. The old one decides, the new one only writes down what it would have done. This is called [[shadow mode::A new model calculates every day with real data, but its results are only stored and compared, not used]]. It costs almost nothing, and it finds the stupid mistakes: wrong units, missing products, 40 minutes of computing time.</p>
+<p>And then, who has won? Compare in <b>pairs</b>, product by product and week by week (T11). Everybody is curious, so the team looks at the result every Friday, and wants to stop as soon as the new one is clearly in front. Is there something wrong with looking? Take two models that are <b>equally good</b>, 12 weeks, one look every week:</p>
 <div data-run="5"></div>
 <p>With one look at the end, luck fools you in 5% of the cases. With twelve looks, in <b>21%</b>. Somebody who waits for a good moment will always find one. Two honest ways: fix the day of the decision before you start. Or use a higher limit for every look, here about 2.6 in place of 1.96.</p>
 <div data-ask="10"></div>` },
     { id: 'steps', lens: 'tech', title: 'Move in slowly, move out quickly', html: R`
-<p>The new model has won. Even now, do not give it all 1,000 products on one Monday:</p>
+<p>The new model has won, honestly. Even now, do not give it all 1,000 products on one Monday. In the shadow, it has never been responsible for anything. So it moves in slowly, and it must be able to move out quickly:</p>
 <ol><li><b>Shadow:</b> 0% of the orders. Four to twelve weeks.</li>
 <li><b>A small part:</b> 10% of the products, chosen by <b>lot</b>, so that they are like the others (K8). Four weeks. If it goes wrong, one tenth of the damage.</li>
 <li><b>Half,</b> then all.</li>
 <li><b>Keep the old one</b> ready for three months. One line in a file decides who is on duty. To go back must take five minutes, and somebody must have <b>practised</b> it.</li></ol>
-<p>How do you choose the 10%? Not "the simple ones first", and not "the family of the nice buyer". Then you learn something about simple products and nice buyers.</p>
+<p>How do you choose the 10%? Not "the simple ones first", and not "the family of the nice buyer". Then you learn something about simple products and nice buyers. It is the selection of K8, and the coin removes it.</p>
 <p>And write down for each order which version made it: the model, the data (fingerprint, D6) and the settings. In half a year, somebody will ask: "Why did we order 4,000 baking cases in July?" With the log, you need five minutes for the answer. Without it, nobody will ever know.</p>
 <div data-ask="11"></div>` },
     { id: 'drill4', lens: 'math', title: 'Practice: train, compare, go back', html: '<div data-drills="14-18"></div>' },
     { id: 'changes', lens: 'sc', title: 'Ms. Green has a feeling', html: R`
-<p>The order list is on the table, and people change it. Is this good or bad? Robert Fildes and his colleagues looked at more than 60,000 forecasts of four companies. {{fil}} People often corrected the computer. Large corrections usually helped. Small ones often did harm.</p>
+<p>Until now, machines have watched machines. But between the model and the ship sits a person. The order list is on the table, and people change it. Is this good or bad? You will hear strong opinions on both sides, so look at what has been measured. Robert Fildes and his colleagues looked at more than 60,000 forecasts of four companies. {{fil}} People often corrected the computer. Large corrections usually helped. Small ones often did harm.</p>
 <p>Saravanan Kesavan and Tarun Kushwaha went further. They made an <b>experiment</b> in a chain of shops for car parts. In some shops, the changes of the merchants were used. In others, chosen by lot, they were ignored. {{kku}} On average, the changes made the profit <b>5.77% lower</b>. But not everywhere: for young, growing products, people were better than the tool. For old ones, worse.</p>
-<p>Both studies tell the same story. People are valuable when they <b>know something that is not in the data</b>. They do harm when they only have an opinion about the same data.</p>
-<p>In our shop, 1,224 changes on four Mondays. (The changes are invented: 1,073 "feelings", up or down by some percent, and 151 calls from customers, some of them only rumours. The sales are real.)</p>
+<p>Both studies tell the same story. For a young product, there is no past, and a merchant may know why it grows. For an old one, the past says everything, and he can only disagree with it. People are valuable when they <b>know something that is not in the data</b>. They do harm when they only have an opinion about the same data.</p>
+<p>Test this with our shop: 1,224 changes on four Mondays. (The changes are invented: 1,073 "feelings", up or down by some percent, and 151 calls from customers, some of them only rumours. The sales are real.)</p>
 <div data-fig="people"></div>
 <div data-run="6"></div>
 <div data-ask="12"></div>` },
     { id: 'mix', lens: 'math', title: 'How much weight for the person?', html: R`
-<p>Two estimates for the same product: the machine says 100, the person says 160. Who is right? Probably neither. If both are honest and their errors are independent, with the standard deviations $\sigma_m$ and $\sigma_p$, then the best mixture gives each one a weight that shrinks with its variance (K6):</p>
+<p>We can say this more exactly. Two estimates for the same product: the machine says 100, the person says 160. Who is right? Probably neither. If both are honest and their errors are independent, with the standard deviations $\sigma_m$ and $\sigma_p$, then the best mixture gives each one a weight that shrinks with its variance (K6):</p>
 $$w_{\text{person}} = \frac{\sigma_m^2}{\sigma_m^2 + \sigma_p^2}$$
 <p>If the machine is usually wrong by 20 and the person by 40, the person gets $\frac{400}{400 + 1{,}600} = 20\%$. The mixture: $100 + 0.2 \cdot 60 = 112$. Its error is $\sqrt{\frac{400 \cdot 1{,}600}{2{,}000}} = 17.9$, smaller than <b>both</b>.</p>
 <p>Check the ends. If the machine is never wrong, the person gets the weight 0. If the person knows the answer because the customer has just called, his error is zero, and he gets everything. So the same Ms. Green deserves different weights on different days. It depends on what she knows, and not on how sure she sounds.</p>
-<p>So even a worse estimate helps, if its mistakes are <b>different</b> ones. This is the whole secret of good teams of people and machines. A person who looks at the same chart as the machine has the same errors, and only adds noise. A person who has talked with the customer has other errors.</p>
+<p>So even a worse estimate helps, if its mistakes are <b>different</b> ones. Read the condition of the formula again: "independent". A person who looks at the same chart as the machine has the same errors, and only adds noise. A person who has talked with the customer has other errors.</p>
 <p>What follows for the design of the work? Do not ask people "Is this number right?" Ask them: "<b>What do you know that the machine cannot know?</b>" A promotion, a photo in a magazine, a shop that closes. And let the machine calculate what this means.</p>
 <div data-ask="13"></div>` },
     { id: 'voice', lens: 'sc', title: 'Then forbid it?', html: R`
-<p>Suppose changes do harm on average. Should you lock the list? Be careful. Berkeley Dietvorst, Joseph Simmons and Cade Massey found: people do not like to use an algorithm that they have seen making a mistake, even if they themselves are worse. But if they may change its result, <b>even only a little</b>, they use it much more often. {{dsm}}</p>
-<p>So a lock can cost more than the changes: people stop using the list, and order from their notebook. Better rules:</p>
+<p>If changes do harm on average, should you lock the list? The calculation says yes. But a rule is worth nothing if nobody follows it. Berkeley Dietvorst, Joseph Simmons and Cade Massey found: people do not like to use an algorithm that they have seen making a mistake, even if they themselves are worse. But if they may change its result, <b>even only a little</b>, they use it much more often. {{dsm}}</p>
+<p>So a lock can cost more than the changes: people stop using the list, and order from their notebook. We need rules that keep the valuable changes, make the useless ones rare, and leave people a voice:</p>
 <ol><li>Small changes below 10% are not possible. They cost time, and bring nothing.</li>
 <li>Each change needs a <b>reason</b> from a short list: promotion, customer, supplier, other.</li>
 <li>The machine keeps its own number, too. After four weeks, both are compared, for each reason, not for each person.</li>
@@ -150,30 +150,30 @@ $$w_{\text{person}} = \frac{\sigma_m^2}{\sigma_m^2 + \sigma_p^2}$$
 <div data-ask="14"></div>` },
     { id: 'drill5', lens: 'sc', title: 'Practice: people and machines', html: '<div data-drills="19-22"></div>' },
     { id: 'tools', lens: 'tech', title: 'What is an AI agent?', html: R`
-<p>A language model continues a text (T17). It has read a lot, and it writes well. But alone, it cannot look into your warehouse, and it calculates badly. So people give it <b>tools</b>: a database, a Python console, a solver, the order system. Then the program works in a circle:</p>
+<p>There is a new colleague, and you should judge him with the same calm. What is an AI agent? A language model continues a text (T17). It has read a lot, and it writes well. But alone, it cannot look into your warehouse, and it calculates badly. So people give it <b>tools</b>: a database, a Python console, a solver, the order system. Then the program works in a circle:</p>
 <ol><li>The model reads the task and everything that has happened so far.</li>
 <li>It chooses a tool and writes the command.</li>
 <li>The program runs the command, and gives the result back to the model.</li>
 <li>Again, until the model says "finished".</li></ol>
-<p>This is called an [[AI agent::A language model that chooses and uses tools in a loop until a task is finished]]. For your work, it is a new kind of colleague: very fast, polite, well read, and sometimes confidently wrong.</p>
-<p>What is it good at in our field? Researchers train models to turn a text ("We have three plants, and each one can …") into an optimization model with code. One such work appeared in <i>Operations Research</i> in 2025. {{olm}} The numbers become better every year, so we do not print them here. But the shape of the result stays the same: <b>often right, and wrong without a warning</b>.</p>
+<p>This is called an [[AI agent::A language model that chooses and uses tools in a loop until a task is finished]]. It is very fast, polite, well read, and sometimes confidently wrong.</p>
+<p>What is it good at in our field? Researchers train models to turn a text ("We have three plants, and each one can …") into an optimization model with code. One such work appeared in <i>Operations Research</i> in 2025. {{olm}} The numbers become better every year, so we do not print them here. But the shape of the result stays the same: <b>often right, and wrong without a warning</b>. You know such colleagues. All models of this lesson are like this.</p>
 <p>So divide the work as follows. The language model <b>translates</b>: from a question to a query, from a text to a model, from numbers to a sentence. The <b>calculation</b> is done by tools that you can test: SQL, Python, a solver. Never ask a language model for a sum that a computer can calculate.</p>
 <div data-ask="15"></div>` },
     { id: 'chain', lens: 'math', title: 'Twenty steps', html: R`
-<p>An agent is right in 95% of its steps. This sounds excellent. But a job has 20 steps, and one wrong step spoils the result. If the mistakes are independent:</p>
+<p>"Often right": how often is often enough? An agent is right in 95% of its steps. This sounds excellent. But a job has 20 steps, and one wrong step spoils the result. Guess how many jobs are right. If the mistakes are independent:</p>
 $$0.95^{20} = 0.36$$
 <p>Two of three jobs are wrong. With 99% per step, it is 82%. This is the rolled yield of S14: a chain of good steps is not a good chain.</p>
-<p>What helps? A check after each step that finds a share $c$ of the mistakes, and lets the step be repeated. Then the chance that a step is wrong <b>and</b> accepted is</p>
+<p>What helps? You could wait for a better model. Or you could do what factories do, and put a check after each step. It finds a share $c$ of the mistakes, and lets the step be repeated. Then the chance that a step is wrong <b>and</b> accepted is</p>
 $$q = \frac{(1 - p)(1 - c)}{1 - (1 - p)\,c}$$
-<p>(The step ends right with probability $p$, wrong and unseen with $(1-p)(1-c)$, or begins again with $(1-p)c$. The denominator is the geometric series of T3.) With $p = 0.95$ and $c = 0.9$: $q = 0.0052$, and $(1 - q)^{20} =$ <b>90%</b>.</p>
+<p>(The step ends right with probability $p$, wrong and unseen with $(1-p)(1-c)$, or begins again with $(1-p)c$. The denominator is the geometric series of T2.) With $p = 0.95$ and $c = 0.9$: $q = 0.0052$, and $(1 - q)^{20} =$ <b>90%</b>.</p>
 <p>At the ends, the formula says what it should. A check that finds nothing, $c = 0$, leaves $q = 1 - p$: you have only lost time. A perfect check, $c = 1$, gives $q = 0$, even with a bad worker. He only needs more attempts.</p>
 <div data-fig="chain"></div>
 <p>Compare: to reach 90% without a check, each step must be right with 99.5%. That would be a model with ten times fewer mistakes. The check is often much easier to build than the better model. And it is <b>your</b> part of the work.</p>
 <div data-run="7"></div>
 <div data-ask="16"></div>` },
     { id: 'proof', lens: 'tech', title: 'It is easier to check than to solve', html: R`
-<p>Here is the best news of the lesson. In operations research, many problems are <b>hard to solve and easy to check</b>. A route for 100 customers is hard to find. But to check if it visits everybody, and to add up the kilometers, takes one second. So you do not have to trust the author.</p>
-<p>What can you check in a plan that somebody gives you?</p>
+<p>Can you really build such checks? For a poem, it would be hard. In operations research, you are lucky: many problems are <b>hard to solve and easy to check</b>. A route for 100 customers is hard to find. But to check if it visits everybody, and to add up the kilometers, takes one second. So you do not have to trust the author, whether he is an agent, a consultant or a student.</p>
+<p>What can you check in a plan that somebody gives you? Begin with what a computer can do, and end with what only you can do:</p>
 <ol><li><b>Is it allowed?</b> Put it into every constraint, one after the other, with your own data.</li>
 <li><b>Is the value right?</b> Calculate the cost again.</li>
 <li><b>How good is it?</b> Compare with a bound: the relaxation (R4) or the dual (R3). "At most 2% above the bound" is a proof, whoever found the plan.</li>
@@ -182,9 +182,9 @@ $$q = \frac{(1 - p)(1 - c)}{1 - (1 - p)\,c}$$
 <div data-run="8"></div>
 <div data-ask="17"></div>` },
     { id: 'limit', lens: 'sc', title: 'What may it do alone?', html: R`
-<p>Reading is harmless. Writing is not. Before an agent (or a new colleague!) gets a key, sort all actions by one question: <b>can it be undone?</b></p>
+<p>A checked plan is still only text. At some point, somebody presses the button. May the agent do it alone? Reading is harmless. Writing is not. Before an agent (or a new colleague!) gets a key, sort all actions by one question: <b>can it be undone?</b></p>
 ${tab(['Action', 'Example', 'Rule'], [['Read', 'Look at stock and sales', 'Alone. But only the data that the task needs'], ['Prepare', 'Write an order as a draft', 'Alone. A person sends it'], ['Small and reversible', 'Order 20 bags', 'Alone, below a limit in pounds, with a daily sum'], ['Large, or not reversible', 'Pay, delete, write to customers', 'Never alone']])}
-<p>And where is the limit in pounds? Calculate it. A review costs $r$. A line is wrong with probability $p$, and a wrong line costs a share $s$ of its value $v$. The review is worth it if $p \cdot s \cdot v > r$:</p>
+<p>And where is the limit in pounds in the third line? Calculate it. A review costs $r$. A line is wrong with probability $p$, and a wrong line costs a share $s$ of its value $v$. The review is worth it if $p \cdot s \cdot v > r$:</p>
 $$v^* = \frac{r}{p\, s}$$
 <p>With 4 pounds, 2% and one half: 400 pounds. Of the 1,000 lines of one Monday, <b>121</b> need a person. They contain most of the money.</p>
 <div data-run="9"></div>
@@ -192,23 +192,23 @@ $$v^* = \frac{r}{p\, s}$$
 <div data-ask="18"></div>` },
     { id: 'drill6', lens: 'math', title: 'Practice: steps, checks, limits', html: '<div data-drills="23-26"></div>' },
     { id: 'spiral', lens: 'math', title: 'The model that eats its own cooking', html: R`
-<p>Until now, the world gave the data, and the model learned. But your model <b>acts</b>. Its orders decide what is on the shelf, and the shelf decides what can be sold. Next month, the model learns from these sales.</p>
-<p>A product with a demand of 100 a week, sometimes 70, sometimes 130. The rule: order the average of the sales. In a week with a demand of 130, only 100 are sold. In a week with 70, 70 are sold. So the average of the sales is <b>below</b> the average of the demand: 88. Next time, order 88. Then the sales are lower again …</p>
+<p>We have watched the file, the model, the people and the agents. One danger is left, and none of our alarms will see it. Until now, the world gave the data, and the model learned. But your model <b>acts</b>. Its orders decide what is on the shelf, and the shelf decides what can be sold. Next month, the model learns from these sales.</p>
+<p>A product with a demand of 100 a week, sometimes 70, sometimes 130. The rule: order the average of the sales. It sounds harmless. In a week with a demand of 130, only 100 are sold. In a week with 70, 70 are sold. So the average of the sales is <b>below</b> the average of the demand: 88. Next time, order 88. Then the sales are lower again …</p>
 <p>Press "Other luck" a few times. Does the line ever come back by itself?</p>
 <div data-fig="spiral"></div>
 <p>After two years, the shop orders <b>49</b> on average over many tries, half of the demand. (A single try, as in the picture, can end somewhat higher or lower.) The demand has never changed! And the cruel part: during these two years, the forecast error became <b>smaller</b>. If you order very little, you sell exactly what you ordered. The dashboard is green, and the business dies.</p>
 <p>With 20% on top, the circle stops at 110. This is one more reason for the quantile of R12: it keeps the shelf open for the truth. The best repair is to write down the <b>wishes</b>, not only the sales. (In a web shop: how often was a sold-out product clicked?)</p>
-<p>Such circles are everywhere. A route planner sends all trucks to the empty road. A supplier with a bad score gets only the difficult orders. Always ask: <b>does my model change the data from which it will learn?</b></p>
+<p>You can find such circles in other places, too. A route planner sends all trucks to the empty road. A supplier with a bad score gets only the difficult orders. Always ask: <b>does my model change the data from which it will learn?</b></p>
 <div data-run="10"></div>
 <div data-ask="19"></div>` },
     { id: 'ladder', lens: 'sc', title: 'The bad day', html: R`
-<p>One Monday, nothing works. This is not a question of "if". So prepare a ladder, from the best rule down to the simplest one, and write on each step what it costs:</p>
+<p>With all these guards, one Monday nothing will work. This is not a question of "if". So prepare a ladder, from the best rule down to the simplest one, and write on each step what it costs. You have already measured most of the numbers:</p>
 ${tab(['Step', 'What you need', 'Costs more than normal, pounds a year if it stayed so'], [['1. The model, trained this month', 'Everything', ''], ['2. The old model from the drawer', 'Fresh data', '2,600'], ['3. The model with last week\'s data', 'The model', '35,700'], ['4. Smoothing × 1.3', 'Fresh data, one cell in a spreadsheet', '54,000'], ['5. Smoothing × 1.3 with last week\'s data', 'A printed list', '98,000']])}
 <p>One bad Monday of step 4 costs about 4,000 pounds. This is no catastrophe. An order that does not go out at all, or one from a file with shifted rows, is one. So the rule for the night shift is short: <b>if the guard shouts, go down one step. Do not repair the model at six in the morning.</b></p>
-<p>And practise it. Twice a year, on a quiet Monday, switch the model off on purpose. You will find out that the password for step 4 has expired.</p>
+<p>And practise it. Twice a year, on a quiet Monday, switch the model off on purpose. You may find out that the password for step 4 has expired.</p>
 <div data-ask="20"></div>` },
     { id: 'card', lens: 'tech', title: 'One page for each model', html: R`
-<p>Large companies have hundreds of models. Nobody knows all of them. So each one gets a page:</p>
+<p>All of this must not live in your head only, because of the colleague from the first section who has a new job. A large company has many models, and nobody knows all of them. So each one gets a page. It answers the questions that somebody will ask on Monday number 57:</p>
 <ol><li><b>What for?</b> Which decision does it change, who makes it, how often?</li>
 <li><b>Owner.</b> One name, not a department. And who does it in August?</li>
 <li><b>Data.</b> Which tables, until when, which checks?</li>
@@ -216,10 +216,11 @@ ${tab(['Step', 'What you need', 'Costs more than normal, pounds a year if it sta
 <li><b>Limits.</b> What must it not be used for?</li>
 <li><b>Bad day.</b> The ladder.</li>
 <li><b>End.</b> When do we switch it off?</li></ol>
-<p>The last point is forgotten most often. A model has costs: data, checks, meetings, one person who understands it. If the simple rule is as good for two quarters, retire the model with a small party. It has not failed. The world has become simpler, or your business has.</p>
-<p>And with this, you have come full circle. S1 asked: what is a supply chain? A chain of decisions under uncertainty. You can now describe them, calculate them, test them, and keep them alive. What is missing is the last test: a piece of science, done by you, that others can check.</p>
+<p>The last point is easily forgotten. A model has costs: data, checks, meetings, one person who understands it. If the simple rule is as good for two quarters, retire the model with a small party. It has not failed. The world has become simpler, or your business has.</p>
+<p>And with this, you are back where you began. S1 asked: what is a supply chain? A chain of decisions under uncertainty. You can now describe them, calculate them, test them, and keep them alive. What is missing is the last test: a piece of science, done by you, that others can check.</p>
 <div data-ask="21"></div>` },
     { id: 'answers', lens: 'sc', title: 'Three letters', html: R`
+<p>Three letters. Each writer has found one good idea, and wants to use it without looking at the others.</p>
 <p>The head of IT: "We will train all 40 models new every night. Then they are always fresh. The monitoring project is cancelled, we do not need it any more."</p>
 <div data-essay="0"></div>
 <p>The head of purchasing: "The study is clear: people make the forecasts worse. From Monday on, nobody may change the list." Use the numbers of our 1,224 changes.</p>
