@@ -24,18 +24,20 @@ Lessons.p6 = { code: 'P6', title: 'Project: a rule for a whole year', lead: 'The
   sections: [
   { id: 'brief', lens: 'sc', title: 'The assignment', html: R`
 <p>Mr. Hall from project 5 writes again. {{rt2}} "Your order list works, but you have calculated with a lie, and it was mine. I told you that the goods come <b>at once</b>. They do not. They come by ship. An order from today is on the shelf in five weeks. Or in nine! Ms. Green therefore keeps goods for ten weeks. In autumn, the shelves are empty all the same. Please tell me <b>which rule we should use</b>, all year long. And tell me <b>how sure you are</b>. The bank has asked."</p>
-<p>You call, ask, and write down:</p>
+<p>One word in his letter has changed since project 5. There he wanted to know how to order next Monday. Now he wants a <b>rule</b>, something that works on every Monday, also on those that nobody has seen. You call, ask, and write down:</p>
 ${tab(['', ''], [['Ship', 'Every fourth Monday, one order for all products. All goods of one order travel on one ship'], ['Travel', 'Three weeks at sea, and then a wait in front of the harbour. There is a list of the last 40 ships'], ['Plane', 'Ms. Green has used it twice: "terribly expensive". It leaves every Monday, arrives after one week, and costs 15% of the price of the goods'], ['One piece too few', 'The sale is lost: 40% of the price'], ['One piece on the shelf', '2.5% of the price for each week'], ['Each line on an order', '5 pounds for unpacking and booking'], ['Today', 'Order until there are goods for ten weeks, on the shelf and on the ships together']])}
 <p>The sales are real, from the same 1,000 products. The people, the ships, the plane and the costs are invented.</p>
-<p>Before you calculate anything, use R11: what is decided <b>now</b>, and what can wait? The ship order is made now, for weeks that nobody can see. The plane can wait until you see the hole. You will need both.</p>
+<p>Before you calculate anything, use R11: what is decided <b>now</b>, and what can wait? The ship order is made now, for weeks that nobody can see. The plane can wait until you see the hole. You will need both, and you will need them in this order.</p>
 <div data-ask="0"></div>` },
   { id: 'ships', lens: 'data', title: '1. How long must an order last?', html: R`
+<p>You cannot build a rule before you know what it has to bridge. Ask the list of the 40 ships.</p>
 <div data-run="0"></div>
-<p>The average trip takes 5.6 weeks. But the order of today must not last for 5.6 weeks. It must last until the <b>next</b> order arrives. That is one trip and four more weeks: <b>9.6 weeks</b>. This is the "ten weeks" of Ms. Green, and you know it from S7: the lead time and the time between two orders.</p>
+<p>The average trip takes 5.6 weeks. It is tempting to order for 5.6 weeks. But the order of today must not last until its own ship arrives. It must last until the <b>next</b> order arrives, because before that, nothing can help you. That is one trip and four more weeks: <b>9.6 weeks</b>. This is the "ten weeks" of Ms. Green, and you know it from S7: the lead time and the time between two orders. She has never read the formula. She has learned it from empty shelves.</p>
 <p>One of five ships is later than six weeks. And if a ship is late, it is late for <b>all</b> products at the same time. Remember the consultant in R11, who drew everything separately? Here, he would draw 1,000 different travel times for one ship, and every bad day would disappear in the average. In our simulation, one ship gets one travel time.</p>
 <div data-ask="1"></div>` },
   { id: 'six', lens: 'math', title: '2. Six weeks by hand', html: R`
-<p>Before you write a simulator, do its work once with a pencil. One product with a price of 10 pounds. On the shelf: 30 pieces. On a ship: 20, arriving in week 3. The rule wants 70 pieces, on the shelf and on the ships together. A new order travels for 4 weeks. Order days are the weeks 1 and 5.</p>
+<p>A rule for the whole year, late ships, lost sales, 1,000 products that share a ship: no formula of this course can hold all of it. So we will simulate. But before you write a simulator, do its work once with a pencil. Only then will you know what the program should do.</p>
+<p>One product with a price of 10 pounds. On the shelf: 30 pieces. On a ship: 20, arriving in week 3. The rule wants 70 pieces, on the shelf and on the ships together. A new order travels for 4 weeks. Order days are the weeks 1 and 5. Cover the table, and fill in the first two weeks yourself.</p>
 ${tab(['Week', 'Arrives', 'Ordered', 'Demand', 'Sold', 'Missing', 'Shelf on Sunday'], [['1', '', '70 − 30 − 20 = 20', '12', '12', '', '18'], ['2', '', '', '20', '18', '2', '0'], ['3', '20', '', '15', '15', '', '5'], ['4', '', '', '8', '5', '3', '0'], ['5', '20', '70 − 20 = 50', '11', '11', '', '9'], ['6', '', '', '10', '9', '1', '0']])}
 <p>Six pieces are missing: $6 \cdot 0.40 \cdot 10 = 24$ pounds. On the Sundays, there are $18 + 5 + 9 = 32$ pieces: $32 \cdot 0.025 \cdot 10 = 8$ pounds.</p>
 <p>The order of the steps inside a week is a decision, too. Here: the ship is unloaded, then you order, then the customers come, and on Sunday you count. If you change it, the numbers change. Write it down in one sentence, so that everybody can check it.</p>
@@ -44,104 +46,106 @@ ${tab(['Week', 'Arrives', 'Ordered', 'Demand', 'Sold', 'Missing', 'Shelf on Sund
 <p>The picture shows the same steps for three real products, over 40 weeks. Look at the doormat in autumn: Ms. Green orders what she has sold in the last eight weeks. In summer, that was nearly nothing. (Did nobody want doormats in August, or was the shelf of the real shop empty? The data cannot say. It is the warning of project 5.)</p>
 <div data-ask="2"></div>` },
   { id: 'trust', lens: 'tech', title: '3. May you believe it?', html: R`
-<p>The file <code>warehouse.py</code> does the same for 1,000 products, in a few milliseconds. A simulator always gives a number. It never says "this is wrong". So test it before you use it (R9):</p>
+<p>The file <code>warehouse.py</code> does the same for 1,000 products, in a few milliseconds. It is wonderful, and it is dangerous. A simulator always gives a number. It never says "this is wrong". All decisions of this project will stand on it, so test it before you use it (R9):</p>
 <ol><li><b>By hand.</b> The six weeks above. ✓</li>
 <li><b>Nothing disappears.</b> Pieces at the beginning + everything that arrived − everything that was sold = pieces at the end.</li>
 <li><b>Extremes.</b> If you want 0 pieces, all sales are lost in the end. If you want a million, nothing is missing, and the shelf costs a fortune.</li>
 <li><b>The future is locked.</b> A rule for Monday $t$ sees only weeks up to $t$. All forecasts were trained in this way.</li></ol>
-<p>Two more rules for a fair fight. The first six weeks do not count, because in them everybody lives from old ships that somebody else has ordered (the warm-up of R9). We work with the <b>14 weeks from 11 April to 17 July 2011</b>. The 20 weeks from 18 July to 4 December go into the <b>envelope</b>.</p>
+<p>Now a fair fight needs two more rules. The first six weeks do not count, because in them everybody lives from old ships that somebody else has ordered (the warm-up of R9). We work with the <b>14 weeks from 11 April to 17 July 2011</b>. The 20 weeks from 18 July to 4 December go into the <b>envelope</b>.</p>
 <p>And every rule meets the <b>same ships</b>. We draw 20 possible years of ships from the list, and each rule must live through all of them. Then no rule wins because it had the better weather. (Common random numbers, R9.)</p>
 <div data-ask="3"></div>` },
   { id: 'cover', lens: 'sc', title: '4. Ms. Green', html: R`
-<p>Her rule is the most popular one in the world: "Keep goods for ten weeks." In the language of the project: wanted stock = 10 times the usual week, and the usual week is the average of the last eight. As in project 5, first give the simple rule its best number.</p>
+<p>The first candidate is the rule that you want to replace. Treat it with respect. It is easy to understand, and it is used in many warehouses: "Keep goods for ten weeks." In the language of the project: wanted stock = 10 times the usual week, and the usual week is the average of the last eight. As in project 5, first give the simple rule its best number. You expect 10, or perhaps 9.6.</p>
 <div data-run="2"></div>
-<p>With <b>eight</b> weeks, the bill falls from 225,000 to <b>217,000 pounds</b>. This is less than 9.6, although every ship needs 9.6! In spring, the sales were flat, and the shelf is expensive. Keep this in mind. We will meet the same surprise with the new rule.</p>
+<p>With <b>eight</b> weeks, the bill falls from 225,000 to <b>217,000 pounds</b>. This is less than 9.6, although every ship needs 9.6! In spring, the sales were flat, and the shelf is expensive. It pays to run out sometimes. Keep this in mind. We will meet the same surprise with the new rule, and there it will be larger.</p>
 <div data-ask="4"></div>` },
   { id: 'book', lens: 'math', title: '5. The textbook', html: R`
-<p>S7 gave you a formula. Mean demand until the next ship, and a safety stock on top. With uncertain ships, two variances are added:</p>
+<p>The second candidate comes from this course. "Eight weeks for everything" treats a steady product and a wild one in the same way. S7 can do better. It gave you a formula: the mean demand until the next ship, and a safety stock on top. With uncertain ships, two variances are added:</p>
 $$\text{wanted} = m H + z \sqrt{H \sigma^2 + m^2 \sigma_L^2}, \qquad H = 5.6 + 4 = 9.6$$
 <div data-run="3"></div>
-<p>The formula <b>loses</b> against Ms. Green, with every $z$: 246,000 pounds without any safety stock, and 296,000 with the famous 80%. Is S7 wrong? No. The formula needs a world that stands still: the same mean, the same variance, every week. This shop does not stand still. We look back at 26 weeks, and in April this includes the last Christmas. The mean is too high, and the variance is much too high.</p>
+<p>The formula <b>loses</b> against Ms. Green, with every $z$: 246,000 pounds without any safety stock, and 296,000 with the famous 80%. Is S7 wrong? The proof was right, and the numbers are calculated correctly. So look at the conditions. The formula needs a world that stands still: the same mean, the same variance, every week. This shop does not stand still. We look back at 26 weeks, and in April this includes the last Christmas. The mean is too high, and the variance is much too high.</p>
 <p>A formula is a promise with conditions. In the exam, the conditions are printed in the question. In a company, you must check them yourself.</p>
 <div data-ask="5"></div>` },
   { id: 'ten', lens: 'data', title: '6. A forecast for ten weeks', html: R`
-<p>Now the new rule. The trees of R12, trained again, but for the next <b>ten</b> weeks and not for four. (Ten is 9.6, rounded up.) They give four levels for each product: 35%, 50%, 65% and 80%. It has been done for you for all ten order days, always only with the weeks before.</p>
+<p>The textbook has failed because it looked back. So the new rule must look forward. We take the trees of R12, trained again, but for the next <b>ten</b> weeks and not for four. (Ten is 9.6, rounded up.) They give four levels for each product: 35%, 50%, 65% and 80%. It has been done for you for all ten order days, always only with the weeks before.</p>
 <p>First question, before any order: is the promise true?</p>
 <div data-run="4"></div>
 <p>Promised 50%, reached 51%. Promised 80%, reached 80%. The curve is honest (R12). We can only check three Mondays, because the ten weeks of the later ones reach into the envelope.</p>
 <div data-ask="6"></div>` },
   { id: 'level', lens: 'math', title: '7. 80%, says the formula', html: R`
-<p>Which level do you order? R12 has the answer: a missing piece costs 40, a piece too many waits four weeks and costs $4 \cdot 2.5 = 10$. So $\frac{40}{40 + 10} = 80\%$. The curve is honest. The prices are clear. Nothing can go wrong.</p>
+<p>An honest curve and clear prices: now you only have to read the order. Which level? R12 has the answer. A missing piece costs 40, a piece too many waits four weeks and costs $4 \cdot 2.5 = 10$. So $\frac{40}{40 + 10} = 80\%$. Nothing can go wrong.</p>
 <div data-run="5"></div>
 <p>Before you look at the bars, go once through the reasons for 80% again. Is there a word in them that is not true for a shelf that lives for years?</p>
 <div data-fig="level"></div>
-<p>The best level lies near <b>50 to 60%</b>. At 80%, the bill is 249,000 pounds, 37,000 more than at 50%. The formula is wrong, although both of its inputs are right!</p>
+<p>The best level lies near <b>50 to 60%</b>. At 80%, the bill is 249,000 pounds, 37,000 more than at 50%. The formula is wrong, although both of its inputs are right! This is worse than the failure of the textbook. There, the data did not fit. Here, everything seems to fit.</p>
 <div data-ask="7"></div>` },
   { id: 'oneway', lens: 'math', title: '8. You can order, but you cannot un-order', html: R`
-<p>Why? The formula was made for <b>one</b> order: a coat, a Christmas tree. After the season, everything begins again from zero. But our orders form a chain. What is too much today is still there next month.</p>
-<p>This would be no problem if the next order simply became smaller. For most products, it does. But forecasts change. In March, the model says 500 for a product, and you order up to 500. In April, it has learned more, and says 300. You cannot order minus 200. The 200 pieces wait, not for four weeks, but until they are sold, perhaps for half a year. If the forecast moves up, you follow. If it moves down, you cannot. <b>The street has only one direction.</b> And the higher the level, the more often you are above the next target.</p>
+<p>So the mistake must be in the question itself. The formula was made for <b>one</b> order: a coat, a Christmas tree. After the season, everything begins again from zero. The word that is not true is "four weeks". Our orders form a chain. What is too much today is still there next month.</p>
+<p>You may answer: "Then the next order simply becomes smaller, and all is well." For most products, this is so. But forecasts change. In March, the model says 500 for a product, and you order up to 500. In April, it has learned more, and says 300. You cannot order minus 200. The 200 pieces wait, not for four weeks, but until they are sold, perhaps for half a year. If the forecast moves up, you follow. If it moves down, you cannot. <b>The street has only one direction.</b> And the higher the level, the more often you are above the next target.</p>
 <p>The program has shown it for one Monday: at 80%, there are goods for 68,000 pounds more than wanted, at 50% for 19,000. So a piece too many costs much more than 10% of its price, and the right level is lower.</p>
-<p>You could now build a better formula. Bellman (R10) would do it for one product. For 1,000 products with moving forecasts, the honest way is shorter: <b>take the form from the theory, and the number from the simulation.</b></p>
+<p>You could now build a better formula. Bellman (R10) would do it for one product. For 1,000 products with moving forecasts, the honest way is shorter: <b>take the form from the theory, and the number from the simulation.</b> The theory has told us to order up to a level of the curve. The simulation tells us which one.</p>
 <p>Between 50% and 60%, the bill is almost the same. We take <b>50%</b>, because it needs less money on the shelf.</p>
 <div data-ask="8"></div>` },
   { id: 'plane', lens: 'sc', title: '9. The second chance', html: R`
-<p>So far, the ship decides everything, ten weeks in advance. Now the plane. It is six times as expensive as a week on the shelf. But it has one great advantage: you use it only when you <b>see</b> the hole.</p>
+<p>At 50%, the shelf will often be empty before the next ship. Can we do something then? So far, the ship decides everything, ten weeks in advance. Now the plane. It is six times as expensive as a week on the shelf. But it has one great advantage: you use it only when you <b>see</b> the hole. It is the second stage of R11.</p>
 <p>When does a flight pay? A missing piece costs 40, a flight 15. So a flight pays if the piece will be needed with a chance of more than $\frac{15}{40}$, about 38%, a little more with the week on the shelf. So do not wait for the empty shelf. Fly as soon as the next two weeks look bad: if there is less on the shelf than $k$ times two usual weeks, fill it up to there.</p>
 <div data-run="6"></div>
-<p>With $k = 0.8$, the bill falls from 212,000 to <b>203,000 pounds</b>. 19,000 pounds go to the airline, and 37,000 pounds of sales are saved. The "terribly expensive" plane is cheap, because it carries only what is needed.</p>
-<p>And did you see the last line? Ms. Green's old rule, with planes, reaches 208,000. Without any forecast, without any tree.</p>
+<p>With $k = 0.8$, the bill falls from 212,000 to <b>203,000 pounds</b>. 19,000 pounds go to the airline, and 37,000 pounds of sales are saved. The "terribly expensive" plane is cheap, because it carries only what is needed. Ms. Green was right about the price of a flight, and wrong about the price of a rule with flights.</p>
+<p>And did you see the last line? Her old rule, with planes, reaches 208,000. Without any forecast, without any tree. An honest analyst does not hide this line.</p>
 <div data-ask="9"></div>` },
   { id: 'choose', lens: 'sc', title: '10. Write down your rule', html: R`
-<p>Before the envelope, write your rule in four lines, so that Ms. Green could do it without you. Then your expectation. For example:</p>
+<p>You have everything that the working weeks can teach. Before the envelope, write your rule in four lines, so that Ms. Green could do it without you. If you cannot say it in four lines, it is not a rule yet. For example:</p>
 <ol><li>Every fourth Monday: for each product, order by ship until shelf and ships together reach the 50% forecast for ten weeks.</li><li>Every Monday: if the shelf and the arrivals of the next week are below 0.8 times two usual weeks, fly the rest.</li><li>No flight if it saves less than the 5 pounds of its line.</li><li>If the forecast is missing: the sales of the last eight weeks.</li></ol>
-<p>In the working weeks, the new rule was only 2% better than Ms. Green without planes, and 7% with planes. What do you expect in autumn: more, or less?</p>
+<p>Then write down your expectation. In the working weeks, the new rule was only 2% better than Ms. Green without planes, and 7% with planes. What do you expect in autumn: more, or less? And why?</p>
 <div data-essay="0"></div>
 <div data-ask="10"></div>` },
   { id: 'envelope', lens: 'data', title: '11. The envelope', html: R`
+<p>Twenty weeks, from 18 July to 4 December. No rule and no number has ever seen them.</p>
 <div data-run="7"></div>
 <div data-fig="rules"></div>
-<p>Ms. Green: 398,000 pounds in 20 weeks. The textbook: 399,000. The new rule with ships only: 363,000. With planes: <b>336,000</b>. This is 62,000 pounds less, 16%. Of 100 pounds that the customers want to spend, the shop now gets 80. Before, it was 60.</p>
+<p>Ms. Green: 398,000 pounds in 20 weeks. The textbook: 399,000. The new rule with ships only: 363,000. With planes: <b>336,000</b>. This is 62,000 pounds less, 16%. Of 100 pounds that the customers want to spend, the shop now gets 80. Before, it was 60. In spring, looking back was nearly as good as looking forward. In autumn it is not.</p>
 <p>And the most useful line of the table is a small one. <b>Ms. Green with planes: 363,000.</b> Planes without a forecast save as much as a forecast without planes, 35,000 pounds each. But the planes can begin <b>next Monday</b>, with her own rule and a pocket calculator.</p>
 <p>The two wins cannot be added: $35 + 35 = 70$, but together they save only 62. A better ship order leaves less work for the plane.</p>
 <div data-ask="11"></div>` },
   { id: 'luck', lens: 'data', title: '12. Three kinds of luck', html: R`
-<p>"How sure are you?", asks the bank. Do not answer with one number. There are three different kinds of luck in your result:</p>
+<p>"How sure are you?", asks the bank. It is the best question of the whole letter. Do not answer with one number. There are three different kinds of luck in your result, and they behave differently:</p>
 <ol><li><b>The ships.</b> Your 20 years could be lucky ones. This can be simulated: take 200.</li>
 <li><b>The products.</b> With other products of the same kind, the win would be different. Draw them again (T10).</li>
 <li><b>The autumn.</b> There was only one. No computer can draw another one for you.</li></ol>
 <div data-run="8"></div>
 <div data-fig="luck"></div>
-<p>In all 200 years of ships, the new rule is better, by at least 50,000 pounds. With the luck of the products, the win lies between 45,000 and 89,000. And look at the bad years: the average of the worst tenth falls from 444,000 to 362,000 pounds. The plane is also an <b>insurance</b>: the bills of the new rule lie much closer together.</p>
+<p>In all 200 years of ships, the new rule is better, by at least 50,000 pounds. With the luck of the products, the win lies between 45,000 and 89,000. And look at the bad years: the average of the worst tenth falls from 444,000 to 362,000 pounds. This is the CVaR of R11, and the bank will like it more than the mean. The plane is also an <b>insurance</b>: the bills of the new rule lie much closer together.</p>
 <p>For the third kind, there is only a sentence. Write it on the page: "We have tested one autumn. If the next one is very different, the numbers change."</p>
 <div data-ask="12"></div>` },
   { id: 'strike', lens: 'sc', title: '13. Break your own rule', html: R`
-<p>Somebody will ask: "And if there is a strike in the harbour?" Be faster. Test it before the meeting.</p>
+<p>All these years of ships came from the list of the last 40. What is not in the list cannot come out of the computer. Somebody will ask: "And if there is a strike in the harbour?" Be faster. Break your own rule before the meeting.</p>
 <div data-run="9"></div>
 ${tab(['20 weeks, 1,000 pounds', 'Normal', 'One ship: 13 weeks', 'Demand + 30%', 'All ships: 4 weeks'], [['Ms. Green', '398', '410', '529', '368'], ['New, ships only', '363', '384', '480', '332'], ['New, with planes', '<b>336</b>', '<b>346</b>', '<b>439</b>', '<b>318</b>']])}
-<p>The new rule stays the best one in every test. The strike costs it 10,000 pounds. If the demand grows by 30% and no forecast has seen it, all rules suffer. The difference becomes even larger, because the planes see the growth after two weeks.</p>
+<p>The new rule stays the best one in every test. The strike costs it 10,000 pounds. If the demand grows by 30% and no forecast has seen it, all rules suffer. The difference becomes even larger, because the planes see the growth after two weeks. A forecast can be wrong for a whole season. A rule that looks at the shelf every Monday notices it.</p>
 <p>The last column is a gift for the next meeting with the shipping company. A ship that <b>always</b> needs four weeks is worth 18,000 pounds in 20 weeks, if you use the new rule. If the faster harbour costs less than this, take it. You know from R3 that such a number is worth more than a complaint.</p>
 <div data-ask="13"></div>` },
   { id: 'monday', lens: 'tech', title: '14. The first Monday', html: R`
-<p>What does Ms. Green see on Monday, 18 July? One table, two columns: ship and plane.</p>
+<p>Now leave the 200 years and think of one morning. What does Ms. Green see on Monday, 18 July? One table, two columns: ship and plane.</p>
 <div data-run="10"></div>
 <p>Look at the first line with human eyes. A set of baking cases: usually 100 or 200 a week, and now the model wants 4,600 for ten weeks. A real trend, or one large customer who will not come back (project 5)? The model cannot know. A telephone call can. So the list goes to Ms. Green, sorted by money, and she looks at the first 30 lines.</p>
+<p>And a rule must be looked after. The shelf in the computer can be wrong, the ships can become slower, the world can change. Each line of this plan watches one of these things:</p>
 ${tab(['When', 'What'], [['Every Monday, 7:30', 'Count check: is the shelf in the computer the shelf in the warehouse? Ten products by hand, each week others'], ['8:00', 'The plane list. Usually about 100 lines'], ['Every fourth Monday, 9:00', 'The ship list. Ms. Green looks at the first 30 lines. Each change gets one word as a reason'], ['When a ship arrives', 'Write down its travel time. After 20 ships, compare with the old list'], ['Every quarter', 'Play the last 13 weeks again, with the old rule and the new one. If the old rule wins twice, call me']])}
 <div data-ask="14"></div>` },
   { id: 'talk', lens: 'sc', title: '15. The lady from the bank', html: R`
-<p>Mr. Hall takes you to the bank. Ms. Diaz gives the shop its credit, and she has read many reports. For each of her sentences, choose the answer that you would give.</p>
+<p>Mr. Hall takes you to the bank. Ms. Diaz gives the shop its credit, and she has read many reports. She does not want to hear how the trees work. She wants to know what can go wrong, and whether you know it, too. For each of her sentences, choose the answer that you would give.</p>
 <div data-fig="talk"></div>
 <div data-essay="1"></div>` },
   { id: 'picture', lens: 'data', title: '16. One chart', html: R`
-<p>One chart fits on the page. It must show two things: how much is saved, and that lost sales are the largest part of the bill.</p>
+<p>One chart fits on the page. It must show two things: how much is saved, and that lost sales are the largest part of the bill. Two things are the limit. Everything else that you have found is true and interesting, and it stays at home.</p>
 <div data-run="11"></div>
 <div data-ask="15"></div>` },
   { id: 'write', lens: 'sc', title: '17. Write the page', html: R`
-<p>For Mr. Hall, at most 350 words, in English. The bank will read it, too.</p>
+<p>For Mr. Hall, at most 350 words, in English. The bank will read it, too. He asked two questions, "which rule" and "how sure". The page must answer both, and the first one in the first two sentences:</p>
 <ol><li>The answer in two sentences: which rule, from when on.</li><li>What it saves, and against what: 20 weeks of autumn, the same ships for all rules.</li><li>Two steps: planes from next Monday on, the forecast in one or two months. What each step brings alone, and both together.</li><li>How sure you are: ships, products, and the one autumn.</li><li>What happens in a strike.</li><li>What you do not know: sold is not wanted, the prices are estimates, and the price of the flight has only been asked twice.</li><li>What you need: one decision, a price list from the airline, and a date for the next look.</li></ol>
 <p>Numbers for the page, for the 20 autumn weeks: Ms. Green 398,000 pounds. With planes 363,000. New rule with ships only 363,000. New rule with planes 336,000. Worst tenth of the years: 444,000 before, 362,000 after.</p>
 <div data-fig="paper"></div>` },
   { id: 'grade', lens: 'sc', title: '18. Check yourself', html: R`
-<p>Read your page tomorrow morning, once, as Ms. Diaz. Then tick what is really there.</p>
+<p>Today you know too much to judge it. Read your page tomorrow morning, once, as Ms. Diaz. Then tick what is really there.</p>
 <div data-fig="rubric"></div>` }],
   mine: [[R`Explain it`, R`Explain to Ms. Green why the correct formula gave the wrong level. Use the sentence "you can order, but you cannot un-order", and one product as an example.`], [R`Use it`, R`Where in your life do you decide early and cheaply, and where late and expensively? Find one case in which a small late correction would allow you to plan less carefully at the beginning.`], [R`Doubt it`, R`Your result has three kinds of luck, and one of them cannot be simulated. Write the sentence that you would say to the bank about the third one, without hiding it and without making your work small.`]],
   asks: [

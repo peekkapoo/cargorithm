@@ -30,44 +30,46 @@ Lessons.r9 = { code: 'R9', title: 'Simulation', cpim: null,
     ['Does it tell the truth?', ['right', 'input', 'twin', 'letters', 'drill7'], 80, 'You will know the error that no computer can remove, and answer three letters.']],
   sections: [
     { id: 'three', lens: 'sc', title: 'Three parts, ten days each', html: R`
-<p>A machine needs three parts from three suppliers. All are ordered today. Each part takes <b>10 days</b> on average, sometimes 6, sometimes 17. When can you start to build? "In 10 days", says the plan.</p>
-<p>Let the computer try it. It throws three delivery times, takes the largest one (you need all three!), and writes it down. Then again, and again.</p>
+<p>A machine needs three parts from three suppliers. All are ordered today. Each part takes <b>10 days</b> on average, sometimes 6, sometimes 17. When can you start to build? "In 10 days", says the plan. It sounds so clear that nobody checks it.</p>
+<p>You could try to calculate it. But for this lesson, do something more childish. Let it happen, many times. The computer throws three delivery times, takes the largest one (you need all three!), and writes it down. Then again, and again.</p>
 <div data-fig="ready"></div>
-<p>The average is not 10 days, but <b>14.3</b>. After 10 days, everything is there in only 18% of the cases. Why? The assembly does not wait for the average part. It waits for the <b>latest</b> one. And the latest of three is rarely early.</p>
+<p>The average is not 10 days, but <b>14.3</b>. After 10 days, everything is there in only 18% of the cases. No supplier has broken a promise, each one keeps his average. Why does the plan fail? The assembly does not wait for the average part. It waits for the <b>latest</b> one. And the latest of three is rarely early.</p>
 $$E(\max(X_1, X_2, X_3)) \;&gt;\; \max(E(X_1), E(X_2), E(X_3))$$
-<p>If you put averages into a plan, you do not get the average of the plan. You have met this trap before: it is the inequality of Jensen from T2, in work clothes. The more parts, the worse. For 20 parts, it is hopeless to do this in your head. For the computer, it is one more number in the program.</p>
+<p>If you put averages into a plan, you do not get the average of the plan. You have met this trap before: it is the inequality of Jensen from T2, in work clothes. The more parts, the worse. For 20 parts, it is hopeless to do this in your head, and with holidays and strikes also on paper. For the computer, it is one more number in the program.</p>
+<p>This is the offer of this lesson. In R8 we had beautiful formulas, and the snack bar has shown us how fast the real world leaves them. Here we give up the formula and keep the world. The question will be what we lose.</p>
 <div data-run="0"></div>
 <div data-ask="0"></div>` },
     { id: 'throw', lens: 'math', title: 'How exact is a throw?', html: R`
-<p>This is the Monte Carlo method from T9. In 1946, the mathematician Stanislaw Ulam was ill and played solitaire. He wanted to know the chance to win, tried to calculate it, and gave up. Then he had a better idea: play a hundred games, and count. {{mul,eck}} Three years later the method had a name and a paper.</p>
-<p>You know its error. It is the standard error of a mean (T5, T10). With $n$ throws and the standard deviation $s$ of one throw:</p>
+<p>The first loss is easy to see: throw again, and you get another number. This is the Monte Carlo method from T9. In 1946, the mathematician Stanislaw Ulam was ill and played solitaire. He wanted to know the chance to win, tried to calculate it, and gave up. Then he had a better idea: play a hundred games, and count. {{mul,eck}} Three years later the method had a name and a paper.</p>
+<p>How much does the number shake? You know its error. It is the standard error of a mean (T5, T10). With $n$ throws and the standard deviation $s$ of one throw:</p>
 $$\text{error} = \frac{s}{\sqrt n}, \qquad\text{for a probability}\qquad \sqrt{\frac{p(1-p)}{n}}$$
 <p>With 10,000 throws, the 14.3 days have an error of $4.9/100 = 0.05$, and the 18% an error of 0.4 points. For half the error, you need four times as many throws.</p>
-<p>The error does not ask how complicated the inside is. Three suppliers or three hundred, with ships, strikes and holidays: always $s/\sqrt n$. This is the strength of simulation. Its weakness is the same: the error says <b>nothing</b> about whether the inside is right. Keep this in mind until Part 7.</p>
+<p>Now look at the formula and ask what is <b>not</b> in it. The error does not ask how complicated the inside is. Three suppliers or three hundred, with ships, strikes and holidays: always $s/\sqrt n$. This is the strength of simulation. Its weakness is hidden in the same place: the error says <b>nothing</b> about whether the inside is right. Keep this in mind until Part 7.</p>
 <div data-ask="1"></div>` },
     { id: 'make', lens: 'tech', title: 'Trucks from random numbers', html: R`
-<p>In D1 you wrote your first loop. With one more command, it can play with chance. A computer can only throw numbers $U$ between 0 and 1, all equally likely. Three ways lead from there to the real world:</p>
+<p>To let trucks come, we need trucks. In D1 you wrote your first loop. With one more command, it can play with chance. But a computer can only throw numbers $U$ between 0 and 1, all equally likely. How do you get from there to the real world? There are three ways, and each fits another situation:</p>
 <ul><li><b>Backwards through the curve</b> (T6): a gap is $-\ln(1 - U)/\lambda$.</li>
 <li><b>From your list:</b> you have 110 measured times? Take one of them by chance, and put it back. It needs no formula, and it keeps every strange long time.</li>
 <li><b>From parts:</b> four random gaps in a row give a sum with less variation. This is the gamma distribution with shape 4, with $c^2 = \frac14$.</li></ul>
-<p>And the rush hour? The rate $\lambda(t)$ changes all the time: 3 trucks an hour at night, 13 at nine o'clock. There is a beautiful trick with the name [[thinning::Make random arrivals with a changing rate: throw too many with the highest rate, and keep each one with the chance λ(t)/λmax]]. {{lws}} First throw <b>too many</b> trucks, 13 an hour, all day. Then ask each one at its time $t$: "Are you real?" It is, with the chance $\lambda(t)/13$. The others disappear.</p>
+<p>And the rush hour? The rate $\lambda(t)$ changes all the time: 3 trucks an hour at night, 13 at nine o'clock. The first way needs one fixed $\lambda$. You might take the $\lambda$ of the moment, throw a gap, and jump. But at 5:00, with a small rate, the gap may be long, and you jump over the beginning of the rush without seeing it.</p>
+<p>There is a beautiful trick with the name [[thinning::Make random arrivals with a changing rate: throw too many with the highest rate, and keep each one with the chance λ(t)/λmax]]. {{lws}} First throw <b>too many</b> trucks, 13 an hour, all day. Then ask each one at its time $t$: "Are you real?" It is, with the chance $\lambda(t)/13$. The others disappear.</p>
 <div data-fig="thin"></div>
 <p>Why is this right? In a tiny moment $h$, a truck is thrown with the chance $13h$, and it stays with the chance $\frac{\lambda(t)}{13}$. Together: $\lambda(t)\,h$. That is exactly what we want, at every moment. $\blacksquare$</p>
 <div data-run="1"></div>
 <div data-ask="2"></div>` },
     { id: 'drill1', lens: 'math', title: 'Practice: throws', html: '<div data-drills="0-4"></div>' },
     { id: 'clock', lens: 'tech', title: 'Nothing happens between two events', html: R`
-<p>How do you play a day in the yard? You could ask in every second: "Is somebody coming? Is somebody finished?" That is 32,400 questions for nine hours, and nearly always the answer is no.</p>
-<p>The good idea is this: between two events, <b>nothing changes</b>. So let the clock jump from one event to the next. You need only three things:</p>
+<p>We have arrivals and working times. Now the day must run. How do you play a day in the yard? You could ask in every second: "Is somebody coming? Is somebody finished?" That is 32,400 questions for nine hours, and nearly always the answer is no.</p>
+<p>The good idea is this: between two events, <b>nothing changes</b>. So nothing is lost if the clock jumps from one event to the next. What must the program know for such a jump? Only three things:</p>
 <ul><li>the [[state::Everything that you must know to continue: who waits, who is served, which machines are free]]: who waits, and which doors are free,</li>
 <li>a <b>clock</b>,</li>
 <li>a <b>list of future events</b>, in the order of time: "8:12 truck C comes", "8:20 truck A is finished".</li></ul>
 <p>Then repeat: take the first event from the list, set the clock, change the state, and write new events into the list. This is [[discrete-event simulation::The clock jumps from event to event. At each event the state changes, and new events are put on a list]]. Every large program for factories, ports and airports works like this.</p>
 <div data-fig="tape"></div>
-<p>Click through it slowly. When truck A comes, the door is free. So A starts at once, and <b>only now</b> we know when it will be finished. A new event is born. When B comes, the door is busy. B gets no event of its own. It just waits, until somebody else's event sets it free.</p>
+<p>Click through it slowly, and watch the list more than the trucks. When truck A comes, the door is free. So A starts at once, and <b>only now</b> we know when it will be finished. A new event is born. When B comes, the door is busy. B gets no event of its own. It just waits, until somebody else's event sets it free. This is the point that beginners get wrong: they want to know at the arrival of B when B will be finished. The program does not know it, and it does not need to know it yet.</p>
 <div data-ask="3"></div>` },
     { id: 'loop', lens: 'tech', title: 'The loop', html: R`
-<p>In Python, the list of events is a [[heap::A list that gives you its smallest element at once, also while new elements come in]]. You push events in any order, and it always gives you the earliest one.</p>
+<p>Now write it. The list must always give the earliest event, although new ones come in at any place. If you sort it each time, a long day becomes slow. In Python, the list of events is a [[heap::A list that gives you its smallest element at once, also while new elements come in]]. You push events in any order, and it always gives you the earliest one.</p>
 ${code(`events = [(time, what, who), ...]
 heapq.heapify(events)
 while events:
@@ -78,104 +80,106 @@ while events:
         ...
         heapq.heappush(events, (now + work, "done", who))`)}
 <p>Look at the last three lines. After <b>every</b> event, they ask the same question: "Can somebody start now?" Beginners write this check in two places, once for arrivals and once for departures, and forget one of them when they change something. Write it once, after the event.</p>
+<p>You see that the program is short. It has no formula, no $\rho$ and no Erlang. It only says what happens. All that we know about queues will come out of it by itself, and this is a reason to trust it, and a reason to test it.</p>
 <div data-run="2"></div>
 <div data-ask="4"></div>` },
     { id: 'known', lens: 'data', title: 'First test it where you know the answer', html: R`
-<p>Your program prints a number. Is it right? The worst answer is: "It looks reasonable." So before you use it for the unknown, use it for something known. Three tests, in this order:</p>
+<p>Your program prints a number. Is it right? The worst answer is: "It looks reasonable." A wrong simulation has no error message. It prints a wait of 12 minutes as calmly as one of 17.6. So before you use it for the unknown, use it for something known. Three tests, in this order:</p>
 <ol><li><b>By hand.</b> Five trucks with simple numbers, as in the picture. Print every event, and compare.</li>
 <li><b>Against a formula.</b> Make the arrivals and the work memoryless, and set 6 doors. R8 says 17.6 minutes. If your program says 12, the program is wrong, not Erlang.</li>
 <li><b>At the edge.</b> With 100 doors, nobody may wait. With no trucks, nothing may happen. If the work takes twice as long, the wait must grow.</li></ol>
-<p>And one check that is always free: Little's law. Measure $L$, $\lambda$ and $W$ on their own. If $L \ne \lambda W$, trucks have got lost in your program.</p>
+<p>And one check that is always free: Little's law. We have proved in R8 that it needs no assumptions, so your invented world must obey it, too. Measure $L$, $\lambda$ and $W$ on their own. If $L \ne \lambda W$, trucks have got lost in your program.</p>
 <p>This has the name [[verification::Does the program do what you wanted it to do?]]. It says that you have built the model right. It does <b>not</b> say that you have built the right model. This is another question, for Part 7.</p>
 <div data-ask="5"></div>` },
     { id: 'drill2', lens: 'tech', title: 'Practice: play it by hand', html: '<div data-drills="5-9"></div>' },
     { id: 'dock', lens: 'sc', title: 'The warehouse', html: R`
-<p>Now build something that no formula of R8 can do. (The warehouse is invented.) From 5:00 to 14:00, about 69 trucks come, most of them around 9:00. Each truck needs</p>
+<p>Until now we have only repeated R8 with more work. Now build something that no formula of R8 can do. (The warehouse is invented.) From 5:00 to 14:00, about 69 trucks come, most of them around 9:00. Each truck needs</p>
 <ol><li>one of <b>8 doors</b>,</li>
 <li>then one of <b>5 forklifts</b>, for 25 minutes on average,</li>
 <li>then <b>papers</b>, 10 minutes. The forklift is free again, but the truck still stands at the door.</li></ol>
-<p>Two things here are too much for the formulas. The rate changes all the time. And a truck holds <b>one</b> resource while it waits for another one. The door is blocked, although nobody is working there.</p>
+<p>Two things here are too much for the formulas. The rate changes all the time. And a truck holds <b>one</b> resource while it waits for another one. The door is blocked, although nobody is working there. Jackson could calculate each station alone, because a truck had left the first one when it came to the second. Here it is at two places at the same time.</p>
 <div data-fig="day"></div>
 <p>Play some days. Some are quiet, some are terrible, and nobody has done anything wrong. In the program <code>dock.py</code> the whole day is about 30 lines. It is the loop that you have written, with two queues in place of one.</p>
 <div data-ask="6"></div>` },
     { id: 'guess', lens: 'sc', title: 'The queue in the wrong place', html: R`
-<p>Look at 1,000 days. On average, a truck stays 46 minutes. It waits <b>8 minutes for a door</b>, and only <b>3 for a forklift</b>. Three people have an idea, and money for one of them:</p>
+<p>Now use it for a decision. Look at 1,000 days. On average, a truck stays 46 minutes. It waits <b>8 minutes for a door</b>, and only <b>3 for a forklift</b>. Three people have an idea, and money for one of them:</p>
 <ul><li>The manager of the yard: "They wait for doors. We need a <b>9th door</b>!"</li>
 <li>The team leader: "I need a <b>6th forklift</b>."</li>
 <li>The office: "We could do the <b>papers</b> in 5 minutes, with a tablet at the door."</li></ul>
-<p>Decide before you read on! Everybody can see where the queue is.</p>
+<p>Decide before you read on, and write down your reason! Everybody can see where the queue is.</p>
 ${tab(['Plan', 'Minutes in the yard', 'Waiting for a door', 'Waiting for a forklift'], [['Today', '46.2', '8.3', '2.9'], ['9th door', '45.4', '6.0', '4.3'], ['6th forklift', '40.8', '5.1', '0.7'], ['Papers in 5 minutes', '<b>40.1</b>', '5.9', '4.2']])}
-<p>The door helps by less than one minute. The queue has only moved from the street to the door. The doors are full <b>because</b> trucks stand there and wait for a forklift or for papers. The long queue was at the doors, but its cause was somewhere else.</p>
+<p>The door helps by less than one minute. How can this be? Look at the other two columns. The wait for a door has become shorter by 2.3 minutes, and the wait for a forklift longer by 1.4. The queue has only moved from the street to the door. The doors are full <b>because</b> trucks stand there and wait for a forklift or for papers. The long queue was at the doors, but its cause was somewhere else.</p>
 <p>In S13 we said: the bottleneck is where the work piles up. Now you can see when this is wrong: when one resource holds another one. Then follow the question "What is it waiting <b>for</b>?" until you find somebody who really works.</p>
+<p>And notice which idea wins. It is the one that nobody shouted about, and it needs no driver and no wall.</p>
 <div data-run="3"></div>
 <div data-ask="7"></div>` },
     { id: 'read', lens: 'data', title: 'What do you measure?', html: R`
-<p>A simulation can measure everything. So you must decide <b>before</b> you start what matters. Two kinds of averages are often confused:</p>
-<p>An average <b>over trucks</b> asks: how long did they wait? Every truck counts once. An average <b>over time</b> asks: how many forklifts were busy? Every minute counts once. Here you must weight each value with how long it lasted, as with the area of R8.</p>
-<p>And averages are not enough. Three numbers that people really ask for:</p>
-<p>How many trucks stay longer than 90 minutes? <b>6%</b>. When can the people go home? The last truck leaves at 14:23 on average, but on 9 of 100 days, it is after 15:00. And how bad is a bad day? In 100 days, the worst average is over 100 minutes.</p>
+<p>We have looked at "minutes in the yard", because it was the first number in the table. Was it the right one? A simulation can measure everything. So you must decide <b>before</b> you start what matters.</p>
+<p>Two kinds of averages are often confused. An average <b>over trucks</b> asks: how long did they wait? Every truck counts once. An average <b>over time</b> asks: how many forklifts were busy? Every minute counts once. Here you must weight each value with how long it lasted, as with the area of R8.</p>
+<p>And averages are not enough. Here are three questions that people really ask. How many trucks stay longer than 90 minutes? <b>6%</b>. When can the people go home? The last truck leaves at 14:23 on average, but on 9 of 100 days, it is after 15:00. And how bad is a bad day? In 100 days, the worst average is over 100 minutes.</p>
 <p>No formula gives you the second and the third one. This is why simulation has not died, although there are so many beautiful formulas.</p>
 <div data-ask="8"></div>` },
     { id: 'drill3', lens: 'data', title: 'Practice: read a simulation', html: '<div data-drills="10-14"></div>' },
     { id: 'eleven', lens: 'data', title: 'Day 11', html: R`
-<p>You have programmed the warehouse and play ten days. The average minutes in the yard:</p>
+<p>All these numbers came from 1,000 days. What if you are less patient? You have programmed the warehouse and play ten days. The average minutes in the yard:</p>
 ${code('36.1   38.8   42.4   36.0   36.7   39.0   42.5   38.9   41.8   37.5')}
 <p>Wonderful, so regular! The mean is 39.0. You write "39 minutes" on the slide. Just for fun, you play one more day. <b>73.0 minutes.</b></p>
-<p>Nothing is broken. On day 11, 81 trucks came in place of 69, many of them close together, and the queue exploded. A queue near its limit is like this: many quiet days, and a few terrible ones. The truth, over 2,000 days, is 46 minutes. Ten days did not contain any bad day, and so they told a nice story.</p>
+<p>You look for the mistake in the program. There is none. On day 11, 81 trucks came in place of 69, many of them close together, and the queue exploded. A queue near its limit is like this: many quiet days, and a few terrible ones. The truth, over 2,000 days, is 46 minutes. Ten days did not contain any bad day, and so they told a nice story.</p>
 <p class="key">One run of a simulation is one throw of a die. Nobody would throw a die once and write "3.0" on a slide.</p>
 <div data-ask="9"></div>` },
     { id: 'interval', lens: 'math', title: 'Every result needs an interval', html: R`
-<p>Here you have a luxury that no scientist in a laboratory has: you can repeat the day as often as you like, each time with new random numbers. Each day gives <b>one</b> number $Y_i$. The days are independent. So everything from T10 is allowed:</p>
+<p>So how do you write it honestly? Here you have a luxury that no scientist in a laboratory has: you can repeat the day as often as you like, each time with new random numbers. Each day gives <b>one</b> number $Y_i$. The days are independent. So everything from T10 is allowed:</p>
 $$\bar Y \;\pm\; t_{n-1} \cdot \frac{s}{\sqrt n}$$
-<p>It does not matter how complicated the inside of a day is, and that the 69 trucks of a day depend on each other. The day is the unit. This way has the name [[replications::Independent repetitions of the same simulation with new random numbers. Each one gives one number]].</p>
+<p>You may object: "But inside a day, the trucks depend on each other. T10 did not allow that." This is true, and it does not matter, because we do not count trucks. The day is the unit. It is one throw, however complicated its inside is. This way has the name [[replications::Independent repetitions of the same simulation with new random numbers. Each one gives one number]].</p>
 <div data-fig="runs"></div>
 <p>Move the slider. With 10 days, the interval is narrow, and <b>it does not contain the truth</b>. After day 11, it jumps, and becomes honest. This is the weak point of small samples from a skewed distribution: if the bad days are missing, you do not only miss the mean, you also believe that you are exact. With 10 days, the "95%" are really about 91%. With 100 days, all is well.</p>
 <div data-run="4"></div>
 <div data-ask="10"></div>` },
     { id: 'howmany', lens: 'math', title: 'How many days?', html: R`
-<p>First play 50 days, to learn $s$. Here $s = 11$ minutes. You want to be exact to $\varepsilon = 1$ minute. Solve the interval for $n$:</p>
+<p>Then why not always a million days? A large model may need a minute for each one. So ask how many you need. First play 50 days, to learn $s$. Here $s = 11$ minutes. You want to be exact to $\varepsilon = 1$ minute. Solve the interval for $n$:</p>
 $$n = \left(\frac{1.96\,s}{\varepsilon}\right)^2 = \left(\frac{1.96 \cdot 11}{1}\right)^2 = 465 \text{ days}$$
 <p>It takes the computer one second. In a real warehouse, it would take two years.</p>
-<p><b>Rare events</b> need much more. You have played 100 days, and never did more than 24 trucks wait for a door. Are 25 impossible? If the chance was $p$ per day, you would see nothing in 100 days with the chance $(1-p)^{100}$. This is 5% for $p = 0.03$. So all you can say is: probably less than 3 in 100 days. The rule of thumb:</p>
+<p>This was for a mean. <b>Rare events</b> need much more. You have played 100 days, and never did more than 24 trucks wait for a door. Are 25 impossible? You cannot make an interval, because you have seen nothing. But you can turn the question round. If the chance was $p$ per day, you would see nothing in 100 days with the chance $(1-p)^{100}$. This is 5% for $p = 0.03$. So all you can say is: probably less than 3 in 100 days. The rule of thumb:</p>
 $$\text{nothing seen in } n \text{ days} \quad\Rightarrow\quad p &lt; \frac 3n \text{ (with 95\% confidence)}$$
-<p>And indeed: in 1,000 days, it happens on three of them. For a statement about something that comes once in ten years, 100 days are worth nothing.</p>
+<p>And indeed: in 1,000 days, it happens on three of them. "It never happened in our simulation" is a sentence about the length of your simulation. For a statement about something that comes once in ten years, 100 days are worth nothing.</p>
 <div data-ask="11"></div>` },
     { id: 'drill4', lens: 'math', title: 'Practice: intervals', html: '<div data-drills="15-19"></div>' },
     { id: 'cold', lens: 'math', title: 'The empty beginning', html: R`
-<p>The warehouse closes in the evening. A new day begins with an empty yard, in reality and in the program. But a port or a call center never closes. There you want to know the wait in the <b>long run</b>. And your simulation begins with an empty yard, which the real port never has.</p>
+<p>The warehouse closes in the evening. A new day begins with an empty yard, in reality and in the program. But a port or a call center never closes. There you want to know the wait in the <b>long run</b>. And your simulation begins with an empty yard, which the real port never has. How long does this lie stay in the numbers?</p>
 <div data-fig="warm"></div>
 <p>This is the dock of R8 with 6 doors, memoryless, where we know the truth: 17.6 minutes. The first truck never waits. Truck 100 waits 15 minutes on average. Only after about 400 trucks has the system forgotten its empty beginning. If you take the average of the first 100 trucks, you find 10 minutes. The result is too nice, and more repetitions do not help. They only make the wrong number more exact.</p>
 <p>The remedy: throw away the beginning. This part is called the [[warm-up::The first part of a simulation, in which the empty beginning still has an effect. It is not counted]]. How long is it? Play many runs, draw the average of the first, second, third … truck, and look where the curve becomes flat. And if a system has a real beginning, such as our warehouse at 5:00, then keep it! There the empty yard is a part of the truth.</p>
 <div data-run="5"></div>
 <div data-ask="12"></div>` },
     { id: 'chain', lens: 'math', title: 'Neighbours tell the same story', html: R`
-<p>A long run seems so comfortable: 3,000 trucks, after the warm-up. Take their mean and their standard deviation, $s/\sqrt{3000}$, and you have an interval: ±0.9 minutes. Very exact! Now do this 300 times, and count how often the interval contains the truth. It should be 95%. It is <b>15%</b>.</p>
-<p>What went wrong? If truck 500 waits long, truck 501 waits long, too, because it stands behind it in the same queue. The correlation between neighbours is 0.98. After 100 trucks it is still 0.2. So the second truck tells you almost nothing new. 3,000 trucks in one queue know only as much as about <b>20 independent</b> ones.</p>
-<p>If each value depends on the one before with the correlation $\varphi$, and this fades like $\varphi, \varphi^2, \varphi^3, \dots$ (K5), the sum of all covariances is a geometric series, and one finds for large $n$:</p>
+<p>If each repetition needs its own warm-up, one very long run seems so comfortable: 3,000 trucks, and the beginning is thrown away only once. Take their mean and their standard deviation, $s/\sqrt{3000}$, and you have an interval: ±0.9 minutes. Very exact! Now test this method. Do it 300 times, and count how often the interval contains the truth. It should be 95%. It is <b>15%</b>.</p>
+<p>What went wrong? The formula with $\sqrt n$ believes in $n$ independent facts. If truck 500 waits long, truck 501 waits long, too, because it stands behind it in the same queue. The correlation between neighbours is 0.98. After 100 trucks it is still 0.2. So the second truck tells you almost nothing new. 3,000 trucks in one queue know only as much as about <b>20 independent</b> ones.</p>
+<p>Can we say how much is lost? If each value depends on the one before with the correlation $\varphi$, and this fades like $\varphi, \varphi^2, \varphi^3, \dots$ (K5), the sum of all covariances is a geometric series, and one finds for large $n$:</p>
 $$\text{Var}(\bar X) \approx \frac{\sigma^2}{n} \cdot \frac{1 + \varphi}{1 - \varphi} \qquad\Rightarrow\qquad n_{\text{eff}} = n\,\frac{1 - \varphi}{1 + \varphi}$$
-<p>Read the factor at its ends. With $\varphi = 0$ it is 1, and we are back in T10: every truck is a new fact. The nearer $\varphi$ is to 1, the fewer facts are left, whatever the number of trucks. So "3,000 observations" says nothing, as long as you do not know how much they talk to each other.</p>
+<p>Read the factor at its ends. With $\varphi = 0$ it is 1, and we are back in T10: every truck is a new fact. The nearer $\varphi$ is to 1, the fewer facts are left, whatever the number of trucks. So "3,000 observations" says nothing, as long as you do not know how much they talk to each other. It is the warning of K8 about 20 years of one country.</p>
 <p>With $\varphi = 0.98$, the factor is 99. You need 99 times more trucks than you think. (In a queue, it fades even more slowly, so it is worse.)</p>
 <div data-ask="13"></div>` },
     { id: 'batches', lens: 'data', title: 'Cut the long run into pieces', html: R`
-<p>Must we play 100 separate runs, and throw away the warm-up each time? There is a thrifty way. Take one long run, throw the beginning away once, and cut the rest into 10 long pieces, the [[batches::Long pieces of one simulation run. Their means are nearly independent, so you can make an interval from them]]. Each piece gives one mean. If the pieces are long enough, they know almost nothing about each other. Then use the interval of T10 with these 10 numbers.</p>
+<p>Must we play 100 separate runs, and throw away the warm-up each time? There is a thrifty way. If neighbours are the problem, make the units so long that only their edges are neighbours. Take one long run, throw the beginning away once, and cut the rest into 10 long pieces, the [[batches::Long pieces of one simulation run. Their means are nearly independent, so you can make an interval from them]]. Each piece gives one mean. If the pieces are long enough, they know almost nothing about each other. Then use the interval of T10 with these 10 numbers.</p>
 <div data-fig="cover"></div>
-<p>The intervals become ten times as wide, and suddenly most of them are right. (Not quite 95%, because 300 trucks per piece are still a little short.) Richard Conway described these problems, the beginning, the length, the comparison, already in 1963, when a run took a night. {{cnw}} They are the same today. Only the wrong intervals are faster.</p>
+<p>The intervals become ten times as wide, and suddenly most of them are right. (Not quite 95%, because 300 trucks per piece are still a little short.) Which of the two pictures would you rather show to your boss? The narrow one looks better, and it is wrong 33 times out of 40.</p>
+<p>Richard Conway described these problems, the beginning, the length, the comparison, already in 1963, when a run took a night. {{cnw}} They are the same today. Only the wrong intervals are faster.</p>
 <div data-run="6"></div>
 <div data-ask="14"></div>` },
     { id: 'drill5', lens: 'math', title: 'Practice: long runs', html: '<div data-drills="20-23"></div>' },
     { id: 'same', lens: 'math', title: 'The same trucks for both plans', html: R`
-<p>Is the 9th door worth its money? You play 100 days with 8 doors and 100 days with 9. The means differ by 0.9 minutes, but each has an error of more than 1. You see nothing.</p>
+<p>Most people do not want to know how long a truck waits. They want to know which plan is better. Is the 9th door worth its money? You play 100 days with 8 doors and 100 days with 9. The means differ by 0.9 minutes, but each has an error of more than 1. You see nothing. By the formula, you would need many thousands of days.</p>
 <p>Now a simple idea. Play <b>the same days</b> with both plans: the same trucks, at the same time, with the same pallets. On day 11, both plans have a terrible day. Look only at the difference. The bad luck is in both, and it cancels.</p>
 $$\text{Var}(X - Y) = \text{Var}(X) + \text{Var}(Y) - 2\,\text{Cov}(X, Y)$$
 <p>With separate days, the covariance is 0. With the same days, it is large, and it is <b>subtracted</b>. This has the name [[common random numbers::Compare two plans with the same random numbers, so that luck is the same for both and cancels in the difference]]. {{gly}}</p>
 <p>First compare the plans with other days. Then use the same days, and look at the width of the band. Nothing has changed in the warehouse. Only the question has become sharper.</p>
 <div data-fig="same"></div>
 <p>For the door, the standard deviation of the difference falls from 15.1 to 1.0 minutes. The variance falls by a factor of 230. You need <b>230 times fewer days</b> for the same exactness, and it costs one line of code. (For the forklift, the factor is only 9. It changes more, so the two worlds are less alike.)</p>
-<p>It is the paired test from T11, and in real life you can almost never have it. Nobody can live the same day twice (K8). A simulation can.</p>
+<p>It is the paired test from T11, and in real life you can almost never have it. In K8, the other world was gone for ever. Nobody can live the same day twice. A simulation can.</p>
 <div data-run="7"></div>
 <div data-ask="15"></div>` },
     { id: 'streams', lens: 'tech', title: 'One tap for each kind of luck', html: R`
-<p>It is easy to do this wrong. You set the same seed for both plans, and think you are safe. But the program draws one random number after the other: gap, work, gap, work, … With 9 doors, a truck starts earlier, and so its working time is drawn <b>before</b> another gap. From this moment on, all numbers are in the wrong place. Same seed, but different trucks!</p>
+<p>It is easy to do this wrong. You set the same seed for both plans, and think you are safe. But the program draws one random number after the other: gap, work, gap, work, … With 9 doors, a truck starts earlier, and so its working time is drawn <b>before</b> another gap. From this moment on, all numbers are in the wrong place. Same seed, but different trucks! And nothing warns you. Your difference is only as shaky as before.</p>
 <p>The cure: give each kind of luck its own tap.</p>
 ${code(`arrivals  = np.random.default_rng([seed, 0])
 unloading = np.random.default_rng([seed, 1])
@@ -184,34 +188,35 @@ papers    = np.random.default_rng([seed, 2])`)}
 <p>The seed has another use, known from D6: write it down, and everybody can repeat your result to the last digit. A simulation without a seed is an anecdote.</p>
 <div data-ask="16"></div>` },
     { id: 'search', lens: 'sc', title: 'Search among many plans', html: R`
-<p>Now put money on everything. One door costs 40 euros an hour, a forklift with its driver 35, an hour of a truck in the yard 60. Which mixture is the cheapest for a day of 9 hours? Play all 20 plans from 6 to 10 doors and 4 to 7 forklifts, with the same days.</p>
+<p>We have compared two plans. Now put money on everything, and search. One door costs 40 euros an hour, a forklift with its driver 35, an hour of a truck in the yard 60. Which mixture is the cheapest for a day of 9 hours? Play all 20 plans from 6 to 10 doors and 4 to 7 forklifts, with the same days.</p>
 ${tab(['Doors', '4 forklifts', '5', '6', '7'], [[6, '8,414', '7,829', '7,968', '8,283'], [7, '8,418', '<b>7,574</b>', '<b>7,572</b>', '7,832'], ['8 (today)', '8,692', '7,710', '7,627', '7,835'], [9, '9,038', '8,004', '7,871', '8,050'], [10, '9,396', '8,349', '8,191', '8,355']])}
 <p>(Euros per day, mean of 1,000 days.) The best plans have <b>one door less</b> than today. The manager of the yard wanted one more.</p>
-<p>Two warnings. Whoever looks for the best of many noisy numbers finds the luckiest one. With only 10 days, this search says "6 doors", a plan that is 250 euros too expensive, because no terrible day was among the ten. So play the winner again, with <b>new</b> days, before you announce its number (K2, K8). And look at the neighbours: 5 or 6 forklifts are equal here. Then other things may decide: with 6, a terrible day is less terrible.</p>
+<p>Two warnings, and you know both. Whoever looks for the best of many noisy numbers finds the luckiest one. With only 10 days, this search says "6 doors", a plan that is 250 euros too expensive, because no terrible day was among the ten. So play the winner again, with <b>new</b> days, before you announce its number (K2, K8). And look at the neighbours: 5 or 6 forklifts are equal here. Then other things may decide: with 6, a terrible day is less terrible.</p>
 <div data-run="8"></div>
 <div data-ask="17"></div>` },
     { id: 'drill6', lens: 'sc', title: 'Practice: compare plans', html: '<div data-drills="24-27"></div>' },
     { id: 'right', lens: 'data', title: 'The right model?', html: R`
-<p>Your program has no mistakes, and you have played 10,000 days. The interval is ±0.2 minutes. Is the result true? Only if the real warehouse works like your model. Do drivers really go to the first free door? Does a forklift never break down? Do two trucks of the same company never come together?</p>
-<p>This question is called [[validation::Is the model good enough for its purpose? Compare it with reality]]. Robert Sargent, who has written about it for decades, adds one thing that people forget: a model is not "valid" in general. It is good enough <b>for a certain question</b>. {{sgt}} Three tests:</p>
-<p><b>Show it to people who work there.</b> Let them watch some days, and ask what looks wrong. They find in ten minutes what you do not find in ten days. <b>Feed it with the past.</b> Give it the real arrivals of March, and compare its waits with the real waits of March. And if you want to be strict, <b>show real and simulated days mixed</b>. If the team leader can tell which is which, ask him how. His answer is the next thing that you build in.</p>
+<p>Your program has no mistakes, and you have played 10,000 days. The interval is ±0.2 minutes. Is the result true? Remember what the error in Part 1 did not ask. It is true only if the real warehouse works like your model. Do drivers really go to the first free door? Does a forklift never break down? Do two trucks of the same company never come together?</p>
+<p>This question is called [[validation::Is the model good enough for its purpose? Compare it with reality]]. Robert Sargent, who has written about it for decades, adds one thing that people forget: a model is not "valid" in general. It is good enough <b>for a certain question</b>. {{sgt}} A model without breakdowns may be good enough to compare two layouts, and useless to promise a time.</p>
+<p>How do you test it? <b>Show it to people who work there.</b> Let them watch some days, and ask what looks wrong. They find in ten minutes what you do not find in ten days. <b>Feed it with the past.</b> Give it the real arrivals of March, and compare its waits with the real waits of March. And if you want to be strict, <b>show real and simulated days mixed</b>. If the team leader can tell which is which, ask him how. His answer is the next thing that you build in.</p>
 <p>And if there is no data about the waits, as at our snack bar? Then say so. A simulation that was never compared with reality is an opinion with decimals.</p>
 <div data-ask="18"></div>` },
     { id: 'input', lens: 'data', title: 'The error that no computer removes', html: R`
-<p>Back to the real snack bar of R8, with four people at the counter. We played 400 days: 140 seconds of waiting, ±2. A very exact number!</p>
-<p>But where did the service times come from? From <b>110 measured customers</b>. If the students had measured 110 others, the mean would perhaps be 57 or 63 seconds in place of 60. Does this matter? Take the bootstrap of T10: draw a new sample of 110 from the 110, play the days again, and repeat 600 times.</p>
+<p>Suppose now that the program is right, and also the model. There is still a hole. Back to the real snack bar of R8, with four people at the counter. We played 400 days: 140 seconds of waiting, ±2. A very exact number!</p>
+<p>But where did the service times come from? From <b>110 measured customers</b>. If the students had measured 110 others, the mean would perhaps be 57 or 63 seconds in place of 60. Does this matter? Take the bootstrap of T10: draw a new sample of 110 from the 110, play the days again, and repeat 600 times. How wide will the result be? Write down a guess before you press the second button.</p>
 <div data-fig="input"></div>
 <p>The result is between <b>78 and 299 seconds</b>. The "±2" was a joke. The queue is so near its limit at lunch that 10% more service time doubles the wait. And no computer in the world can help. More days make the blue line thinner, but not the red mountain. Only one thing helps: go there with a stopwatch, and measure 1,000 customers more.</p>
-<p>This is called input uncertainty, and it is ignored almost everywhere. Russell Barton and his colleagues have shown that intervals which should be right in 90% of the cases can be right in 20%, even with 500 measured values. {{brt}}</p>
+<p>This is called input uncertainty, and it is easy to forget, because the program never mentions it. Russell Barton and his colleagues have shown that intervals which should be right in 90% of the cases can be right in 20%, even with 500 measured values. {{brt}}</p>
 <div data-run="9"></div>
 <div data-ask="19"></div>` },
     { id: 'twin', lens: 'tech', title: 'Digital twins', html: R`
-<p>"We have a digital twin of our warehouse", says the brochure. What does it mean? A review of the literature orders the words by one question: <b>who carries the data?</b> {{krz}}</p>
+<p>You can now read a brochure. "We have a digital twin of our warehouse", it says. What does it mean? A review of the literature orders the words by one question: <b>who carries the data?</b> {{krz}}</p>
 ${tab(['Name', 'From the warehouse to the model', 'From the model to the warehouse'], [['Digital model', 'by hand', 'by hand'], ['Digital shadow', 'automatically', 'by hand'], ['Digital twin', 'automatically', 'automatically']])}
 <p>What you have built is a digital <b>model</b>. If the scanners of the warehouse tell it every arriving truck, it becomes a <b>shadow</b>. At 9:30 it knows that 7 trucks wait. It starts from this state, plays the rest of the day 200 times, and says: "With 80%, the last truck leaves after 15:00. Call two more people." If it calls them itself, it is a <b>twin</b>. The same review found that most papers about "digital twins" describe models or shadows.</p>
-<p>So do not ask a seller for the colorful 3D picture. Ask three questions. How often does the data come in? What does it decide on its own? And above all: <b>who has compared its forecasts with what really happened?</b></p>
+<p>Notice that the inside is the same in all three. The loop with the heap does not become wiser by a new name, and all questions of this part stay open. So do not ask a seller for the colorful 3D picture. Ask how often the data comes in, and what the system decides on its own. And above all: <b>who has compared its forecasts with what really happened?</b></p>
 <div data-ask="20"></div>` },
     { id: 'letters', lens: 'sc', title: 'Three letters', html: R`
+<p>Three letters. One of the writers trusts his eyes too much, and two trust a number too much.</p>
 <p>The manager of the yard writes: "Every morning I see trucks in front of full doors. I need a ninth door. Why does your computer say no?"</p>
 <div data-essay="0"></div>
 <p>A young colleague sends his result: "I have simulated 5,000 trucks in one run. Average wait 12.31 minutes, 95% interval from 12.05 to 12.57."</p>

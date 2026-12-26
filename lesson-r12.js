@@ -30,16 +30,16 @@ Lessons.r12 = { code: 'R12', title: 'From forecast to decision', cpim: 6,
     ['Right decision, wrong number', ['bridge', 'regret', 'chain', 'answers', 'drill7'], 85, 'You will see a bad forecast that decides almost perfectly, and write three letters.']],
   sections: [
     { id: 'small', lens: 'sc', title: 'Four weeks, three orders', html: R`
-<p>A small example first. A product sells 10, 20, 30 or 100 pieces in a month. All four are equally likely. A missing piece costs <b>4 pounds</b> of lost margin, a piece too many <b>1 pound</b>. How many do you order?</p>
-<p>Ask two people. The first one is a forecaster. He wants a small error. The second one pays the bill.</p>
+<p>You can forecast (S6, K5, K6), and you can decide (S8, R10, R11). In most companies, two different people do this, in two different rooms. One makes the forecast as exact as possible. The other one takes it and orders. It sounds reasonable. This lesson is about what gets lost on the way between the rooms.</p>
+<p>A small example first. A product sells 10, 20, 30 or 100 pieces in a month. All four are equally likely. A missing piece costs <b>4 pounds</b> of lost margin, a piece too many <b>1 pound</b>. How many do you order? Ask two people. The first one is a forecaster. He wants a small error. The second one pays the bill.</p>
 ${tab(['Order', 'Average error in pieces', 'Average bill in pounds'], [['25 (the median)', '<b>25</b>', '85'], ['40 (the average)', '30', '75'], ['100 (the 80% quantile)', '60', '<b>60</b>']])}
 <p>Calculate the first row yourself. The errors are 15, 5, 5 and 75, on average 25. The bill: $1 \cdot 15 + 1 \cdot 5 + 4 \cdot 5 + 4 \cdot 75 = 340$, divided by 4 is 85.</p>
-<p>Look at the order of the plans. For the forecaster, 25 is the best number and 100 the worst. For the buyer it is <b>exactly the other way round</b>. Nobody has made a mistake. They answer different questions.</p>
-<p>You know the number of the buyer from S8: the quantile $\frac{4}{4 + 1} = 80\%$. What is new in this lesson? There, the demand of tomorrow had a known distribution. Here, every Monday is different, every product is different, and we have a machine that learns.</p>
+<p>Now look at the order of the plans. For the forecaster, 25 is the best number and 100 the worst. For the buyer it is <b>exactly the other way round</b>. Nobody has made a mistake. They answer different questions. And if the forecaster becomes better at his own question, the buyer does not profit from it.</p>
+<p>You know the number of the buyer from S8: the quantile $\frac{4}{4 + 1} = 80\%$. What is new in this lesson? There, the demand of tomorrow had a known distribution. Here, every Monday is different, every product is different, and we have a machine that learns. The question is what we should let it learn.</p>
 <div data-run="0"></div>
 <div data-ask="0"></div>` },
     { id: 'race', lens: 'data', title: 'The same with 1,000 products', html: R`
-<p>Back to the online shop of K6. {{rt2}} Every fourth Monday, it orders 1,000 products for the next four weeks. A missing piece costs 40% of its price, a piece too many 10% (storage and money). The sales are real, the costs are ours. We judge four Mondays from August to November 2011, and calculate the bill for a year.</p>
+<p>Four numbers are easy to arrange so that they surprise you. Does it also happen with real ones? Back to the online shop of K6. {{rt2}} Every fourth Monday, it orders 1,000 products for the next four weeks. A missing piece costs 40% of its price, a piece too many 10% (storage and money). The sales are real, the costs are ours. We judge four Mondays from August to November 2011, and calculate the bill for a year.</p>
 <p>Six candidates are in the race:</p>
 <ul><li>last four weeks again,</li>
 <li>exponential smoothing for each product (S6),</li>
@@ -47,127 +47,129 @@ ${tab(['Order', 'Average error in pieces', 'Average bill in pounds'], [['25 (the
 <li>trees that forecast the <b>middle</b>, the 50% quantile,</li>
 <li>smoothing, and 30% on top,</li>
 <li>trees that forecast the <b>80% quantile</b>. (You will train them yourself in Part 4.)</li></ul>
+<p>You see their errors first. Write down who will win in pounds, and then change the judge:</p>
 <div data-fig="race"></div>
 <p>The winner in pieces is the forecast of the middle, with an error of 47%. Its orders cost 621,000 pounds a year. The candidate with the <b>worst</b> error, 67%, makes the <b>best</b> orders: 479,000. The simple smoothing with 30% on top beats the most exact forecast by 55,000 pounds.</p>
-<p>So whoever chooses the model by its error, as thousands of companies do, chooses the wrong one here. The difference is 142,000 pounds a year.</p>
+<p>So whoever chooses the model by its error chooses the wrong one here. The difference is 142,000 pounds a year. And he would never find out, because in his report everything looks right.</p>
 <div data-run="1"></div>
 <div data-ask="1"></div>` },
     { id: 'question', lens: 'sc', title: 'One number, many questions', html: R`
-<p>"What will the demand be?" This question has no good answer in <b>one</b> number. The true answer is a whole distribution. If somebody wants one number, you must ask back: <b>What for?</b></p>
+<p>Is the error a bad measure, then? No. It answers a question that nobody in the shop had asked. "What will the demand be?" has no good answer in <b>one</b> number. The true answer is a whole distribution. If somebody wants one number, you must ask back: <b>What for?</b></p>
 ${tab(['Question', 'The right number'], [['How much money will we earn with 1,000 products?', 'the average, because averages can be added'], ['How many pieces do I put on the shelf?', 'a high quantile, given by the two prices'], ['Is the truck large enough?', 'a very high quantile of the <b>sum</b>, not the sum of the quantiles'], ['Do we need a second shift?', 'the chance that the demand is above the capacity'], ['What do I write on the slide?', 'the average, <b>and</b> how wrong it usually is']])}
+<p>Look at the third row, because it is often calculated wrongly. If each of 1,000 products gets a truck space for its very good week, the truck is far too large. Their good weeks do not all come together (S7).</p>
 <p>In many companies, one number travels through all departments. Sales makes it a little higher, finance a little lower, and purchasing adds "something for safety". Everybody repairs it for his own question, and nobody writes down how. This is why people in the planning meeting (S10) often talk past each other.</p>
 <p class="key">First the decision, then the question, then the forecast. Not the other way round.</p>
 <div data-ask="2"></div>` },
     { id: 'drill1', lens: 'sc', title: 'Practice: errors and bills', html: '<div data-drills="0-4"></div>' },
     { id: 'pinball', lens: 'math', title: 'A loss that knows the prices', html: R`
-<p>A machine learns by making a loss small. The squared error treats too much and too little in the same way. So give it a loss that does not. Let $y$ be the demand and $x$ the forecast:</p>
+<p>We want a machine that answers the question of the buyer. A machine learns by making a loss small. The squared error treats too much and too little in the same way. So a machine with this loss <b>cannot</b> know that an empty shelf is worse. Give it a loss that does. Let $y$ be the demand and $x$ the forecast:</p>
 $$L_\tau(y, x) = \begin{cases} \tau\,(y - x) & \text{if } y \ge x \quad \text{(too little)} \\ (1 - \tau)\,(x - y) & \text{if } y < x \quad \text{(too much)} \end{cases}$$
 <p>This is the [[pinball loss::Two straight lines with different slopes: too little costs τ for each piece, too much 1 − τ. Its best forecast is the τ quantile]], because its picture looks like the way of a ball. With $\tau = 0.8$, a missing piece costs 0.8, a piece too many 0.2. That is <b>4 to 1</b>, exactly as in our example.</p>
 <p>And it is more than similar. If a missing piece costs $u$ and a piece too many $o$, take $\tau = \frac{u}{u + o}$. Then</p>
 $$\text{bill} = (u + o) \cdot L_\tau(y, x)$$
-<p>Check it: too little costs $(u + o) \cdot \frac{u}{u + o} = u$ for each piece. ✓ <b>The loss of the model is the bill of the shop</b>, in another currency. If the model makes its loss small, it saves pounds.</p>
+<p>Check it: too little costs $(u + o) \cdot \frac{u}{u + o} = u$ for each piece. ✓ <b>The loss of the model is the bill of the shop</b>, in another currency. If the model makes its loss small, it saves pounds. The two rooms have become one.</p>
 <p>And if both mistakes cost the same? Then $\tau = 0.5$, both slopes are equal, and the loss is half of the absolute error. So the old judge of S6 is not wrong. He is this loss for a shop in which an empty shelf and a full one hurt equally. Do you know such a shop?</p>
 <div data-fig="slopes"></div>
 <div data-ask="3"></div>` },
     { id: 'proof', lens: 'math', title: 'Why the best forecast is a quantile', html: R`
-<p>Take many demands $y_1, \dots, y_n$ and one forecast $x$ for all of them. The total loss is a sum of bowls with corners. What happens if you push $x$ up by one small step $\varepsilon$?</p>
-<ul><li>For each demand <b>above</b> $x$, the loss falls by $\tau\varepsilon$.</li>
-<li>For each demand <b>below</b> $x$, the loss rises by $(1 - \tau)\varepsilon$.</li></ul>
-<p>Let $b$ be the share of the demands below $x$. Then the slope of the average loss is</p>
+<p>In the picture, you have pushed $x$ until the curve was lowest. Where was it? Not at the average of the dots, and not in their middle. Let us find out where it must be, always.</p>
+<p>Take many demands $y_1, \dots, y_n$ and one forecast $x$ for all of them. Push $x$ up by one small step $\varepsilon$. For each demand <b>above</b> $x$, you miss a little less, so the loss falls by $\tau\varepsilon$. For each demand <b>below</b> $x$, you have a little more too much, so the loss rises by $(1 - \tau)\varepsilon$. Let $b$ be the share of the demands below $x$. Then the slope of the average loss is</p>
 $$(1 - \tau)\,b - \tau\,(1 - b) = b - \tau$$
-<p>All other terms cancel. If fewer than the share $\tau$ lie below $x$, the slope is negative: go up. If more lie below, go down. The lowest point is where $b$ passes $\tau$. That is the <b>$\tau$ quantile</b>. $\blacksquare$</p>
-<p>Notice what is missing in the formula: <b>how far</b> away the points are. Move the largest demand from 100 to 10,000. The best $x$ does not move. This makes the quantile robust against one crazy week. And it is also a weakness, as you will see with the trees.</p>
+<p>All other terms cancel. If fewer than the share $\tau$ lie below $x$, the slope is negative: go up. If more lie below, go down. The lowest point is where $b$ passes $\tau$. That is the <b>$\tau$ quantile</b>. $\blacksquare$ It is the newsvendor of S8, found again by a machine that has never heard of him.</p>
+<p>Notice what is missing in the formula: <b>how far</b> away the points are. It only counts how many are above and below. Move the largest demand from 100 to 10,000. The best $x$ does not move. This makes the quantile robust against one crazy week. And it is also a weakness, as you will see with the trees.</p>
 <div data-run="2"></div>
 <div data-ask="4"></div>` },
     { id: 'judges', lens: 'math', title: 'Every judge has a favourite', html: R`
-<p>For each loss, there is one number that it wants to hear:</p>
+<p>The proof has shown a pattern that is larger than this one loss. A loss looks like a judge who comes after the forecast. In truth he stands before it. For each loss, there is one number that it wants to hear:</p>
 ${tab(['Loss', 'Best forecast', 'For 10, 20, 30, 100'], [['Squared error', 'average', '40'], ['Absolute error', 'middle (median)', 'every number from 20 to 30'], ['Pinball with τ = 0.8', '80% quantile', '100'], ['Error in percent of the demand', '<b>much too low</b>', '10 to 20']])}
-<p>The last row is dangerous, and it is popular. If you forecast 100 and 10 come, the error is 900%. If you forecast 10 and 100 come, it is only 90%. So the forecaster learns to say small numbers. The shelf is empty, and his report looks fine.</p>
+<p>The last row is dangerous, and it is popular. If you forecast 100 and 10 come, the error is 900%. If you forecast 10 and 100 come, it is only 90%. So the forecaster learns to say small numbers. He does not cheat, he only does what he is paid for. The shelf is empty, and his report looks fine.</p>
 <p>Tilmann Gneiting has turned this into a rule. {{gne}} Either you tell the forecaster <b>which loss</b> will judge him. Or you tell him <b>which number</b> you want (the average, a quantile), and then use a loss that rewards exactly this number. To ask for "a forecast" and choose a judge afterwards makes no sense.</p>
 <div data-run="3"></div>
 <div data-ask="5"></div>` },
     { id: 'drill2', lens: 'math', title: 'Practice: the pinball loss', html: '<div data-drills="5-9"></div>' },
     { id: 'line', lens: 'math', title: 'A line with 80% below it', html: R`
-<p>Until now, one number for all cases. But we know something about each case: the sales of the last weeks. In K1 you drew a line through the <b>middle</b> of a cloud. Now draw one with 80% of the points below it. Roger Koenker and Gilbert Bassett called this [[quantile regression::A regression that fits a chosen quantile, not the average. It makes the pinball loss of the errors small]] in 1978. {{koe}}</p>
+<p>Until now, one number for all cases. But we know something about each case: the sales of the last weeks. So the quantile must depend on them. In K1 you drew a line through the <b>middle</b> of a cloud. Now draw one with 80% of the points below it. Roger Koenker and Gilbert Bassett called this [[quantile regression::A regression that fits a chosen quantile, not the average. It makes the pinball loss of the errors small]] in 1978. {{koe}}</p>
 <div data-fig="fan"></div>
 <p>Each point is a product on one Monday: what it sold before (to the right), and what it sold in the next four weeks (up). Move the level. The lines open like a <b>fan</b>. For small products, the 20% and the 80% line are near to each other. For large ones they are far apart. A line for the average, and then "30 pieces on top for everybody", cannot describe this.</p>
 <p>And how do you find the line? A pinball loss has corners, so there is no formula as in K1. But you know this trick from R11. Split each error into a part above and a part below, $y_i - x_i = u_i - v_i$ with $u_i, v_i \ge 0$:</p>
 $$\min \sum_i \tau\, u_i + (1 - \tau)\, v_i \qquad \text{with} \qquad a + b\,z_i + u_i - v_i = y_i$$
-<p>It is a <b>linear model</b>. If you can solve R2, you can do quantile regression. The simplex method also tells you something nice: the best line goes exactly through as many points as it has coefficients. Here two. And of 220 points, 175 lie below the 80% line: 80% of 220 is 176. It is the slope argument from before.</p>
+<p>It is a <b>linear model</b>. If you can solve R2, you can do quantile regression. The simplex method also tells you something nice: the best line goes exactly through as many points as it has coefficients. Here two. And of 220 points, 175 lie below the 80% line: 80% of 220 is 176. It is the slope argument from before, only that the line now has two numbers to choose.</p>
 <div data-ask="6"></div>` },
     { id: 'lines', lens: 'data', title: 'Four numbers and a price', html: R`
 <p>Now for the shop. For each product we use only four things: 1, the sales of the last 4 weeks, of the last 13 weeks (for four weeks), and of the same weeks one year ago. We teach the line with cases from the past: 3,681 products on four earlier Mondays. The weight of a case is its <b>price</b>, because a missing lamp hurts more than a missing pencil. So the line makes the real bill small, in pounds.</p>
+<p>It must fight against the best tool of K6: 150 trees that know 15 facts, and that have learned the average. Who wins?</p>
 ${tab(['Plan', 'Taught with', 'Bill, pounds a year'], [['Line for the average', 'squared error', '709,000'], ['Trees for the average', '150 trees and 15 facts', '567,000'], ['<b>Line for 80%</b>', 'pinball loss and prices', '<b>541,000</b>']])}
-<p>A straight line with four numbers beats the trees, because it was asked the right question. The coefficients tell you what it has learned: $4.5 + 0.77 \cdot \text{last 4} + 0.34 \cdot \text{last 13} + 0.14 \cdot \text{last year}$. Together 1.25: it puts a quarter on top, and 4 pieces for everybody.</p>
+<p>A straight line with four numbers beats the trees, because it was asked the right question. Compare it with its twin in the first row, too: the same line, the same data, only another loss. That is worth 168,000 pounds.</p>
+<p>The coefficients tell you what it has learned: $4.5 + 0.77 \cdot \text{last 4} + 0.34 \cdot \text{last 13} + 0.14 \cdot \text{last year}$. Together 1.25: it puts a quarter on top, and 4 pieces for everybody. Nobody has told it to do this.</p>
 <p>Gah-Yi Ban and Cynthia Rudin studied exactly this step: from the facts directly to the order, without a forecast in between. {{br19}}</p>
 <div data-run="4"></div>
 <div data-ask="7"></div>` },
     { id: 'near', lens: 'data', title: 'Ask the neighbours', html: R`
-<p>There is a way without any line and without any loss. In R11, the past weeks were our futures, each with the same chance. But for the red bowl on this Monday, not all of the past is equally interesting. So:</p>
+<p>A line is one way to use the past. There is another one without any line and without any loss, and it leads us back to R11. There, the past weeks were our futures, each with the same chance. But for the red bowl on this Monday, not all of the past is equally interesting. A week in which something similar was growing in a similar season says more. So:</p>
 <ol><li>Find the 100 cases of the past that look <b>most similar</b> to the red bowl today: similar growth, similar season, similar size.</li>
 <li>Look at what really happened to them in the next four weeks (as a multiple of their usual sales).</li>
 <li>These are 100 futures. Take the order that is best for them: here, their 80% quantile.</li></ol>
 <p>Dimitris Bertsimas and Nathan Kallus described this for all problems with a decision. {{bkl}} The machine learning only chooses the <b>weights of the past cases</b>. Then the optimization of R11 does the rest. It also works for problems without a formula like the quantile: for trucks, teams and halls.</p>
+<p>How many neighbours should you ask? Think of the two ends first, one neighbour and all of them.</p>
 ${tab(['Neighbours', '1', '5', '20', '100', '500', '2,000'], [['Bill, 1,000 pounds a year', '896', '643', '566', '<b>550</b>', '545', '558']])}
 <p>With one neighbour, you copy the luck of one other product. With 2,000, you ask everybody, and the word "similar" loses its meaning. It is the same balance as in K2. Between 100 and 500 it hardly matters.</p>
 <div data-run="5"></div>
 <div data-ask="8"></div>` },
     { id: 'drill3', lens: 'math', title: 'Practice: lines and neighbours', html: '<div data-drills="10-13"></div>' },
     { id: 'aim', lens: 'tech', title: 'Trees learn from slopes', html: R`
-<p>Boosting (K4) asks after each round: in which direction must each forecast move? The answer is the slope of the loss. For the squared error, the slope is the error itself: large errors shout loudly. For the pinball loss there are only two answers:</p>
+<p>The line knew only four facts, and still it won. What if the trees get the right question, too? Boosting (K4) asks after each round: in which direction must each forecast move? The answer is the slope of the loss. For the squared error, the slope is the error itself: large errors shout loudly. For the pinball loss there are only two answers:</p>
 $$\text{too low: } -\tau \qquad\qquad \text{too high: } 1 - \tau$$
-<p>"Up" or "down". Not a word about how far. So how large should the step be? LightGBM helps itself in two stages. First it builds the tree with these slopes. Then it goes into each leaf again, looks at the errors in it, and takes their <b>$\tau$ quantile</b> as the value of the leaf. This is the proof from Part 2, once for each leaf.</p>
-<p>You write one word: <code>objective="quantile"</code>, and <code>alpha=0.8</code>. All the rest stays as in K6. But two warnings:</p>
+<p>"Up" or "down". Not a word about how far. This is the weakness that we have found in the proof. So how large should the step be? LightGBM helps itself in two stages. First it builds the tree with these slopes. Then it goes into each leaf again, looks at the errors in it, and takes their <b>$\tau$ quantile</b> as the value of the leaf. This is the proof from Part 2, once for each leaf.</p>
+<p>You write one word: <code>objective="quantile"</code>, and <code>alpha=0.8</code>. All the rest stays as in K6. But two warnings, because this one word changes more than you see.</p>
 <p>The first is about <b>the scale</b>. Our trees learn the ratio "sales divided by usual sales", so that large and small products fit into one table (K6). For the average, we gave more weight to large products. With the pinball loss, very different weights make the trees of LightGBM run away. We tried it, and the forecasts exploded. So here every case has the same weight.</p>
 <p>The second is about <b>few examples above</b>. For the 80% quantile, one fifth of the examples show the way. For 99% it is one in a hundred. High quantiles need much more data.</p>
 <div data-run="6"></div>
 <div data-ask="9"></div>` },
     { id: 'ladder', lens: 'sc', title: 'Which step saves how much?', html: R`
-<p>We changed two things at once: a better forecast (trees) and a better question (80%). Which one was important? Let us go step by step. The number "30% on top" or "40% on top" was chosen on the seven Mondays before the test.</p>
+<p>These trees are the winner of the race. But we changed two things at once: a better forecast (trees) and a better question (80%). Which one was important? If you do not know it, you do not know where to spend your next month. Let us go step by step. The number "30% on top" or "40% on top" was chosen on the seven Mondays before the test.</p>
 <p>Before you click, bet: which of the three steps saves most, and which one least?</p>
 <div data-fig="ladder"></div>
-<p>Three findings:</p>
-<ol><li><b>The right question is worth 103,000 pounds.</b> And it costs nothing: multiply the old forecast by 1.3. One line in the program.</li>
-<li><b>The better forecast is worth another 73,000.</b> So a good forecast is not useless! But only after you have asked the right question. In both steps together: from 669,000 to 493,000.</li>
-<li><b>To learn everything in one step brings 14,000 more.</b> It sounds the most modern, and it brings the least.</li></ol>
-<p>Four scientists and a German bakery chain found the same order. {{h19}} They compared the levels one after the other, and the better forecast brought much more than the learning in one step.</p>
+<p><b>The right question is worth 103,000 pounds.</b> And it costs nothing: multiply the old forecast by 1.3. One line in the program. <b>The better forecast is worth another 73,000.</b> So a good forecast is not useless! In both steps together: from 669,000 to 493,000.</p>
+<p>Is this only the order in which we have climbed down? Begin with the forecast: the trees for the average, without any factor, cost 567,000, as you have seen. Then they save 102,000, and the factor the rest. So both are worth about the same, and neither can replace the other. But one of them needs a model, and the other one a multiplication. Begin with the multiplication.</p>
+<p><b>To learn everything in one step brings 14,000 more.</b> It sounds the most modern, and it brings the least.</p>
+<p>Four scientists and a German bakery chain compared the same levels one after the other. {{h19}} There, too, the better forecast brought much more than the learning in one step.</p>
 <p>Is 14,000 real, or luck? Draw 1,000 products with replacement, again and again (T10): the difference lies between 4,000 and 26,000. It is probably real for these four Mondays. But they are only four, and all of them in autumn.</p>
 <div data-run="7"></div>
 <div data-ask="10"></div>` },
     { id: 'honest', lens: 'data', title: 'Do 80% really mean 80%?', html: R`
-<p>A model says: "With this order, you have enough for 80 of 100 products." How do you check this? You cannot check it for one product. But you can count over all of them. If 80% are promised, about 800 of 1,000 products must have enough. A model whose promises come true is [[calibrated::If a model says 80%, it happens in about 80 of 100 cases. Checked by counting over many forecasts]].</p>
+<p>A model says: "With this order, you have enough for 80 of 100 products." Somebody will order for half a million pounds because of this sentence. How do you check it? You cannot check it for one product. If the shelf was empty, this may be one of the 20 cases. But you can count over all of them. If 80% are promised, about 800 of 1,000 products must have enough. A model whose promises come true is [[calibrated::If a model says 80%, it happens in about 80 of 100 cases. Checked by counting over many forecasts]].</p>
 <div data-fig="calib"></div>
-<p>Over all products: promised 80%, reached 78%. Promised 50%, reached 50%. Very good. Our rule "average times 1.4" also reaches 79%. So both are honest. Why is the pinball model still better? Because "honest" is not enough. If you order for each product the 80% quantile of <b>all</b> products together, you are honest, too, and useless.</p>
-<p>Gneiting, Balabdaoui and Raftery say it like this: be as <b>sharp</b> as possible, but only if you are calibrated. {{gbr}} Sharp means: the difference between the low and the high quantile is small. First honest, then narrow.</p>
+<p>Over all products: promised 80%, reached 78%. Promised 50%, reached 50%. Very good. Our rule "average times 1.4" also reaches 79%. So both are honest. Why is the pinball model still better?</p>
+<p>Because "honest" is not enough. If you order for each product the 80% quantile of <b>all</b> products together, you are honest, too, and useless. Gneiting, Balabdaoui and Raftery say it like this: be as <b>sharp</b> as possible, but only if you are calibrated. {{gbr}} Sharp means: the difference between the low and the high quantile is small. First honest, then narrow.</p>
 <p>The pinball loss rewards both at the same time. This is why it is a good judge, not only a good teacher.</p>
 <div data-ask="11"></div>` },
     { id: 'drill4', lens: 'data', title: 'Practice: leaves, ladders, promises', html: '<div data-drills="14-18"></div>' },
     { id: 'prices', lens: 'sc', title: 'A bag in January, a Christmas tree in January', html: R`
-<p>So far, a piece too many cost 10% of its price, for every product. This is not realistic. A paper bag that is left over will be sold next month. A Christmas ornament that is left over in January waits for eleven months, or is sold for half the price. Let us use three groups:</p>
+<p>We have fought for the right question, and we have asked it only once. So far, a piece too many cost 10% of its price, for every product. This is not realistic. A paper bag that is left over will be sold next month. A Christmas ornament that is left over in January waits for eleven months, or is sold for half the price. Let us use three groups:</p>
 ${tab(['Group', 'Products', 'A piece too many costs', 'Best level'], [['Sold all year: paper, bags, kitchen, light', '481', '5% of the price', '0.40 / 0.45 = <b>89%</b>'], ['Fashion: decoration, toys, garden', '452', '20%', '0.40 / 0.60 = <b>67%</b>'], ['Christmas', '67', '60%', '0.40 / 1.00 = <b>40%</b>']])}
-<p>For a Christmas article, the best order is now <b>below</b> the middle! It is better to sell out in 6 of 10 cases than to keep the rest until next winter. Many people find this strange. "We want to be able to deliver" is a good sentence for bags, and an expensive one for Christmas trees.</p>
+<p>Read the last line again. For a Christmas article, the best order is now <b>below</b> the middle! It is better to sell out in 6 of 10 cases than to keep the rest until next winter. This feels wrong. "We want to be able to deliver" is a good sentence for bags, and an expensive one for Christmas trees.</p>
 <p>One rule for all ("average times 1.3", the best factor of the Mondays before) costs 606,000 pounds a year with these prices. If each product gets its own level: <b>560,000</b>. This is 8% less, with the same trees and the same data. No new model. Only the right question for each product.</p>
 <div data-ask="12"></div>` },
     { id: 'curve', lens: 'tech', title: 'Keep the whole curve', html: R`
-<p>To answer every question, do not keep one number for a product. Keep the <b>curve</b>: the forecast for the levels 20%, 35%, 50%, 65%, 80% and 90%. Between them, draw a straight line. Then a change of the price needs no new training. You only read at another place.</p>
+<p>But now you have three groups, and tomorrow somebody changes a price. Must you train a new model for each level? To answer every question, do not keep one number for a product. Keep the <b>curve</b>: the forecast for the levels 20%, 35%, 50%, 65%, 80% and 90%. Between them, draw a straight line. Then a change of the price needs no new training. You only read at another place.</p>
 <div data-fig="curve"></div>
-<p>Compare two products. The gift bag for Christmas has the higher middle: 383 pieces, the red bowl 283. But the bag is ordered at 40%, and the bowl at 89%. So the bag gets <b>300</b> pieces, and the bowl <b>511</b>. And the width is different for each product, and it changes every Monday. This is the information that a single number throws away.</p>
+<p>Compare two products. The gift bag for Christmas has the higher middle: 383 pieces, the red bowl 283. Which one do you order more of? The bag is ordered at 40%, and the bowl at 89%. So the bag gets <b>300</b> pieces, and the bowl <b>511</b>. The product that will probably sell more gets less. And the width is different for each product, and it changes every Monday. This is the information that a single number throws away.</p>
 <p>One small repair is necessary. We trained six models that do not know each other. Sometimes, the 80% model says 50 and the 90% model says 48. This is impossible: a higher level can never need less. In our tests, it happens for about 1% of the neighbouring pairs. It is called <b>crossing</b>, and the repair is simple: never go down. Take the maximum of all lower levels.</p>
 <div data-ask="13"></div>` },
     { id: 'holes', lens: 'data', title: 'Honest on average, wrong for Christmas', html: R`
-<p>"80% promised, 78% reached." The director is happy. But count for each family alone:</p>
+<p>"80% promised, 78% reached." The director is happy. But we have just seen that the products are not all alike. So count for each family alone:</p>
 ${tab(['Family', 'Paper', 'Decoration', 'Garden', 'Kitchen', 'Bags', 'Christmas', 'Light', 'Toys'], [['Reached at 80%', '80%', '77%', '82%', '81%', '81%', '<b>69%</b>', '73%', '82%']])}
 <p>For Christmas articles, the promise fails: only 69%. Why? The model has seen exactly <b>one</b> Christmas in its life. This is far too little to know how different two Christmases can be. The average over all products hides the hole, because Christmas has only 67 of 1,000 products.</p>
-<p>This happens in every large system. A promise that is true for all together can be false for the group that matters. So always check it in groups: by family, by size, by season, by Monday. The four Mondays reached 79%, 81%, 80% and 72%. The last one was in November, when everything grew faster than ever.</p>
+<p>This can happen in every large system. A promise that is true for all together can be false for the group that matters. So always check it in groups: by family, by size, by season, by Monday. The four Mondays reached 79%, 81%, 80% and 72%. The last one was in November, when everything grew faster than ever.</p>
 <p>What do you do with a hole that you cannot close with data? You tell people. "For Christmas articles, the model is too brave. Please look at the 20 most expensive ones yourself." This is no weakness of the project. It is a part of it.</p>
 <div data-run="8"></div>
 <div data-ask="14"></div>` },
     { id: 'drill5', lens: 'data', title: 'Practice: levels and curves', html: '<div data-drills="19-22"></div>' },
     { id: 'money', lens: 'math', title: 'One purse for all products', html: R`
-<p>The orders of one Monday cost 258,000 pounds on average, if we pay 60% of the sales price for each piece. Now the bank says: "You get less." Suddenly, the 1,000 products are connected. A pound for the lamps is missing for the bags.</p>
+<p>Each product has its best order now, and nobody has asked who pays. The orders of one Monday cost 258,000 pounds on average, if we pay 60% of the sales price for each piece. Now the bank says: "You get less." Suddenly, the 1,000 products are connected. A pound for the lamps is missing for the bags.</p>
 <p>You know the tool from T15 and S18: give the money a <b>price</b>. Imagine that each pound that you spend today costs $\lambda$ additional pounds. Then one more piece of a product with purchase price $c$, missing cost $u$ and left-over cost $o$ is worth it if</p>
 $$u \cdot P(D > x) \;>\; o \cdot P(D \le x) + \lambda c$$
-<p>Solve it for the level:</p>
+<p>On the left is what the piece saves if it is needed. On the right is what it costs if it is not needed, and the price of the money that it blocks. Solve it for the level:</p>
 $$\boxed{\ P(D \le x) = \frac{u - \lambda c}{u + o}\ }$$
 <p>For $\lambda = 0$ it is the old rule. If $\lambda$ rises, <b>all</b> levels fall, but not by the same step: for a product with a large $u + o$, by less. Now turn the price up until the orders fit into the purse. One number for 1,000 products.</p>
 <p>What happens if the money becomes very expensive? As soon as $\lambda c \ge u$, the level is zero or below, and this product gets nothing. Not because it is bad, but because its pound earns more somewhere else. You have seen the same in T15, when the third channel stayed dry.</p>
@@ -175,29 +177,29 @@ $$\boxed{\ P(D \le x) = \frac{u - \lambda c}{u + o}\ }$$
 <p>Because we kept the curves, this takes a few milliseconds. No training, no solver with 1,000 variables.</p>
 <div data-ask="15"></div>` },
     { id: 'cut', lens: 'sc', title: 'How companies really save', html: R`
-<p>The purse has only 60% of the money on every Monday. Four ways to live with it:</p>
+<p>Is this price only a toy for mathematicians? A buyer without it has to help himself, too. The purse has only 60% of the money on every Monday. Here are four ways to live with it. Which of the last three sounds most reasonable to you?</p>
 ${tab(['Rule', 'Bill, pounds a year'], [['(No limit)', '560,000'], ['One price λ for the money', '<b>688,000</b>'], ['Cut every order by 40%', '715,000'], ['First the products with the most money, until the purse is empty', '988,000'], ['First the cheap products, until the purse is empty', '1,012,000']])}
-<p>"First come, first served" is a disaster: 300,000 pounds more. Some products get everything, others nothing at all. And the first pieces of a product are always the most valuable ones, because they are almost surely sold.</p>
+<p>"First come, first served" is a disaster: 300,000 pounds more. Some products get everything, others nothing at all. And the first pieces of a product are always the most valuable ones, because they are almost surely sold. Whoever fills one shelf completely takes these first pieces away from many others.</p>
 <p>But look at the second rule. The simple cut by 40% is only 4% worse. If you have no curves and no time, it is not stupid. Honest mathematics also says this.</p>
 <p>And the price itself is a message. On the four Mondays, $\lambda$ was between 0.21 and 0.25. This means: <b>one more pound in the purse saves 21 to 25 pence</b> within four weeks. If the bank asks for 1% interest a month, take the money. You know this sentence from R3: the shadow price tells you what to negotiate about.</p>
 <div data-run="9"></div>
 <div data-ask="16"></div>` },
     { id: 'flat', lens: 'math', title: 'The first pounds are free', html: R`
-<p>Go back to the picture and move $\lambda$ from 0 to 0.05. The orders fall from 258,000 to 225,000 pounds. That is <b>13% less money</b>. And the bill? It rises from 560,000 to 563,000, by <b>half a percent</b>.</p>
+<p>Sometimes you do not need to fight for the money. Go back to the picture and move $\lambda$ from 0 to 0.05. The orders fall from 258,000 to 225,000 pounds. That is <b>13% less money</b>. And the bill? It rises from 560,000 to 563,000, by <b>half a percent</b>.</p>
 <p>Why is this almost free? At the best point, the slope is zero (T8). A small step away from it costs almost nothing. The last pieces of each order were nearly worthless: they cost in storage almost as much as they save.</p>
-<p>So if somebody says "Your model wants too much stock", do not fight. Offer him 10% less. It costs you nothing. But then the curve becomes steep. The next 33,000 pounds cost 25,000 a year, and after that it gets worse and worse. Show the whole curve, and let him choose the point. (You did the same with the fear in R11.)</p>
+<p>So if somebody says "Your model wants too much stock", do not defend each piece. Offer him 10% less. It costs you almost nothing. But then the curve becomes steep. The next 33,000 pounds cost 25,000 a year, and after that it gets worse and worse. Show the whole curve, and let him choose the point. (You did the same with the fear in R11.)</p>
 <div data-ask="17"></div>` },
     { id: 'drill6', lens: 'math', title: 'Practice: a price for money', html: '<div data-drills="23-26"></div>' },
     { id: 'bridge', lens: 'sc', title: 'The bridge', html: R`
-<p>Now a decision that is not an order. Every morning, a truck chooses between two roads. The ring road always takes <b>45 minutes</b>. The harbour road crosses a bridge that opens for ships. You know in advance how many ships want to pass: from 0 to 10. And you have a list of 250 past days. (The days are invented.)</p>
+<p>For orders, we could put the prices into the loss, and all was well. What about decisions that are not a quantity? Every morning, a truck chooses between two roads. The ring road always takes <b>45 minutes</b>. The harbour road crosses a bridge that opens for ships. You know in advance how many ships want to pass: from 0 to 10. And you have a list of 250 past days. (The days are invented.)</p>
 <p>The data scientist fits a line (K1): $\text{minutes} = 27.5 + 2.95 \cdot \text{ships}$. It explains 59% of the variance. The rule: take the harbour road if the line says less than 45. So up to 5 ships.</p>
 <p>Move the line down slowly. Watch two numbers at the same time: the error of the forecast, and the days on the wrong road.</p>
 <div data-fig="bridge"></div>
-<p>But look at the points. Up to <b>7</b> ships, the harbour road takes about 35 minutes. Then the bridge stays open, and it takes 61. On days with 6 or 7 ships, the line says "ring road", and this is wrong. It happens on <b>49 of 250 days</b>.</p>
-<p>Now move the line down, by only 3.5 minutes. As a forecast, it becomes <b>worse</b>: the average error rises from 6.6 to 7.2 minutes. But it now crosses the 45 minutes between 7 and 8 ships. The truck takes the wrong road on only <b>one</b> day. The average trip falls from 39.6 to 37.9 minutes.</p>
+<p>Look at the points. Up to <b>7</b> ships, the harbour road takes about 35 minutes. Then the bridge stays open, and it takes 61. On days with 6 or 7 ships, the line says "ring road", and this is wrong. It happens on <b>49 of 250 days</b>.</p>
+<p>Now move the line down, by only 3.5 minutes. As a forecast, it becomes <b>worse</b>: the average error rises from 6.6 to 7.2 minutes. But it now crosses the 45 minutes between 7 and 8 ships. The truck takes the wrong road on only <b>one</b> day. The average trip falls from 39.6 to 37.9 minutes. The truck does not care whether the line is right at 2 ships. It only cares on which side of 45 it is.</p>
 <div data-ask="18"></div>` },
     { id: 'regret', lens: 'math', title: 'Judge the decision', html: R`
-<p>Adam Elmachtoub and Paul Grigas made a method of this: "Smart predict, then optimize". {{elg}} Their loss does not ask how far the forecast is from the truth. It asks what the <b>decision</b> has cost that you made because of it:</p>
+<p>So the best line for the truck is not the best line. Adam Elmachtoub and Paul Grigas made a method of this: "Smart predict, then optimize". {{elg}} Their loss does not ask how far the forecast is from the truth. It asks what the <b>decision</b> has cost that you made because of it:</p>
 $$\text{loss}(\hat c, c) = \text{cost of the choice made with } \hat c \;-\; \text{cost of the best choice for } c$$
 <p>It is the regret of R6, used as a teacher. An error of 20 minutes that leads to the same road costs <b>nothing</b>. An error of 2 minutes that leads to the wrong road costs all of the difference.</p>
 <p>There is one difficulty. If you move the line by a tiny step, the decisions usually do not change at all, and then suddenly one of them jumps. So this loss is flat, with steps. Its slope is zero almost everywhere, and boosting learns nothing from it. Their paper builds a smooth substitute, with the help of duality (R3). For our line with two numbers, you can simply try all positions.</p>
@@ -206,7 +208,7 @@ $$\text{loss}(\hat c, c) = \text{cost of the choice made with } \hat c \;-\; \te
 <div data-run="10"></div>
 <div data-ask="19"></div>` },
     { id: 'chain', lens: 'sc', title: 'What is a better forecast worth?', html: R`
-<p>You have now seen everything that you need for the most important question of a data scientist in a company. Before you start to improve a forecast, go through this list:</p>
+<p>We began with two rooms. You have now seen what it is worth to open the door between them. So before you start to improve a forecast, go through this list. It begins at the end, with the decision, as Bellman did:</p>
 <ol><li><b>Which decision will change?</b> If nobody does anything differently, the worth is zero. (R11: the places were fixed for a year.)</li>
 <li><b>What does a mistake cost,</b> in both directions? Ask for the two prices. An estimate is enough: from 4 : 1 to 5 : 1, the level only moves from 80% to 83%.</li>
 <li><b>What does the simple rule cost?</b> The old forecast with a good factor. Often it takes half of the win.</li>
@@ -217,6 +219,7 @@ $$\text{loss}(\hat c, c) = \text{cost of the choice made with } \hat c \;-\; \te
 <p class="key">A forecast has no value of its own. It gets its value from the decision that it changes.</p>
 <div data-ask="20"></div>` },
     { id: 'answers', lens: 'sc', title: 'Three letters', html: R`
+<p>Three letters. Each writer is proud of a number, and each number belongs to another question.</p>
 <p>The head of planning looks at your new model: "Its error is 67%. The old one had 51%. And you want us to use it? Every consultant will laugh at us."</p>
 <div data-essay="0"></div>
 <p>The head of finance: "On Monday there is only 60% of the money. I have told the buyers to order the most important products first, until it is gone."</p>

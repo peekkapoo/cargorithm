@@ -33,185 +33,189 @@ Lessons.r10 = { code: 'R10', title: 'Dynamic programming', cpim: null,
   sections: [
     { id: 'last', lens: 'sc', title: 'The last week', html: R`
 <p>A shop sells a special filter. In four weeks, a new model will come, and the old one will be worthless. Each Monday you may order, and the goods arrive at once. A filter costs <b>4 euros</b>. Each one that is left on Sunday costs <b>1 euro</b> for the week. A customer who finds nothing costs <b>12 euros</b>. In each week, 0, 1 or 2 customers come, with 30%, 40% and 30%.</p>
-<p>How many do you order today? It depends on what will happen in the next weeks. And that depends on what you will order then. It looks like a circle.</p>
-<p>So do not begin today. Begin in the <b>last week</b>. There is no future any more, and you know this problem: it is the newsvendor from S8. If you fill up to $y$ pieces, the last week costs</p>
+<p>How many do you order today? It depends on what will happen in the next weeks. And that depends on what you will order then. And this depends on what is left from today. It looks like a circle, and you could turn in it for hours.</p>
+<p>There is one place where the circle is open. Do not begin today. Begin in the <b>last week</b>. There is no future any more, and you know this problem: it is the newsvendor from S8. If you fill up to $y$ pieces, the last week costs</p>
 $$G_1(y) = \underbrace{4y}_{\text{buy}} + \underbrace{1 \cdot E(y - D)^+}_{\text{left over}} + \underbrace{12 \cdot E(D - y)^+}_{\text{missing}}$$
 ${tab(['y', '0', '1', '2', '3'], [['$G_1(y)$', '12.0', '<b>7.9</b>', '9.0', '14.0']])}
 <p>So fill up to 1. (With $y = 1$: buy for 4, one piece is left with 30%, one customer is missing with 30%: $4 + 0.3 + 3.6 = 7.9$.) If 2 or 3 are already there, order nothing.</p>
-<p>Now write down one more thing, and this is the whole secret: <b>what does the last week cost, if you begin it with $x$ pieces?</b> What is already on the shelf, you do not have to buy: $V_1(x) = G_1(\text{best } y) - 4x$.</p>
+<p>You could stop here and say "the last week is solved". But write down one more thing, and this is the whole secret of the lesson: <b>what does the last week cost, if you begin it with $x$ pieces?</b> What is already on the shelf, you do not have to buy: $V_1(x) = G_1(\text{best } y) - 4x$.</p>
 ${tab(['x', '0', '1', '2', '3', '4'], [['$V_1(x)$', '7.9', '3.9', '1.0', '2.0', '3.0']])}
+<p>This little table has forgotten the customers, the demand and the order. It only says what it is <b>worth</b> to enter the last week with 0, 1 or 2 pieces. And this is all that the week before will ever need to know.</p>
 <div data-ask="0"></div>` },
     { id: 'before', lens: 'math', title: 'One week earlier', html: R`
-<p>Two weeks are left. You fill up to $y$. This costs something this week, as before. And then, on Sunday, some pieces are left. What are they worth? You do not need to think about next week again. <b>It is already in the table</b> $V_1$.</p>
+<p>Go one week back. Two weeks are left. You fill up to $y$. This costs something this week, as before. And then, on Sunday, some pieces are left. What are they worth? Without the table, you would have to think about the next week, its customers and its orders. Not any more. <b>It is already in the table</b> $V_1$.</p>
 $$G_2(y) = 4y + E(y - D)^+ + 12\,E(D - y)^+ + E\big[V_1\big((y - D)^+\big)\big]$$
-<p>For $y = 2$: this week 9.0. Next week you begin with 2, 1 or 0 pieces: $0.3 \cdot 1.0 + 0.4 \cdot 3.9 + 0.3 \cdot 7.9 = 4.23$. Together 13.23. For $y = 1$ it is $7.9 + 0.3 \cdot 3.9 + 0.7 \cdot 7.9 = 14.6$. So now fill up to <b>2</b>: what is left can still be sold next week.</p>
+<p>For $y = 2$: this week 9.0. Next week you begin with 2, 1 or 0 pieces: $0.3 \cdot 1.0 + 0.4 \cdot 3.9 + 0.3 \cdot 7.9 = 4.23$. Together 13.23. For $y = 1$ it is $7.9 + 0.3 \cdot 3.9 + 0.7 \cdot 7.9 = 14.6$. So now fill up to <b>2</b>: what is left can still be sold next week. In the last week, 1 was better. The numbers of the shop are the same, only the future is another one.</p>
 <div data-fig="table"></div>
 <p>Click through the table. Each cell needs only the column to its right. After four columns, you know the answer for today: begin with an empty shelf, fill up to 2, and the four weeks will cost 23.23 euros on average.</p>
-<p>But you know much more. You do not have a plan such as "order 2, 1, 1, 0". You have a <b>rule</b>: for each week and each stock, what to do. If luck is bad, you look into another row. A fixed plan cannot do this.</p>
+<p>But you know much more. You do not have a plan such as "order 2, 1, 1, 0". You have a <b>rule</b>: for each week and each stock, what to do. If luck is bad, you look into another row. A fixed plan cannot do this, because it was written before the customers came.</p>
 <div data-run="0"></div>
 <div data-ask="1"></div>` },
     { id: 'bellman', lens: 'math', title: 'The equation of Bellman', html: R`
-<p>Write it down once for all problems. You are in a state $x$, and you choose an action $a$. It costs $c(x, a)$, and chance brings you to a new state $x'$.</p>
+<p>Was this a trick for filters? Look at what we have used: a state, a decision, a cost, and chance that brings us to a new state. So write it down once for all problems. You are in a state $x$, and you choose an action $a$. It costs $c(x, a)$, and chance brings you to a new state $x'$.</p>
 $$\boxed{\ V_n(x) = \min_a \Big\{ c(x, a) + E\big[V_{n-1}(x')\big] \Big\}\ }$$
-<p>$V_n(x)$ is the [[value function::The lowest cost (or the highest profit) that you can expect from a state on, if you always decide in the best way from there]]: the cost of the best future, if $n$ steps are left. In words: <b>the best cost = the best mixture of the cost now and the best cost later.</b></p>
-<p>Behind it is a simple thought, the [[principle of optimality::Whatever your first decision was, the rest of an optimal plan must be optimal for the state in which you are then]]. The best way from Hanoi to Hue goes over Vinh? Then its second half must be the best way from Vinh to Hue. If there were a better one, you would take it. The past does not matter for the future, only the present state does. (You see why T17 had to come first.)</p>
+<p>$V_n(x)$ is the [[value function::The lowest cost (or the highest profit) that you can expect from a state on, if you always decide in the best way from there]]: the cost of the best future, if $n$ steps are left. In words: <b>the best cost = the best mixture of the cost now and the best cost later.</b> If you only look at the first part, you are greedy. If you only look at the second part, you never do anything today.</p>
+<p>Why may we use the best future without knowing how we came here? Behind it is a simple thought, the [[principle of optimality::Whatever your first decision was, the rest of an optimal plan must be optimal for the state in which you are then]]. The best way from Hanoi to Hue goes over Vinh? Then its second half must be the best way from Vinh to Hue. If there were a better one, you would take it. The past does not matter for the future, only the present state does. (You see why T17 had to come first.)</p>
 <p>Richard Bellman gave this idea its name around 1950. {{bel}} How much does it save? With 50 weeks and 5 possible orders in each, there are $5^{50}$ plans, a number with 35 digits. And they are only fixed plans. The table needs 50 columns, 20 rows and 5 trials: <b>5,000 small calculations.</b></p>
 <p>You have used it before without the full name: Wagner and Whitin (S5) and the shortest path (R5) are the same idea, without chance.</p>
 <div data-ask="2"></div>` },
     { id: 'drill1', lens: 'math', title: 'Practice: backwards', html: '<div data-drills="0-4"></div>' },
     { id: 'valley', lens: 'math', title: 'One number is enough', html: R`
-<p>Look at the curves $G_n(y)$. Each one is a valley. This is no accident, and it makes life easy.</p>
+<p>The table gives us a number for every week and every stock. For a real shop, this is a long list, and nobody will read it. But look at the rules that came out: "fill up to 2", "fill up to 1". One number for each week. Is this luck? Look at the curves $G_n(y)$.</p>
 <div data-fig="valley"></div>
-<p>If $G_n$ is a valley with the lowest point at $S_n$, then the best rule is: <b>if there is less than $S_n$, fill up to $S_n$. If there is more, do nothing.</b> Because on the right side of the valley, each additional piece makes it worse. This is called a [[base-stock policy::Fill up to a fixed level S whenever the stock is below it. It is optimal if an order has no fixed cost]]. One number for each week, and the whole table is described.</p>
-<p>But is it always a valley? We must prove that $G_n$ is convex (T8) in every week.</p>
+<p>Each one is a valley. If $G_n$ is a valley with the lowest point at $S_n$, then the best rule is: <b>if there is less than $S_n$, fill up to $S_n$. If there is more, do nothing.</b> Because on the right side of the valley, each additional piece makes it worse. This is called a [[base-stock policy::Fill up to a fixed level S whenever the stock is below it. It is optimal if an order has no fixed cost]]. One number for each week, and the whole table is described.</p>
+<p>But is it always a valley? In $G_n$ there is a whole future, with all its decisions. A second valley would destroy the simple rule. So we must prove that $G_n$ is convex (T8) in every week. We cannot look at infinitely many weeks. But we can go backwards here, too: prove it for the last week, and prove that each step back keeps it.</p>
 <ol><li>In the last week, there is only the newsvendor. Its cost is convex (S8).</li>
 <li>Suppose that $V_{n-1}$ is convex, and falls by at most 4 with each piece. Let $z = y - D$ be what is left on Sunday (negative: customers are missing). Left of zero, each step to the right saves 12. Right of zero, a piece costs 1 and saves at most 4 next week. So the slope is −12 on the left, at least −3 on the right, and it only grows: convex in $z$. A mean over all demands stays convex. So $G_n$ is a valley.</li>
 <li>And then $V_n(x) = \min_{y \ge x} G_n(y) - 4x$. On the left of $S_n$, the minimum is a flat line, and from $S_n$ on, it is the right side of the valley. A flat line that turns upwards is convex. And because of the $-4x$, the slope is never below −4. So the step can be repeated.</li></ol>
 <p>So convex in the last week means convex in every week before it. $\blacksquare$</p>
+<p>Look at the way of the proof. It has the same shape as the method: begin at the end, and show one step. Whatever you want to know about a table of Bellman, this is how you prove it.</p>
 <div data-ask="3"></div>` },
     { id: 'fixed', lens: 'sc', title: 'If each order costs money', html: R`
-<p>Now each order costs <b>6 euros more</b>, no matter how large it is: the driver, the paper, the pallet. The equation changes only a little:</p>
+<p>The simple rule has a price that we have not paid. In the real world, each order needs a driver, a paper and a pallet. Now each order costs <b>6 euros more</b>, no matter how large it is. The equation changes only a little:</p>
 $$V_n(x) = \min\Big\{\underbrace{G_n(x)}_{\text{do nothing}},\ \ \underbrace{6 + \min_{y &gt; x} G_n(y)}_{\text{order}}\Big\} - 4x$$
-<p>The rule changes a lot. Look at the empty shelf, $x = 0$:</p>
+<p>The rule changes a lot. Look at the empty shelf, $x = 0$. Say what you would do in the last week, before you read the first column:</p>
 ${tab(['Weeks left', '1', '2', '3', '4', '5'], [['Do nothing: $G_n(0)$', '<b>12.0</b>', '24.0', '32.5', '39.9', '47.4'], ['Order: $6 + G_n(S_n)$', '13.9', '<b>20.5</b>', '<b>27.9</b>', '<b>35.4</b>', '<b>42.9</b>'], ['Fill up to', '–', '2', '3', '3', '4']])}
-<p>In the last week, you order <b>nothing</b>, although the shelf is empty! The order would cost 13.90, and the angry customers only 12. And the more weeks are left, the more you order at once, to save the next trip. Without a computer, nobody would find the numbers 2, 3, 3, 4. And nobody would find it strange that the shelf is empty at the end. It is a plan, not a mistake.</p>
+<p>In the last week, you order <b>nothing</b>, although the shelf is empty! The order would cost 13.90, and the angry customers only 12. And the more weeks are left, the more you order at once, to save the next trip. Without a computer, nobody would find the numbers 2, 3, 3, 4. And everybody would find it strange that the shelf is empty at the end. It is a plan, not a mistake.</p>
 <div data-run="1"></div>
 <div data-ask="4"></div>` },
     { id: 'scarf', lens: 'math', title: 'Two numbers: (s, S)', html: R`
-<p>With a fixed cost, the picture looks like this. $S$ is the bottom of the valley. An order pays only if you win more than $K$ by going there. So walk up the left wall until you are $K$ above the bottom. This place is $s$.</p>
+<p>Is there a simple rule behind these numbers, too? With a fixed cost, you do not order for one missing piece any more. You wait until it is worth the trip. The picture shows when this is. $S$ is the bottom of the valley. An order pays only if you win more than $K$ by going there. So walk up the left wall until you are $K$ above the bottom. This place is $s$.</p>
 <div data-fig="shape"></div>
 <p>At $s$ or below, the bottom of the valley is more than $K$ lower, so you order, up to $S$. Above $s$, the trip is not worth $K$, and you wait.</p>
 <p>Move the cost of an order in the figure. If the trip is nearly free, the band is thin, and $s$ climbs almost up to $S$: you order every week, and one number is enough again. If the trip is expensive, the band is high, and you wait until it really hurts. So the base-stock rule of the last section is only a special case, with $K = 0$.</p>
-<p>This is the (s, S) rule from S7 and T17. There we have only <b>assumed</b> it. Is it really the best of all rules, also of all the complicated ones? For years nobody could prove it. The difficulty: with the fixed cost, $V_n$ is no longer convex. It has a kink, and $G_{n+1}$ can have small bumps. What if there is a second valley, behind a hill?</p>
+<p>This is the (s, S) rule from S7 and T17. There we have only <b>assumed</b> it. Is it really the best of all rules, also of all the complicated ones? For years nobody could prove it. Our proof from above breaks. With the fixed cost, $V_n$ is no longer convex. It has a kink, and $G_{n+1}$ can have small bumps. What if there is a second valley, behind a hill?</p>
 <p>In 1960, Herbert Scarf found the right word. The curves are not convex, but [[K-convex::A curve that may have bumps, but none of them higher than the fixed cost K. It is enough to make (s, S) rules optimal]]: they may have bumps, but no bump is higher than $K$. {{igh}} And a hill lower than $K$ never makes you change the rule: to cross it, you would have to pay $K$ and win less. He showed that this property survives each step backwards, as convexity did. So (s, S) is optimal in every week. Iglehart then showed the same for the problem without an end.</p>
 <div data-ask="5"></div>` },
     { id: 'drill2', lens: 'sc', title: 'Practice: rules', html: '<div data-drills="5-9"></div>' },
     { id: 'forever', lens: 'math', title: 'A shop has no last week', html: R`
-<p>The filter had an end. A normal product has none. Where do you begin, if there is no last week?</p>
-<p>First we need a finite number. The cost of all weeks for ever is infinite, for every rule. So we say: a euro next week counts a little less than a euro today. Multiply it with $\gamma = 0.99$, in two weeks with $\gamma^2$, and so on. This is the [[discount factor::The value today of one euro that comes one step later, for example 0.99]]. You know it from the interest of T2. A cost of $c$ in every week has the value</p>
+<p>"The problem without an end": this is the one that you really have. The filter had a last week. A normal product has none. Our whole method began at the end. Where do you begin, if there is no end?</p>
+<p>First we need a finite number. The cost of all weeks for ever is infinite, for every rule, so you cannot compare rules by it. So we say: a euro next week counts a little less than a euro today. Multiply it with $\gamma = 0.99$, in two weeks with $\gamma^2$, and so on. This is the [[discount factor::The value today of one euro that comes one step later, for example 0.99]]. You know it from the interest of T2. A cost of $c$ in every week has the value</p>
 $$c + \gamma c + \gamma^2 c + \dots = \frac{c}{1 - \gamma}$$
 <p>With $\gamma = 0.99$: 100 weekly costs. (An honest rate of 10% a year would give $\gamma = 0.998$ for a week. We take 0.99, because the numbers are nicer.)</p>
-<p>Now the future looks the same from every week. Next Monday, there is again "for ever" ahead. So the value function has no number of weeks any more, and stands on <b>both</b> sides:</p>
+<p>Now something beautiful happens. Without an end, the future looks the same from every week. Next Monday, there is again "for ever" ahead. So the value function has no number of weeks any more, and stands on <b>both</b> sides:</p>
 $$\boxed{\ V(x) = \min_a \big\{ c(x, a) + \gamma\, E[V(x')] \big\}\ }$$
-<p>This is an equation in which the unknown is a whole table. How do you solve something like this?</p>
+<p>You have seen this in T17, when the time to a breakdown stood on both sides. There the unknown was one number or two, and you solved for it. Here it is a whole table, and there is a "min" in the way. How do you solve something like this?</p>
 <div data-ask="6"></div>` },
     { id: 'rounds', lens: 'tech', title: 'Just begin somewhere', html: R`
-<p>Take any table, for example all zeros. Put it into the right side, and calculate the left side. Take the result, and put it in again. And again. This is [[value iteration::Put a guess of the value function into the right side of Bellman's equation, and take the result as the next guess, until nothing changes]].</p>
-<p>It is nothing new. "All zeros" means: the world ends today. After one round, you have the best cost if one week is left. After ten rounds: if ten weeks are left. With $\gamma^n$, the far future becomes unimportant, and the numbers come to rest.</p>
-<p>Our example is the shelf of T17: 1.5 sales a week, an order costs 30, a left-over piece 1.50, a missing one 25.</p>
+<p>Try the most childish idea. Take any table, for example all zeros. Put it into the right side, and calculate the left side. Take the result, and put it in again. And again. This is [[value iteration::Put a guess of the value function into the right side of Bellman's equation, and take the result as the next guess, until nothing changes]].</p>
+<p>It is not as childish as it looks, and it is nothing new. "All zeros" means: the world ends today. After one round, you have the best cost if one week is left. After ten rounds: if ten weeks are left. So we are back at the filter, only with a last week that moves further and further away. With $\gamma^n$, the far future becomes unimportant, and the numbers come to rest.</p>
+<p>Our example is the shelf of T17: 1.5 sales a week, an order costs 30, a left-over piece 1.50, a missing one 25. Move the slider, and look at two different things, the number and the color of the points:</p>
 <div data-fig="rounds"></div>
-<p>Look at two different things. The <b>rule</b> is right after only <b>6 rounds</b>, and stays there: order at 1, fill up to 9. The <b>value</b> needs more than 1,600 rounds until it is exact to a millionth. In practice you want the rule. So you can stop long before the numbers are perfect.</p>
+<p>The <b>rule</b> is right after only <b>6 rounds</b>, and stays there: order at 1, fill up to 9. The <b>value</b> needs more than 1,600 rounds until it is exact to a millionth. In practice you want the rule. So you can stop long before the numbers are perfect.</p>
 <div data-run="2"></div>
 <div data-ask="7"></div>` },
     { id: 'squeeze', lens: 'math', title: 'Why it cannot fail', html: R`
-<p>Call one round $T$: it takes a table $V$ and gives a new table $TV$. Claim: whatever two tables $V$ and $W$ you begin with, one round brings them <b>nearer together</b>, by the factor $\gamma$.</p>
+<p>It came to rest in this example, from this start. Can we trust it always? Perhaps another start leads to another table. Call one round $T$: it takes a table $V$ and gives a new table $TV$. Claim: whatever two tables $V$ and $W$ you begin with, one round brings them <b>nearer together</b>, by the factor $\gamma$.</p>
 <p>Let $d$ be the largest difference between $V$ and $W$ in any state. Take a state $x$, and the action $a$ that is best for $W$. Use the same action for $V$. It is perhaps not the best one for $V$, so</p>
 $$\begin{aligned} TV(x) &\le c(x, a) + \gamma\, E[V(x')] \\ &\le c(x, a) + \gamma\, E[W(x') + d] = TW(x) + \gamma d \end{aligned}$$
 <p>Now change the roles of $V$ and $W$, and you get $TW(x) \le TV(x) + \gamma d$. Together:</p>
 $$\max_x |TV(x) - TW(x)| \;\le\; \gamma \cdot \max_x |V(x) - W(x)| \qquad \blacksquare$$
-<p>Such a $T$ is called a contraction. It follows at once: there is only <b>one</b> solution (two solutions would have to come nearer to each other, but $T$ does not move them). And you reach it from every start, with an error that falls like $\gamma^n$.</p>
-<p>It also tells you the price. If $\gamma$ is near 1, the method is slow. For an error 1,000 times smaller, you need $\frac{\ln 1000}{-\ln 0.99} = 687$ rounds. With $\gamma = 0.998$: 3,451. A patient company needs a patient computer. Or a better idea.</p>
+<p>Such a $T$ is called a contraction. You have seen the same movement in T17, where the largest and the smallest number of a column were squeezed together. It follows at once: there is only <b>one</b> solution (two solutions would have to come nearer to each other, but $T$ does not move them). And you reach it from every start, with an error that falls like $\gamma^n$.</p>
+<p>The proof also tells you the price. If $\gamma$ is near 1, the method is slow. For an error 1,000 times smaller, you need $\frac{\ln 1000}{-\ln 0.99} = 687$ rounds. With $\gamma = 0.998$: 3,451. A patient company needs a patient computer. Or a better idea.</p>
 <div data-ask="8"></div>` },
     { id: 'drill3', lens: 'math', title: 'Practice: for ever', html: '<div data-drills="10-14"></div>' },
     { id: 'howard', lens: 'tech', title: 'Six rounds in place of 1,600', html: R`
-<p>In 1960, Ronald Howard proposed to improve <b>rules</b>, not numbers. Take any rule, also a silly one. Then:</p>
+<p>The better idea hides in the last figure. The rule was right after 6 rounds, and then we have polished numbers for 1,600. So in 1960, Ronald Howard proposed to improve <b>rules</b>, not numbers. Take any rule, also a silly one. Then:</p>
 <ol><li><b>Judge it.</b> What does it cost for ever, from each state? With a fixed rule, there is no "min" any more. The equation $V = c + \gamma P V$ is an ordinary system of linear equations (T13), with the table $P$ of T17. Solve it at once.</li>
 <li><b>Improve it.</b> In each state, ask: "If I do something else <b>today</b>, and follow the old rule from tomorrow on, is it cheaper?" If yes, change the rule there.</li></ol>
 <p>Repeat until nothing changes. This is [[policy iteration::Calculate the cost of a rule exactly, improve it in every state, and repeat until no state can be improved]].</p>
 <p>Start with "never order, only a little at zero". It costs 4,179 for ever. The rounds: 3,554, 1,775, 1,635, 1,338, <b>1,302</b>, and no further change. <b>Six rounds</b>, and the result is exact, not almost exact.</p>
-<p>Why does it end? Each round gives a rule that is better than the last one, or the same. (If an action is better today, it is better every time you come to this state.) There are only finitely many rules, and none of them comes twice. And when no single change in one state helps any more, the equation of Bellman holds. So the rule is the best one of all.</p>
+<p>Why does it end, and why at the best rule? Each round gives a rule that is better than the last one, or the same. (If an action is better today, it is better every time you come to this state.) There are only finitely many rules, and none of them comes twice. It is the proof of k-means in K7. But there, the end could be a bad one. Here it cannot. When no single change in one state helps any more, the equation of Bellman holds. And we have just proved that it has only one solution. So the rule is the best one of all.</p>
 <div data-run="3"></div>
 <div data-ask="9"></div>` },
     { id: 'average', lens: 'math', title: 'Two methods, one answer', html: R`
-<p>In T17 you tried 105 rules (s, S), and (1, 9) was the best one, with 12.84 euros a week. Now you have searched among <b>all</b> rules, also strange ones like "order at 0, 3 and 7, but not at 5". With 21 stock levels, there are more than $10^{19}$. The best one is (1, 9) again. Scarf was right.</p>
-<p>And the numbers? 1,302 for ever, with $\gamma = 0.99$, is $1{,}302 \cdot 0.01 = 13.02$ per week. This is a little more than 12.84, because the shelf was empty at the beginning, and the first weeks count most. The nearer $\gamma$ is to 1, the less the beginning matters: with 0.998 it is 12.88. In the limit, you get the average cost of T17. For daily work in a warehouse, the average cost is the better goal. Discounting is important if you decide about years.</p>
-<p>So choose freely: with a simple form of the rule, try all of them with T17. Without a known form, use Bellman.</p>
+<p>Now compare with what we already knew. In T17 you tried 105 rules (s, S), and (1, 9) was the best one, with 12.84 euros a week. Now you have searched among <b>all</b> rules, also strange ones like "order at 0, 3 and 7, but not at 5". With 21 stock levels, there are more than $10^{19}$. The best one is (1, 9) again. Scarf was right.</p>
+<p>And the numbers? They do not seem to fit. 1,302 for ever, with $\gamma = 0.99$, is $1{,}302 \cdot 0.01 = 13.02$ per week. This is a little more than 12.84, because the shelf was empty at the beginning, and the first weeks count most. The nearer $\gamma$ is to 1, the less the beginning matters: with 0.998 it is 12.88. In the limit, you get the average cost of T17. For daily work in a warehouse, the average cost is the better goal. Discounting is important if you decide about years.</p>
+<p>So you have two tools for one problem. With a simple form of the rule, try all of them with T17. Without a known form, use Bellman.</p>
 <div data-ask="10"></div>` },
     { id: 'wear', lens: 'sc', title: 'When do you repair what still works?', html: R`
-<p>A machine wears out in small steps. A sensor shows the wear from 0 (new) to 9. Each day it rises by 1 with 30%. The chance to break grows with the square: 0.2% at 0, 1.8% at 2, 6.6% at 4, 33% at 9. A broken day costs 1,000 euros, and the repair takes 1.7 days on average. A planned service costs 400 and one day. After both, the machine is new. (Invented numbers.)</p>
-<p>In each of the 10 states, you choose: run on, or stop for a service. This makes $2^{10} = 1{,}024$ rules. The best one is a [[control limit::A rule with one number: act as soon as the state reaches this level]]: <b>service as soon as the wear is 3.</b></p>
+<p>Here is a problem where you do not know the form. A machine wears out in small steps. A sensor shows the wear from 0 (new) to 9. Each day it rises by 1 with 30%. The chance to break grows with the square: 0.2% at 0, 1.8% at 2, 6.6% at 4, 33% at 9. A broken day costs 1,000 euros, and the repair takes 1.7 days on average. A planned service costs 400 and one day. After both, the machine is new. (Invented numbers.)</p>
+<p>In T17 the machine had three states, and we compared two plans. Now in each of the 10 states, you choose: run on, or stop for a service. This makes $2^{10} = 1{,}024$ rules. Bellman finds the best one, and it has a simple form again. It is a [[control limit::A rule with one number: act as soon as the state reaches this level]]: <b>service as soon as the wear is 3.</b> At wear 3, the machine breaks with about 4% a day. It still works well, and you stop it.</p>
 <div data-fig="wear"></div>
-<p>"Never before it breaks" costs 80 euros a day. The limit 3 costs 47. But too much care is also expensive: a service at wear 1 costs 94! Move the prices. If a breakdown is not much worse than a service, wait longer.</p>
+<p>"Never before it breaks" costs 80 euros a day. The limit 3 costs 47. But too much care is also expensive: a service at wear 1 costs 94, more than no care at all! Move the prices. If a breakdown is not much worse than a service, wait longer.</p>
 <p>This is what companies call condition-based maintenance. The sensor alone earns nothing. The rule behind it does. And most dashboards show the number, but not the limit.</p>
 <div data-run="4"></div>
 <div data-ask="11"></div>` },
     { id: 'drill4', lens: 'sc', title: 'Practice: better rules', html: '<div data-drills="15-18"></div>' },
     { id: 'jackets', lens: 'sc', title: 'Ten jackets, forty days', html: R`
-<p>Now we earn money. Ten winter jackets are left, and the season ends in 40 days. After that they are worthless. New ones cannot be ordered. Each morning you may set one of four prices. The lower the price, the better the chance to sell one today:</p>
+<p>Until now we have saved money. The same equation can earn it. Ten winter jackets are left, and the season ends in 40 days. After that they are worthless. New ones cannot be ordered. Each morning you may set one of four prices. The lower the price, the better the chance to sell one today:</p>
 ${tab(['Price', '100', '80', '60', '40'], [['Chance to sell one today', '12%', '20%', '30%', '42%']])}
-<p>If you have only one day, take the price with the best product: $80 \cdot 0.20 = 16$, $60 \cdot 0.30 = \mathbf{18}$. But with many days, a jacket that you do <b>not</b> sell today can still be sold tomorrow. With $n$ days and $k$ jackets:</p>
+<p>If you have only one day, take the price with the best product: $80 \cdot 0.20 = 16$, $60 \cdot 0.30 = \mathbf{18}$. But with many days, a jacket that you do <b>not</b> sell today can still be sold tomorrow. So "not sold" is not zero any more, it has a value. With $n$ days and $k$ jackets:</p>
 $$V_n(k) = \max_p \Big\{ q(p)\,\big[p + V_{n-1}(k-1)\big] + \big(1 - q(p)\big)\,V_{n-1}(k) \Big\}$$
+<p>Before you look at the map: in which corner should the price be highest, and in which one lowest?</p>
 <div data-fig="jackets"></div>
 <p>The map shows two rules that every seller knows by feeling. With many jackets and few days, go down with the price. With few jackets and much time, stay high. Guillermo Gallego and Garrett van Ryzin have proved this in general in 1994. {{gvr}}</p>
 <p>How much does it bring? The best <b>fixed</b> price is 80, and it brings 614 euros. The changing price brings <b>636</b>, only 4% more. The same paper has shown that this gap becomes small if you sell many pieces. So think first about the right price, and then about changing it.</p>
 <div data-run="5"></div>
 <div data-ask="12"></div>` },
     { id: 'worth', lens: 'math', title: 'What is the seventh jacket worth?', html: R`
-<p>Put the equation in another order. The part $V_{n-1}(k)$ does not depend on the price. So</p>
+<p>The map tells you what to do. But why is 80 right today and 60 next week? Put the equation in another order. The part $V_{n-1}(k)$ does not depend on the price. So</p>
 $$V_n(k) = V_{n-1}(k) + \max_p\, q(p)\,\Big(p - \underbrace{\big[V_{n-1}(k) - V_{n-1}(k-1)\big]}_{\Delta}\Big)$$
 <p>$\Delta$ is the value of <b>one more</b> jacket in the storeroom. If you sell one today, you lose this future. So it is a cost, although nobody writes a bill for it. Economists call it an [[opportunity cost::What you lose because you can no longer use something in another way]]. The best price today is the one that earns most <b>above</b> $\Delta$.</p>
 <p>Check it with the last day. There is no tomorrow, so $\Delta = 0$, and you take the price with the largest $q \cdot p$: 60 euros, as above. And if a jacket is worth 99 tomorrow, today's price must be 100 at least, or you give away money. The whole map of prices follows from this one number.</p>
 ${tab(['Jacket number', '1', '2', '3', '4', '5', '6', '7', '8', '9', '10'], [['$\\Delta$ with 40 days left', '99', '97', '90', '79', '66', '55', '48', '41', '34', '27']])}
-<p>The first one is worth 99 euros: it will be sold for 100 almost for sure. The tenth is worth only 27. You have seen such a number before: it is the shadow price of R3, now for a stock that shrinks from day to day. Airlines and hotels compare each request with such a number.</p>
+<p>The first one is worth 99 euros: it will be sold for 100 almost for sure. The tenth is worth only 27, because it is probably still there at the end. You have seen such a number before: it is the shadow price of R3, now for a stock that shrinks from day to day. Airlines and hotels compare each request with such a number.</p>
 <div data-ask="13"></div>` },
     { id: 'offer', lens: 'sc', title: 'Say no to a customer', html: R`
-<p>Forty days before the end, a company calls: "We take <b>four</b> jackets, today, for 45 euros each." Your price is 80. Is this an insult or a good deal?</p>
+<p>Now use the row of numbers. Forty days before the end, a company calls: "We take <b>four</b> jackets, today, for 45 euros each." Your price is 80. Is this an insult or a good deal? Decide with the table, and not with your pride.</p>
 <p>You would give away the jackets number 10, 9, 8 and 7. They are worth $27 + 34 + 41 + 48 = 150$ euros. The company pays 180. <b>Accept!</b></p>
-<p>"Then we take all ten, for 45 each." Now you would also give away the first ones. All ten are worth 636, and they pay 450. <b>No.</b> With five or six jackets? The table answers at once: five cost you 205 and bring 225, six cost 271 and bring 270. So at most five.</p>
+<p>"Then we take all ten, for 45 each." It is the same price, so is it the same answer? Now you would also give away the first ones. All ten are worth 636, and they pay 450. <b>No.</b> With five or six jackets? The table answers at once: five cost you 205 and bring 225, six cost 271 and bring 270. So at most five.</p>
 <p>The same thinking works for the last space on a ship, for hotel rooms, and for the last hours of a busy workshop. A request must pay more than what the capacity is worth <b>today</b>. The number is high when time is long and capacity is small, and it falls to zero at the end. A fixed rule such as "never below 60 euros" is wrong on most days.</p>
 <div data-run="6"></div>
 <div data-ask="14"></div>` },
     { id: 'drill5', lens: 'sc', title: 'Practice: prices and offers', html: '<div data-drills="19-23"></div>' },
     { id: 'curse', lens: 'tech', title: 'Too many rows', html: R`
-<p>Until now the state was one number. Now the delivery takes three weeks. Then the state must contain the stock and what arrives next week and the week after (T17). With 15 levels for each: $15^3 = 3{,}375$ rows. Fine.</p>
+<p>The method looks as if it could solve everything. So where is the catch? Until now the state was one number. Now the delivery takes three weeks. Then the state must contain the stock and what arrives next week and the week after (T17). With 15 levels for each: $15^3 = 3{,}375$ rows. Fine.</p>
 <p>But two products that share a truck? Then the state holds both: $3{,}375^2 = 11$ million rows. Ten products: $10^{35}$. This is more than any computer in the world can store. Bellman himself called it the [[curse of dimensionality::Each additional number in the state multiplies the number of states, until no computer can hold the table]].</p>
 ${tab(['Problem', 'States'], [['One product, delivery at once', '15'], ['Delivery in 3 weeks', '3,375'], ['Two such products', '11 million'], ['Ten such products', '$1.9 \\cdot 10^{35}$']])}
-<p>What do people do?</p>
-<p>Some <b>cut the problem into pieces</b>: one product at a time, and a price for what they share (R13). Some <b>use a simple rule</b> with one or two numbers, and find the best numbers by simulation (R9). And some <b>guess the value function</b> with a formula or a neural network, and learn it from many simulated weeks.</p>
-<p>The first two are used every day in thousands of companies. The third one is in the news.</p>
+<p>Ten products are not a large shop. So for nearly every real company, the exact table does not exist. What do people do? Some <b>cut the problem into pieces</b>: one product at a time, and a price for what they share (R13). Some <b>use a simple rule</b> with one or two numbers, and find the best numbers by simulation (R9). And some <b>guess the value function</b> with a formula or a neural network, and learn it from many simulated weeks.</p>
+<p>The first two are used every day in companies. The third one is in the news. In the next two sections, we look at the second and at the third one.</p>
 <div data-ask="15"></div>` },
     { id: 'pipeline', lens: 'sc', title: 'How good is a simple rule?', html: R`
-<p>Test it where you still can. Our shelf, but without a fixed cost, and with a delivery time of 2 weeks. Customers do not wait. The state is a pair: stock now, and what arrives next week. Bellman gives the best order for each pair. The simple rule says: fill up <b>stock + everything on its way</b> to 7.</p>
+<p>What do you lose with a simple rule? In a large problem, nobody can tell you. So test it where you still can. Take our shelf, but without a fixed cost, and with a delivery time of 2 weeks. Customers do not wait. The state is a pair: stock now, and what arrives next week. Bellman gives the best order for each pair. The simple rule says: fill up <b>stock + everything on its way</b> to 7. Compare the two tables, and guess how much the difference costs:</p>
 <div data-fig="pipeline"></div>
 <p>The perfect rule is more careful: it never orders more than 3 at once, because a large order cannot be corrected for two weeks. But look at the costs: 6.28 euros a week against <b>6.38</b>. The simple rule is only 1.7% more expensive! With a longer delivery time and cheaper lost sales, the gap grows: 8% with 4 weeks and 8 euros for a missing piece.</p>
 <p>So a simple rule with well chosen numbers is often almost perfect, and everybody can understand it. The exact solution of the small problem has not been useless. Without it, we would not <b>know</b> that the simple rule is good.</p>
 <div data-run="7"></div>
 <div data-ask="16"></div>` },
     { id: 'learn', lens: 'tech', title: 'Learning from mistakes', html: R`
-<p>What if you do not even know the chances? Then you cannot calculate $E[V(x')]$. But you can <b>try</b>. Keep a table $Q(x, y)$: "with $x$ on the shelf, fill up to $y$. What does this cost, now and later?" After each week, you have seen one real cost $c$ and one new state $x'$. Move the old number a little towards the new experience:</p>
+<p>Now the third way. What if you do not even know the chances? Then you cannot calculate $E[V(x')]$. But you can <b>try</b>. Keep a table $Q(x, y)$: "with $x$ on the shelf, fill up to $y$. What does this cost, now and later?" After each week, you have seen one real cost $c$ and one new state $x'$. Move the old number a little towards the new experience:</p>
 $$Q(x, y) \;\leftarrow\; Q(x, y) + \alpha\,\Big[c + \gamma \min_{y'} Q(x', y') - Q(x, y)\Big]$$
-<p>It looks like the exponential smoothing of S6, and it is. In most weeks, do what looks best. In one of ten weeks, try something else, or you will never find anything better. This is [[Q-learning::Learn the value of each action in each state only from experience, without knowing the chances]], the simplest form of [[reinforcement learning::A program tries actions, sees rewards or costs, and slowly learns which action is good in which state]].</p>
+<p>It looks like the exponential smoothing of S6, and it is. The bracket is the surprise: what you have seen, minus what you had expected. And in the middle stands the "min" of Bellman. In most weeks, do what looks best. In one of ten weeks, try something else, or you will never find anything better. This is [[Q-learning::Learn the value of each action in each state only from experience, without knowing the chances]], the simplest form of [[reinforcement learning::A program tries actions, sees rewards or costs, and slowly learns which action is good in which state]].</p>
+<p>How many years of experience does it need for a shelf with one product? Write down a number.</p>
 <div data-fig="learn"></div>
 <p>It works. But look at the axis. After one year, the rule costs three times as much as the best one. After 10 years, it is not bad. For the really best rule, it needs <b>100,000 years</b> of experience. Policy iteration needed six rounds, because it <b>knew</b> the chances.</p>
-<p>So nobody lets it learn in a real shop. It learns in a simulation, and there you know the chances anyway. Where is it useful? Where the state is so large that no table works. In 2022, Gijsbrechts and his colleagues tested deep networks with three hard inventory problems. After a lot of tuning, they were about as good as the best known rules made by people. {{gjb}} That is remarkable, and also sobering.</p>
+<p>So nobody lets it learn in a real shop. It learns in a simulation, and there you know the chances anyway. Where is it useful, then? Where the state is so large that no table works. In 2022, Gijsbrechts and his colleagues tested deep networks with three hard inventory problems. After a lot of tuning, they were about as good as the best known rules made by people. {{gjb}} That is remarkable, and also sobering.</p>
 <div data-run="8"></div>
 <div data-ask="17"></div>` },
     { id: 'drill6', lens: 'tech', title: 'Practice: large problems', html: '<div data-drills="24-27"></div>' },
     { id: 'shop', lens: 'data', title: '164 real products', html: R`
-<p>Back to the British online shop of K6. {{rt2}} We take the 164 products that were sold from the beginning, 0.5 to 8 pieces a week in the first year. Each Monday the shop may order. An order costs 5 pounds, a left-over piece 2.5% of its price per week, a missing piece 40% of its price. (The sales are real, the costs are our assumption.)</p>
+<p>All costs in this lesson were calculated in a world whose chances we knew. Now we go into the real one. Back to the British online shop of K6. {{rt2}} We take the 164 products that were sold from the beginning, 0.5 to 8 pieces a week in the first year. Each Monday the shop may order. An order costs 5 pounds, a left-over piece 2.5% of its price per week, a missing piece 40% of its price. (The sales are real, the costs are our assumption.)</p>
 <p>Two rules for each product:</p>
 <ul><li><b>Rule of thumb.</b> The order quantity of S5, and a safety stock of 1.65 standard deviations (S7).</li>
 <li><b>Bellman.</b> Take the 52 weeks as they are: "0 pieces in 9 weeks, 1 piece in 14 weeks, …". These are the chances. No bell, no Poisson. Then policy iteration.</li></ul>
 <p>First test both on the year with which they were calculated:</p>
 ${tab(['', 'Rule of thumb', 'Bellman'], [['First year', '19,179 pounds', '<b>16,470 pounds</b>']])}
-<p><b>14% cheaper.</b> Put this on a slide, and everybody will want it. But you have learned in K2 what this number is worth: both rules have already seen the exam.</p>
+<p><b>14% cheaper.</b> Put this on a slide, and everybody will want it. But you have learned in K2 what this number is worth: both rules have already seen the exam. And Bellman has studied every single week of it, while the rule of thumb has only looked at two numbers. Who will be hurt more when the questions change?</p>
 <div data-ask="18"></div>` },
     { id: 'nextyear', lens: 'data', title: 'And then comes the next year', html: R`
 <p>Open the second year. The same rules, new weeks:</p>
 <div data-fig="year"></div>
 <p>The advantage has fallen from 14% to <b>3%</b>. And both rules cost much more than before. What has happened? The shop has grown. These products sold twice as many pieces as in the first year, and 29% of them more than doubled. The perfect rule was perfect <b>for last year</b>.</p>
-<p>Two repairs. Calculate the rule again every 13 weeks, with the last 52 weeks: 28,021, that is 5% below the rule of thumb. And a dream: if somebody had told us the chances of the second year in advance, 22,686.</p>
+<p>Can we repair it? Calculate the rule again every 13 weeks, with the last 52 weeks: 28,021, that is 5% below the rule of thumb. And now a dream: if somebody had told us the chances of the second year in advance, 22,686.</p>
 <p>Look at the distances. From the rule of thumb to the best rule: <b>755 pounds</b>. From there to the best rule with the right chances: <b>6,071 pounds</b>. The knowledge of the future is worth eight times as much as the perfect rule.</p>
 <p class="key">Dynamic programming finds the best answer to the question that you ask. If you ask about last year, you get the best answer for last year.</p>
 <p>This is no argument against Bellman. It is an argument for doing both: a good forecast <b>and</b> a good rule, connected with each other. How to do it is the topic of R12 and of the project.</p>
 <div data-run="9"></div>
 <div data-ask="19"></div>` },
     { id: 'when', lens: 'sc', title: 'When do you need it?', html: R`
-<p>A small guide for practice:</p>
+<p>You now have a strong and expensive tool. The most common mistake with it is to use it where a simple one is enough. So look first at your problem: how many decisions, is anything random, and how large is the state?</p>
 ${tab(['Situation', 'What to use'], [['One decision, then it is over', 'Newsvendor (S8). No Bellman needed'], ['Many steps, nothing is random', 'A linear or integer model (R1, R4), or shortest path (R5)'], ['Many steps, random, a small state', '<b>Dynamic programming</b>: exact, and fast'], ['The form of the best rule is known', 'Search its one or two numbers with T17 or R9'], ['Many steps, random, a large state', 'A simple rule, tested by simulation. Look at the exact solution of a small copy']])}
 <p>And even if you never program it for a real warehouse, the way of thinking stays. Ask in each decision: <b>"What is the state? What is it worth to be in the next one?"</b> A piece on the shelf, a free door, a customer who is awake: each of them has a value for tomorrow. Good managers feel it. Now you can calculate it.</p>
 <div data-ask="20"></div>` },
     { id: 'post', lens: 'sc', title: 'Three letters', html: R`
+<p>Three letters. In each of them, a rule stands against the value of the next state.</p>
 <p>The purchasing manager is angry: "Your program orders nothing for the old filter, although the shelf is empty and there is still one week to go. We have a service level of 95% in this company!"</p>
 <div data-essay="0"></div>
 <p>A software company writes: "Our artificial intelligence with deep reinforcement learning reduces your inventory costs by 14%. Tested with your own data of last year."</p>
