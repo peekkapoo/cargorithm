@@ -34,20 +34,20 @@ Lessons.d6 = { code: 'D6', title: 'Work that others can repeat', cpim: null, lea
   sections: [
   /* ================= Part 1 ================= */
   { id: 'final', lens: 'sc', title: 'report_final_2_new.py', html: R`
-<p>Monday, 9:10. The purchasing manager calls: "Last week your report said 105 pens. Today it says 96. The sales have not changed. Which one is right?" You open the folder:</p>
+<p>It is Monday, 9:10. The purchasing manager calls: "Last week your report said 105 pens. Today it says 96. The sales have not changed. Which one is right?" You open the folder:</p>
 ${code(`order_report.py
 order_report_final.py
 order_report_final_2.py
 order_report_final_2_new.py
 order_report_final_2_new_MAI.py`)}
-<p>You cannot answer. Somebody changed something. You do not know what, when, or why.</p>
+<p>You cannot answer. Somebody changed something, but you do not know what, when, or why.</p>
 <p>This happens in the best places. In 2010, two professors from Harvard published that countries with a public debt above 90% have an average growth of −0.1%. Politicians all over the world used this number. Three years later, a student wanted to repeat the calculation for a course and could not. The authors sent him their Excel file. He found a formula that had left out five countries, together with other choices that nobody had explained. With all data, the average was <b>+2.2%</b>. {{hap}}</p>
 <p>Whether debt is good or bad is another question, and economists still discuss it. Our point is smaller: the mistake was simple, and it lived for three years because <b>nobody outside could see the calculation</b>.</p>
 <p>[[reproducible::Another person can take your data and your code and get the same numbers]] means: same data, same code, same numbers. It does not mean that the numbers are right. But without it, nobody can find out. When three researchers asked for data and code of 204 papers in the journal <i>Science</i>, they could repeat the results of about 26%. {{stn}}</p>
 <div data-ask="0"></div>` },
   { id: 'snap', lens: 'tech', title: 'Take a photo of the folder', html: R`
 <p>The five files in the folder were an attempt to remember. The attempt failed, because a file name cannot say what was changed and why. You need a memory for your work that does not depend on file names and good intentions.</p>
-<p>[[Git::A program that saves versions of a folder, with a message for each version, and can bring every version back]] solves this. You work in one folder, with one name for each file. When something is finished, you take a photo of the <b>whole folder</b>. Such a photo is called a [[commit::A saved state of all files, with an ID, a time, an author, a message, and a link to the state before]]. Git keeps all of them.</p>
+<p>[[Git::A program that saves versions of a folder, with a message for each version, and can bring every version back]] solves this. You work in one folder, with one name for each file. When something is finished, you take a photo of the <b>whole folder</b>. Such a photo is called a [[commit::A saved state of all files, with an ID, a time, an author, a message, and a link to the state before]], and Git keeps all of them.</p>
 <p>Between your folder and the album there is a table. You first put on the table what shall be in the next photo (<code>git add</code>), then you press the button (<code>git commit</code>). Why two steps? So that you can change five files and still make two clean photos: "Correct the lead time" and "New colours in the chart".</p>
 <div data-fig="git1"></div>
 <p>The part after <code>-m</code> is the message. In half a year, it is the only thing that you will read. Write what the commit <b>does</b>, like an order: "Add the safety stock", "Count returns as negative sales". Not "changes" or "new version". If you need the word "and", it should perhaps be two commits.</p>
@@ -61,7 +61,7 @@ ${tab(['Content', 'ID'], [['<code>version 1</code>', '<code>' + gitId('blob', ut
 <p>The third one is the most surprising: <b>you cannot rewrite history secretly.</b> The ID of a commit contains the IDs of all files, the message, <b>and the ID of the commit before</b>. If you change something old, all IDs after it change.</p>
 <p>A good student will object here. The number of files is unlimited, and the number of IDs is not. Could two different files have the same ID by accident? With $N$ possible IDs and $n$ files there are about $n^2/2$ pairs, and each pair is equal with the probability $1/N$. (This is the birthday problem: among 23 people, two share a birthday with more than 50%.)</p>
 $$P(\text{two equal}) \approx 1 - e^{-n^2/(2N)}$$
-<p>With $N = 2^{160}$ and a thousand million files, this is about $3 \cdot 10^{-31}$. Forget it. But people use only the first 7 signs. Then $N = 16^7 = 268{,}435{,}456$, and with 10,000 commits the probability is already 17%. This is why Git shows longer IDs in large projects.</p>
+<p>With $N = 2^{160}$ and a thousand million files, this is about $3 \cdot 10^{-31}$, so you can forget it. But people use only the first 7 signs. Then $N = 16^7 = 268{,}435{,}456$, and with 10,000 commits the probability is already 17%. This is why Git shows longer IDs in large projects.</p>
 <div data-ask="2"></div>
 <div data-run="0"></div>` },
   { id: 'drill1', lens: 'math', title: 'Practice: photos and fingerprints', html: R`<div data-drills="0-3"></div>` },
@@ -75,14 +75,14 @@ $$L(i, j) = \begin{cases} L(i-1, j-1) + 1 & \text{if line } i = \text{line } j \
 <div data-ask="3"></div>
 <div data-run="1"></div>` },
   { id: 'undo', lens: 'tech', title: 'Three ways back', html: R`
-<p>Back to the telephone call. The report has four commits, and one of them changed the numbers. Find it, and take it back.</p>
+<p>Now go back to the telephone call. The report has four commits, and one of them changed the numbers. Find it, and take it back.</p>
 <div data-fig="git2"></div>
 <p>Remember the three ways, from small to large:</p>
 ${tab(['You want to', 'Command', 'What happens'], [['Forget what you typed since the last add or commit', '<code>git restore FILE</code>', 'The file comes back. Your typing is lost for ever, because there was no photo of it'], ['Take a file off the table', '<code>git restore --staged FILE</code>', 'The file itself stays as it is'], ['Take back an old commit', '<code>git revert ID</code>', 'A <b>new</b> commit does the opposite. The old one stays in the history']])}
 <p>The last line is important. A revert does not hide the mistake. In a year, you can still see: on this day the formula was wrong, and on that day we repaired it. An accountant works in the same way. He never rubs out a booking. He writes a second one that cancels it.</p>
 <div data-ask="4"></div>` },
   { id: 'bisect', lens: 'math', title: 'Ten tests for a thousand versions', html: R`
-<p>With four commits, you can read them all. What if there are 1,000? Do not read. <b>Test the one in the middle.</b> If it is good, the mistake came later. If it is bad, it came earlier, or it is this one. Each test cuts the rest in half:</p>
+<p>With four commits, you can read them all. But what if there are 1,000? Then do not read. <b>Test the one in the middle.</b> If it is good, the mistake came later. If it is bad, it came earlier, or it is this one. So each test cuts the rest in half:</p>
 $$\text{number of tests} = \lceil \log_2 n \rceil \qquad\qquad \log_2 1000 \approx 10$$
 <p>You know this from the index in D3: it finds one of a million rows in 20 steps. Here it finds the day on which a program broke. Git has a command for it, <code>git bisect</code>. Try it yourself: exactly one of these 64 commits broke the report, and all after it are broken too.</p>
 <div data-fig="hunt"></div>
@@ -101,24 +101,24 @@ $$\text{number of tests} = \lceil \log_2 n \rceil \qquad\qquad \log_2 1000 \appr
 ${tab(['Base', 'Mine', 'Theirs', 'Result'], [['1.65', '1.65', '2.05', '2.05 (only they changed it)'], ['1.65', '1.28', '1.65', '1.28 (only I changed it)'], ['1.65', '2.05', '2.05', '2.05 (both want the same)'], ['1.65', '1.28', '2.05', '<b>Conflict.</b> A person must decide']])}
 <p>Try the last line without the first column. You see 1.28 and 2.05, and you cannot say who has changed something.</p>
 <p>The first two lines would have the same problem: two different numbers, and no reason to prefer one. The base tells who moved. This is why a common history is worth so much.</p>
-<p>In a conflict, Git writes both versions into the file, between the marks <code>&lt;&lt;&lt;&lt;&lt;&lt;&lt;</code> and <code>&gt;&gt;&gt;&gt;&gt;&gt;&gt;</code>. It is not an error. It is a question to you. And be careful in the other case too: if two people change <b>different</b> lines, Git merges without a word. But the result can be nonsense, for example if one changes the unit from days to weeks and the other adds a line that still thinks in days. Git understands lines, not meaning.</p>
+<p>In a conflict, Git writes both versions into the file, between the marks <code>&lt;&lt;&lt;&lt;&lt;&lt;&lt;</code> and <code>&gt;&gt;&gt;&gt;&gt;&gt;&gt;</code>. It is not an error, but a question to you. And be careful in the other case too. If two people change <b>different</b> lines, Git merges without a word. But the result can be nonsense, for example if one changes the unit from days to weeks and the other adds a line that still thinks in days. Git understands lines, not meaning.</p>
 <div data-ask="7"></div>` },
   { id: 'small', lens: 'math', title: 'Why small steps are better', html: R`
 <p>A conflict costs time, so we want few of them. What makes them likely? Two people work on a file with $L$ lines. Each one changes $k$ lines somewhere. How likely is it that they touch the same line at least once? The second person avoids the $k$ lines of the first one $k$ times in a row:</p>
 $$P(\text{conflict}) \approx 1 - \left(1 - \frac{k}{L}\right)^k \approx 1 - e^{-k^2/L}$$
 <p>Before you look at the figure, guess the risk for two people who each change 20 of 400 lines.</p>
 <div data-fig="clash"></div>
-<p>The $k$ stands there with a square. If you wait twice as long before you merge, the risk (while it is small) is <b>four times</b> as high. With 400 lines: 5 changed lines each, 6%. Ten lines, 23%. Forty lines, 99%.</p>
+<p>The $k$ stands there with a square. So if you wait twice as long before you merge, the risk (while it is small) is <b>four times</b> as high. With 400 lines and 5 changed lines each, it is 6%. With ten lines it is 23%, and with forty lines 99%.</p>
 <p>Real people do not change random lines, they work in the same places, so it is worse. The habit that follows: small branches, merged after one or two days. In a team, a colleague reads the changes before the merge. On GitHub this is called a [[pull request::A request on GitHub to merge a branch. Others can read the changes, ask questions and approve them]]. It finds mistakes, and after it two people understand the code.</p>
 <div data-ask="8"></div>` },
   { id: 'drill3', lens: 'math', title: 'Practice: merge', html: R`<div data-drills="9-13"></div>` },
   /* ================= Part 4 ================= */
   { id: 'cells', lens: 'tech', title: 'Click in any order', html: R`
 <p>Git protects files. But there is a place where your numbers can go wrong although no file has changed.</p>
-<p>Many analysts work in a [[notebook::A document of text, code cells and results. The cells can be run one by one, in any order]]. You write a few lines, run them, look at the chart, write the next lines. It is wonderful for exploring. And it has a trap. You can run the cells <b>in any order</b>, and as often as you like. The variables remember everything. The page does not show it.</p>
+<p>Many analysts work in a [[notebook::A document of text, code cells and results. The cells can be run one by one, in any order]]. You write a few lines, run them, look at the chart, and write the next lines. It is wonderful for exploring, but it has a trap. You can run the cells <b>in any order</b>, and as often as you like. The variables remember everything, and the page does not show it.</p>
 <div data-fig="cells"></div>
 <p>The file looks the same after each of these runs. If you save it now, the reader sees four clean cells and a number that they do not produce.</p>
-<p>How bad is this? With $n$ cells there are $n!$ orders. For our four cells there are 24. We tried all: 21 stop with an error. That is the harmless case. One gives the right number, 198. <b>Two give 180 and no error.</b> And this is without running a cell twice.</p>
+<p>How bad is this? With $n$ cells there are $n!$ orders, so for our four cells there are 24. We tried all of them, and 21 stop with an error. That is the harmless case. One gives the right number, 198. <b>Two give 180 and no error.</b> And this is without running a cell twice.</p>
 <p>A team around João Pimentel collected 1.4 million notebooks from GitHub and tried to run about 860,000 of them again. Only 24% ran without an error, and <b>only 4%</b> gave the same results as the saved ones. {{pim}}</p>
 <div data-ask="9"></div>
 <div data-run="2"></div>` },
@@ -128,7 +128,7 @@ $$P(\text{conflict}) \approx 1 - \left(1 - \frac{k}{L}\right)^k \approx 1 - e^{-
 <ul><li>Give a changed value a new name: <code>sales_plan</code>, not <code>sales</code> again. Then a second run does no harm. (You know the word from D5: the cell becomes idempotent.)</li><li>Put functions that you use twice into a <code>.py</code> file, and import them. A notebook tells the story, the file does the work.</li><li>Write paths from the project folder: <code>data/sales.csv</code>. The path <code>C:\Users\Mai\Desktop\new\sales.csv</code> exists on one computer in the world.</li><li>When the exploring is over and the work must run each week, make a script of it. Nobody should click cells on Monday at five.</li></ul>
 <div data-ask="10"></div>` },
   { id: 'dice', lens: 'math', title: 'Dice that always fall the same way', html: R`
-<p>You have restarted, and you have run all. The number is still different from yesterday. This can happen in a perfectly clean notebook, if it throws dice. Your simulation says 94.8% service. You run it again: 95.1%. A colleague gets 94.6%. Who is right? All of them. But how can anybody check the program?</p>
+<p>You have restarted, and you have run all, but the number is still different from yesterday. This can happen in a perfectly clean notebook, if it throws dice. Your simulation says 94.8% service. You run it again, and it says 95.1%. A colleague gets 94.6%. All of them are right, but how can anybody check the program?</p>
 <p>The random numbers of a computer are not random. They come from a rule that calculates the next number from the last one. A very simple rule of this kind:</p>
 $$x_{n+1} = (a\,x_n + c) \bmod m$$
 <p>With $a = 5$, $c = 3$, $m = 16$ and the start $x_0 = 7$ you get 6, 1, 8, 11, 10, … Everything follows from the start. This start is called the [[seed::The start value of a random number generator. The same seed gives the same "random" numbers]]. With <code>rng = np.random.default_rng(42)</code>, you and your colleague get exactly the same dice.</p>
@@ -137,14 +137,14 @@ $$x_{n+1} = (a\,x_n + c) \bmod m$$
   { id: 'drill4', lens: 'math', title: 'Practice: orders and seeds', html: R`<div data-drills="14-18"></div>` },
   /* ================= Part 5 ================= */
   { id: 'versions', lens: 'tech', title: 'The same tools', html: R`
-<p>Same code, same order, same dice. What else can be different? The computer. Your script runs on your laptop. On the computer of a colleague it stops: <code>AttributeError</code>. He has another version of pandas. A program is never alone. It stands on Python, and on 5 to 50 packages, and each of them changes a few times a year.</p>
+<p>You have the same code, the same order and the same dice. What else can be different? The computer can. Your script runs on your laptop, but on the computer of a colleague it stops with <code>AttributeError</code>, because he has another version of pandas. A program is never alone. It stands on Python, and on 5 to 50 packages, and each of them changes a few times a year.</p>
 <p>Most packages use three numbers, for example <code>2.1.4</code>:</p>
 ${tab(['Part', 'Goes up if', 'Can your code break?'], [['2 (major)', 'Something old works differently or is gone', 'Yes'], ['1 (minor)', 'Something new was added', 'It should not'], ['4 (patch)', 'A mistake was repaired', 'It should not. But perhaps you had built on the mistake']])}
 <p>So write down what you use. The file is called <code>requirements.txt</code>:</p>
 ${code(`numpy==2.0.2
 pandas==2.2.3
 matplotlib>=3.8,<4`)}
-<p><code>==</code> means exactly this version. The third line means: 3.8 or newer, but not 4. For a report that must give the same numbers in two years, use <code>==</code>. And give each project its own box, so that the packages of project A cannot disturb project B. This box is called a [[virtual environment::A separate folder with its own Python packages for one project]]:</p>
+<p><code>==</code> means exactly this version. The third line means 3.8 or newer, but not 4. For a report that must give the same numbers in two years, use <code>==</code>. And give each project its own box, so that the packages of project A cannot disturb project B. This box is called a [[virtual environment::A separate folder with its own Python packages for one project]]:</p>
 ${code(`python -m venv .venv
 .venv\\Scripts\\activate          (Windows)
 source .venv/bin/activate       (Mac, Linux)
@@ -176,10 +176,10 @@ ${tab(['Kind', 'Example', 'Why'], [['An example that you can do by hand', '<code
 <div data-ask="15"></div>
 <div data-run="5"></div>` },
   { id: 'refactor', lens: 'tech', title: 'Change the inside, keep the outside', html: R`
-<p>Tests cost time today. They pay it back on the day when you must change something. Code gets old. After a year, you want to make it shorter, faster or easier to read, and nobody should notice. This is called [[refactoring::Changing how a program is written without changing what it does]]. Without tests, it is a walk in the dark. With tests, you change ten lines, press one button, and know after two seconds.</p>
+<p>Tests cost time today, but they pay it back on the day when you must change something. Code gets old. After a year, you want to make it shorter, faster or easier to read, and nobody should notice. This is called [[refactoring::Changing how a program is written without changing what it does]]. Without tests, it is a walk in the dark. With tests, you change ten lines, press one button, and know after two seconds.</p>
 <p>For a large report, there is a simple trick. Save the complete output of the old version, all 500 rows. After each change, compare the new output with it. If only the rows changed that you expected, all is well. This is <code>git diff</code> again, now for results.</p>
 <p>And compare decimal numbers with a tolerance. You know from D1 that <code>0.1 + 0.2 == 0.3</code> is False. Adding the same numbers in another order can change the last digit. Write <code>abs(a - b) &lt; 1e-9</code>, or <code>np.allclose(a, b)</code>.</p>
-<p>How many tests do you need? You will never test everything. Test most where a mistake is expensive and where the code changes often. A wrong colour in a chart is a pity. A wrong unit in the order quantity is a truck.</p>
+<p>How many tests do you need? You will never test everything, so test most where a mistake is expensive and where the code changes often. A wrong color in a chart is a pity, but a wrong unit in the order quantity is a truck.</p>
 <div data-ask="16"></div>` },
   { id: 'drill6', lens: 'math', title: 'Practice: tests', html: R`<div data-drills="23-27"></div>` },
   /* ================= Part 7 ================= */
@@ -198,7 +198,7 @@ ${code(`abc-xyz-analysis/
     test_classes.py
   results/
     report.pdf, matrix.png`)}
-<p>Two rules carry all of this. <b>Raw data are never changed.</b> Every cleaning step is in the code. And <b>one command makes everything again</b>: <code>python src/make_report.py</code>. If this works on a new computer, your project is reproducible.</p>
+<p>Two rules carry all of this. <b>Raw data are never changed</b>, so every cleaning step is in the code. And <b>one command makes everything again</b>: <code>python src/make_report.py</code>. If this works on a new computer, your project is reproducible.</p>
 <div data-ask="17"></div>` },
   { id: 'readme', lens: 'sc', title: 'One minute for a stranger', html: R`
 <p>A recruiter opens your page, and closes it after one minute. In this minute he reads only the <code>README.md</code>. It should not begin with "This is my project for the course …". It should begin with the question and the answer:</p>

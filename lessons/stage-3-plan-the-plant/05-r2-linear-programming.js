@@ -66,16 +66,16 @@ $$\begin{aligned} x + 3y + s &= 90 \\ 2x + 2y + t &= 100 \end{aligned} \qquad x,
 <p>$s$ and $t$ are called [[slack variables::What is left of a limit. They turn an inequality into an equation]]. You met them in R1 as "what is left". Now they are variables like the others. All inequalities have disappeared, except the simplest ones of all: nothing may be negative.</p>
 <p>Now look at the corners of R0 again. In each corner, <b>two</b> of the four numbers are zero:</p>
 ${tab(['Corner', '$x$', '$y$', '$s$', '$t$', 'What is zero'], [['Make nothing', 0, 0, 90, 100, '$x, y$'], ['Only travel bags', 0, 30, 0, 40, '$x, s$'], ['The best plan', 30, 20, 0, 0, '$s, t$'], ['Only daypacks', 50, 0, 40, 0, '$y, t$']])}
-<p>Is this an accident? No. A corner is the crossing of two borders, and on a border something is zero: a bag that is not made, or hours that are not left. So "where am I?" and "what is zero?" are the same question. The second one needs no picture.</p>
+<p>This is no accident. A corner is the crossing of two borders, and on a border something is zero, either a bag that is not made, or hours that are not left. So "where am I?" and "what is zero?" are the same question, and the second one needs no picture.</p>
 <div data-ask="0"></div>` },
   { id: 'zeros', lens: 'math', title: 'Choose what is zero', html: R`
 <p>So here is a corner in the language of T13. There are 2 equations and 4 unknowns. Set 2 unknowns to zero. Then 2 equations with 2 unknowns are left, and you can solve them.</p>
 <p>The unknowns that are zero are called [[nonbasic variables::The variables that are set to 0 in a corner]], the others [[basic variables::The variables that are calculated from the equations when the others are 0. There are as many as rows]]. The list of the basic ones is the [[basis::The list of the basic variables. It says which corner you are talking about]].</p>
 <p>Choose all six pairs in the figure. Before you click, say which point it will be, and whether the plan is allowed.</p>
 <div data-fig="corner"></div>
-<p>There are $\binom{4}{2} = 6$ ways to choose the two zeros. All six are crossings of borders. But two of them have a negative number: they lie outside the region, where one limit is broken. The other four are the corners.</p>
-<p>And now forget the picture. A model with 37 rows and 60 decisions gets 37 slack variables: 97 unknowns, 37 equations. Set 60 to zero, solve for the other 37. If nothing is negative, you stand in a corner of a body in 60 dimensions. Nobody can see it. But it is only a list of 37 names, and a system of equations that you can solve since T13.</p>
-<p>The theorem of R0 now says: <b>if there is a best plan, there is a best plan with at most as many positive numbers as rows</b>. Why? The best plan is a corner, and in a corner only the basic variables can be positive. This alone is a useful sentence. A factory with 500 products and 12 machines, and no other limits, has a best plan with at most 12 products!</p>
+<p>There are $\binom{4}{2} = 6$ ways to choose the two zeros, and all six are crossings of borders. But two of them have a negative number, so they lie outside the region, where one limit is broken. The other four are the corners.</p>
+<p>And now forget the picture. A model with 37 rows and 60 decisions gets 37 slack variables, so it has 97 unknowns and 37 equations. Set 60 of them to zero, and solve for the other 37. If nothing is negative, you stand in a corner of a body in 60 dimensions. Nobody can see it. But it is only a list of 37 names, and a system of equations that you can solve since T13.</p>
+<p>The theorem of R0 now says: <b>if there is a best plan, there is a best plan with at most as many positive numbers as rows</b>. The reason is that the best plan is a corner, and in a corner only the basic variables can be positive. This alone is a useful sentence. A factory with 500 products and 12 machines, and no other limits, has a best plan with at most 12 products!</p>
 <div data-ask="1"></div>` },
   { id: 'neighbor', lens: 'math', title: 'What is a neighbor?', html: R`
 <p>In R0 the idea was: walk from corner to corner, always to a better neighbor. In the picture you see the neighbors. In the list, a neighbor is even simpler: <b>two corners are neighbors if their lists of zeros differ in one name.</b></p>
@@ -87,16 +87,16 @@ ${tab(['Corner', '$x$', '$y$', '$s$', '$t$', 'What is zero'], [['Make nothing', 
   /* ================= Part 2 ================= */
   { id: 'start', lens: 'math', title: 'Stand in a corner and look around', html: R`
 <p>Now the walk begins. You need a place to stand, and a view from there.</p>
-<p>Start where it is easy: make nothing. $x$ and $y$ are zero. Write everything else with their help:</p>
+<p>Start where it is easy, and make nothing, so that $x$ and $y$ are zero. Write everything else with their help:</p>
 $$${show(W1[0].D)}$$
 <p>We call this a [[dictionary::The basic variables and the goal, written with the nonbasic ones. It describes everything as seen from one corner]]: it translates everything into the language of the present corner. Read it like this. If $x = y = 0$, the constants tell you where you are: $s = 90$, $t = 100$, and the money $z$ is 0. The coefficients tell you what happens if you move.</p>
-<p>Look at the last line. If $x$ grows by 1, the money grows by 400. If $y$ grows by 1, by 600. Both are better than standing still. The usual rule takes the one with the largest number: $y$. It is only a rule of thumb, but it is a reasonable one. (In Part 5 we will punish it.) We say that $y$ <b>enters</b> the basis.</p>
+<p>Look at the last line. If $x$ grows by 1, the money grows by 400, and if $y$ grows by 1, it grows by 600. Both are better than standing still. The usual rule takes the one with the largest number, here $y$. It is only a rule of thumb, but it is a reasonable one. (In Part 5 we will punish it.) We say that $y$ <b>enters</b> the basis.</p>
 <div data-ask="3"></div>` },
   { id: 'ratio', lens: 'math', title: 'How far can you go?', html: R`
-<p>You want to go in the direction of $y$. Every step brings 600. So why not go on forever? Let $y$ grow, and keep $x = 0$. The first two lines say what happens to the free hours:</p>
+<p>You want to go in the direction of $y$, because every step brings 600. So why not go on forever? Let $y$ grow, and keep $x = 0$. The first two lines say what happens to the free hours:</p>
 $$s = 90 - 3y \ge 0 \;\Rightarrow\; y \le 30 \qquad\qquad t = 100 - 2y \ge 0 \;\Rightarrow\; y \le 50$$
-<p>At $y = 30$ the cutting machine is full. $s$ reaches zero first. If you went on to 50, you would need 60 hours of cutting that do not exist. So stop at 30: this is the next corner. $s$ <b>leaves</b> the basis.</p>
-<p>This is the [[ratio test::Divide each constant by how fast its variable falls. The smallest quotient says how far you can go and which variable becomes zero]]. For every line in which the entering variable has a minus sign, divide the constant by the coefficient. The smallest quotient wins. Lines with a plus sign do not limit you: there, something grows when $y$ grows, and it can never become negative.</p>
+<p>At $y = 30$ the cutting machine is full, because $s$ reaches zero first. If you went on to 50, you would need 60 hours of cutting that do not exist. So stop at 30, which is the next corner. We say that $s$ <b>leaves</b> the basis.</p>
+<p>This is the [[ratio test::Divide each constant by how fast its variable falls. The smallest quotient says how far you can go and which variable becomes zero]]. For every line in which the entering variable has a minus sign, divide the constant by the coefficient. The smallest quotient wins. Lines with a plus sign do not limit you, because there something grows when $y$ grows, and it can never become negative.</p>
 <p>Notice what it gives you for free. You never have to test whether the new corner is allowed. You stop exactly before the first rule would be broken. <b>If you start inside, you stay inside.</b></p>
 <div data-ask="4"></div>` },
   { id: 'exchange', lens: 'math', title: 'Translate into the new language', html: R`
@@ -110,17 +110,17 @@ $$z = 400x + 600\big(30 - \tfrac13 x - \tfrac13 s\big) = 18{,}000 + 200x - 200s$
 $$${show(W1[1].D)}$$
 <p>Check it as you would check any translation. With $x = s = 0$ it says $y = 30$, $t = 40$ and 18,000, and the table of the first section says the same.</p>
 <p>Now compare the two steps with something that you know. This is one step of the [[simplex method::Walk from corner to corner. In each step one variable enters the basis and one leaves it, until nothing gets better]]. The work is exactly the elimination of T13: one pivot, and the column is cleaned in all other rows. That is why T13 came first.</p>
-<p>Read the new last line. You have 18,000. A daypack still brings 200 more. Why only 200 and not 400? Because each daypack now takes away an hour of cutting, and so a third of a travel bag, which is worth 200. The dictionary has calculated the opportunity cost for you. And $s$ has −200: it would be stupid to leave cutting hours unused.</p>
+<p>Read the new last line. You have 18,000, and a daypack still brings 200 more. Why only 200 and not 400? Because each daypack now takes away an hour of cutting, and so a third of a travel bag, which is worth 200. The dictionary has calculated the opportunity cost for you. The coefficient of $s$ is −200, so it would be stupid to leave cutting hours unused.</p>
 <div data-ask="5"></div>
 <div data-run="0"></div>` },
   { id: 'drill2', lens: 'math', title: 'Practice: one step', html: R`<div data-drills="5-9"></div>` },
   /* ================= Part 3 ================= */
   { id: 'stop', lens: 'math', title: 'The end, with a proof', html: R`
-<p>One more step. $x$ enters, with 200. Ratios: in the line of $y$, $30 : \frac13 = 90$. In the line of $t$, $40 : \frac43 = 30$. So $t$ leaves, and $x$ becomes 30. The new dictionary:</p>
+<p>One more step is needed. $x$ enters, with 200. For the ratios, the line of $y$ gives $30 : \frac13 = 90$, and the line of $t$ gives $40 : \frac43 = 30$. So $t$ leaves, and $x$ becomes 30. The new dictionary is</p>
 $$${show(W1[2].D)}$$
 <p>30 daypacks, 20 travel bags, 24,000. And now look at the last line:</p>
 $$z = 24{,}000 - 100s - 150t$$
-<p>Both coefficients are negative. Nothing gets better any more. But we have only looked at the neighbors. Perhaps there is a better corner far away, behind a worse one? There is not. The line speaks about <b>all</b> plans, and the proof is one sentence. The line was made from the equations of the model by allowed steps, so it is true for every plan. In every plan $s$ and $t$ are at least 0. So $z \le 24{,}000$ in every plan. $\blacksquare$</p>
+<p>Both coefficients are negative, so nothing gets better any more. But we have only looked at the neighbors. Perhaps there is a better corner far away, behind a worse one? There is not. The line speaks about <b>all</b> plans, and the proof is short. The line was made from the equations of the model by allowed steps, so it is true for every plan. In every plan $s$ and $t$ are at least 0, so $z \le 24{,}000$ in every plan. $\blacksquare$</p>
 <p>Look at the two numbers, 100 and 150. You know them. They are the shadow prices of R0, the value of one more hour of cutting and of sewing. There you found them with two equations. Here they stand in the last line, as a gift. If one hour of cutting must stay unused, you lose 100. If you get one more, you win 100. And the certificate of R0, "100 times the first limit plus 150 times the second", is this same line.</p>
 <p>So the method gives you three things at once: the plan, the proof, and the prices.</p>
 <div data-fig="walk"></div>
@@ -129,7 +129,7 @@ $$z = 24{,}000 - 100s - 150t$$
 <p>The workshop was a rehearsal, and you could always look at the picture when you were in doubt. Now you cannot.</p>
 <p>Three jams, three machines. $a$, $b$, $c$ hundred jars, and the money in million VND:</p>
 $$\max\; 4a + 5b + 3c \qquad b + 2c \le 6, \quad 2a + 2b \le 16, \quad a + b + c \le 10$$
-<p>The region is a body in space. We will not draw it. Four dictionaries:</p>
+<p>The region is a body in space, but we will not draw it. We only need four dictionaries:</p>
 ${W3.map((q, k) => `<p><b>${k ? `After step ${k}` : 'Start'}.</b> ${q.i === undefined ? 'All coefficients in the last line are at most 0. Finished.' : `$${q.D.N[q.j]}$ enters (${tx(q.D.z.a[q.j])} is the largest). Quotients: ${q.ratio.map((r, i) => r ? `$${q.D.B[i]}$: ${fmt(val(r), r[1] > 1 ? 1 : 0)}` : `$${q.D.B[i]}$: no limit`).join(', ')}. So $${q.D.B[q.i]}$ leaves.`}</p>$$${show(q.D)}$$`).join('')}
 <p>600 jars of $a$, 200 of $b$ and 200 of $c$, for 40 million. All three machines are full. There are $\binom{6}{3} = 20$ ways to choose the zeros, and you have looked at 4.</p>
 <p>Do it once completely by hand, with paper, and compare after each step. It takes 20 minutes. It is the kind of work that you do once in your life, and afterwards you are never afraid of a solver again.</p>
@@ -143,9 +143,9 @@ ${W3.map((q, k) => `<p><b>${k ? `After step ${k}` : 'Start'}.</b> ${q.i === unde
   { id: 'drill3', lens: 'math', title: 'Practice: read a dictionary', html: R`<div data-drills="10-14"></div>` },
   /* ================= Part 4 ================= */
   { id: 'nowhere', lens: 'math', title: 'What if zero is not allowed?', html: R`
-<p>Our two examples were polite. They had an easy first corner, a best plan, and progress in every step. A solver that is used by strangers meets all kinds of models. What can go wrong? The first problem comes before the first step.</p>
-<p>We started with "make nothing". But what if this is not a possible plan? "At least 20 daypacks" means $x \ge 20$, and at $x = 0$ the slack is $-20$. The easy corner lies outside.</p>
-<p>The trick is beautiful, because it uses the method to start itself. Forget the money for a moment. Allow the rule to be broken, and measure by how much: $x + r \ge 20$, with $r \ge 0$. Now "make nothing" is possible with $r = 20$. And now optimize a new goal: <b>make $r$ as small as possible</b>. You know how to do that. You stand in a corner, and you walk.</p>
+<p>Our two examples were polite. They had an easy first corner, a best plan, and progress in every step. A solver that is used by strangers meets all kinds of models. What can go wrong? The first problem comes even before the first step.</p>
+<p>We started with "make nothing". But what if this is not a possible plan? "At least 20 daypacks" means $x \ge 20$, and at $x = 0$ the slack is $-20$. So the easy corner lies outside.</p>
+<p>The trick is beautiful, because it uses the method to start itself. Forget the money for a moment. Allow the rule to be broken, and measure by how much: $x + r \ge 20$, with $r \ge 0$. Now "make nothing" is possible with $r = 20$. Then optimize a new goal: <b>make $r$ as small as possible</b>. You know how to do that, because you stand in a corner, and you walk.</p>
 <p>When the walk is over, there are two possibilities. If $r$ reaches 0, you have found a corner that respects all rules. Throw $r$ away, take the real goal, and continue from here. If the best $r$ is larger than 0, there is no plan at all. The model is infeasible, and you have the proof. The number $r$ even tells you by how much the rules miss each other.</p>
 <p>These are the two phases of the simplex method. You have already seen the idea in R1, as soft limits: break a rule, but as little as possible. So "infeasible" is not a crash of the program. It is the result of an optimization.</p>
 <div data-ask="9"></div>` },
@@ -153,7 +153,7 @@ ${W3.map((q, k) => `<p><b>${k ? `After step ${k}` : 'Start'}.</b> ${q.i === unde
 <p>The second problem is the opposite one. The start is easy, and there is no end.</p>
 <p>In some dictionary a variable may enter, and there is no minus sign in its column:</p>
 $$\begin{aligned} s &= 10 + 2x - y \\ t &= 6 + x - 3y \\ \hline z &= 40 + 5x - 2y \end{aligned}$$
-<p>$x$ brings 5 for each unit. How far can it go? $s = 10 + 2x$ grows, $t = 6 + x$ grows. Nobody stops it. With $x = 1{,}000$ you have 5,040, and so on. The model is unbounded, and again you have the proof in your hand: a direction in which all rules are met and the money grows forever.</p>
+<p>$x$ brings 5 for each unit. How far can it go? $s = 10 + 2x$ grows, and $t = 6 + x$ grows, so nobody stops it. With $x = 1{,}000$ you have 5,040, and so on. The model is unbounded, and again you have the proof in your hand: a direction in which all rules are met and the money grows forever.</p>
 <p>In practice, look at this direction. It tells you which limit you have forgotten: "more and more of product $x$" usually means that nobody has written down how much of it can be sold.</p>
 <div data-ask="10"></div>` },
   { id: 'tie', lens: 'math', title: 'A step without a step', html: R`
@@ -166,8 +166,8 @@ $$\begin{aligned} s &= 10 + 2x - y \\ t &= 6 + x - 3y \\ \hline z &= 40 + 5x - 2
   { id: 'drill4', lens: 'math', title: 'Practice: special cases', html: R`<div data-drills="15-19"></div>` },
   /* ================= Part 5 ================= */
   { id: 'cube', lens: 'math', title: 'A trap', html: R`
-<p>We know now that the method always ends, with a careful rule. But will you live to see it? Dantzig had doubts.</p>
-<p>Was he right to be afraid? How many corners can the walk visit? In 1972 Klee and Minty built a trap. {{kle}} Take a cube. It has $2^3 = 8$ corners. Now push its sides a little out of shape, so that a path exists that goes through <b>all</b> corners and always slightly upwards. The method follows the largest coefficient, and it walks into the trap:</p>
+<p>We know now that the method always ends, if the rule is careful. But will you live to see it? Dantzig had doubts.</p>
+<p>Was he right to be afraid? How many corners can the walk visit? In 1972 Klee and Minty built a trap. {{kle}} Take a cube, which has $2^3 = 8$ corners. Now push its sides a little out of shape, so that a path exists that goes through <b>all</b> corners and always slightly upwards. The method follows the largest coefficient, and so it walks into the trap:</p>
 $$\max\; 100x_1 + 10x_2 + x_3 \qquad \begin{aligned} x_1 &\le 1 \\ 20x_1 + x_2 &\le 100 \\ 200x_1 + 20x_2 + x_3 &\le 10{,}000 \end{aligned}$$
 <p>Follow the walk step by step. At the start, the best corner is only one step away. Watch where the rule of the largest coefficient sends you.</p>
 <div data-fig="cube"></div>
@@ -180,7 +180,7 @@ $$\max\; 100x_1 + 10x_2 + x_3 \qquad \begin{aligned} x_1 &\le 1 \\ 20x_1 + x_2 &
 ${tab(['Limits', 'Products', 'Corners (rough upper limit)', 'Steps on average', 'Most steps in 20 tries'], [['5', '10', '3,003', '2.7', '8'], ['10', '20', '3 · 10⁷', '7.9', '14'], ['20', '40', '4 · 10¹⁵', '22', '49'], ['40', '80', '1 · 10³²', '46', '67'], ['80', '160', '1 · 10⁶⁵', '102', '183']])}
 <p>The number of corners explodes. The number of steps grows about as fast as the number of rows: a little more than $m$. This is what people have seen with real models since the 1950s. A walk along the edges is short, although there are more corners than atoms.</p>
 <p>For decades nobody could explain the difference between the trap and real life. In 2001 Spielman and Teng found a convincing reason. {{spi}} Take any model, also the worst trap, and shake all its numbers a little, as if they had been measured. The expected number of steps is then small (it grows only like a power of the size). So the traps are like a pencil that stands on its tip: they exist, but the smallest wind destroys them. And real data always have some wind.</p>
-<p>A lesson for the rest of this course: "bad in the worst case" and "bad in practice" are different statements. You need both of them.</p>
+<p>There is a lesson in this for the rest of the course. "Bad in the worst case" and "bad in practice" are different statements, and you need both of them. Measure the second one yourself:</p>
 <div data-run="2"></div>
 <div data-ask="13"></div>` },
   { id: 'inside', lens: 'tech', title: 'Through the middle, and a million times faster', html: R`
@@ -200,34 +200,34 @@ $$\min \sum_{j=1}^{77} x_j \qquad\text{with}\qquad \sum_{j=1}^{77} a_{ij}\,x_j \
 <p>One remark before we continue. It is a mathematical question, and not advice. The list of needs is 80 years old, it covers only nine nutrients, and nobody would like to eat like this. But it has the same form as the mixture of animal feed, of steel, of gasoline or of coffee, and there it is used every day.</p>
 <div data-ask="15"></div>` },
   { id: 'clerks', lens: 'data', title: 'Nine people, 120 days', html: R`
-<p>In the autumn of 1947, the new simplex method needed a test. Nine clerks with mechanical desk calculators solved Stigler's problem. It took about 120 working days. {{dan90}} The result: 39.69 dollars. Stigler's guess was only 24 cents too high, a very good piece of intuition.</p>
+<p>In the autumn of 1947, the new simplex method needed a test. Nine clerks with mechanical desk calculators solved Stigler's problem, and it took about 120 working days. {{dan90}} The result was 39.69 dollars. Stigler's guess was only 24 cents too high, a very good piece of intuition.</p>
 <p>You need about a second:</p>
 <div data-run="3"></div>
 ${tab(['Food', 'Dollars per year', 'Amount per year'], EAT.map(({ f, x }) => [f.n, fmt(x * YEAR, 2), `${fmt(x * YEAR * 100 / f.p, 0)} × ${f.u}`]))}
-<p>Together ${fmt(OPT.cost * YEAR, 2)} dollars. Only ${EAT.length} of 77 foods. Now you know why: 9 rows, so at most 9 positive numbers. Here even ${9 - EAT.length} of the slack variables are positive: there is more than enough ${NUT.filter((_, i) => !OPT.price[i]).map(low).join(', ').replace(/, ([^,]*)$/, ' and $1')}. Five foods for the five rows that are tight.</p>
+<p>Together this is ${fmt(OPT.cost * YEAR, 2)} dollars, with only ${EAT.length} of 77 foods. Now you know why: there are 9 rows, so there are at most 9 positive numbers. Here even ${9 - EAT.length} of the slack variables are positive, because there is more than enough ${NUT.filter((_, i) => !OPT.price[i]).map(low).join(', ').replace(/, ([^,]*)$/, ' and $1')}. So five foods remain for the five rows that are tight.</p>
 <p>The shadow prices tell what one more unit of a nutrient would cost. For iron: zero. This diet has five times the iron that is needed, so nobody has to look for it.</p>
 <div data-fig="diet"></div>
 <div data-ask="16"></div>` },
   { id: 'taste', lens: 'sc', title: 'Five hundred gallons of vinegar', html: R`
 <p>In the early 1950s Dantzig wanted to use the method for his own table. He took more than 500 foods and a computer, and because the cheapest diet is not very nice, he changed the goal: make people feel full. He measured it by the weight of a food minus its water. Then he asked the computer for his menu. {{dan90}}</p>
 <p>The first answer contained 500 gallons of vinegar. In the data, the water content of vinegar was 0. So for the computer, vinegar was the perfect food. One wrong zero in a table of thousands of numbers. He took vinegar off the list.</p>
-<p>The second answer: 200 bouillon cubes a day. Nobody had said that so much salt is not possible. He wrote an <b>upper limit</b> of 3. This, he says, is how upper limits for variables came into linear programming. The third answer: two pounds of bran a day. Another limit. Then molasses.</p>
+<p>The second answer was 200 bouillon cubes a day. Nobody had said that so much salt is not possible, so he wrote an <b>upper limit</b> of 3. This, he says, is how upper limits for variables came into linear programming. The third answer was two pounds of bran a day, which needed another limit. Then came molasses.</p>
 <p>The story is funny, and it is the most useful page of this lesson, because the same three things happen in every project.</p>
 <p><b>The solver searches for mistakes in your data.</b> Among 500 foods it finds the only one with a wrong number, because the wrong number makes it look like a miracle. A person who chooses by hand would never have noticed it. So if a solution contains something extreme, check this line of the data first.</p>
-<p><b>Rules that everybody knows are not in the model.</b> Nobody tells you about the salt, because it is obvious. And so <b>you need several rounds.</b> Show the solution to somebody who knows the matter. He laughs, and says why. Then you write down the next rule. When nobody laughs any more, you are finished.</p>
+<p><b>Rules that everybody knows are not in the model.</b> Nobody tells you about the salt, because it is obvious. And so <b>you need several rounds.</b> Show the solution to somebody who knows the matter. He laughs, and says why, and then you write down the next rule. When nobody laughs any more, you are finished.</p>
 <div data-ask="17"></div>
 <div data-essay="1"></div>` },
   { id: 'drill6', lens: 'math', title: 'Practice: mixtures', html: R`<div data-drills="24-28"></div>` },
   /* ================= Part 7 ================= */
   { id: 'drag', lens: 'math', title: 'Pull at the borders', html: R`
 <p>The vinegar was a wrong number that everybody could see. Most wrong numbers in your data are small and invisible.</p>
-<p>Your data are never exact. How much may they change before the <b>plan</b> changes? You can feel the answer with your hands. Pull the borders of the region, and turn the money line.</p>
+<p>Your data are never exact, so you must ask how much they may change before the <b>plan</b> changes. You can feel the answer with your hands. Pull the borders of the region, and turn the money line.</p>
 <div data-fig="region"></div>
 <p>You have probably felt that two kinds of changes behave quite differently.</p>
 <p><b>If a price changes</b>, the region stays, and only the money line turns. The best corner stays the same for a long time, and then it jumps to a neighbor. In the last line of the dictionary: as long as no coefficient becomes positive, nothing changes.</p>
 <p><b>If a limit changes</b>, the corner moves with the border. The numbers of the plan change at once, but the list of the basic variables stays the same for a while: still both bags, still both machines full. In the dictionary: as long as no constant becomes negative.</p>
 <p>For our workshop with $c$ hours of cutting, the constants are $x = 30 - \frac{1}{2}(c - 90)$ and $y = 20 + \frac{1}{2}(c - 90)$. Where do the $\frac12$ come from? From the last dictionary, the column of $s$, with turned signs. Both stay at least 0 for $50 \le c \le 150$. You found this range in R0 by hand. Now it stands in the table, for every limit and every price.</p>
-<p>A solver can print these ranges. But remember the advice from R1: they are valid if <b>one</b> number changes. In real life ten numbers change at once. Then solve again.</p>
+<p>A solver can print these ranges. But remember the advice from R1: they are valid if <b>one</b> number changes, while in real life ten numbers change at once. Then solve again.</p>
 <div data-ask="18"></div>
 <div data-run="4"></div>` },
   { id: 'ties', lens: 'math', title: 'More than one winner', html: R`
@@ -238,7 +238,7 @@ $$z = 30{,}000 + 0 \cdot s - 300t$$
 <p>This is very common, and solvers do not tell you. They show the corner where they happened to stop. Two different solvers, or the same one after an update, can show two different "optimal" plans. Your boss sees two plans and thinks that one of them must be wrong. Look for zeros in the last line, the [[reduced cost::How much the goal changes if one unit of a variable that is 0 is forced into the plan. The coefficient in the last line of the dictionary]] of the variables. If you find one, there is a choice, and you can make it with a second goal: among all best plans, take the one with the least stock, or the one that is most similar to last month.</p>
 <div data-ask="19"></div>` },
   { id: 'digits', lens: 'tech', title: 'What "optimal" means in a computer', html: R`
-<p>We have spoken of "zero" and "negative" as if a computer could see the difference. It calculates with about 16 digits, and after a thousand steps small errors have collected (T13). So a solver works with tolerances. HiGHS accepts a rule as met if it is broken by less than 0.0000001. Usually you never notice. You notice it if your model has very different sizes: a budget of 80,000,000,000 in one row and a share of 0.00002 in another. Then 0.0000001 can be a lot.</p>
+<p>We have spoken of "zero" and "negative" as if a computer could see the difference. But it calculates with about 16 digits, and after a thousand steps small errors have collected (T13). So a solver works with tolerances. HiGHS accepts a rule as met if it is broken by less than 0.0000001. Usually you never notice this. You notice it if your model has very different sizes, such as a budget of 80,000,000,000 in one row and a share of 0.00002 in another. Then 0.0000001 can be a lot.</p>
 <p>Three simple rules avoid nearly all trouble:</p>
 <ul><li>Choose units so that most numbers lie between 0.001 and 10,000. Million VND and not VND.</li><li>Do not write "infinity" as 999,999,999. If there is no limit, leave the limit out. If you need a large number, take the smallest one that is surely enough.</li><li>Never test a result with <code>==</code>. A stock of 0.00000003 is zero. Round it before you print it, and before you decide something with it.</li></ul>
 <p>And one more thing for your reports: 21.3333333 desks is not more exact than 21. The demand in your model is a forecast with an error of 10%. The solver has calculated a wrong number very precisely.</p>

@@ -28,29 +28,29 @@ Lessons.k1 = { code: 'K1', title: 'Linear regression', cpim: null, lead: 'How ma
   sections: [
   /* ================= Part 1 ================= */
   { id: 'cloud', lens: 'data', title: 'Sixteen weeks of orange juice', html: R`
-<p>In T14 the demand of the two desks was given: 10 fewer pieces for each unit of price. Where do such numbers come from? Nobody can look them up. They must be learned from data, and this lesson is about how it is done, and about how easily you learn the wrong thing.</p>
+<p>In T14 the demand of the two desks was given: 10 fewer pieces for each unit of price. Where do such numbers come from? Nobody can look them up, so they must be learned from data. This lesson shows how it is done, and also how easily you learn the wrong thing.</p>
 <p>You know these numbers from S3: one juice, Minute Maid, in 58 stores in Chicago, during 16 weeks. {{dff}} Each point is a week.</p>
 <div data-fig="fit"></div>
 <p>In ten of the weeks the price was 2.99. In five weeks there was a large price cut with an advertisement. The manager asks a simple question: "What do we sell at 2.50?" There was no such week.</p>
-<p>There are weeks at higher and at lower prices around it, so there must be something to say. But we need a rule that connects price and sales. The simplest one is a line: $\hat q = a + bp$. The hat on the $q$ means "predicted". No line goes through all points. For each week something is left over:</p>
+<p>There are weeks at higher and at lower prices around it, so there must be something to say. But we need a rule that connects price and sales. The simplest one is a line, $\hat q = a + bp$. The hat on the $q$ means "predicted". No line goes through all points, so for each week something is left over:</p>
 $$e_i = q_i - (a + b p_i)$$
 <p>This is called the [[residual::What the model did not explain: the true value minus the predicted one]]. Drag the two sliders and try to find a good line by eye. Then ask yourself: what exactly have you tried to make small?</p>
 <div data-ask="0"></div>` },
   { id: 'square', lens: 'math', title: 'What does "best" mean?', html: R`
-<p>Every line gives sixteen residuals. To compare two lines, you must turn sixteen numbers into one. Three ideas:</p>
+<p>Every line gives sixteen residuals. To compare two lines, you must turn sixteen numbers into one. Here are three ideas for this:</p>
 ${tab(['Make small', 'What happens'], [['The sum of the residuals', 'Useless. +5,000 and −5,000 cancel. Even a horizontal line through the mean has the sum 0'], ['The sum of the absolute values', 'Sensible. One wild week does not disturb it much. But it has corners, and there is no formula'], ['The sum of the <b>squares</b>', 'Smooth, one bowl, a simple formula. But an error of 10,000 counts a hundred times as much as an error of 1,000']])}
 <p>You met this choice in T3. The absolute values lead to the median, the squares to the mean. A line by squares is a <b>moving mean</b>: for each price, it wants to predict the average sales. A line by absolute values predicts the median.</p>
 <p>The method of squares was published by Legendre in 1805, for the orbits of comets. Four years later Gauss wrote that he had used it since 1795, and the two never became friends. {{stl}} Both liked it for the same reason that you will like it in a minute: <b>it can be solved.</b> It is called [[least squares::Choose the line for which the sum of the squared residuals is as small as possible]].</p>
 <div data-ask="1"></div>` },
   { id: 'solve', lens: 'math', title: 'Two slopes, two equations', html: R`
-<p>The word "solved" is a promise. Let us see if it is kept. The sum of squares is a function of two variables, $a$ and $b$. The data are fixed numbers:</p>
+<p>The word "solved" is a promise, so let us see if it is kept. The sum of squares is a function of two variables, $a$ and $b$, because the data are fixed numbers:</p>
 $$S(a, b) = \sum_i (q_i - a - b p_i)^2$$
-<p>T14 tells you what to do. Set both partial derivatives to 0. By the chain rule:</p>
+<p>T14 tells you what to do. Set both partial derivatives to 0. By the chain rule they are</p>
 $$\frac{\partial S}{\partial a} = -2\sum_i e_i = 0 \qquad\qquad \frac{\partial S}{\partial b} = -2\sum_i p_i e_i = 0$$
-<p>Read them as sentences. The first: <b>the residuals add up to zero.</b> Divide it by $n$, and you get $\bar q = a + b\bar p$. The line goes through the middle of the cloud. So $a = \bar q - b\bar p$. Put this into the second one and solve it for $b$:</p>
+<p>Read them as sentences. The first one says that <b>the residuals add up to zero.</b> Divide it by $n$, and you get $\bar q = a + b\bar p$, so the line goes through the middle of the cloud, and $a = \bar q - b\bar p$. Put this into the second one and solve it for $b$:</p>
 $$\boxed{\;b = \frac{\sum (p_i - \bar p)(q_i - \bar q)}{\sum (p_i - \bar p)^2} = \frac{\text{covariance}}{\text{variance of } p} \qquad a = \bar q - b\,\bar p\;}$$
 <p>Is it the lowest point and not a saddle? $S$ is a sum of squares, so it is a bowl. (The test of T14 gives $4n\sum(p_i - \bar p)^2 > 0$.) $\blacksquare$</p>
-<p>Do it once by hand, with four points: $(2, 9), (3, 7), (4, 4), (5, 4)$. The means are 3.5 and 6. The top is $(-1.5)(3) + (-0.5)(1) + (0.5)(-2) + (1.5)(-2) = -9$, the bottom $2.25 + 0.25 + 0.25 + 2.25 = 5$. So $b = -1.8$ and $a = 6 + 1.8 \cdot 3.5 = 12.3$.</p>
+<p>Do it once by hand, with four points: $(2, 9), (3, 7), (4, 4), (5, 4)$. The means are 3.5 and 6. The top is $(-1.5)(3) + (-0.5)(1) + (0.5)(-2) + (1.5)(-2) = -9$, and the bottom is $2.25 + 0.25 + 0.25 + 2.25 = 5$. So $b = -1.8$ and $a = 6 + 1.8 \cdot 3.5 = 12.3$.</p>
 <p>For the juice the computer finds $\hat q = ${big(LIN.b[0])} ${sg(LIN.b[1]).replace(/(\d)(\d{3})$/, '$1{,}$2')}\,p$. One dollar more costs about 31,000 cartons. At 2.50 we expect ${fmt(LIN.b[0] + LIN.b[1] * 2.5)} cartons. Test it with the regular price: at 2.99 the line expects about ${fmt(LIN.b[0] + LIN.b[1] * 2.99)}, and this is roughly what the ten normal weeks show.</p>
 <div data-ask="2"></div>
 <div data-run="0"></div>` },
@@ -71,9 +71,9 @@ $$|y - z|^2 = |y - \hat y|^2 + |\hat y - z|^2 \ge |y - \hat y|^2 \qquad\blacksqu
   { id: 'normal', lens: 'math', title: 'One formula for a thousand columns', html: R`
 <p>A picture is no program. But a right angle can be calculated, since T12. "Right angle on the plane" means: at a right angle to every arrow that lies in it. So the dot product of the residual $e = y - \hat y$ with each column is 0. Write the columns side by side as a matrix $X$, and the coefficients as a vector $\beta$. Then $\hat y = X\beta$, and all dot products at once are</p>
 $$X^T(y - X\beta) = 0 \quad\Rightarrow\quad \boxed{\;X^T X\,\beta = X^T y\;}$$
-<p>These are the [[normal equations::The system of equations for the least-squares coefficients. "Normal" is an old word for "at a right angle"]]. For two columns they are exactly the two equations of Part 1: the dot product with $\mathbf 1$ is $\sum e_i = 0$, and the dot product with $p$ is $\sum p_i e_i = 0$. The two ways meet.</p>
-<p>And now the gift. Nothing in this calculation knows how many columns $X$ has. Add the temperature, the price of the competitor, the day of the week. The formula stays the same. A regression with 100 columns is a system of 100 linear equations (T13).</p>
-<p>When does it have exactly one solution? When no column is a mixture of the others (T13: full rank). If you take the price in dollars <b>and</b> the price in dong, the plane is still the same plane, but there are infinitely many ways to describe the same point. The shadow is unique. The coefficients are not.</p>
+<p>These are the [[normal equations::The system of equations for the least-squares coefficients. "Normal" is an old word for "at a right angle"]]. For two columns they are exactly the two equations of Part 1, because the dot product with $\mathbf 1$ is $\sum e_i = 0$, and the dot product with $p$ is $\sum p_i e_i = 0$. So the two ways meet.</p>
+<p>This way also brings a gift, because nothing in the calculation knows how many columns $X$ has. Add the temperature, the price of the competitor, or the day of the week, and the formula stays the same. So a regression with 100 columns is a system of 100 linear equations (T13).</p>
+<p>When does it have exactly one solution? It has one when no column is a mixture of the others (T13: full rank). If you take the price in dollars <b>and</b> the price in dong, the plane is still the same plane, but there are infinitely many ways to describe the same point. So the shadow is unique, but the coefficients are not.</p>
 <div data-ask="4"></div>` },
   { id: 'tool', lens: 'tech', title: 'Let NumPy do it', html: R`
 <p>You could write <code>np.linalg.solve(X.T @ X, X.T @ y)</code>. It is correct, but a careful programmer does not do it. The condition number of $X^TX$ is the <b>square</b> of that of $X$ (T13): what was shaky becomes very shaky. Better:</p>
@@ -87,14 +87,14 @@ $$X^T(y - X\beta) = 0 \quad\Rightarrow\quad \boxed{\;X^T X\,\beta = X^T y\;}$$
   /* ================= Part 3 ================= */
   { id: 'ad', lens: 'data', title: 'A surprise', html: R`
 <p>The machine works. Now use it, and be careful, because it will answer any question that you ask, also a wrong one.</p>
-<p>A price is better seen in percent than in dollars (T7). So take logarithms of both sides: $\ln q = \alpha + \beta \ln p$. Then $\beta$ is the elasticity, and Part 4 will say more about it. The result for the 16 weeks:</p>
+<p>A price is better seen in percent than in dollars (T7). So take logarithms of both sides, $\ln q = \alpha + \beta \ln p$. Then $\beta$ is the elasticity, and Part 4 will say more about it. The result for the 16 weeks is</p>
 $$\ln \hat q = ${plain(LOG.b[0], 2)} ${sg(LOG.b[1], 2)}\,\ln p$$
 <p>If the price falls by 1%, sales grow by 5.4%. That is a very strong effect. The marketing manager is excited and wants to cut the price by 10%.</p>
-<p>Before you read on, go back to the first picture. What else was different in the cheap weeks? The juice was <b>also in the newspaper</b>. Which of the two has moved the cartons? Add a second column: 1 if there was an advertisement, 0 if not.</p>
+<p>Before you read on, go back to the first picture. What else was different in the cheap weeks? The juice was <b>also in the newspaper</b>. Which of the two has moved the cartons? To find out, add a second column, which is 1 if there was an advertisement and 0 if not:</p>
 $$\ln \hat q = ${plain(WITH.b[0], 2)} ${sg(WITH.b[1], 2)}\,\ln p ${sg(WITH.b[2], 2)}\,\text{ad}$$
-<p>Read it again. The elasticity is not −5.4. It is −1.6. The advertisement multiplies the sales by $e^{1.36} = ${fmt(Math.exp(WITH.b[2]), 1)}$. A price cut of 10% <b>without</b> the newspaper would bring about 18% more cartons, not 77%.</p>
+<p>Read it again. The elasticity is not −5.4 but −1.6, and the advertisement multiplies the sales by $e^{1.36} = ${fmt(Math.exp(WITH.b[2]), 1)}$. So a price cut of 10% <b>without</b> the newspaper would bring about 18% more cartons, not 77%.</p>
 <div data-fig="ad"></div>
-<p>The data are the same. Both models are calculated correctly. One additional column has turned a gold mine into a loss. If you remember only one thing from this lesson, take this one.</p>
+<p>The data are the same, and both models are calculated correctly. Still, one additional column has turned a gold mine into a loss. If you remember only one thing from this lesson, take this one.</p>
 <div data-ask="6"></div>` },
   { id: 'hold', lens: 'math', title: 'What does "all else equal" mean?', html: R`
 <p>In a model with several columns, a coefficient answers this question: by how much does the prediction change if <b>this</b> column grows by 1 and <b>all others stay the same</b>? It is a partial derivative (T14).</p>
@@ -104,10 +104,10 @@ $$\text{slope of (rest of } \ln q) \text{ on (rest of } \ln p) = ${plain(WITH.b[
 <p>This also shows the weak side. If the advertisement explains nearly the whole price, then hardly anything is left over for the comparison. In our data the price stood at 2.99 in all but one of the weeks without advertisement. The −1.6 rests on a few small differences. Part 6 will put a number on this doubt.</p>
 <div data-ask="7"></div>` },
   { id: 'left', lens: 'math', title: 'Where did the rest go?', html: R`
-<p>From −5.40 to −1.57. Where are the other 3.83? They can be calculated. Let the true connection be $y = \alpha + \beta x + \gamma z$, and you forget $z$. Your short model must then explain $z$ with $x$, as well as it can: $z \approx c + \delta x$. Put it in:</p>
+<p>The slope went from −5.40 to −1.57. Where are the other 3.83? They can be calculated. Let the true connection be $y = \alpha + \beta x + \gamma z$, and you forget $z$. Your short model must then explain $z$ with $x$, as well as it can, so $z \approx c + \delta x$. Put it in:</p>
 $$y = \alpha + \beta x + \gamma(c + \delta x) + \dots = \dots + (\beta + \gamma\delta)\,x$$
 $$\boxed{\;b_{\text{short}} = \beta + \gamma \cdot \delta\;}$$
-<p>With our numbers: the effect of the advertisement is $\gamma = ${plain(WITH.b[2], 3)}$. The slope of "ad" on $\ln p$ is $\delta = ${plain(DELTA.b[1], 3)}$ (cheap weeks have advertisements). So</p>
+<p>Now take our numbers. The effect of the advertisement is $\gamma = ${plain(WITH.b[2], 3)}$. The slope of "ad" on $\ln p$ is $\delta = ${plain(DELTA.b[1], 3)}$, and it is negative because cheap weeks have advertisements. So</p>
 $$${plain(WITH.b[1], 3)} + ${plain(WITH.b[2], 3)} \cdot (${plain(DELTA.b[1], 3)}) = ${plain(WITH.b[1] + WITH.b[2] * DELTA.b[1], 3)}$$
 <p>Exactly the short slope. This error is called [[omitted variable bias::The error in a coefficient when a variable is missing that influences the result and moves together with the column]]. It needs <b>two</b> things at once: the forgotten variable must influence the sales ($\gamma \ne 0$), and it must move together with the price ($\delta \ne 0$). If one of them is 0, you may forget it in peace.</p>
 <p>The formula is also useful if you have <b>no</b> data about $z$. You can still say the direction. "In hot weeks people drink more juice, and in hot weeks we raise the price. So $\gamma > 0$ and $\delta > 0$, and our price effect looks weaker than it is." This is how professionals argue in a meeting. Often the direction is all that you need for a decision.</p>
@@ -116,19 +116,19 @@ $$${plain(WITH.b[1], 3)} + ${plain(WITH.b[2], 3)} \cdot (${plain(DELTA.b[1], 3)}
   { id: 'drill3', lens: 'math', title: 'Practice: more columns', html: R`<div data-drills="10-14"></div>` },
   /* ================= Part 4 ================= */
   { id: 'logs', lens: 'math', title: 'Linear in what?', html: R`
-<p>We have used logarithms without asking for permission. Is this still a linear regression? "Linear" sounds as if only straight lines were possible. But the word refers to the <b>coefficients</b>, not to the data. You may put any column into $X$: $p^2$, $\ln p$, $\frac{1}{p}$, "is it December?". The shadow does not care how you made the column.</p>
+<p>We have used logarithms without asking for permission. Is this still a linear regression? "Linear" sounds as if only straight lines were possible, but the word refers to the <b>coefficients</b>, not to the data. You may put any column into $X$, such as $p^2$, $\ln p$, $\frac{1}{p}$ or "is it December?", because the shadow does not care how you made the column.</p>
 ${tab(['Model', 'Meaning of the slope'], [['$q = a + bp$', 'One dollar more: $b$ cartons more or less'], ['$\\ln q = a + bp$', 'One dollar more: about $100 \\cdot b$ percent (for small $b$)'], ['$\\ln q = a + b\\ln p$', '1% more: $b$ percent. The elasticity (T7)'], ['$q = a + bp + cp^2$', 'A curve with a top or a bottom'], ['$q = a + b\\sin\\frac{2\\pi t}{52} + c\\cos\\frac{2\\pi t}{52}$', 'A smooth season of one year']])}
 <p>Which one is right for the juice? Ask for a price at the border, 3.30 dollars. The line says ${fmt(LIN.b[0] + LIN.b[1] * 3.3)} cartons, less than nothing. The model with logs says ${fmt(Math.exp(LOG.b[0] + LOG.b[1] * Math.log(3.3)))}. It can never become negative. For amounts, prices and money, logs are usually the better first try, because effects there are mostly in percent, and large values also have large errors.</p>
 <div data-ask="9"></div>` },
   { id: 'back', lens: 'math', title: 'The way back is not free', html: R`
-<p>Logs are comfortable on the way into the model. On the way out, there is a trap. The model predicts $\ln q$. You want $q$. So take $e^{\text{prediction}}$. At 2.50 this gives ${fmt(Math.exp(LOG.b[0] + LOG.b[1] * Math.log(2.5)))}. But is this the <b>average</b> that we expect?</p>
-<p>No. Take two weeks with 100 and 10,000 cartons. The mean of the logs belongs to $\sqrt{100 \cdot 10{,}000} = 1{,}000$. The true mean is 5,050. The exponential of an average is always below the average of the exponentials. (T5: the flaw of averages. T6: the log-normal distribution. $e^\mu$ is the median, not the mean.)</p>
-<p>A simple repair comes from Duan. {{dua}} Calculate $e^{e_i}$ for all residuals, take the average, and multiply. Here the average is ${fmt(mean(LOG.e.map(Math.exp)), 3)}, so ${pc(mean(LOG.e.map(Math.exp)) - 1)} more.</p>
+<p>Logs are comfortable on the way into the model, but on the way out there is a trap. The model predicts $\ln q$, and you want $q$. So take $e^{\text{prediction}}$. At 2.50 this gives ${fmt(Math.exp(LOG.b[0] + LOG.b[1] * Math.log(2.5)))}. But is this the <b>average</b> that we expect?</p>
+<p>It is not. Take two weeks with 100 and 10,000 cartons. The mean of the logs belongs to $\sqrt{100 \cdot 10{,}000} = 1{,}000$, but the true mean is 5,050. The exponential of an average is always below the average of the exponentials. (T5 called this the flaw of averages. In T6, for the log-normal distribution, $e^\mu$ is the median, not the mean.)</p>
+<p>A simple repair comes from Duan. {{dua}} Calculate $e^{e_i}$ for all residuals, take the average, and multiply the prediction by it. Here the average is ${fmt(mean(LOG.e.map(Math.exp)), 3)}, so the prediction becomes ${pc(mean(LOG.e.map(Math.exp)) - 1)} larger.</p>
 <p>Do you need it? If you want a typical week, no. If you add up 52 weeks for a contract with the supplier, yes. Otherwise you order 9% too little, all year long, and nobody finds the reason.</p>
 <div data-ask="10"></div>` },
   { id: 'groups', lens: 'data', title: 'Eleven brands at once', html: R`
-<p>Sixteen weeks are few. But the file has eleven brands, so 176 rows. Use them all! The first try, one line through all points, says that the elasticity is ${fmt(last(MIX)[0], 2)}. Suddenly the price hardly matters?</p>
-<p>Think about who is in the cloud. Tropicana is expensive <b>and</b> popular. The cheap brands are cheap <b>and</b> weak. If you compare Tropicana with a no-name juice, you do not see what happens when a price changes. You see that people like Tropicana. This is a forgotten variable again: the brand.</p>
+<p>Sixteen weeks are few. But the file has eleven brands, so it has 176 rows, and it is tempting to use them all. The first try, one line through all points, says that the elasticity is ${fmt(last(MIX)[0], 2)}. Does the price suddenly hardly matter?</p>
+<p>Think about who is in the cloud. Tropicana is expensive <b>and</b> popular, while the cheap brands are cheap <b>and</b> weak. If you compare Tropicana with a no-name juice, you do not see what happens when a price changes. You see that people like Tropicana. So this is a forgotten variable again, and here it is the brand.</p>
 <p>So give each brand its own starting level. Make eleven columns, each with a 1 for its own brand and 0 elsewhere. Such a column is called a [[dummy variable::A column with 1 and 0 that says whether a row belongs to a group]]. The price keeps one common slope. Now each brand is compared only <b>with itself</b>:</p>
 ${tab(['Model with 176 rows', 'Elasticity', 'Standard error'], [['One line for all', fmt(last(MIX)[0], 2), fmt(last(MIX)[1], 2)], ['Each brand has its own level', fmt(last(FIX)[0], 2), fmt(last(FIX)[1], 2)], ['And a column for the advertisement', `<b>${fmt(last(FIXAD, 2)[0], 2)}</b>`, fmt(last(FIXAD, 2)[1], 2)]])}
 <p>The last line is our best answer today. With eleven brands there are enough cheap weeks without an advertisement and expensive weeks with one, so the two effects can be separated. The advertisement alone multiplies the sales by $e^{${plain(last(FIXAD)[0], 2)}} = ${fmt(Math.exp(last(FIXAD)[0]), 1)}$.</p>
@@ -144,7 +144,7 @@ ${tab(['Model with 176 rows', 'Elasticity', 'Standard error'], [['One line for a
 <div data-fig="look"></div>
 ${tab(['You see', 'It means', 'Try'], [['A cloud without a shape', 'Good', ''], ['A smile or a frown', 'The true connection is a curve', 'Logs, or a square'], ['A trumpet: small errors left, large ones right', 'Large values have large errors', 'Logs of the target'], ['Two clouds', 'A group is missing', 'A dummy variable'], ['One lonely point', 'A mistake, or the most interesting day of the year', 'Go and ask']])}
 <p>In D4 you saw data sets with the same mean, spread and correlation that look completely different. {{mat}} They also have the same regression line. Without a picture, nobody would notice.</p>
-<p>And our juice? In the model with the advertisement, two weeks stand out: week 46 and week 56. The price was normal, there was no advertisement, and the stores sold about twice as much as predicted. In both weeks something happened that is not in the file. We do not know what. An honest report mentions them.</p>
+<p>And what about our juice? In the model with the advertisement, two weeks stand out, week 46 and week 56. The price was normal, there was no advertisement, and the stores sold about twice as much as predicted. In both weeks something happened that is not in the file. We do not know what it was, and an honest report mentions this.</p>
 <div data-ask="12"></div>` },
   { id: 'power', lens: 'math', title: 'Some points pull harder', html: R`
 <p>The lonely point deserves a closer look. Sometimes one point decides the whole line. When? Imagine a board on a support in the middle, the mean of $x$. A person who sits near the support can jump, and the board does not tilt. A person at the end moves it with one finger. The points of a regression do the same. How strongly a point can pull is its [[leverage::How far a point is from the center in the direction of the columns. A point with high leverage can turn the line alone]]:</p>
@@ -161,12 +161,12 @@ $$h_i = \frac{1}{n} + \frac{(x_i - \bar x)^2}{\sum_j (x_j - \bar x)^2}$$
   { id: 'drill5', lens: 'math', title: 'Practice: residuals and leverage', html: R`<div data-drills="19-22"></div>` },
   /* ================= Part 6 ================= */
   { id: 'sure', lens: 'math', title: 'The slope is only an estimate', html: R`
-<p>The model has passed all pictures. Then somebody asks: "You say −5.4. Is it not −4, or −7?" Another sixteen weeks would give another slope. How different? In T10 you derived the standard error of a mean. Here is the one of a slope, and it takes four lines.</p>
+<p>The model has passed all pictures. Then somebody asks: "You say −5.4. Is it not −4, or −7?" Another sixteen weeks would give another slope. How different would it be? In T10 you derived the standard error of a mean. Here is the one of a slope, and it takes four lines.</p>
 <p>Let the truth be $y_i = \alpha + \beta x_i + \varepsilon_i$ with independent errors of the standard deviation $\sigma$. The slope is a weighted sum of the $y_i$:</p>
 $$b = \sum_i w_i y_i \qquad w_i = \frac{x_i - \bar x}{S_{xx}} \qquad S_{xx} = \sum_j (x_j - \bar x)^2$$
 <p>The variance of a weighted sum of independent numbers is the sum of the squared weights times $\sigma^2$ (T5):</p>
 $$\text{Var}(b) = \sigma^2 \sum_i w_i^2 = \sigma^2\,\frac{S_{xx}}{S_{xx}^2} = \frac{\sigma^2}{S_{xx}} \quad\Rightarrow\quad \boxed{\;SE(b) = \frac{\sigma}{\sqrt{S_{xx}}}\;} \qquad\blacksquare$$
-<p>Estimate $\sigma$ from the residuals: $s = \sqrt{\frac{\sum e_i^2}{n - 2}}$. Two coefficients were fitted, so you divide by $n - 2$.</p>
+<p>Estimate $\sigma$ from the residuals, with $s = \sqrt{\frac{\sum e_i^2}{n - 2}}$. Two coefficients were fitted, so you divide by $n - 2$.</p>
 <p>Now read the formula. Your slope becomes better if the noise is small, and if <b>the prices are spread out</b>. A store that always asks 2.99 will never learn its elasticity, even in a hundred years. This is an instruction for managers: if you want to learn, you must change something.</p>
 <p>For the short model: $SE = ${fmt(LOG.se[1], 2)}$. With 14 degrees of freedom, the 95% interval is $-5.40 \pm 2.14 \cdot 0.70$, so from ${fmt(LOG.b[1] - 2.145 * LOG.se[1], 1)} to ${fmt(LOG.b[1] + 2.145 * LOG.se[1], 1)}. The bootstrap of T10 gives nearly the same: −7.0 to −4.6. But remember Part 3: the interval knows only about chance. It does <b>not</b> know that the advertisement is missing. A small standard error around a wrong number is still a wrong number.</p>
 <div data-ask="15"></div>` },
@@ -174,7 +174,7 @@ $$\text{Var}(b) = \sigma^2 \sum_i w_i^2 = \sigma^2\,\frac{S_{xx}}{S_{xx}^2} = \f
 <p>How much of the up and down has the model explained? Because of the right angle, Pythagoras is true once more. All sums run over the 16 weeks:</p>
 $$\underbrace{\sum (y_i - \bar y)^2}_{\text{all variation}} = \underbrace{\sum (\hat y_i - \bar y)^2}_{\text{explained}} + \underbrace{\sum e_i^2}_{\text{left over}} \qquad\qquad \boxed{\;R^2 = 1 - \frac{\sum e_i^2}{\sum (y_i - \bar y)^2}\;}$$
 <p>With one column, it is the squared correlation of T5. Our models have ${fmt(LOG.r2, 2)} and ${fmt(WITH.r2, 2)}. Everybody loves this number, because it is one number and it looks like a school grade. It is not one, for three reasons.</p>
-<p><b>It never falls when you add a column.</b> A larger plane is never farther away. Take the juice model and add ten columns of pure random numbers: $R^2$ rises from 0.81 to 0.96. With 14 columns it is 1.00. The model has learned nothing. It has only become free enough to touch every point. (K2 is about this.)</p>
+<p><b>It never falls when you add a column.</b> The reason is that a larger plane is never farther away. Take the juice model and add ten columns of pure random numbers, and $R^2$ rises from 0.81 to 0.96. With 14 columns it is 1.00. The model has learned nothing. It has only become free enough to touch every point. (K2 is about this.)</p>
 <p><b>A high one does not mean "right".</b> The short model has 0.81, and its slope is more than three times too large. And <b>a low one does not mean "useless".</b> A model that explains 5% of the daily sales of a shop can still tell you exactly what a price change brings, if it has 100,000 rows.</p>
 <p>So use it to compare two models with the same target and the same rows, and for nothing else.</p>
 <div data-ask="16"></div>` },
@@ -209,8 +209,8 @@ ${tab(['Sales this week (1 = normal)', 'Weeks', 'Average this week', 'Average ne
 <p>Back to the first question: what do we sell at 2.50? You now have three answers.</p>
 ${tab(['Model', 'With advertisement', 'Without'], [['Line, price only', fmt(LIN.b[0] + LIN.b[1] * 2.5), 'the same'], ['Logs, price only', fmt(Math.exp(LOG.b[0] + LOG.b[1] * Math.log(2.5))), 'the same'], ['Logs, price and advertisement', fmt(Math.exp(WITH.b[0] + WITH.b[1] * Math.log(2.5) + WITH.b[2])), fmt(Math.exp(WITH.b[0] + WITH.b[1] * Math.log(2.5)))]])}
 <p>The difference between the two columns of the last row is the real content of this lesson. "It depends on whether it is in the newspaper" is a better answer than any single number.</p>
-<p>A good report about a regression has five sentences. What was asked. Which data, how many rows, and what is not in them. The effect, in words that a person can imagine, with its interval. What the model does not explain. And what one should <b>do</b> to know more. The number $R^2$ is not among the five.</p>
-<p>One more limit: never predict far outside of your data. Our prices go from 1.99 to 2.99. What happens at 1.00, nobody knows. The formula will give you a number without hesitation. It always does.</p>
+<p>A good report about a regression has five parts. It says what was asked. It says which data were used, how many rows they have, and what is not in them. It gives the effect, in words that a person can imagine, with its interval. It says what the model does not explain. And it says what one should <b>do</b> to know more. The number $R^2$ is not among the five.</p>
+<p>There is one more limit: never predict far outside of your data. Our prices go from 1.99 to 2.99, so nobody knows what happens at 1.00. The formula will give you a number without hesitation, because it always does.</p>
 <div data-ask="20"></div>
 <div data-essay="0"></div>
 <div data-essay="1"></div>

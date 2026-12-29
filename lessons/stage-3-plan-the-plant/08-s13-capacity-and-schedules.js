@@ -47,8 +47,8 @@ ${tab(['Week', ...WK], [['Legs', ...LEGS.map(v => v ? fmt(v) : '')], ['Hours', .
 <div data-ask="0"></div>` },
   { id: 'real', lens: 'data', title: 'The number on the paper', html: R`
 <p>Before you repair the plan, ask whether the 160 is true. If this number is wrong, all other work is for nothing.</p>
-<p>Where do the 160 hours come from? There are 5 welding places and a week of 40 hours. That makes 200. Then reality begins.</p>
-<p>Some of the time nobody works at the place: cleaning, meetings, repairs, a missing part. Of 200 hours, 176 are used. The <b>utilization</b> is 88%. And in these 176 hours, work for 160 standard hours is finished, because some legs take longer than the standard says. The <b>efficiency</b> is 91%.</p>
+<p>Where do the 160 hours come from? There are 5 welding places and a week of 40 hours, and that makes 200. Then reality begins.</p>
+<p>Some of the time nobody works at the place, because of cleaning, meetings, repairs or a missing part. Of 200 hours, 176 are used, so the <b>utilization</b> is 88%. And in these 176 hours, work for only 160 standard hours is finished, because some legs take longer than the standard says. So the <b>efficiency</b> is 91%.</p>
 $$5 \cdot 40 \cdot 0.88 \cdot 0.91 = ${fmt(200 * .88 * .91, 0)} \text{ hours}$$
 <p>And there is a simpler way that needs no percentages. What has the department finished in the last eight weeks, on average? This is the <b>demonstrated capacity</b> of S11. If both numbers are far apart, believe the second one.</p>
 <p>There is one more thing to keep in mind. S17 has shown that a department with 100% load has endless queues. If the work arrives irregularly, plan 85 to 90% of the 160 hours, not 160. The free hours are not lazy. They are the reason why the lead time is one week and not three.</p>
@@ -63,33 +63,33 @@ $$5 \cdot 40 \cdot 0.88 \cdot 0.91 = ${fmt(200 * .88 * .91, 0)} \text{ hours}$$
 <li><b>Better.</b> A new clamp saves a minute per leg. This is slow, but it is the only way that stays.</li></ol>
 <p>Move legs in the figure until as many weeks as possible fit. Then ask what the figure has not told you.</p>
 <div data-fig="load"></div>
-<p>With 667 legs one week earlier, week 5 fits. The same for week 7. And week 3? There, 228 hours are needed. But in week 2 there is a problem that the hours do not show: the tube for these legs arrives only in week 3. On the shelf are 200 m, enough for 266 legs or 32 hours. So ${fmt(228 - 32 - 160)} hours remain, and only the ways 2, 3 and 4 are left.</p>
+<p>With 667 legs one week earlier, week 5 fits, and the same works for week 7. But what about week 3? There, 228 hours are needed. In week 2 there is a problem that the hours do not show, because the tube for these legs arrives only in week 3. On the shelf are 200 m, enough for 266 legs or 32 hours. So ${fmt(228 - 32 - 160)} hours remain, and only the ways 2, 3 and 4 are left.</p>
 <p>This is the real difficulty of planning: <b>material and hours must fit at the same time.</b> Whoever plans the material first and the hours later goes in circles. In R1 you learned to put both into one model. For three departments and eight weeks, this is still easy.</p>
 <div data-ask="2"></div>` },
   { id: 'drill1', lens: 'math', title: 'Practice: hours and loads', html: R`<div data-drills="0-4"></div>` },
   /* ================= Part 2 ================= */
   { id: 'order', lens: 'sc', title: 'Monday, 7 o\'clock, the paint shop', html: R`
-<p>The week fits now. But "in this week" is not an answer for the person who stands at the machine. He asks: which one first? In front of the only paint line, six orders are waiting. They arrived in this sequence:</p>
+<p>The week fits now. But "in this week" is not an answer for the person who stands at the machine. He asks which order comes first. In front of the only paint line, six orders are waiting. They arrived in this sequence:</p>
 ${tab(['Order', 'Hours of work', 'Promised at hour'], SIX.map(x => [x[0], x[1], x[2]]))}
-<p>Together 30 hours. Whatever you do, the last one will be finished at hour 30. So does the sequence matter at all? Try it:</p>
+<p>Together they need 30 hours. Whatever you do, the last one will be finished at hour 30. So does the sequence matter at all? Try it:</p>
 <div data-fig="six"></div>
-<p>It does not change the <b>total</b>. It changes <b>who waits</b>. In the sequence of arrival, the spare part needs one hour of work and waits 21 hours for it. The average order is finished after ${fmt(one(FCFS).mean, 1)} hours.</p>
+<p>The sequence does not change the <b>total</b>, but it changes <b>who waits</b>. In the sequence of arrival, the spare part needs one hour of work and waits 21 hours for it. The average order is finished after ${fmt(one(FCFS).mean, 1)} hours.</p>
 <div data-ask="3"></div>` },
   { id: 'short', lens: 'math', title: 'Short things first: a proof', html: R`
-<p>Which sequence gives the smallest average time? You have a feeling: the short ones first. Feelings are cheap. Here is a proof that you can use for half of the problems in this lesson.</p>
-<p>Take any sequence. Assume that somewhere a longer order $i$ stands directly before a shorter one $j$, so $p_i > p_j$. Let $t$ be the time when $i$ starts. Now swap only these two.</p>
+<p>Which sequence gives the smallest average time? You have a feeling that the short ones should go first. But feelings are cheap, so here is a proof that you can use for half of the problems in this lesson.</p>
+<p>Take any sequence. Assume that somewhere a longer order $i$ stands directly before a shorter one $j$, so $p_i > p_j$. Let $t$ be the time when $i$ starts. Now swap only these two, and compare when they are finished:</p>
 ${tab(['', 'First is finished', 'Second is finished', 'Sum'], [['$i$ before $j$', '$t + p_i$', '$t + p_i + p_j$', '$2t + 2p_i + p_j$'], ['$j$ before $i$', '$t + p_j$', '$t + p_j + p_i$', '$2t + 2p_j + p_i$']])}
 <p>All orders before and after them do not notice anything. The sum has changed by</p>
 $$(2p_i + p_j) - (2p_j + p_i) = p_i - p_j > 0$$
 <p>So the swap makes the plan better. Therefore a sequence in which a longer order stands directly before a shorter one can never be the best. Only one kind of sequence has no such pair: sorted from short to long. $\blacksquare$</p>
-<p>This rule is called [[shortest processing time::Do the shortest work first. It gives the smallest average time in the shop. Short: SPT]]. Smith proved it in 1956, in a paper of eight pages. {{smi}} Test it on the smallest case. Two orders, 9 hours and 1 hour. Long first: finished at 9 and 10. Short first: at 1 and 10. The last one does not notice anything, and the first one wins 8 hours. And for our six orders:</p>
+<p>This rule is called [[shortest processing time::Do the shortest work first. It gives the smallest average time in the shop. Short: SPT]]. Smith proved it in 1956, in a paper of eight pages. {{smi}} Test it on the smallest case, two orders with 9 hours and 1 hour. If the long one goes first, they are finished at 9 and 10. If the short one goes first, they are finished at 1 and 10. The last one does not notice anything, and the first one wins 8 hours. For our six orders it gives</p>
 $$\text{average time: } ${fmt(one(FCFS).mean, 1)} \to ${fmt(one(SPT).mean, 1)} \text{ hours}$$
 <p>One third less, without any new machine. And by Little's law (S2), a shorter average time means less work in the shop at the same output. The rule that is good for the average customer is also good for the floor space.</p>
 <p>Remember how the proof works, because you will need it twice more: <b>look at two neighbors, swap them, and ask who gains.</b> It is called an exchange argument.</p>
 <div data-ask="4"></div>
 <div data-run="0"></div>` },
   { id: 'weight', lens: 'math', title: 'When some orders are more important', html: R`
-<p>The rule has treated the spare part and the hotel as equals. Not all customers are equal. Give each order a weight $w$, for example the money that a waiting hour costs. We want the smallest sum of $w \cdot C$, where $C$ is the time when the order is finished. Swap two neighbors again:</p>
+<p>The rule has treated the spare part and the hotel as equals, but not all customers are equal. Give each order a weight $w$, for example the money that a waiting hour costs. We want the smallest sum of $w \cdot C$, where $C$ is the time when the order is finished. Swap two neighbors again:</p>
 <p>If $j$ goes before $i$, then $i$ is finished $p_j$ later, which costs $w_i p_j$. And $j$ is finished $p_i$ earlier, which saves $w_j p_i$. The swap is worth it if</p>
 $$w_j\,p_i > w_i\,p_j \quad\Leftrightarrow\quad \boxed{\;\frac{w_j}{p_j} > \frac{w_i}{p_i}\;}$$
 <p>So sort by <b>weight per hour</b>, the largest first. Three orders: 6 hours with weight 12, 2 hours with weight 6, 5 hours with weight 5. The ratios are 2, 3 and 1. The second one goes first, then the first, then the third. Test the edges. If all weights are equal, the rule becomes "shortest first". If all orders take the same time, it becomes "most important first". So our first rule was only a special case.</p>
@@ -99,27 +99,27 @@ $$w_j\,p_i > w_i\,p_j \quad\Leftrightarrow\quad \boxed{\;\frac{w_j}{p_j} > \frac
   /* ================= Part 3 ================= */
   { id: 'due', lens: 'math', title: 'Nobody should wait too long', html: R`
 <p>"Short things first" has a victim. The school has the longest order, so it is always last. It gets its shelves at hour 30, and they were promised for hour 18. The average is wonderful, and the director is on the phone.</p>
-<p>So take another goal. The [[lateness::The time when an order is finished minus the time that was promised. Negative means too early]] of an order is $L = C - d$. We want the <b>largest</b> lateness to be as small as possible. Swap two neighbors once more. Let $i$ stand before $j$, but $j$ is promised earlier: $d_j < d_i$. Both are finished at time $T$.</p>
-<p>Who gains, and who loses? Before the swap, $j$ is second and has the lateness $T - d_j$. After the swap, $i$ is second. Its lateness is $T - d_i$, and this is <b>smaller</b> than $T - d_j$. And $j$ is now finished earlier than before.</p>
+<p>So take another goal. The [[lateness::The time when an order is finished minus the time that was promised. Negative means too early]] of an order is $L = C - d$. We want the <b>largest</b> lateness to be as small as possible. Swap two neighbors once more. Let $i$ stand directly before $j$, although $j$ is promised earlier, so $d_j < d_i$. Together they are finished at time $T$.</p>
+<p>Who gains, and who loses? Before the swap, $j$ is second and has the lateness $T - d_j$. After the swap, $i$ is second. Its lateness is $T - d_i$, and this is <b>smaller</b> than $T - d_j$, because $d_i$ is larger. And $j$ is now finished earlier than before.</p>
 <p>So after the swap, both are below the old worst value. The largest lateness has not become worse. Repeat this until no such pair is left, and you arrive at the sequence that is sorted by due date. It is at least as good as any other. $\blacksquare$</p>
 <p>This is the rule [[earliest due date::Do first what was promised first. It makes the largest lateness as small as possible. Short: EDD]], usually credited to Jackson, 1955. It does not even look at how long the work takes.</p>
 <div data-ask="6"></div>` },
   { id: 'few', lens: 'math', title: 'As few angry customers as possible', html: R`
-<p>We have a proof, so we should be satisfied. Look at what it has brought. Sorted by due date, the worst delay is only ${one(EDD).max} hours. But count the late orders: ${one(EDD).n} of 6! Everybody waits a little. With "short things first" only ${one(SPT).n} were late, but one of them by ${one(SPT).max} hours.</p>
+<p>We have a proof, so we should be satisfied. But look at what it has brought. Sorted by due date, the worst delay is only ${one(EDD).max} hours, but ${one(EDD).n} of 6 orders are late. Everybody waits a little. With "short things first" only ${one(SPT).n} were late, but one of them by ${one(SPT).max} hours.</p>
 <p>What is the smallest number of late orders? Moore published a method for this in 1968. {{moo}} Its short form, which everybody uses today, comes from Hodgson:</p>
 <ol><li>Sort by due date and add the orders one after the other.</li>
 <li>When an order would be late, remove the <b>longest</b> of all orders that you have taken so far. (Not the late one!)</li>
 <li>Go on. At the end, do the removed ones after all others.</li></ol>
-<p>Hotel 5: finished at 5, promised 9. Café 7: finished at 12, promised 11. Late! The longest so far is the café itself, so it goes out. School: finished at 14, fine. Spare part 15, shop 21, sample 23. All in time.</p>
+<p>Go through the orders by due date. The hotel needs 5 hours, so it is finished at 5, and 9 was promised. The café needs 7 and is finished at 12, but 11 was promised, so it is late. The longest order so far is the café itself, so it goes out. Then the school is finished at 14, the spare part at 15, the shop at 21 and the sample at 23, all in time.</p>
 <p><b>Only one order is late.</b> The café gets its tables at hour 30, 19 hours late. Why remove the longest? One order must be sacrificed in any case, because up to this point there is too much work. If you give up the longest, you win the most hours for all the others. This is the idea of the proof.</p>
 <div data-ask="7"></div>
 <div data-run="1"></div>` },
   { id: 'which', lens: 'sc', title: 'Four plans, four winners', html: R`
-<p>Three goals, three rules, three proofs. Now all plans on one page. The best number of each column is bold:</p>
+<p>We have three goals, three rules and three proofs. Now put all plans on one page. The best number of each column is bold:</p>
 ${(() => { const L = [['As they came', one(FCFS)], ['Shortest first', one(SPT)], ['Earliest due date', one(EDD)], ['Moore: fewest late', one(MOORE)], ['Smallest sum of delays', TARD]], f = ['mean', 'max', 'n', 'tard'], m = f.map(k => Math.min(...L.map(v => v[1][k]))); return tab(['Sequence', 'Average time', 'Worst delay', 'Late orders', 'Sum of all delays'], L.map(([n, v]) => [n, ...f.map((k, i) => { const t = fmt(v[k], k === 'mean' ? 1 : 0); return Math.abs(v[k] - m[i]) < 1e-9 ? `<b>${t}</b>` : t; })])); })()}
-<p>Each rule wins exactly one column. <b>There is no best sequence. There is only a best sequence for a goal.</b> When two planners fight about the sequence, they nearly always fight about the goal and do not notice it.</p>
+<p>Each rule wins exactly one column. <b>There is no best sequence. There is only a best sequence for a goal.</b> When two planners fight about the sequence, they nearly always fight about the goal, but they do not notice it.</p>
 <p>The last column sounds the most reasonable: the sum of all delays. Our 720 sequences can all be tested, so we know the best one (${TARD.o.map(j => SIX[j][0].toLowerCase()).join(', ')}). But is there a simple rule for it, like the other three? People looked for one for decades. In 1990, Du and Leung proved that this problem is <b>NP-hard</b>. {{dul}} This means: if you find a method that is always right and fast even for very many orders, you have solved one of the most famous open questions of mathematics.</p>
-<p>Look at how thin the border is. Worst delay: one line of sorting. Number of delays: a page of Moore. Sum of delays: probably no fast method will ever exist. You cannot see this from the question. You must know it, or prove it.</p>
+<p>Look at how thin the border is. For the worst delay, one line of sorting is enough. For the number of delays, you need a page of Moore. For the sum of delays, probably no fast method will ever exist. You cannot see this from the question, so you must know it, or prove it.</p>
 <div data-ask="8"></div>
 <div data-essay="0"></div>` },
   { id: 'drill3', lens: 'math', title: 'Practice: due dates', html: R`<div data-drills="10-14"></div>` },
@@ -138,13 +138,13 @@ ${tab(['Order', 1, 2, 3, 4, 5, 6, 7, 8], [['Cutting, hours', ...TWO.map(v => v[0
 <ol><li>Two groups: orders with $a \le b$, and orders with $a > b$.</li>
 <li>First the first group, sorted by $a$, the smallest first.</li>
 <li>Then the second group, sorted by $b$, the <b>largest</b> first.</li></ol>
-<p>Our eight orders. First group: 3 (1 hour), 8 (2), then 2 and 6 (7 each). Second group: 4 (4), then 1 and 5 (2 each), 7 (1). The sequence is ${NUM(JO)}, and it ends at hour <b>${flowshop(JO).end}</b>. That is ${50 - flowshop(JO).end} hours less than 1 to 8, and the paint line waits only at the very beginning, for one hour.</p>
+<p>Now take our eight orders. The first group has order 3 (1 hour), 8 (2), and then 2 and 6 (7 each). The second group has 4 (4), then 1 and 5 (2 each), and 7 (1). So the sequence is ${NUM(JO)}, and it ends at hour <b>${flowshop(JO).end}</b>. That is ${50 - flowshop(JO).end} hours less than 1 to 8, and the paint line waits only at the very beginning, for one hour.</p>
 <p>And "short things first", the hero of Part 2? It ends at hour ${flowshop(SPT2).end}. A rule that is perfect for one goal and one machine can be poor for the next one.</p>
 <div data-ask="10"></div>
 <div data-run="2"></div>` },
   { id: 'proof', lens: 'math', title: 'How do you know that 38 is the best?', html: R`
-<p>The rule was given to you without a reason. Should you believe it? There are $8! = 40{,}320$ sequences. A computer can test them all: 48 of them reach 38 hours, the average is 46.5, the worst 55. But you do not need a computer. Here is a proof in two lines.</p>
-<p>The saw needs $8 + 7 + 1 + 5 + 3 + 7 + 4 + 2 = 37$ hours. After the last cut, this last order must still be painted, and the shortest painting takes 1 hour. So <b>no plan can be shorter than $37 + 1 = 38$.</b> And we have a plan with 38. Finished.</p>
+<p>The rule was given to you without a reason. Should you believe it? There are $8! = 40{,}320$ sequences, and a computer can test them all. It finds that 48 of them reach 38 hours, that the average is 46.5, and the worst 55. But you do not need a computer, because there is a proof in two lines.</p>
+<p>The saw needs $8 + 7 + 1 + 5 + 3 + 7 + 4 + 2 = 37$ hours. After the last cut, this last order must still be painted, and the shortest painting takes 1 hour. So <b>no plan can be shorter than $37 + 1 = 38$.</b> And we have a plan with 38, so it is one of the best.</p>
 <p>Such a number is called a [[lower bound::A value that no solution can go below. If a solution reaches it, the solution is proved to be the best]]. It is one of the most useful tools in optimization, and you have used it already: in R2 the last line of the simplex method was a bound, and in R4 bounds will do most of the work. A plan without a bound is only a plan. You never know what you are missing.</p>
 <p>In general the bound can be a little too low. That Johnson's rule is <b>always</b> the best is shown with the exchange argument again. For two neighbors $i$ and $j$, whatever happens before them, $i$ before $j$ is at least as good if</p>
 $$\min(a_i, b_j) \le \min(a_j, b_i)$$
@@ -161,17 +161,17 @@ $$\min(a_i, b_j) \le \min(a_j, b_i)$$
 <div data-ask="12"></div>` },
   { id: 'years', lens: 'math', title: 'Ten orders, ten machines, 26 years', html: R`
 <p>This little problem comes from a book of 1963. In the same place stood a second one, with 10 orders and 10 machines. It fits on half a page. You could write it on a napkin.</p>
-<p>Nobody could solve it. People found plans, and better plans. But nobody could prove that there was no better one. The computers became a thousand times faster, and the problem stayed open. In 1989, after 26 years, Carlier and Pinson published an algorithm that finished it. {{cap}}</p>
-<p>Why is it so difficult? At one machine with 10 orders there are $10! = 3.6$ million sequences. With 10 machines:</p>
+<p>Nobody could solve it. People found plans, and then better plans, but nobody could prove that there was no better one. The computers became a thousand times faster, and the problem stayed open. In 1989, after 26 years, Carlier and Pinson published an algorithm that finished it. {{cap}}</p>
+<p>Why is it so difficult? At one machine with 10 orders there are $10! = 3.6$ million sequences. With 10 machines, each one has its own sequence, so the numbers are multiplied:</p>
 $$(10!)^{10} \approx 4 \cdot 10^{65}$$
 <p>Most of them are not even possible. But this is not the real reason. The simplex method also has a huge number of corners and is fast. The reason is that every step hangs on every other step. If you move one bar by an hour, a bar on another machine moves, and then one on a third. No neighbor swap tells you who gains, because the swap changes things far away. The exchange argument is dead, and nothing as simple has replaced it.</p>
 <p>What did Carlier and Pinson do? They looked at one machine at a time, calculated a good lower bound for it, and used this bound to throw away whole families of plans at once. This is called branch and bound, and it is the subject of R4.</p>
 <div data-ask="13"></div>` },
   { id: 'solve', lens: 'tech', title: 'Forty lines for thirty-six bars', html: R`
 <p>The large problem took 26 years. The small one is easy today, and you can write the model yourself. The decisions are the start times $s$. The first rule is easy: a step starts after the step before it.</p>
-<p>The second rule is new. On each machine, two orders $i$ and $j$ must not overlap. So <b>either</b> $i$ is finished before $j$ starts, <b>or</b> the other way round. A linear model has no "or". You make one with a yes-or-no variable $y$ and a large number $M$:</p>
+<p>The second rule is new. On each machine, two orders $i$ and $j$ must not overlap. So <b>either</b> $i$ is finished before $j$ starts, <b>or</b> the other way round. A linear model has no "or", but you can make one with a yes-or-no variable $y$ and a large number $M$:</p>
 $$s_i + p_i \le s_j + M(1 - y) \qquad\qquad s_j + p_j \le s_i + M y$$
-<p>If $y = 1$, the first line is a real rule: $i$ comes first. The second line says $s_j + p_j \le s_i + M$, which is always true. If $y = 0$, it is the other way round. One variable for each pair on each machine: $6 \cdot 15 = 90$ questions with yes or no.</p>
+<p>If $y = 1$, the first line is a real rule, and $i$ comes first. The second line then says $s_j + p_j \le s_i + M$, which is always true. If $y = 0$, it is the other way round. You need one variable for each pair on each machine, so $6 \cdot 15 = 90$ questions with yes or no.</p>
 <p>The solver needs some seconds and says 55. It has also proved that 54 is impossible. With the 10 by 10 problem, please do not wait for it on this page.</p>
 <p>You will use the trick "either, or" again and again: for trucks, for shifts, for projects. Choose $M$ as small as you can. A value that is safe here is the sum of all times. But a smaller one makes the solver faster, because the lines are closer to the truth.</p>
 <div data-ask="14"></div>
@@ -181,8 +181,8 @@ $$s_i + p_i \le s_j + M(1 - y) \qquad\qquad s_j + p_j \le s_i + M y$$
   { id: 'cards', lens: 'sc', title: 'A line that controls itself', html: R`
 <p>We have made the plan cleverer and cleverer. Is it possible that the workshop needs no plan at all, at least for the next hour?</p>
 <p>At Toyota, people asked a different question. Why does a computer in an office tell the welder what to do, if the assembly next door knows exactly what it needs?</p>
-<p>So they turned the direction round. The legs stand next to the assembly in boxes of 20. On each box there is a card, in Japanese <i>kanban</i>. When the assembly opens a box, the card goes back to the welding shop. For the welder, the card is an order: "20 legs, please". <b>No card, no work.</b> There is no plan, no table and no message. The first complete description in English, from 1977, was written by four people of Toyota. {{sug}}</p>
-<p>How many cards do you need? Little's law again. The assembly uses $d$ legs an hour. From the moment when a card goes back until the full box stands there again, $T$ hours pass. During this time $d \cdot T$ legs are used. They must be in the boxes. Add a share $\alpha$ for surprises, and divide by the box:</p>
+<p>So they turned the direction round. The legs stand next to the assembly in boxes of 20. On each box there is a card, in Japanese <i>kanban</i>. When the assembly opens a box, the card goes back to the welding shop. For the welder, the card is an order: "20 legs, please". <b>No card, no work.</b> So the day needs no plan, no table and no message. The first complete description in English, from 1977, was written by four people of Toyota. {{sug}}</p>
+<p>How many cards do you need? It is Little's law again. The assembly uses $d$ legs an hour. From the moment when a card goes back until the full box stands there again, $T$ hours pass. During this time $d \cdot T$ legs are used, and they must be in the boxes. Add a share $\alpha$ for surprises, and divide by the box:</p>
 $$\boxed{\;n = \frac{d \cdot T \cdot (1 + \alpha)}{\text{pieces per box}}\;} \qquad \frac{25 \cdot 4 \cdot 1.2}{20} = 6 \text{ cards}$$
 <p>Test the parts of the formula. If the box comes back twice as fast, half of the cards are enough. If the boxes are half as large, you need twice as many cards, for the same number of legs. Now remove cards in the figure until the assembly waits too often for your taste.</p>
 <div data-fig="cards"></div>
@@ -191,7 +191,7 @@ $$\boxed{\;n = \frac{d \cdot T \cdot (1 + \alpha)}{\text{pieces per box}}\;} \qq
 <div data-ask="15"></div>` },
   { id: 'mix', lens: 'math', title: 'Small, large, large, small', html: R`
 <p>Cards need calm. If the assembly takes nothing for a week and then 2,000 legs at once, the welder gets no card for days and then 100 cards in one morning. So the rhythm "all desks in the odd weeks" from S11 cannot stay. Can we make <b>both</b> desks on <b>every</b> day?</p>
-<p>This needs short setups. Then it is possible to mix. Per day we need 20 small desks (A) and 30 large ones (B), that is 2 to 3. Do not make 20 A and then 30 B. Repeat a small pattern:</p>
+<p>This needs short setups, but then it is possible to mix. Per day we need 20 small desks (A) and 30 large ones (B), that is 2 to 3. Do not make 20 A and then 30 B, but repeat a small pattern:</p>
 $$\text{${LET(MIX)}}$$
 <p>How do you find such a pattern, if there are more than two kinds? Imagine a straight line for each product: after $k$ pieces, exactly its fair share should be finished. Before each piece, ask: <b>which product brings the counts closest to the lines?</b> Close means the smallest sum of squares. Toyota used a method of this kind, and Miltenburg made a theory of it. {{mil}} For 4 A, 2 B and 1 C it gives ${LET(THREE)}.</p>
 <div data-fig="mix"></div>
@@ -201,7 +201,7 @@ $$\text{${LET(MIX)}}$$
   { id: 'fits', lens: 'sc', title: 'When cards work, and when they do not', html: R`
 <p>After a visit to Japan, many factories in the world printed cards. In many of them the cards disappeared again after a year. The reasons can be read from the formula:</p>
 ${tab(['Condition', 'What happens without it'], [['Steady need, day by day', 'A jump of the need is a wave of empty boxes'], ['Short setups', 'The welder waits until he has 10 cards for the same part. Then $T$ is a week, and $n$ explodes'], ['Good quality', 'A box with 3 bad legs stops the assembly, because no reserve is there'], ['Few different parts', 'Each part needs its own boxes. With 5,000 variants the hall is full of boxes that nobody opens']])}
-<p>For a special cabinet that is sold twice a year, a card makes no sense: it would keep one box of special doors ready for months. Here MRP is right. Most factories do both: <b>MRP orders the steel weeks ahead and calculates how many cards are needed. The cards then control the day.</b></p>
+<p>For a special cabinet that is sold twice a year, a card makes no sense, because it would keep one box of special doors ready for months. Here MRP is right. So most factories do both: <b>MRP orders the steel weeks ahead and calculates how many cards are needed. The cards then control the day.</b></p>
 <p>And one more thought. People at Toyota did not take the setup, the errors and the breakdowns as given. When the line runs well with 7 cards, they take one away and look at what breaks. Then they repair the reason. In this way the cards are not only a control. They are a lamp that shows the next problem.</p>
 <div data-ask="17"></div>` },
   { id: 'drill6', lens: 'math', title: 'Practice: cards and mixtures', html: R`<div data-drills="23-27"></div>` },
@@ -209,13 +209,13 @@ ${tab(['Condition', 'What happens without it'], [['Steady need, day by day', 'A 
   { id: 'random', lens: 'data', title: 'New orders at every moment', html: R`
 <p>There is one more reason why perfect plans disappoint. Until now, all orders were there at 7 o'clock and all times were known. At 10 o'clock an urgent order arrives, the saw is broken, and your perfect plan is old. So how good are the simple rules, if work arrives all the time? Let one machine run with a load of 90%, with 100,000 random orders. Each one gets a due date: its own work plus 0 to 20 hours. Which rule do you expect to win, and who will pay for it?</p>
 ${tab(['Rule', 'Average hours in the shop', 'Late', 'Worst delay, hours'], SIM.map(v => [v[0], fmt(v[1], 1), pc(v[2]), fmt(v[3])]))}
-<p>"Shortest first" is amazing. Less than half of the time, and only a third of the late orders, although it never looks at a due date. Then look at the last column. One order waited for <b>${SIM[1][3]} hours</b>. It was long, and there was always something shorter. Nobody decided to forget this customer. The rule did.</p>
+<p>"Shortest first" is amazing. An order needs less than half of the time, and only a third as many orders are late, although the rule never looks at a due date. Then look at the last column. One order waited for <b>${SIM[1][3]} hours</b>. It was long, and there was always something shorter. Nobody decided to forget this customer. The rule did it.</p>
 <p>The last line is the engineer's answer: take the good rule, and put a limit on the harm. Shortest first, but whoever has waited for 40 hours goes to the front. The average is still nearly half, and the worst case is as good as with a fair queue.</p>
-<p>Keep this pattern. Averages hide victims. Whenever a rule wins clearly on average, look for the one who pays.</p>
+<p>Keep this pattern in mind, because averages hide victims. Whenever a rule wins clearly on average, look for the one who pays.</p>
 <div data-ask="18"></div>
 <div data-run="5"></div>` },
   { id: 'bottle', lens: 'sc', title: 'Where to look first', html: R`
-<p>A workshop has 12 machines. You cannot plan all of them well. Which one deserves your attention?</p>
+<p>A workshop has 12 machines, and you cannot plan all of them well. Which one deserves your attention?</p>
 <p>In almost every workshop one machine has the most work compared with its hours. This is the [[bottleneck::The department with the highest load. It decides how much the whole factory can finish]] of R0 and S17. An hour that is lost there is an hour lost for the whole factory. An hour that is lost at another machine is nothing: it would have waited later anyway. So:</p>
 <ol><li><b>Make a real schedule only for the bottleneck.</b> With the rules of this lesson and a good look at the setups.</li>
 <li><b>Keep a small reserve in front of it.</b> It must never wait for work.</li>
@@ -225,7 +225,7 @@ ${tab(['Rule', 'Average hours in the shop', 'Late', 'Worst delay, hours'], SIM.m
 ${tab(['Week', 1, 2, 3, 4], [['Work in, hours', 170, 165, 180, 140], ['Work out, hours', 155, 160, 158, 160], ['Queue at the end (start: 160)', 175, 180, 202, 182]])}
 <div data-ask="19"></div>` },
   { id: 'report', lens: 'sc', title: 'The meeting at the machine', html: R`
-<p>Every morning at 7:15, ten minutes, standing. What does the planner say? Not "the schedule". He says three things: what stopped yesterday, what must not stop today, and who decides if something goes wrong.</p>
+<p>Every morning at 7:15, there is a meeting of ten minutes, standing. What does the planner say? He does not read "the schedule" aloud. He says three things: what stopped yesterday, what must not stop today, and who decides if something goes wrong.</p>
 <p>Your tools of this lesson, with the question that belongs to each of them:</p>
 ${tab(['If the question is', 'then', 'and it is'], [['How long do orders stay on average?', 'shortest first', 'proved'], ['How late is the unluckiest customer?', 'earliest due date first', 'proved'], ['How many are late?', 'Moore', 'proved'], ['When can we go home (two machines)?', 'Johnson', 'proved'], ['Everything else', 'a rule, a model, or a good guess with a bound', 'not proved. Measure it']])}
 <p>And one warning at the end. A schedule that is 100% full is already late, because something always happens (S17). A good schedule for the bottleneck is 85% full, stands on one page, and is understood by the person who works with it. If he laughs when he sees it, ask him why. He knows something that is not in your data.</p>

@@ -28,13 +28,13 @@ Lessons.s14 = { code: 'S14', title: 'Quality and technology', cpim: 9, lead: 'A 
 <p>S13 gave every order its place and its hour. All these plans had one silent sentence in them: what the machine makes is good. In this lesson we test the sentence. We begin with real measurements.</p>
 <p>A piston ring sits in the engine of a car and keeps the oil where it belongs. Its inside diameter should be 74 mm. A machine presses thousands of them. Every so often, a worker takes five rings and measures them. These are the first three samples, in mm: {{mon}}</p>
 ${tab(['Sample', 'Ring 1', 'Ring 2', 'Ring 3', 'Ring 4', 'Ring 5', 'Mean', 'Range'], [0, 1, 2].map(i => [i + 1, ...Rings[i].map(v => fmt(v, 3)), `<b>${fmt(MEANS[i], 4)}</b>`, fmt(SPAN[i], 3)]))}
-<p>No ring is exactly 74. The steel is a little different, the temperature changes, the machine shakes. There are hundreds of small reasons, and nobody can say which one made which ring. This is [[common cause variation::The result of many small reasons that are always there. It belongs to the process, and only a change of the process can make it smaller]].</p>
+<p>No ring is exactly 74. The steel is a little different, the temperature changes, and the machine shakes. There are hundreds of small reasons, and nobody can say which one made which ring. This is [[common cause variation::The result of many small reasons that are always there. It belongs to the process, and only a change of the process can make it smaller]].</p>
 <p>And then there are days when the tool is worn, or a new worker has turned the wrong screw. This is a [[special cause::One reason that is not always there, such as a broken tool. It can be found and removed]]. Walter Shewhart had this idea in the 1920s, in a telephone factory. The two kinds need two different answers. For a special cause: stop, find it, remove it, today. For common causes: do not run around. Improve the process as a whole.</p>
 <p>In D7 you made a chart for the orders of a shop, with one number per week. A machine gives you more: you can take <b>several parts at the same moment</b>. This is a great help.</p>
 <div data-ask="0"></div>` },
   { id: 'five', lens: 'math', title: 'Why five rings?', html: R`
 <p>The five rings of one sample were made within a minute, with the same steel and the same tool. The differences <b>inside</b> the sample show only the common causes. The differences <b>between</b> the samples also show what changed during the day. So the inside tells us how large the outside may be.</p>
-<p>Step 1: the noise. Take the mean of the 25 ranges: $\bar R = ${fmt(RB, 5)}$ mm. How does a range become a standard deviation? For five normal values, the range is on average 2.326 standard deviations. (For two values it is 1.128. You derived this in D7.)</p>
+<p>Step 1: the noise. Take the mean of the 25 ranges, $\bar R = ${fmt(RB, 5)}$ mm. How does a range become a standard deviation? For five normal values, the range is on average 2.326 standard deviations. (For two values it is 1.128, which you derived in D7.)</p>
 ${tab(['Parts in a sample, $n$', ...Object.keys(D2)], [['Mean range in $\\sigma$, called $d_2$', ...Object.values(D2).map(v => fmt(v, 3))]])}
 $$\hat\sigma = \frac{\bar R}{d_2} = \frac{${fmt(RB, 5)}}{2.326} = ${fmt(SD, 5)} \text{ mm}$$
 <p>Test the number with your eyes. The first three samples have ranges between about 0.02 and 0.04 mm. That is two to four times 0.01, as it should be for five values.</p>
@@ -43,7 +43,7 @@ $$\boxed{\;\text{limits} = \bar{\bar x} \pm 3\,\frac{\hat\sigma}{\sqrt n}\;} \;=
 <p>Why not simply the standard deviation of all 125 rings? If the machine had moved during these days, this number would contain the movement. The limits would be wide, and the chart would call a moving machine normal. How you choose the sample decides what you can see. Never put rings from two machines into one sample.</p>
 <div data-ask="1"></div>` },
   { id: 'chart', lens: 'data', title: 'Samples 26 to 40', html: R`
-<p>The first 25 samples come from a quiet time. They taught us what is normal. From now on we only compare. Here is the whole [[control chart::Values over time with a centre line and two limits that were calculated from a quiet time. A point outside is a signal to look for a special cause]] with the next 15 samples:</p>
+<p>The first 25 samples come from a quiet time, and they taught us what is normal. From now on we only compare. Here is the whole [[control chart::Values over time with a centre line and two limits that were calculated from a quiet time. A point outside is a signal to look for a special cause]] with the next 15 samples:</p>
 <div data-fig="rings"></div>
 <p>Go through the new samples one after the other in the figure, and say at which point you would stop the machine. Decide before you read on.</p>
 <p>Sample 37 is outside. The machine did not break suddenly. Look at the last ten points: they climb. A tool that wears out looks like this. The rings are still fine for the customer, as you will see in part 3. This is the beauty of it: <b>the chart speaks before there is a bad ring.</b></p>
@@ -56,16 +56,16 @@ $$\boxed{\;\text{limits} = \bar{\bar x} \pm 3\,\frac{\hat\sigma}{\sqrt n}\;} \;=
   { id: 'alarm', lens: 'math', title: 'How long does a mistake live?', html: R`
 <p>The chart rang at sample 37, and the tool had begun to wear out some samples earlier. Is this fast or slow? An alarm can be wrong in two ways (T11). It can ring without a reason. Or it can stay silent while something is broken. For a chart, the best question is: <b>how many samples does it take on average until the alarm rings?</b></p>
 <p>If each sample is outside with the probability $p$, independently, the waiting time is geometric. In T6 you saw that its mean is $1/p$. This number is called the [[average run length::The mean number of samples until a chart gives a signal. It should be long if all is well, and short if something has changed]] (ARL).</p>
-<p><b>All is well.</b> For normal values, $p = 0.0027$. So a false alarm comes every $1/0.0027 = 370$ samples on average. With a sample every hour, that is one in two weeks of day and night work.</p>
+<p><b>All is well.</b> For normal values, $p = 0.0027$. So a false alarm comes every $1/0.0027 = 370$ samples on average. With a sample every hour, that is one in about two weeks of day and night work.</p>
 <p><b>The centre has moved</b> by $\delta$ standard deviations of a single part. The mean of $n$ parts is $\sqrt n$ times more exact, so in its own units the shift is $\delta\sqrt n$. The upper limit is no longer 3 away, but only $3 - \delta\sqrt n$:</p>
 $$p = P(Z > 3 - \delta\sqrt n) + P(Z < -3 - \delta\sqrt n), \qquad ARL = \frac1p$$
 <div data-fig="run"></div>
-<p>With single parts, a shift of one $\sigma$ lives for 44 samples. With five parts, for 4.5. Is it better to take 5 parts every hour, or 10 parts every two hours? The work is the same. For large shifts, take small samples often. For small shifts, take large ones. Calculate it, do not guess.</p>
+<p>With single parts, a shift of one $\sigma$ lives for 44 samples, and with five parts for 4.5. Is it better to take 5 parts every hour, or 10 parts every two hours? The work is the same. For large shifts, take small samples often, and for small shifts, take large ones. But calculate it, and do not guess.</p>
 <div data-ask="3"></div>
 <div data-run="1"></div>` },
   { id: 'small', lens: 'math', title: 'Remember a little', html: R`
-<p>Can we be faster for small shifts without measuring more? The chart has a weakness. It looks only at the newest point and forgets all others. Ten points in a row, each a little too high: no alarm. A human sees it at once.</p>
-<p>In 1954, E. S. Page had a simple idea: <b>add up</b> what goes beyond the normal. {{pag}} Write each mean as $z$, the number of its standard deviations from the centre. Then:</p>
+<p>Can we be faster for small shifts without measuring more? The chart has a weakness, because it looks only at the newest point and forgets all others. Ten points in a row can each be a little too high, and there is no alarm, although a human sees it at once.</p>
+<p>In 1954, E. S. Page had a simple idea: <b>add up</b> what goes beyond the normal. {{pag}} Write each mean as $z$, the number of its standard deviations from the centre. Then calculate</p>
 $$C_i = \max\big(0,\; C_{i-1} + z_i - k\big)$$
 <p>Each point gives its $z$ minus an allowance $k$, usually 0.5. In normal times $z - k$ is negative on average, so $C$ falls back to 0 again and again. If the centre has moved up, $C$ climbs, step by step. When it is higher than $h$ (usually 4 or 5), ring the bell. This is the [[CUSUM::Cumulative sum: a chart that adds up the differences from the target, minus an allowance. It sees small lasting shifts early]]. A second sum watches the other direction.</p>
 ${tab(['Sample', ...[32, 33, 34, 35, 36, 37, 38].map(i => i)], [['$z$', ...[32, 33, 34, 35, 36, 37, 38].map(i => fmt(Z[i - 1], 2))], ['$C$', ...[32, 33, 34, 35, 36, 37, 38].map(i => CUS[i - 1] > 4 ? `<b>${fmt(CUS[i - 1], 2)}</b>` : fmt(CUS[i - 1], 2))]])}
@@ -75,17 +75,17 @@ ${tab(['Shift of the mean (in its own σ)', '0', '0.5', '1', '2', '3'], [['Usual
 <div data-ask="4"></div>
 <div data-run="2"></div>` },
   { id: 'tamper', lens: 'math', title: 'The worker who cares too much', html: R`
-<p>After so much talk about missed alarms, you may want to react to everything. Here is what happens then. A careful worker measures each part. It is 0.02 mm too large, so he turns the machine 0.02 mm down. The next one is 0.01 too small, so he turns it 0.01 up. It looks like good work. What does it do?</p>
-<p>The machine was right. Each part has only its noise $e_i$, with the variance $\sigma^2$. After part $i-1$, the worker has moved the machine by $-e_{i-1}$. The next part is therefore</p>
+<p>After so much talk about missed alarms, you may want to react to everything. Here is what happens then. A careful worker measures each part. It is 0.02 mm too large, so he turns the machine 0.02 mm down. The next one is 0.01 too small, so he turns it 0.01 up. It looks like good work, but what does it do?</p>
+<p>The machine was right. Each part has only its noise $e_i$, with the variance $\sigma^2$. After part $i-1$, the worker has moved the machine by $-e_{i-1}$, so the next part is</p>
 $$x_i = e_i - e_{i-1} \qquad\Rightarrow\qquad \operatorname{Var}(x_i) = \sigma^2 + \sigma^2 = 2\sigma^2$$
-<p>The variance <b>doubles</b>. The standard deviation becomes 41% larger. He carries the noise of the last part into the next one. W. Edwards Deming showed this in his courses with a funnel and marbles, and called it "tampering".</p>
+<p>The variance <b>doubles</b>, and the standard deviation becomes 41% larger, because he carries the noise of the last part into the next one. W. Edwards Deming showed this in his courses with a funnel and marbles, and called it "tampering".</p>
 <p>You know the same thing from other lessons: the planner who changes the forecast after each week (S6), the orders that swing more and more (S9), the manager who asks about every red arrow (D7). <b>Do not answer to noise.</b> The chart tells you when it is allowed to touch the screw.</p>
 <div data-ask="5"></div>
 <div data-essay="0"></div>` },
   { id: 'drill2', lens: 'math', title: 'Practice: alarms', html: R`<div data-drills="5-9"></div>` },
   /* ================= Part 3 ================= */
   { id: 'limits', lens: 'sc', title: 'The voice of the machine, the voice of the customer', html: R`
-<p>Until now, nobody asked the customer. The limits of the chart came from the machine itself. The customer has other limits, the [[tolerance::The range that a part must have to be accepted, written on the drawing. It comes from the customer or the designer]]. For the rings: 74.000 ± 0.050 mm, so 73.950 to 74.050. {{mon}}</p>
+<p>Until now, nobody asked the customer. The limits of the chart came from the machine itself, while the customer has other limits, the [[tolerance::The range that a part must have to be accepted, written on the drawing. It comes from the customer or the designer]]. For the rings it is 74.000 ± 0.050 mm, so from 73.950 to 74.050. {{mon}}</p>
 ${tab(['', 'Control limits', 'Tolerance'], [['Where do they come from?', 'From the data of the process', 'From the drawing'], ['What do they judge?', 'Has something <b>changed</b>?', 'Is this part <b>good</b>?'], ['For what?', 'Means of samples', 'Single parts'], ['For the rings', `${fmt(CL - 3 * SE, 3)} to ${fmt(CL + 3 * SE, 3)}`, '73.950 to 74.050']])}
 <p>Never draw the tolerance into the chart of the means. A mean of 74.040 looks fine, but some of its five rings may be above 74.050.</p>
 <p>All four combinations exist. A process can be stable and good. It can be stable and bad: it makes 8% scrap every day, very reliably. No alarm will help here, you need another machine. It can be unstable and still good, like our rings after sample 37: a warning at the right time. And it can be unstable and bad. Then first make it stable.</p>
@@ -96,7 +96,7 @@ $$C_p = \frac{\text{upper} - \text{lower}}{6\sigma} = \frac{0.100}{6 \cdot ${fmt
 <p>This asks if the machine <b>could</b> do it. It does not ask where the centre is. A car can fit into the garage and still hit the wall. So measure from the centre to the nearer wall:</p>
 $$C_{pk} = \frac{\min(\text{upper} - \mu,\; \mu - \text{lower})}{3\sigma} = ${fmt(cpk(CL, SD, 73.95, 74.05), 2)}$$
 <div data-fig="fit"></div>
-<p>The two numbers together tell you what to do. $C_{pk}$ much smaller than $C_p$: turn the screw, the centre is wrong. That is cheap. $C_p$ itself is small: the noise is too large. That is expensive. {{kan}}</p>
+<p>The two numbers together tell you what to do. If $C_{pk}$ is much smaller than $C_p$, the centre is wrong, so turn the screw. That is cheap. If $C_p$ itself is small, the noise is too large, and that is expensive to repair. {{kan}}</p>
 <p>For the last samples, 35 to 40, the centre is at ${fmt(LATEM, 4)}. So $C_{pk}$ has fallen to ${fmt(cpk(LATEM, SD, 73.95, 74.05), 2)}, from less than 1 bad ring in a million to about ${fmt(ppm(LATEM, SD, 73.95, 74.05), 0)}. The chart gave the alarm when there was probably not one bad ring in the box.</p>
 <p>Three warnings. The index makes no sense if the process is not stable, because then there is no single $\sigma$. It assumes the normal distribution, and nobody has seen the far tails. And it is an estimate: from 125 rings, the standard error is about 0.11. A supplier who proves "1.34" with 30 parts has proved very little.</p>
 <div data-ask="7"></div>
@@ -109,7 +109,7 @@ ${tab(['Wall at', '$C_p$', 'Bad per million, centred', 'Bad per million, 1.5σ d
 <p>Today, [[Six Sigma::A method to improve processes with trained project leaders, clear financial goals, and five steps: define, measure, analyze, improve, control]] is more than this number. It is a way to organize improvement: trained leaders, a goal in money, and the same five steps in each project: define, measure, analyze, improve, control. Roger Schroeder and his colleagues looked at what is new in it. Most tools are old. New is the strict organization around them. {{sch6}}</p>
 <div data-ask="8"></div>` },
   { id: 'loss', lens: 'math', title: 'Is 74.049 good and 74.051 bad?', html: R`
-<p>All our numbers count good parts and bad parts, as if there were a line between them. A ring with 74.049 mm passes. One with 74.051 is scrap. For the engine, they are the same. The Japanese engineer Genichi Taguchi said: the damage does not begin at the wall. It grows with the distance from the target $T$, first slowly and then faster. The simplest curve that does this is a parabola: $\text{loss} = k\,(x - T)^2$.</p>
+<p>All our numbers count good parts and bad parts, as if there were a line between them. A ring with 74.049 mm passes, and one with 74.051 is scrap, although for the engine they are the same. The Japanese engineer Genichi Taguchi said that the damage does not begin at the wall. It grows with the distance from the target $T$, first slowly and then faster. The simplest curve that does this is a parabola: $\text{loss} = k\,(x - T)^2$.</p>
 <p>What does this cost on average? You have done this calculation in K2, with another name:</p>
 $$E\big[k\,(x - T)^2\big] = k\,\big(\sigma^2 + (\mu - T)^2\big)$$
 <p>Variance plus squared bias. So there are exactly two ways to be cheaper: come closer to the target, or shake less. A factory that makes everything "just inside the tolerance" pays for it later: in assembly, where nothing fits easily, and in complaints.</p>
@@ -132,8 +132,8 @@ $$\sigma^2_{\text{part}} = \operatorname{Var}(\text{means}) - \frac{\sigma^2_{\t
 <p>Take 10,000 table tops and count, as in T5:</p>
 ${tab(['', 'Camera: scratch', 'Camera: fine', 'Together'], [['Really bad', '47.5', '2.5', '50'], ['Really good', '199', '9,751', '9,950'], ['Together', '<b>246.5</b>', '9,753.5', '10,000']])}
 $$P(\text{bad} \mid \text{alarm}) = \frac{47.5}{246.5} = 19\%$$
-<p>Four of five alarms are false. The camera is not bad. Bad table tops are <b>rare</b>, so there are many more good ones that can be wrong. If a person looks at each alarm, he now looks at 247 table tops instead of 10,000, and finds 47 of the 50. That is a very good use. If a robot throws away each alarm, you lose 199 good table tops. That is a bad one.</p>
-<p>So before you buy a "smart" inspection, ask three questions: How rare is the problem? What does a false alarm cost, and what a missed one? And who decides after the alarm? The same questions are right for software that promises to know when a machine will break.</p>
+<p>Four of five alarms are false. The camera is not bad. But bad table tops are <b>rare</b>, so there are many more good ones that can be wrong. If a person looks at each alarm, he now looks at 247 table tops instead of 10,000, and finds 47 of the 50. That is a very good use. If a robot throws away each alarm, you lose 199 good table tops, and that is a bad use.</p>
+<p>So before you buy a "smart" inspection, ask three questions. How rare is the problem? What does a false alarm cost, and what does a missed one cost? And who decides after the alarm? The same questions are right for software that promises to know when a machine will break.</p>
 <div data-ask="11"></div>` },
   { id: 'drill4', lens: 'math', title: 'Practice: gauges and cameras', html: R`<div data-drills="15-18"></div>` },
   /* ================= Part 5 ================= */
@@ -144,16 +144,16 @@ $$\text{in stacks of } b:\; \text{steps} \cdot b \cdot t = 5 \cdot 50 \cdot 1 = 
 <p>It waits for its 49 brothers, five times. Now put the five machines next to each other and hand over each piece at once. The first one is ready after 5 minutes, and then one comes each minute:</p>
 $$\text{one by one}:\; (\text{steps} + b - 1) \cdot t = (5 + 50 - 1) \cdot 1 = 54 \text{ minutes}$$
 <div data-fig="flow"></div>
-<p>Nobody works faster. Only the waiting is gone. And there is a second gift: if the saw is set wrong, you notice it after 5 pieces and not after 250.</p>
+<p>Nobody works faster, and only the waiting is gone. There is also a second gift. If the saw is set wrong, you notice it after 5 pieces and not after 250.</p>
 <p>This way of looking is called [[lean::A way to run a company: see what the customer pays for, and remove everything else, above all waiting, stock, transport and mistakes]]. It comes from Toyota (S13). You follow one product through the factory with a watch, and write down each minute: does the customer pay for it, or not? Usually more than 95% of the time is waiting. The Japanese word for waste is <i>muda</i>, and the classic list has seven kinds: too much production, waiting, transport, unnecessary steps, stock, unnecessary movement, mistakes.</p>
 <p>Does it work? Rachna Shah and Peter Ward compared the factories of a large American survey. The lean practices came in four groups that belong together: just-in-time, quality, maintenance, and the training of people. After they had taken out the industry, the size and the age of the factory, these groups explained about 23% of the differences in performance. {{shw}} That is a lot, and it is not everything. And remember K1: good factories may be good at many things at the same time.</p>
 <div data-ask="12"></div>` },
   { id: 'chainq', lens: 'math', title: 'Twelve good steps', html: R`
-<p>Small lots show a mistake earlier. How many mistakes are there to show? A desk goes through twelve steps. Each one works in 97% of the cases without a mistake. That sounds fine. But the desk must survive all of them:</p>
+<p>Small lots show a mistake earlier. But how many mistakes are there to show? A desk goes through twelve steps, and each one works in 97% of the cases without a mistake. That sounds fine, but the desk must survive all of them:</p>
 $$0.97^{12} = 69\%$$
 <p>Almost every third desk was repaired somewhere on its way. In the report of the last step you see only "97% good". The product over all steps is called the [[rolled throughput yield::The chance that a product goes through all steps without a mistake or a repair: the product of all step yields]]. It shows the hidden factory, the people and hours that only repair.</p>
 <p>A mistake becomes more expensive with each step. A wrong hole costs one board at the saw, a whole desk at the end, and a truck, an angry customer and a bad review after that. So check early, and best of all, make the mistake impossible: a holder into which the board fits in only one direction. This is called <i>poka-yoke</i>.</p>
-<p>Where do you begin? Count the mistakes by kind, and sort them. In most factories, two or three kinds make most of the damage. It is the ABC analysis again (S2). But sort by <b>cost</b> and not by number.</p>
+<p>Where do you begin? Count the mistakes by kind, and sort them. In most factories, two or three kinds make most of the damage, so it is the ABC analysis again (S2). But sort by <b>cost</b> and not by number.</p>
 <div data-ask="13"></div>` },
   { id: 'doe', lens: 'math', title: 'Eight experiments', html: R`
 <p>Waiting and mistakes can be seen and counted. Sometimes nobody knows what to change, and you must ask the process itself. The glue of the desks is too weak: it breaks at 56 kg. You can change the temperature, the pressure and the time. What would you do? Most people change one thing at a time:</p>
@@ -161,7 +161,7 @@ ${tab(['', 'Strength'], [['Everything as today', '56'], ['Temperature higher', '
 <p>The result: temperature brings almost nothing, pressure makes it worse, time does nothing. "We have tried everything." Now try <b>all combinations</b> of low and high, $2^3 = 8$ experiments.</p>
 <p>Click through the corners of the cube, and look for the best one. Which two settings must come together?</p>
 <div data-fig="cube"></div>
-<p>With a high temperature <b>and</b> a high pressure, the glue holds 72 kg. One at a time, nobody could see it. The pressure helps only when it is warm. This is an [[interaction::The effect of one setting depends on another one. Together they do something that the single effects do not show]].</p>
+<p>With a high temperature <b>and</b> a high pressure, the glue holds 72 kg. If you change one at a time, you cannot see it, because the pressure helps only when it is warm. This is an [[interaction::The effect of one setting depends on another one. Together they do something that the single effects do not show]].</p>
 <p>How do you calculate the effects? The effect of the temperature is the mean of the four warm experiments minus the mean of the four cold ones:</p>
 $$\frac{57 + 72 + 59 + 73}{4} - \frac{56 + 53 + 56 + 55}{4} = ${fmt(eff(g => g[0]), 2)} \text{ kg}$$
 <p>Notice: <b>all eight</b> experiments work for this number. And all eight work for the pressure too, and for the time. One at a time, each comparison uses only two experiments. The reason is geometry (T12). Write low as −1 and high as +1. Then the three columns are at right angles to each other, so no effect disturbs another one. In K1, price and advertisement always came together, and you could not separate them. Here you <b>choose</b> the columns, and you choose them well.</p>
@@ -172,7 +172,7 @@ $$\frac{57 + 72 + 59 + 73}{4} - \frac{56 + 53 + 56 + 55}{4} = ${fmt(eff(g => g[0
   { id: 'drill5', lens: 'math', title: 'Practice: flow, yield, effects', html: R`<div data-drills="19-23"></div>` },
   /* ================= Part 6 ================= */
   { id: 'oee', lens: 'sc', title: 'Where did the shift go?', html: R`
-<p>We have improved the parts and the way between the machines. What about the machine itself? The saw is the bottleneck (S13). A shift has 480 minutes, with a planned break of 30. The saw was broken for 35 minutes and was changed over for 25. A cut takes 0.5 minutes. At the end there are 620 legs, and 30 of them are scrap. Is this good?</p>
+<p>We have improved the parts and the way between the machines. But what about the machine itself? The saw is the bottleneck (S13). A shift has 480 minutes, with a planned break of 30. The saw was broken for 35 minutes and was changed over for 25. A cut takes 0.5 minutes. At the end there are 620 legs, and 30 of them are scrap. Is this good?</p>
 <p>Three questions, one after the other:</p>
 ${tab(['Question', 'Calculation', 'Result'], [['Was it running? <b>Availability</b>', '(450 − 60) / 450', '86.7%'], ['Was it fast? <b>Performance</b>', '620 · 0.5 / 390', '79.5%'], ['Was it right? <b>Quality</b>', '590 / 620', '95.2%'], ['[[OEE::Overall equipment effectiveness: the part of the planned time in which a machine made good parts at full speed. Availability times performance times quality]]', '0.867 · 0.795 · 0.952', '<b>65.6%</b>']])}
 <div data-fig="shift"></div>
@@ -185,10 +185,10 @@ $$\frac{390}{450} \cdot \frac{620 \cdot 0.5}{390} \cdot \frac{590}{620} = \frac{
 <p>The first of the three questions was: was it running? This one deserves a calculation of its own. A machine runs on average 96 hours until it breaks (the mean time between failures, MTBF), and the repair takes 4 hours on average (the mean time to repair, MTTR). In the long run it is ready for</p>
 $$\text{availability} = \frac{MTBF}{MTBF + MTTR} = \frac{96}{100} = 96\%$$
 <p>So you have two ways, and the second one is often cheaper: break less often, or <b>repair faster</b>. A spare motor on the shelf and a clear instruction can cut four hours to one.</p>
-<p>Should you change a part before it breaks? It depends on how it dies. T6 showed two kinds. If it breaks by accident, with a constant risk (exponential), then an old part is as good as a new one. To change it early is only expensive. If it wears out, the risk grows with the age. Then a planned change can pay.</p>
+<p>Should you change a part before it breaks? It depends on how it dies, and T6 showed two kinds. If it breaks by accident, with a constant risk (exponential), then an old part is as good as a new one, so changing it early is only expensive. If it wears out, the risk grows with the age, and then a planned change can pay.</p>
 <p>Say the tool costs 100 to change in the evening, and 1,000 if it breaks in the shift. You change it after $T$ days, or when it breaks. With $F(T)$, the chance that it breaks before $T$, the cost of one life is $100\,(1 - F) + 1000\,F$. Divide by the mean length of a life and look for the smallest cost per day. It is the same balance as in S5: too early wastes tools, too late wastes shifts.</p>
 <div data-fig="change"></div>
-<p>Today, sensors measure heat and shaking, and a model says: "this bearing has about ten days". You know from the camera what to ask.</p>
+<p>Today, sensors measure heat and shaking, and a model says: "this bearing has about ten days". You know from the camera what to ask about such a sentence.</p>
 <div data-ask="16"></div>` },
   { id: 'drill6', lens: 'math', title: 'Practice: machines', html: R`<div data-drills="24-27"></div>` },
   /* ================= Part 7 ================= */

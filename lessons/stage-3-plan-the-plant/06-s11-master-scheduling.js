@@ -42,9 +42,9 @@ ${tab(['Article', 'Per month', 'Per week', 'Hours per piece', 'Hours per week'],
   { id: 'levels', lens: 'sc', title: 'Which things do you put on the list?', html: R`
 <p>You have just written a list with four articles. It was easy, because the factory was simple. In a real one, the first question is what should stand on the list at all.</p>
 <p>A desk comes in 6 tops, 4 kinds of legs and 5 colors. That is $6 \cdot 4 \cdot 5 = 120$ different desks. Do you want a schedule for each of them? With 250 desks a week, most of the 120 are sold twice a week or never. A forecast for such an article is worthless (T5: the relative error grows when the numbers get small). You could plan all 120, and a computer would not complain.</p>
-<p>Look at the parts instead: $6 + 4 + 5 = 15$ things. A forecast for "legs, black" is easy. So plan the 15 parts, and put the desk together when the customer has chosen. You know this idea from S1 as "assemble to order". The general rule: <b>schedule at the level with the fewest different things.</b></p>
+<p>Look at the parts instead, for there are only $6 + 4 + 5 = 15$ different things. A forecast for "legs, black" is easy. So plan the 15 parts, and put the desk together when the customer has chosen. You know this idea from S1 as "assemble to order". The general rule is: <b>schedule at the level with the fewest different things.</b></p>
 ${tab(['Type of company', 'Few things are', 'The master schedule lists'], [['Makes to stock: toothpaste, simple shelves', 'the finished articles', 'finished articles'], ['Assembles to order: computers, desks with options', 'the modules in the middle', 'modules, plus a short plan for the final assembly'], ['Makes to order: machines, special furniture', 'the raw materials and the skills', 'customer orders and hours of the bottleneck']])}
-<p>What do the three lines have in common? Imagine an hourglass. Many materials at the bottom, many variants at the top. The schedule sits at the narrow place. Whoever puts it at the top has 120 bad forecasts. Whoever finds the narrow place has 15 good ones.</p>
+<p>What do the three lines have in common? Imagine an hourglass, with many materials at the bottom and many variants at the top. The schedule sits at the narrow place. Whoever puts it at the top has 120 bad forecasts, while whoever finds the narrow place has 15 good ones.</p>
 <p>For the rest of this lesson we stay with one article that is made to stock: the desk of 120 cm.</p>
 <div data-ask="1"></div>` },
   { id: 'when', lens: 'sc', title: 'How far must it look?', html: R`
@@ -61,23 +61,23 @@ ${tab(['Type of company', 'Few things are', 'The master schedule lists'], [['Mak
 ${tab(['Week', ...WK], [['Forecast', ...F], ['Orders', ...O], ['Schedule', ...REC.M.map(v => v ? `<b>${v}</b>` : '')], ['Stock at the end', ...REC.P]])}
 <p>Forecast and orders are given. The other two lines you calculate, week by week, always with the bathtub from R1:</p>
 $$\text{stock now} = \text{stock before} + \text{schedule} - \text{demand}$$
-<p>Week 1. The demand is 105 (why 105 and not 90, you will see in a moment). $65 - 105 = -40$. This is below ${SAFE}, so a lot is needed: $65 + 200 - 105 = 160$.</p>
-<p>Week 2. $160 - 90 = 70$. Fine, no lot. Week 3. $70 - 100 = -30$. Too low, so a lot: 170. And so on. The rule is simple enough for a child: <b>if the stock would fall below the safety line, schedule a lot. If not, schedule nothing.</b></p>
+<p>In week 1 the demand is 105 (why 105 and not 90, you will see in a moment). Without a new lot, the stock would be $65 - 105 = -40$. This is below ${SAFE}, so a lot is needed, and the stock becomes $65 + 200 - 105 = 160$.</p>
+<p>In week 2 the stock is $160 - 90 = 70$, which is fine, so there is no lot. In week 3 it would be $70 - 100 = -30$, which is too low, so there is a lot, and the stock becomes 170. And so it goes on. The rule is simple enough for a child: <b>if the stock would fall below the safety line, schedule a lot. If not, schedule nothing.</b></p>
 <p>Change the lot and the safety line in the figure, and look at two things at the same time: how often the workshop has a set-up, and how high the shelf is.</p>
 <div data-fig="record"></div>
 <div data-ask="3"></div>` },
   { id: 'eat', lens: 'sc', title: 'The orders eat the forecast', html: R`
 <p>Why was the demand of week 1 not 90, the forecast? This small question has caused more wrong plans than all difficult formulas of this lesson.</p>
-<p>In week 2 the forecast is 90, and customers have already ordered 80. Is the demand $90 + 80 = 170$? It is tempting, because both numbers are real. The forecast was a guess about what customers will order. The 80 orders are a part of this guess that has come true. 10 more are still expected. So the demand is 90.</p>
-<p>In week 1 the forecast is 90, and the orders are 105. The guess was too low. 105 real desks must go out. So the demand is 105.</p>
+<p>In week 2 the forecast is 90, and customers have already ordered 80. Is the demand $90 + 80 = 170$? It is tempting, because both numbers are real. But the forecast was a guess about what customers will order, and the 80 orders are a part of this guess that has come true. Only 10 more are still expected, so the demand is 90.</p>
+<p>In week 1 the forecast is 90, and the orders are 105. The guess was too low, and 105 real desks must go out. So the demand is 105.</p>
 <p>Both cases in one formula:</p>
 $$\boxed{\;\text{demand}_t = \max(\text{forecast}_t, \text{orders}_t)\;}$$
-<p>Test the edges. No orders yet: the demand is the forecast. No forecast, as for a special article: the demand is the orders. Both are what a sensible person would do.</p>
+<p>Test the edges. If there are no orders yet, the demand is the forecast. If there is no forecast, as for a special article, the demand is the orders. Both are what a sensible person would do.</p>
 <p>This is called [[forecast consumption::Real orders replace the forecast step by step. What counts is the larger of the two]]. The further you look into the future, the fewer orders there are, and the more the forecast speaks. Next week, the orders know nearly everything.</p>
 <p>For the very next days the maximum is too careful. On Wednesday afternoon, will 10 more customers come for this week? Probably not. So many companies draw a border, the <b>demand time fence</b>: before it, only orders count. After it, the maximum. With a border after week 2, the demand of week 2 would be 80, and ten more desks would be free.</p>
 <div data-ask="4"></div>` },
   { id: 'lots', lens: 'math', title: 'What the lot does to the stock', html: R`
-<p>Demand and stock are clear now. We have not yet asked why the lot is 200. Look at the last line of the table: ${REC.P.join(', ')}. The stock jumps up with every lot and then falls. The average is ${fmt(mean(REC.P), 0)}. With lots of 100 you would make desks nearly every week, and the average would be about ${fmt(mean(mps(F, O, START, 100, SAFE).P), 0)}. You know this from S5: larger lots, fewer set-ups, more stock.</p>
+<p>Demand and stock are clear now, but we have not yet asked why the lot is 200. Look at the last line of the table: ${REC.P.join(', ')}. The stock jumps up with every lot and then falls, and the average is ${fmt(mean(REC.P), 0)}. With lots of 100 you would make desks nearly every week, and the average would be about ${fmt(mean(mps(F, O, START, 100, SAFE).P), 0)}. You know this from S5: larger lots mean fewer set-ups and more stock.</p>
 <p>But there is something new. In S5 the demand was constant, and the best lot was an average over the year. Here each week is different, and the lot decides <b>in which week</b> the workshop has work. A lot of 200 desks is 340 hours of work in one week and nothing in the next. If all four articles have their lots in the same week, the workshop breaks down. This is the subject of Part 5. A schedule is not only about stock. It is also about rhythm.</p>
 <div data-ask="5"></div>
 <div data-run="0"></div>` },
@@ -89,13 +89,13 @@ $$\boxed{\;\text{demand}_t = \max(\text{forecast}_t, \text{orders}_t)\;}$$
 <p>So you need another number: how many desks are <b>not yet promised to anybody</b>? It has a name: [[available to promise::Desks that are in stock or in the schedule and not yet promised to a customer. Short: ATP]]. Only real orders count, no forecast.</p>
 <p>In week 1 there are 65 from the shelf and 200 from the new lot, 265 together. They must last until the next lot comes, so for weeks 1 and 2. For these two weeks, $105 + 80 = 185$ are promised. So</p>
 $$\text{ATP}_1 = 65 + 200 - (105 + 80) = ${ATP[0]}$$
-<p>The next lot comes in week 3 and must last for weeks 3 and 4: $200 - (60 + 40) = ${ATP[2]}$. The same for the others:</p>
+<p>The next lot comes in week 3 and must last for weeks 3 and 4, so $200 - (60 + 40) = ${ATP[2]}$ are free. Do the same for the others:</p>
 ${tab(['Week', ...WK], [['Orders', ...O], ['Schedule', ...REC.M.map(v => v || '')], ['Available to promise', ...ATP.map((v, i) => REC.M[i] || !i ? `<b>${v}</b>` : '')], ['Together until this week', ...CUM]])}
 <p>The rule: <b>lot minus all orders until the next lot.</b> In the first week, add what is on the shelf. The last line adds everything up: until week 4, ${CUM[3]} desks can still be promised.</p>
 <p>The answer on the telephone: "Yes, 80 in week 2 is possible." After this call the number for week 1 is 0. Until week 3 nothing is left, and the next customer who wants one desk tomorrow gets a no.</p>
 <div data-ask="6"></div>` },
   { id: 'chain', lens: 'math', title: 'When a later lot must help', html: R`
-<p>In our table, each lot was enough for its own weeks. Sometimes the simple rule gives a negative number. Suppose that the orders for week 4 were 160 and not 40. Then $200 - (60 + 160) = -20$. The lot of week 3 is not enough for its two weeks. But in week 1 there are ${ATP[0]} free desks. 20 of them must be kept for week 4. So:</p>
+<p>In our table, each lot was enough for its own weeks. But sometimes the simple rule gives a negative number. Suppose that the orders for week 4 were 160 and not 40. Then $200 - (60 + 160) = -20$, so the lot of week 3 is not enough for its two weeks. But in week 1 there are ${ATP[0]} free desks, and 20 of them can be kept for week 4. So</p>
 $$\text{ATP}_3 = 0 \qquad\qquad \text{ATP}_1 = 80 - 20 = 60$$
 <p>In which direction may you look for help? A shortage takes from the <b>lots before it</b>, never from the lots after it. A desk that is made in week 5 cannot be sold in week 4. Always go through the table from the back to the front, and push a negative number to the lot before it. If it is still negative in week 1, you have already promised more than you can make. Then you need overtime, or an honest phone call.</p>
 <p>The table tells you how many. It does not tell you which ones. And when a new order comes, which desks do you give? A customer wants 100 desks in week 4. Take them from the <b>latest</b> lot that is early enough: 100 from week 3. If you took 80 from week 1 and 20 from week 3, then nobody could buy a desk in the next two weeks, for no reason. Keep the early desks for people in a hurry.</p>
@@ -119,13 +119,13 @@ ${tab(['Customer', 'Desks', 'Week', 'Profit per desk, thousand VND', 'Profit, mi
 <div data-fig="ten"></div>
 <div data-ask="9"></div>` },
   { id: 'greedy', lens: 'sc', title: 'Three sensible rules', html: R`
-<p>You have made your choice. How good is it? In a company without a model, one of these rules decides. Each of them sounds fair:</p>
+<p>You have made your choice, but how good is it? In a company without a model, one of these rules decides, and each of them sounds fair:</p>
 ${tab(['Rule', 'Accepted', 'Desks', 'Profit, million'], [['First come, first served (in the order of the list)', G1], ['Highest profit per desk first', G2], ['Largest order first (total profit)', G3], ['<b>The best choice</b>', BEST]].map(([n, S]) => [n, S.map(j => j[0]).join(', '), sum(S.map(j => j[1])), fmt(money(S), 1)]))}
 <p>Every rule takes orders one by one and leaves out what no longer fits. The best choice brings ${fmt((money(BEST) / money(G1) - 1) * 100, 0)}% more than "first come, first served". And it is not obvious at all. It rejects the web shop with 550 per desk, although it could be delivered, and says yes to the university with the same 550. Why? The university needs 120 desks until week 3. If the web shop gets 30, the university does not fit any more.</p>
 <p>It is the van of R0 again: with whole orders, the best mix can leave out a good one in order to make place for a better combination. No list that is sorted by one number can see this. You also know the general reason from S10: good changes come in groups. To take the university, you must send the web shop away at the same time.</p>
 <div data-ask="10"></div>` },
   { id: 'model', lens: 'math', title: 'Yes and no as a number', html: R`
-<p>Write it as a model (R1). For each order $j$ one decision: $x_j = 1$ means yes, $x_j = 0$ means no. $q_j$ desks, $p_j$ profit per desk, due in week $w_j$. $A_t$ is what is free until week $t$.</p>
+<p>Write it as a model (R1). For each order $j$ there is one decision: $x_j = 1$ means yes, and $x_j = 0$ means no. The order is for $q_j$ desks with a profit $p_j$ per desk, and it is due in week $w_j$. $A_t$ is what is free until week $t$. Then the model is</p>
 $$\max \sum_j p_j q_j x_j \qquad\text{with}\qquad \sum_{j:\, w_j \le t} q_j x_j \le A_t \quad (t = 1, \dots, 8), \qquad x_j \in \{0, 1\}$$
 <p>Eight rows, ten decisions. With $2^{10} = 1{,}024$ possibilities a computer can also try all. With 100 orders it cannot, and the model still needs less than a second. How solvers deal with yes and no is the subject of R4.</p>
 <p>In practice, companies collect the orders of some hours or of a day and decide about them together. This is called batch mode. {{cba}} It gives the model something to choose from. The price: the customer waits for his answer. Decide after each call, and the first ten small orders take the desks of the large customer who calls at 4 o'clock.</p>
@@ -137,12 +137,12 @@ $$\max \sum_j p_j q_j x_j \qquad\text{with}\qquad \sum_{j:\, w_j \le t} q_j x_j 
   /* ================= Part 5 ================= */
   { id: 'rough', lens: 'sc', title: 'A quick look into the workshop', html: R`
 <p>You can choose between orders now, and you can promise. But all promises so far had one silent condition: that the lots of 200 desks will really be made.</p>
-<p>The schedule says 200 small desks in week 1. Nobody has asked the workshop yet. A complete plan for each machine takes a lot of work (S13). But a rough test is quick, and it finds the large errors. It is called [[rough-cut capacity planning::A quick check whether the most important departments have enough hours for the master schedule. Short: RCCP]].</p>
+<p>The schedule says 200 small desks in week 1, but nobody has asked the workshop yet. A complete plan for each machine takes a lot of work (S13). But a rough test is quick, and it finds the large errors. It is called [[rough-cut capacity planning::A quick check whether the most important departments have enough hours for the master schedule. Short: RCCP]].</p>
 <p>How many hours does one piece need in each department? This table is the <b>bill of capacity</b>, the brother of the parts list:</p>
 ${tab(['Hours per piece', ...ART, 'Hours per week'], DEP.map((d, k) => [d, ...BH[k].map(v => fmt(v, 1)), CAP[k]]))}
 <p>The load is the product of two tables, as in T12: hours per piece times pieces per week.</p>
 $$L = B \cdot M \qquad (3 \times 8) = (3 \times 4) \cdot (4 \times 8)$$
-<p>If every article is made every week, the load is ${DEP.map((d, k) => `${fmt(LW[k][0])} hours in ${d.toLowerCase()}`).join(', ').replace(/, ([^,]*)$/, ' and $1')}. All three departments are below their limit. On average, everything is fine.</p>
+<p>If every article is made every week, the load is ${DEP.map((d, k) => `${fmt(LW[k][0])} hours in ${d.toLowerCase()}`).join(', ').replace(/, ([^,]*)$/, ' and $1')}. All three departments are below their limit, so on average everything is fine.</p>
 <div data-ask="12"></div>` },
   { id: 'rhythm', lens: 'sc', title: 'On average, nobody drowns', html: R`
 <p>"On average" should warn you. The set-ups are long, and the workshop wants lots for two weeks. Let all four articles have their lot in the odd weeks:</p>
@@ -154,7 +154,7 @@ ${tab(['Department', 'Week 1', 'Week 2', 'Week 3', 'Limit'], DEP.map((d, k) => [
 <div data-ask="13"></div>
 <div data-run="3"></div>` },
   { id: 'overload', lens: 'sc', title: 'What to do with a red week', html: R`
-<p>A department is overloaded in week 5. What can you do? Go through the list from the top, because the first answers are cheap:</p>
+<p>A department is overloaded in week 5. What can you do? Go through this list from the top, because the first answers are cheap:</p>
 <ol><li><b>Move a lot forward</b>, to week 4. It costs storage for one week. In S10 you calculated how early it pays.</li><li><b>Split a lot.</b> 100 in week 4 and 100 in week 5. It costs a set-up.</li><li><b>Overtime</b>, or people from another department who can do the work.</li><li><b>Give work to another workshop.</b></li><li><b>Move a lot backward</b>, to week 6. Only if nobody waits for it. Look at the available-to-promise first.</li><li><b>Tell the customer.</b> Today, not in week 5.</li></ol>
 <p>What you must not do is the seventh possibility, the most popular one: leave it as it is and hope. An overloaded schedule is not ambitious. It is a list of promises, and you know already that some of them will be broken. You only do not know which ones. The workshop will choose, and it will choose the easy ones.</p>
 <div data-ask="14"></div>` },
@@ -164,17 +164,17 @@ ${tab(['Department', 'Week 1', 'Week 2', 'Week 3', 'Limit'], DEP.map((d, k) => [
 <p>You have an honest schedule for eight weeks. And next Monday? The numbers have changed, and you may begin again. S10 said that a plan should be made again and again, with new information. Here you see the other side of this good advice.</p>
 <p>The software can calculate a new schedule every night, with the newest numbers. Isn't this wonderful? Watch it. This is a real product, a lunch bag from the online shop. {{ret}} Every week the program makes a new plan for the next 8 weeks: forecast by smoothing (S6), lots for three weeks, a safety stock of two weeks. Each row is the plan of one week. Red: this number was different in the plan before.</p>
 <div data-fig="replan"></div>
-<p>The sales are not very wild. But the forecast moves a little every week, and a small change is enough to push a lot from week 5 to week 6. The next week it jumps back. The lot is large, so each jump is a large message for the suppliers: "200 fewer in week 5. No, sorry, 200 more."</p>
+<p>The sales are not very wild. But the forecast moves a little every week, and a small change is enough to push a lot from week 5 to week 6. The next week it jumps back. Because the lot is large, each jump is a large message for the suppliers: "200 fewer in week 5. No, sorry, 200 more."</p>
 <p>This has a name: [[schedule nervousness::Small changes in the data cause large and frequent changes in the plan]]. The poor supplier of steel legs gets these messages with an even larger swing, as you know from S9. After two months he stops reading them. And then the plan is worth nothing, although it is always up to date.</p>
 <div data-ask="15"></div>` },
   { id: 'fence', lens: 'sc', title: 'Three zones', html: R`
-<p>The answer is to decide <b>when</b> a plan may still change. S10 did it for months. Here are the zones for weeks:</p>
+<p>The answer is to decide <b>when</b> a plan may still change. S10 did it for months, and here are the zones for weeks:</p>
 ${tab(['Zone', 'Weeks', 'Who may change it', 'Why'], [['Frozen', '1 to 2', 'Only the managing director', 'The material is cut, the people are planned'], ['Slushy', '3 to 6', 'The planner, if material and hours are there', 'Steel is on the way. The amount is fixed, but desks of 120 and 160 can still be exchanged'], ['Free', 'from 7', 'The computer', 'Nothing has been ordered yet']])}
 <p>The borders are called [[planning time fence::Before this week, the software may not change the schedule by itself. A person has to decide]]. They are not a matter of taste. The first border follows from the time that the last steps need, the second one from the cumulative lead time: 6 weeks in our case.</p>
 <p>The zones do not say "no". They say who must say yes, and what it costs. A change in week 1 means overtime, a set-up in the middle of a lot, and a truck that leaves half empty. Perhaps the customer is worth it. But a person should decide this, with the price in front of him, and not a program at three o'clock in the morning.</p>
 <div data-ask="16"></div>` },
   { id: 'test', lens: 'data', title: 'How much should be frozen?', html: R`
-<p>Two weeks, six weeks: these borders came from the lead times. May you freeze more, to have peace? Freezing calms the plan. But a frozen plan cannot react. If the demand rises, the shelf is empty. How large is this price? Let us measure it: 50 real products, 28 weeks, a new plan every week. The first $f$ weeks of the plan are frozen. Guess the result for two frozen weeks: how much calmer, and how many customers wait?</p>
+<p>Two weeks and six weeks came from the lead times. May you freeze more, to have peace? Freezing calms the plan, but a frozen plan cannot react. If the demand rises, the shelf is empty. How large is this price? Let us measure it with 50 real products over 28 weeks and a new plan every week, in which the first $f$ weeks are frozen. Guess the result for two frozen weeks: how much calmer is the plan, and how many customers wait?</p>
 ${tab(['Frozen weeks', 'Changed in the next 4 weeks, per week', 'Delivered at once'], NERV.map(([f, c, s]) => [f, pc(c), pc(s, 1)]))}
 <p>Without freezing, the plan for the next four weeks is turned over <b>completely</b> every week. (102%: a lot that moves by one week counts twice, once where it disappears and once where it appears.) With two frozen weeks half of this is gone, and it costs two points of service. With four weeks nothing changes any more, and 11% of the pieces are missing at the right moment.</p>
 <p>Our products have wild demand, so the price is high. Researchers have made such experiments with many kinds of companies. Sridharan and colleagues found that up to half of the planning horizon can be frozen with hardly any additional cost. {{srb}} But their demand was known exactly. Zhao and Lee added forecast errors. Then errors make everything worse, freezing more helped in their case, and a <b>longer</b> planning horizon could do harm: the far weeks consist only of wrong forecasts, and they shake the near ones. {{zle}}</p>
@@ -185,7 +185,7 @@ ${tab(['Frozen weeks', 'Changed in the next 4 weeks, per week', 'Delivered at on
   /* ================= Part 7 ================= */
   { id: 'honest', lens: 'sc', title: 'A wish list or a schedule?', html: R`
 <p>Imagine a schedule in which week 1 is overloaded by 60%, because everything that was not finished last week has moved there. Everybody knows that it is impossible. So the workshop has a second, secret list: what is really urgent. The people from sales have a third one. The software makes beautiful tables for nobody.</p>
-<p>A schedule is only worth the trust that people have in it. How do you see whether it is honest? Ask five questions:</p>
+<p>A schedule is only worth the trust that people have in it. To see whether it is honest, ask five questions:</p>
 <ol><li>Is there anything in the past? A lot for last week that is not finished must be planned again, with a new date.</li><li>Is the load of every week below what the department has <b>really shown</b> in the last weeks? Not what it could do in theory.</li><li>Does the sum fit to the plan of the family?</li><li>Is the available-to-promise never negative?</li><li>Would the workshop bet money on it?</li></ol>
 <p>If the answer to one question is no, repair the schedule before you use it. An honest schedule with fewer desks sells more than a beautiful one, because customers believe it.</p>
 <div data-ask="18"></div>` },
@@ -199,8 +199,8 @@ ${tab(['Article', 'Plan', 'Made', 'Counts'], [['Desk 120', 200, 120, 120], ['Des
 <div data-ask="19"></div>
 <div data-essay="1"></div>` },
   { id: 'talk', lens: 'sc', title: 'The best customer wants it tomorrow', html: R`
-<p>Friday, 4 o'clock. The head of sales stands in your office. The most important customer wants 60 desks in week 2. The available-to-promise is 0. "Just put it in." What do you say?</p>
-<p>Not "the system does not allow it". The system does not decide anything. And not "yes, of course" either. A good answer has three parts: what it takes, what it breaks, and a choice. "It is possible. Then the lot of 160 cm moves by one week, and two other customers get their desks later: here are the names. It costs one set-up and Saturday work, about 18 million. Or he gets 30 on Wednesday from the stock for the web shop, and 30 in week 3. Which one do you want to sign?"</p>
+<p>It is Friday, 4 o'clock, and the head of sales stands in your office. The most important customer wants 60 desks in week 2, but the available-to-promise is 0. "Just put it in." What do you say?</p>
+<p>Do not say "the system does not allow it", because the system does not decide anything. And do not say "yes, of course" either. A good answer has three parts: what it takes, what it breaks, and a choice. "It is possible. Then the lot of 160 cm moves by one week, and two other customers get their desks later: here are the names. It costs one set-up and Saturday work, about 18 million. Or he gets 30 on Wednesday from the stock for the web shop, and 30 in week 3. Which one do you want to sign?"</p>
 <p>Now it is a decision and no longer a fight. And notice how much you had to know for these four sentences: the stock, the orders, the hours of the departments, the cost of overtime. This is what the master scheduler does all day. He is the translator between a customer and a machine.</p>
 <p>This is also a summary of the whole lesson. Each part has given you one piece of these four sentences.</p>
 <div data-essay="2"></div>` },

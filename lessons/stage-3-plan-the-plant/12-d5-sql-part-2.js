@@ -60,7 +60,7 @@ GROUP BY country;`)}
 <p>And a warning from K2: <code>value / avg(value) OVER (PARTITION BY code)</code> is a nice column for a report. As a column for a <b>forecast</b> it is a leak, because the mean contains the future.</p>
 <div data-run="0"></div>` },
   { id: 'late1', lens: 'data', title: 'When is the window calculated?', html: R`
-<p>A window can see other rows. Which rows exactly? You must know the moment in which it looks.</p>
+<p>A window can see other rows. But which rows exactly? To answer this, you must know the moment in which it looks.</p>
 <p>You remember the order in which a query works. The windows come late:</p>
 <p><code>FROM</code> and <code>JOIN</code> → <code>WHERE</code> → <code>GROUP BY</code> → <code>HAVING</code> → <b>windows</b> → <code>SELECT</code> → <code>ORDER BY</code> → <code>LIMIT</code></p>
 <p>Two things follow, and both surprise people. {{sqw}}</p>
@@ -78,7 +78,7 @@ ${small(['customer', 'value', 'row_number()', 'rank()', 'dense_rank()'], [['A', 
 <p>So far the rows in a window had no order. Give them one, and the window learns about time.</p>
 <p>If you add <code>ORDER BY</code> to a <code>sum</code> window, it changes its nature. The window no longer reaches to the end of the group. It reaches from the first row <b>to the current one</b>:</p>
 ${code(`sum(value) OVER (PARTITION BY country ORDER BY day)`)}
-<p>This is the running total. In T9 you met it as an area that grows. In formulas, with the values $x_1, x_2, \dots$:</p>
+<p>This is the running total. In T9 you met it as an area that grows. In formulas, with the values $x_1, x_2, \dots$, it reads</p>
 $$S_n = x_1 + x_2 + \dots + x_n \qquad\text{and back:}\qquad x_n = S_n - S_{n-1}$$
 <p>Sum and difference undo each other, like the integral and the derivative. In SQL, the way back is <code>S - lag(S) OVER (ORDER BY day)</code>. So a table with stock levels and a table with stock movements contain the same information. You can always make one from the other.</p>
 <p>The running total also gives any piece at once. The sum of the rows $a$ to $b$ is $S_b - S_{a-1}$: one subtraction, however long the piece is.</p>
@@ -87,21 +87,21 @@ $$S_n = x_1 + x_2 + \dots + x_n \qquad\text{and back:}\qquad x_n = S_n - S_{n-1}
 <p>These are real orders from Japan. A C before the number means a credit note.</p>
 ${small(['day', 'invoice', 'value', 'default', 'with ROWS'], [['2011-03-04', '545645', 18, 13366, 13366], ['2011-03-07', 'C545739', -46, 13302, 13320], ['2011-03-07', '545845', 16, 13302, 13336], ['2011-03-07', 'C545891', -16, 13302, 13320], ['2011-03-07', 'C545892', -18, 13302, 13302], ['2011-04-04', 'C548731', -1591, 11711, 11711]])}
 <p>Look at the third line before you read on. Four different orders have the same running total. Has the computer made a mistake?</p>
-<p>No. It has answered exactly what was asked. Four orders came on 7 March. In the column "default", all four have the same total. The reason: without more words, the window goes to the current <b>value of the ORDER BY</b>, and takes all rows with the same day. This is called <code>RANGE</code>. If you want to stop at the current <b>row</b>, you must say so:</p>
+<p>It has not. It has answered exactly what was asked. Four orders came on 7 March, and in the column "default" all four have the same total. The reason is that without more words, the window goes to the current <b>value of the ORDER BY</b>, so it takes all rows with the same day. This is called <code>RANGE</code>. If you want to stop at the current <b>row</b>, you must say so:</p>
 ${code(`sum(value) OVER (ORDER BY day, time, invoice
                  ROWS UNBOUNDED PRECEDING)`)}
 <p>Two habits protect you: always write the frame (<code>ROWS …</code>), and always order by something that is different for every row. With only <code>ORDER BY day</code>, the order inside one day is chance, and tomorrow the same query may show other numbers.</p>
 <div data-ask="4"></div>
 <div data-run="2"></div>` },
   { id: 'frame', lens: 'math', title: 'A window that moves along', html: R`
-<p>The word <code>ROWS</code> has saved us from a trap. It can do more. The frame can also have a fixed length. The mean of this row and the three before it:</p>
+<p>The word <code>ROWS</code> has saved us from a trap, and it can do more. The frame can also have a fixed length, for example for the mean of this row and the three before it:</p>
 ${code(`avg(sales) OVER (ORDER BY week
                  ROWS BETWEEN 3 PRECEDING AND CURRENT ROW)`)}
 <p>This is the moving average of S6. In the first three rows the frame is shorter, and SQL says nothing about it. If you do not want half-filled means, count too: <code>count(*) OVER (same window) = 4</code>.</p>
 <p>Before windows existed, people joined the table with itself: for each row, all rows before it. With $n$ rows, this needs about $n^2/2$ comparisons. For our 46,431 lines that is more than 1,000 million. A window sorts once ($n \log_2 n$, about 720,000 comparisons), and then goes through the rows one time. For the moving mean it does not add up again. It adds the new row and takes the oldest one away. {{lei}}</p>
 <div data-ask="5"></div>` },
   { id: 'abc', lens: 'sc', title: 'ABC in one query', html: R`
-<p>In S2 you sorted products by value: a few A products make most of the sales. The rule needs the running share. Now it is easy:</p>
+<p>In S2 you sorted products by value, because a few A products make most of the sales. The rule needs the running share, and now this is easy:</p>
 ${code(`sum(sales) OVER (ORDER BY sales DESC, code ROWS UNBOUNDED PRECEDING)
   / sum(sales) OVER ()`)}
 <p>For the 2,791 products that were exported: <b>649 products, 23%, bring 80% of the sales</b>.</p>
@@ -111,7 +111,7 @@ ${code(`sum(sales) OVER (ORDER BY sales DESC, code ROWS UNBOUNDED PRECEDING)
   /* ================= Part 3 ================= */
   { id: 'holes', lens: 'sc', title: 'The mean of the weeks that exist', html: R`
 <p>All tricks so far worked on rows that exist. The most expensive mistake with tables comes from rows that do not.</p>
-<p>What does the Netherlands buy in a normal week? You group by week and take the mean: £7,491. The planner multiplies by 54 weeks and gets £404,514. But the real total is £284,662. What went wrong?</p>
+<p>What does the Netherlands buy in a normal week? You group by week, take the mean and get £7,491. The planner multiplies by 54 weeks and gets £404,514. But the real total is £284,662. What went wrong?</p>
 <p>The table has 38 rows, not 54. In 16 weeks nobody ordered, and <b>a week without orders has no row</b>. The mean of 38 weeks is the mean of the good weeks. With the zeros it is £5,272.</p>
 <div data-fig="weeks"></div>
 <p>The moving average has the same illness. <code>ROWS BETWEEN 3 PRECEDING</code> counts rows. If weeks are missing, the "last four weeks" can be seven weeks long. Nothing gives you an error. This is the difference between a database and a calendar: a table knows what happened. It does not know what did <b>not</b> happen.</p>
@@ -132,7 +132,7 @@ ${code(`WITH RECURSIVE cal(week) AS (
 <p>With a calendar you can see the empty weeks of a country. Empty weeks of a <b>customer</b> can mean more. A customer who complains is easy to see. One who just stops buying is not. No row arrives. But you can compare the silence with his own habit. <code>lag</code> gives the value from the row before (and <code>lead</code> from the row after):</p>
 ${code(`julianday(day) - julianday(lag(day) OVER
     (PARTITION BY customer ORDER BY day)) AS gap`)}
-<p>Customer 12685 ordered on six days, on average every 13 days. On 9 December, the last day of our data, he has been quiet for 28 days. Another customer orders every 60 days. For him, 28 days mean nothing. So divide: <b>silence / his mean gap</b>. Above 2, somebody should call.</p>
+<p>Customer 12685 ordered on six days, on average every 13 days. On 9 December, the last day of our data, he has been quiet for 28 days. Another customer orders every 60 days, and for him 28 days mean nothing. So divide <b>silence / his mean gap</b>. If the result is above 2, somebody should call.</p>
 <p>Of course the factor 2 is a rule of thumb. If a customer buys at random moments (T6, exponential gaps), he is quiet for more than two mean gaps with a probability of $e^{-2} \approx 14\%$, without any reason. There is a whole field about the question "Is this customer still a customer?". It began in 1987 with a paper by Schmittlein, Morrison and Colombo. {{smc}}</p>
 <div data-ask="8"></div>
 <div data-run="5"></div>` },
@@ -140,10 +140,10 @@ ${code(`julianday(day) - julianday(lag(day) OVER
   /* ================= Part 4 ================= */
   { id: 'stairs', lens: 'math', title: 'A trick with two counters', html: R`
 <p>We have looked at single gaps. Now look at what lies between them. "What is the longest series of weeks in which Spain ordered every week?" The rows know their week, but no row knows that it belongs to a series. SQL people call this problem <b>gaps and islands</b>. The solution is a small piece of arithmetic.</p>
-<p>Give every week a number $w$ on the calendar. And number the rows that exist: $r = 1, 2, 3, \dots$ Then look at the difference $w - r$:</p>
+<p>Give every week a number $w$ on the calendar. Then number the rows that exist, $r = 1, 2, 3, \dots$, and look at the difference $w - r$:</p>
 ${small(['week w', 'row r', 'w − r'], [[1, 1, 0], [2, 2, 0], [3, 3, 0], [6, 4, 2], [7, 5, 2], [10, 6, 4]])}
-<p>Look at the last column. Why does this work? From one row to the next, $r$ always goes up by exactly 1. If the weeks follow each other, $w$ goes up by 1 too, and the difference <b>stays the same</b>. If $g$ weeks are missing, $w$ goes up by $g + 1$, and the difference <b>grows by $g$</b>.</p>
-<p>The difference never falls. So two islands can never have the same number, and all rows of one island have it. You can group by it. In the picture, each island is a piece of a line with the slope 1:</p>
+<p>Look at the last column. Why does this work? From one row to the next, $r$ always goes up by exactly 1. If the weeks follow each other, $w$ goes up by 1 too, so the difference <b>stays the same</b>. If $g$ weeks are missing, $w$ goes up by $g + 1$, so the difference <b>grows by $g$</b>.</p>
+<p>The difference never falls, so two islands can never have the same number, while all rows of one island share it. Therefore you can group by it. In the picture, each island is a piece of a line with the slope 1:</p>
 <div data-fig="stairs"></div>
 <p>By the way, $w - r$ has a meaning: it is the number of missing weeks until this row.</p>
 <div data-ask="9"></div>
@@ -155,7 +155,7 @@ ${small(['week w', 'row r', 'w − r'], [[1, 1, 0], [2, 2, 0], [3, 3, 0], [6, 4,
 ${code(`sum(new) OVER (PARTITION BY customer ORDER BY day, invoice
                ROWS UNBOUNDED PRECEDING) AS parcel`)}
 <div data-fig="merge"></div>
-<p>Joining only the orders of the same day saves £2,254 of £21,935, about 10%, and no customer waits. With $d = 2$ it is 16%. After that, each further day brings less and costs patience. (The freight prices are invented, as in D3. The orders are real.)</p>
+<p>Joining only the orders of the same day saves £2,254 of £21,935, about 10%, and no customer waits for it. With $d = 2$ it is 16%. After that, each further day brings less and costs patience. (The freight prices are invented, as in D3, but the orders are real.)</p>
 <p>The same two steps find visits on a website (a new visit after 30 minutes of silence), trips of a truck, and shifts in a factory.</p>
 <div data-ask="10"></div>
 <div data-run="7"></div>` },
@@ -164,7 +164,7 @@ ${code(`sum(new) OVER (PARTITION BY customer ORDER BY day, invoice
   { id: 'asof', lens: 'sc', title: 'The price changed in April', html: R`
 <p>A calendar tells you what did not happen. The next question is about what <b>was</b> true, and is not true any more.</p>
 <p>The freight company raises its prices. Somebody opens the table <code>countries</code> and overwrites 8 with 9. The next morning, the freight cost of the whole last year has changed. No order was touched, and every report about the past is wrong.</p>
-<p>So a price is not a number. It is a number <b>with a time</b>. Never overwrite it. Add a row:</p>
+<p>So a price is not only a number. It is a number <b>with a time</b>. Therefore you never overwrite it, but add a row:</p>
 ${small(['zone', 'valid_from', 'freight'], [[1, '2010-01-01', 8], [1, '2011-04-01', 9], [1, '2011-10-01', 10], [2, '2010-01-01', 14], [2, '2011-06-01', 16]])}
 <p>Now each order must find the row that was valid on its day. If you join only by the zone, every order meets all prices of its zone, and 1,925 orders become 5,206 rows. With <code>o.day &gt;= valid_from</code> it is still 3,708, because an order in November is after all three dates. You also need the end. And you know how to get it: it is the beginning of the next row.</p>
 ${code(`lead(valid_from, 1, '9999-12-31')
@@ -173,7 +173,7 @@ ${code(`lead(valid_from, 1, '9999-12-31')
 <div data-ask="11"></div>
 <div data-run="8"></div>` },
   { id: 'half', lens: 'math', title: 'Close the left door, open the right one', html: R`
-<p>Look at the condition again: <code>day &gt;= valid_from AND day &lt; valid_to</code>. The first day belongs to the period, the last one does not. Mathematicians write $[a, b)$ and call this [[half-open interval::A period that contains its beginning but not its end. Neighbouring periods then touch without a gap and without an overlap]]. It looks like a matter of taste. It is not.</p>
+<p>Look at the condition again: <code>day &gt;= valid_from AND day &lt; valid_to</code>. The first day belongs to the period, but the last one does not. Mathematicians write $[a, b)$ and call this [[half-open interval::A period that contains its beginning but not its end. Neighbouring periods then touch without a gap and without an overlap]]. It looks like a matter of taste, but it is not.</p>
 <p>The next period begins exactly where this one ends. So every moment lies in <b>exactly one</b> period, also 23:59:59.7 on the last day. And the length is simply $b - a$. From 1 to 4 October: three nights.</p>
 <p>With <code>BETWEEN</code>, both ends belong to the period. Then the border day is counted twice, or you write "30 September" and lose everything after midnight of that day.</p>
 <p>When do two periods $[a_1, b_1)$ and $[a_2, b_2)$ overlap? Ask first when they do <b>not</b>: one ends before (or when) the other begins, so $b_1 \le a_2$ or $b_2 \le a_1$. Turn it around, and "or" becomes "and":</p>
@@ -193,9 +193,9 @@ SELECT * FROM n WHERE k = 1;`)}
   { id: 'drill5', lens: 'data', title: 'Practice: prices with dates', html: R`<div data-drills="20-24"></div>` },
   /* ================= Part 6 ================= */
   { id: 'monday', lens: 'tech', title: 'Every Monday at five', html: R`
-<p>Your query is good. Now it must run every week, without you, and other people will build on the result. This is a [[data pipeline::A chain of steps that brings data from the source into tables for reports and models, again and again, without a person]]. Most pipelines have three floors:</p>
+<p>Your query is good. Now it must run every week, without you, and other people will build on the result. This is a [[data pipeline::A chain of steps that brings data from the source into tables for reports and models, again and again, without a person]], and most pipelines have three floors:</p>
 ${tab(['Floor', 'What is there', 'Rule'], [['Raw', 'The data exactly as they came, with the time of the arrival', 'Never change anything. If you make a mistake later, you can start again from here'], ['Clean', 'Correct types, no copies, one meaning per column', 'Every correction is written in SQL, not made by hand'], ['Ready', 'One table for one purpose, like sales per day and country', 'People read only here']])}
-<p>The last floor is small and fast. The first load is easy: <code>INSERT INTO sales_day SELECT …</code>. And then comes real life. The network breaks in the middle. Somebody is nervous and clicks "start" again. Try it:</p>
+<p>The last floor is small and fast. The first load is easy, with <code>INSERT INTO sales_day SELECT …</code>. And then comes real life. The network breaks in the middle, or somebody is nervous and clicks "start" again. Try it:</p>
 <div data-fig="load"></div>
 <div data-ask="14"></div>` },
   { id: 'twice', lens: 'math', title: 'Once or ten times', html: R`
@@ -214,12 +214,12 @@ ${code(`BEGIN;
 DELETE FROM sales_day WHERE day >= '2011-12-05';
 INSERT INTO sales_day SELECT … ;
 COMMIT;`)}
-<p>This is a [[transaction::A group of steps that happens completely or not at all. Until COMMIT, other people see the old state]]. If something breaks before <code>COMMIT</code>, the database goes back to the state before <code>BEGIN</code>. Other users see the old table, and then at once the new one. They never see something in between.</p>
+<p>This is a [[transaction::A group of steps that happens completely or not at all. Until COMMIT, other people see the old state]]. If something breaks before <code>COMMIT</code>, the database goes back to the state before <code>BEGIN</code>. So other users see the old table, and then at once the new one, but never something in between.</p>
 <p>The idea is older than computers. Jim Gray, who made it exact in 1981, compared it with a contract: before the signature nothing is valid, after it everything is. {{gra}} It is the same in a warehouse. A move from shelf A to shelf B is two bookings, minus and plus. With only one of them, goods appear from nothing.</p>
 <div data-ask="16"></div>` },
   { id: 'late', lens: 'sc', title: 'The order that comes too late', html: R`
 <p>To save time, you load only what is new: "all days after the last day in my table". It works for weeks. Then you see that the total is too small. A truck driver was without network for two days, and his deliveries of Monday arrived in the system on Wednesday. For your load, Monday was finished.</p>
-<p>Every row has <b>two</b> times: when it happened, and when it arrived. Measure the distance between them. An invented but typical example:</p>
+<p>Every row has <b>two</b> times, because it happened at one time and arrived at another. Measure the distance between them. Here is an invented but typical example:</p>
 ${tab(['Arrives after', 'the same day', '1 day', '2 days', '3 days', 'later'], [['Share of the rows', ...LATE.map(v => fmt(v * 100) + '%')], ['Complete if you load again the last …', '0 days: 80%', '1 day: 92%', '2 days: 97%', '3 days: 99%', '']])}
 <p>So load the last three days <b>again</b>, each night. This is only possible because your load is idempotent. And once a month, load everything again to catch the last 1%.</p>
 <p>And remember this when you compare: the newest days in every report are incomplete. "Sales fell yesterday" is often only a late truck.</p>
@@ -244,7 +244,7 @@ ${tab(['Test', 'As a query'], [['The key is unique', '<code>GROUP BY day, countr
   { id: 'debt', lens: 'tech', title: 'Nobody wants to do this work', html: R`
 <p>All this is careful, quiet work, and you may ask if it is worth your time. In 2021, researchers at Google asked 53 people who build AI for hospitals, farms and wildlife about their data. 92% had lived through what they call a <b>data cascade</b>: a small problem in the data, seen by nobody at the beginning, that became large and expensive much later. The title of the paper is a sentence from an interview: everyone wants to do the model work, not the data work. {{sam}}</p>
 <p>Sculley and his colleagues, also from Google, wrote that only a tiny part of a real machine learning system is the model. The rest is around it: collecting, checking, moving data. It works today and costs every year. They call this "hidden technical debt". {{scu}}</p>
-<p>For you this is good news. Many people can start a model from a library. Few can say where each number in it comes from. A few rules that cost nothing:</p>
+<p>For you this is good news. Many people can start a model from a library, but few can say where each number in it comes from. A few rules help you to be one of them, and they cost nothing:</p>
 <ul><li><b>One meaning, one place.</b> "Sales" is calculated in one view, and all reports use it.</li><li><b>Small steps with names.</b> Three <code>WITH</code> parts that you can look at alone, not one query of 90 lines.</li><li><b>Every table has an owner</b> and one sentence: "One row is …".</li><li><b>Ask before you change.</b> If you rename a column, somebody's report stops.</li></ul>
 <div data-essay="0"></div>
 <div data-essay="1"></div>
