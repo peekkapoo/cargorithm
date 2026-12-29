@@ -4,13 +4,20 @@
 
 <p align="center">Cargo + algorithm. An interactive self-study course<br>from basic algebra to operations research and data science for supply chains.</p>
 
-![The home page: a map of all lessons and how they depend on each other](docs/images/home.png)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/home-dark.png">
+  <img src="docs/images/home.png" alt="The page Today: the next lesson on a black tile, and a yard of 75 containers that fills up while you learn">
+</picture>
+
+<p align="center"><sub>The pictures show an example of progress.</sub></p>
 
 The course has **67 lessons and 8 projects in eight stages**. Each lesson starts from a real question, derives the idea by hand, shows where it stops being true, and ends with practice. Python and SQL run inside the page, so nothing has to be installed.
 
 ## Contents
 
 - [The course](#the-course)
+- [The pages](#the-pages)
+- [The design](#the-design)
 - [Run it](#run-it)
 - [How the repository is organized](#how-the-repository-is-organized)
 - [Change something](#change-something)
@@ -32,9 +39,34 @@ The course has **67 lessons and 8 projects in eight stages**. Each lesson starts
 
 The list of every lesson, with a link to its file: [lessons/README.md](lessons/README.md).
 
-Around the lessons there are an entry test, an exam for each stage, 2,021 kinds of practice problems with new numbers each time, a progress page, a portfolio and a handbook with all terms and formulas.
-
 ![A lesson: two trucks race on the shortest and on the fastest road from Hanoi to Ho Chi Minh City](docs/images/lesson.png)
+
+## The pages
+
+| Page | What it is for |
+|---|---|
+| **Today** | The lesson to go on with, your last 28 days, and the yard: one container for each lesson, filled as far as you have read. Point at one to see what it needs and what it makes possible |
+| **Path** | All eight stages with their lessons, the exam of each stage and the entry test |
+| **Practice** | 2,021 kinds of problems with new numbers each time, a ten-minute mix of eight problems, your mistakes, and free Python and SQL |
+| **Handbook** | 614 terms, 479 formulas with examples and 391 sources, with one search |
+| **Person button** | My results, the portfolio of your projects, the notebook, and a copy of your progress as a file |
+
+![The page Practice: the ten-minute mix and the lessons to choose from](docs/images/practice.png)
+
+## The design
+
+The base is black and white. Color carries meaning: each subject has one pastel, and a lesson, its buttons and its container take the color of their subject.
+
+| Letter | Subject | Color |
+|---|---|---|
+| T | Mathematics | Violet `#cdb9ff` |
+| S | Supply chain | Green `#a8efcb` |
+| D | Data | Blue `#a9d9ff` |
+| K | Data science | Pink `#ffbfda` |
+| R | Operations research | Yellow `#ffe48f` |
+| P | Project | Black and white |
+
+The subject is always written as a letter too, so the color is never the only sign. Figures stand on black, with violet and blue chosen so that color-blind readers can tell them apart. The page follows the light or dark setting of the computer, or the button at the top right.
 
 ## Run it
 
@@ -63,7 +95,7 @@ cargorithm/
 │   └── generated/       index files made by a tool, never edited by hand
 ├── py/              Python in the browser (Pyodide and packages)
 ├── sql/             SQLite in the browser, with 46,431 real order lines
-├── lib/             KaTeX, for formulas
+├── lib/             KaTeX for formulas, and the fonts
 ├── tools/           scripts that make the index and prepare the data
 └── docs/            how a lesson is written, and the pictures of this page
 ```
@@ -110,3 +142,4 @@ CPIM 9.0 is used only as an outline of topics. The questions were written for th
 | [scikit-learn](https://scikit-learn.org) 1.6, [LightGBM](https://lightgbm.readthedocs.io) 4.5 | `py/learn/` | see `LICENSES.txt` there |
 | [sql.js](https://github.com/sql-js/sql.js) 1.17.0 with SQLite | `sql/` | MIT, see `sql/LICENSE.txt` |
 | [KaTeX](https://katex.org) | `lib/` | MIT |
+| [Funnel Sans and Funnel Display](https://github.com/Dicotype/Funnel) | `lib/fonts/` | SIL Open Font License 1.1, see `OFL.txt` there |

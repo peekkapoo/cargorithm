@@ -8,10 +8,11 @@ The program around the lessons. It is plain JavaScript without a framework and w
 | `motion.js` | How figures appear, change and play, the step-by-step player, keyboard answers |
 | `model.js` | The mathematics behind the figures of the first stages. It draws nothing |
 | `lesson.js` | The lesson page: one part at a time, contents list, progress, feedback, "Make it yours" |
-| `pages.js` | Home, sources, entry test, review, and the router |
-| `study.js` | The pages Practice and Progress |
+| `home.js` | The pages Today and Path, with the yard of containers |
+| `pages.js` | Entry test, review, the notebook, the personal menu, and the router |
+| `study.js` | The page Practice with the ten-minute mix, and My results |
 | `exam.js` | The exam of each stage, and the portfolio with its export |
-| `handbook.js` | Terms, formulas with examples, and the search |
+| `handbook.js` | Terms, formulas with examples, sources, and the search |
 | `wave.js` | The live signal in lesson S1 |
 | `style.css`, `logo.svg` | Design and logo |
 | `generated/catalog.js` | The names and parts of all lessons. Made by a tool |
@@ -19,7 +20,7 @@ The program around the lessons. It is plain JavaScript without a framework and w
 
 ## How a page is loaded
 
-1. `index.html` loads the programs, the course plan and `generated/catalog.js`. The catalog holds a short description of each lesson, so the home page needs no lesson file.
+1. `index.html` loads the programs, the course plan and `generated/catalog.js`. The catalog holds a short description of each lesson, so Today and Path need no lesson file.
 2. The address decides what to show. `#t1` opens the first part of T1 that is not done, `#t1-part2` a part, `#t1-sigma` a section, `#t1-check` the questions, and `#t1-all` the whole lesson on one page.
 3. `need()` in `core.js` loads the data files that `FILES` in `lessons/course.js` names for this lesson, and then the lesson itself.
 4. Python and SQL start in a worker (`py/run.js`, `sql/run.js`) when the first program runs. Large packages come only when a program imports them.

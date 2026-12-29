@@ -165,7 +165,7 @@ ${tab(['Part', 'Length', 'It answers'], [['Title and abstract', '150 words', 'Wh
 <p>Under a figure in a paper stands a caption. It says what the points are, how many futures, and what the bars mean. "Average sales of 20,000 futures for the ring with 0 to 10 additional links. Bars: 95% intervals. Diamonds: values of Jordan and Graves."</p>
 <div data-ask="17"></div>` },
   { id: 'write', lens: 'sc', title: '19. Write', html: R`
-<p>Take five or six sessions. The first version will be bad, and it must exist before a better one can. Write here, or in your own text program. The text is saved in this browser while you type. (Make a copy from time to time with the button on the Progress page.)</p>
+<p>Take five or six sessions. The first version will be bad, and it must exist before a better one can. Write here, or in your own text program. The text is saved in this browser while you type. (Make a copy from time to time under "Keep a copy" in the menu behind the person button.)</p>
 <div data-fig="paper"></div>
 <p>You can send it to Claude and ask for a strict referee: "Which sentence is not supported by a number? Which step could a stranger not repeat?" But let the sentences be your own. In a journal, and in an interview, you must be able to explain each one.</p>` },
   { id: 'referee', lens: 'sc', title: '20. The second referee', html: R`
