@@ -45,7 +45,7 @@ The list of every lesson, with a link to its file: [lessons/README.md](lessons/R
 
 | Page | What it is for |
 |---|---|
-| **Today** | Before the first lesson: what the course is for, how a lesson works and where to begin. After it: the lesson to go on with, your last 28 days and what is due for review. At the top, four small worlds in 3D run real calculations: a truck route, the place of a warehouse, the load of a container, and the bread of a bakery |
+| **Today** | Before the first lesson: what the course is for, how a lesson works and where to begin. After it: the lesson to go on with, your last 28 days and what is due for review. At the top, twelve small worlds in 3D run real calculations, three for each kind of problem: predict (demand forecast, late deliveries, customer groups), hold stock (safety stock, bullwhip effect, bakery), plant and warehouse (workshop schedule, order picking, trucks at the dock), and transport (truck route, warehouse place, container load) |
 | **Path** | All eight stages with their lessons, the exam of each stage and the entry test |
 | **Practice** | 2,021 kinds of problems with new numbers each time, a ten-minute mix of eight problems, your mistakes, and free Python and SQL |
 | **Handbook** | 614 terms, 479 formulas with examples and 391 sources, with one search |
