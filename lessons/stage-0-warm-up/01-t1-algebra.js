@@ -190,7 +190,7 @@ $$\frac{\sum w_i x_i}{\sum w_i} = \frac{10 \cdot 26 + 30 \cdot 28}{10 + 30} = \f
 $$\sum_{k=1}^{n} k = \frac{n(n+1)}{2}$$
 <p>The picture is a proof, since it works for every $n$ in the same way, however tall the staircase is. The formula alone would only be something to remember.</p>
 <p>What does the store learn from it? Divide the total by the $n$ days, and you get the average stock, $(n+1)/2$. If you receive 100 boxes and sell them evenly, you hold about 50 on average. So the order size decides the stock: whoever orders twice as much keeps twice as much on the shelf.</p>
-<div class="key"><p>"The average stock is about half of what you order" is one of the two parts of the most famous formula in inventory management, the EOQ. You have just proved this part. In lesson T2 you will meet the other one.</p></div>` },
+<div class="key"><p>"The average stock is about half of what you order" is one of the two parts of the most famous formula in inventory management, the EOQ (economic order quantity). You have just proved this part. In lesson T2 you will meet the other one.</p></div>` },
   { id: 'code', lens: 'tech', title: 'The same sums in Python', html: R`
 <p>A computer can carry out the instruction of a $\Sigma$ directly, and this is a good test of whether you have understood it. You do not need to know Python yet. Read the program first and decide what it will print, then press Run. Research on teaching code suggests this order: predict, run, investigate, and only then change and write. {{prm}} The prediction is the important step, because it shows you exactly where your understanding ends.</p>
 <div data-run="0"></div>

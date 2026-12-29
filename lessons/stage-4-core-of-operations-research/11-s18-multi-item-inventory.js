@@ -142,7 +142,7 @@ $$\frac{\text{one place}}{\text{n places}} = \sqrt{\frac{1 + (n - 1)\rho}{n}}$$
 <div data-fig="two"></div>
 <div data-ask="12"></div>` },
     { id: 'delay', lens: 'math', title: 'The delay that comes from above', html: R`
-<p>Can we calculate this curve? It seems to be a very difficult problem, because the regions wait for the center, the center waits for the factory, and all of it is random. Sherbrooke's method for this has the name METRIC, and it is surprisingly short. It uses only two things that you know: the waiting function of Part 3, and Little's law (S17).</p>
+<p>Can we calculate this curve? It seems to be a very difficult problem, because the regions wait for the center, the center waits for the factory, and all of it is random. Sherbrooke's method for this has the name METRIC (Multi-Echelon Technique for Recoverable Item Control), and it is surprisingly short. It uses only two things that you know: the waiting function of Part 3, and Little's law (S17).</p>
 <p>Begin with the center alone. It gets all orders, $5 \cdot 0.5 = 2.5$ a week. During 6 weeks, 15 pieces are on their way on average. With $S_0$ pieces, the number of regions that wait for the center is $\text{waiting}_{15}(S_0)$. This is only the motor again, with larger numbers.</p>
 <p>Now ask what a region feels from this. It does not care how many others wait. It feels a <b>delay</b>. By Little, the average waiting time is the number waiting, divided by the arrivals per week:</p>
 $$W = \frac{\text{waiting}_{15}(S_0)}{2.5}$$
