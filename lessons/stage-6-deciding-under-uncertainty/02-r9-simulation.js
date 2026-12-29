@@ -205,7 +205,7 @@ ${tab(['Doors', '4 forklifts', '5', '6', '7'], [[6, '8,414', '7,829', '7,968', '
 <p>Suppose now that the program is right, and also the model. There is still a hole. Back to the real snack bar of R8, with four people at the counter. We played 400 days: 140 seconds of waiting, ±2. A very exact number!</p>
 <p>But where did the service times come from? From <b>110 measured customers</b>. If the students had measured 110 others, the mean would perhaps be 57 or 63 seconds in place of 60. Does this matter? Take the bootstrap of T10: draw a new sample of 110 from the 110, play the days again, and repeat 600 times. How wide will the result be? Write down a guess before you press the second button.</p>
 <div data-fig="input"></div>
-<p>The result is between <b>78 and 299 seconds</b>. The "±2" was a joke. The queue is so near its limit at lunch that 10% more service time doubles the wait. And no computer in the world can help. More days make the blue line thinner, but not the red mountain. Only one thing helps: go there with a stopwatch, and measure 1,000 customers more.</p>
+<p>The result is between <b>78 and 299 seconds</b>. The "±2" was a joke. The queue is so near its limit at lunch that 10% more service time doubles the wait. And no computer in the world can help. More days make the violet line thinner, but not the red mountain. Only one thing helps: go there with a stopwatch, and measure 1,000 customers more.</p>
 <p>This is called input uncertainty, and it is easy to forget, because the program never mentions it. Russell Barton and his colleagues have shown that intervals which should be right in 90% of the cases can be right in 20%, even with 500 measured values. {{brt}}</p>
 <div data-run="9"></div>
 <div data-ask="19"></div>` },

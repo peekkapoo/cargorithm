@@ -78,7 +78,7 @@ K9|Models in daily operation|Drift, people in the loop, AI agents|K6 D6 R12`]
 ].map(([name, q, project, hours, list], i) => ({ i, name, q, project, hours, list: list.trim().split('\n').map(l => { const [code, title, about, pre] = l.split('|'); return { code, title, about, pre: pre ? pre.split(' ') : [], stage: i }; }) }));
 const COURSE = STAGES.flatMap(s => s.list), BY = Object.fromEntries(COURSE.map(c => [c.code, c]));
 COURSE.forEach((c, i) => { c.pos = i; c.next = COURSE.filter(d => d.pre.includes(c.code)).map(d => d.code); });
-const TRACKS = { T: ['Mathematics', '#8fe3e6'], S: ['Supply chain', '#9fd0f5'], D: ['Data', '#35c4d6'], K: ['Data science', '#a9b8ff'], R: ['Operations research', '#ffffff'] };
+const TRACKS = { T: ['Mathematics', '#cdb9ff'], S: ['Supply chain', '#a8efcb'], D: ['Data', '#a9d9ff'], K: ['Data science', '#ffbfda'], R: ['Operations research', '#ffe48f'] };
 /* CPIM 9.0 is used as an outline of topics. Module names are those published by ASCM. */
 const CPIM = { 1: 'Align the supply chain to support the business strategy', 2: 'Conduct S&OP to support strategy', 3: 'Plan and manage demand', 4: 'Plan and manage internal supply sources', 5: 'Plan and manage external supply sources', 6: 'Plan and manage inventory', 7: 'Plan, manage, and execute detailed schedules', 8: 'Plan and manage distribution', 9: 'Manage quality, continuous improvement, and technology' };
 /* Lessons that exist, by code. */
