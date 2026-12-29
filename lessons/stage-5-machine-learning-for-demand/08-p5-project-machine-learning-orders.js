@@ -461,7 +461,7 @@ bars = {"today": cost(lambda t: window(t - 4, t), months).sum() * year,
         "our own model": cost(lambda t: 1.2 * trees(t), months).sum() * year,
         "model and calls": cost(lambda t: 1.2 * rest(t), months, W - known).sum() * year}
 fig, ax = plt.subplots(figsize=(7, 3.6))
-ax.barh(list(bars)[::-1], list(bars.values())[::-1], color=["#07767b", "#07767b", "#07767b", "#9fb4bd"])
+ax.barh(list(bars)[::-1], list(bars.values())[::-1], color=["#0a7550", "#0a7550", "#0a7550", "#a8a8a8"])
 for y, v in enumerate(list(bars.values())[::-1]):
     ax.text(v + 6, y, f"{v:.0f}", va="center")
 ax.set_xlabel("thousand pounds a year, 1,000 products")
@@ -483,7 +483,7 @@ bars = {"today": cost(lambda t: window(t - 4, t), months).sum() * year,
         "our own model": cost(lambda t: 1.2 * trees(t), months).sum() * year,
         "model and calls": cost(lambda t: 1.2 * rest(t), months, W - known).sum() * year}
 fig, ax = plt.subplots(figsize=(7, 3.6))
-ax.barh(list(bars)[::-1], list(bars.values())[::-1], color=["#07767b", "#07767b", "#07767b", "#9fb4bd"])
+ax.barh(list(bars)[::-1], list(bars.values())[::-1], color=["#0a7550", "#0a7550", "#0a7550", "#a8a8a8"])
 for y, v in enumerate(list(bars.values())[::-1]):
     ax.text(v + 6, y, f"{v:.0f}", va="center")
 ax.set_xlabel("thousand pounds a year, 1,000 products")

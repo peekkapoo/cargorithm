@@ -493,8 +493,8 @@ rules = ["Ms. Green", "Ms. Green\n+ planes", "New rule,\nships only", "New rule\
 missing = np.array([248.7, 151.1, 203.1, 123.1])                     # thousand pounds, 20 weeks
 other = np.array([149.7, 212.2, 160.2, 213.1])
 fig, ax = plt.subplots(figsize=(6.5, 3.8))
-ax.bar(rules, other, color="#0a7a78", label="Shelf, lines, planes")
-ax.bar(rules, missing, bottom=      , color="#c43a1b", label="Lost sales")
+ax.bar(rules, other, color="#0a7550", label="Shelf, lines, planes")
+ax.bar(rules, missing, bottom=      , color="#b83a1c", label="Lost sales")
 for i, total in enumerate(missing + other):
     ax.text(i, total + 6, f"{total:.0f}", ha="center", weight="bold")
 ax.set_ylim(0, 460)
@@ -510,8 +510,8 @@ rules = ["Ms. Green", "Ms. Green\n+ planes", "New rule,\nships only", "New rule\
 missing = np.array([248.7, 151.1, 203.1, 123.1])                     # thousand pounds, 20 weeks
 other = np.array([149.7, 212.2, 160.2, 213.1])
 fig, ax = plt.subplots(figsize=(6.5, 3.8))
-ax.bar(rules, other, color="#0a7a78", label="Shelf, lines, planes")
-ax.bar(rules, missing, bottom=other, color="#c43a1b", label="Lost sales")
+ax.bar(rules, other, color="#0a7550", label="Shelf, lines, planes")
+ax.bar(rules, missing, bottom=other, color="#b83a1c", label="Lost sales")
 for i, total in enumerate(missing + other):
     ax.text(i, total + 6, f"{total:.0f}", ha="center", weight="bold")
 ax.set_ylim(0, 460)

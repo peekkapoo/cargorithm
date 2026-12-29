@@ -604,8 +604,8 @@ ship_year = [v * 52 / 1000 for v in ship]
 
 fig, ax = plt.subplots(figsize=(7, 3.4))
 at = range(4)
-a = ax.barh([i + 0.2 for i in at], truck_year, 0.38, color="#9bb3bd", label="large trucks to the north")
-b = ax.barh([i - 0.2 for i in at], ship_year, 0.38, color="#0a7a7a", label="ship to Hai Phong")
+a = ax.barh([i + 0.2 for i in at], truck_year, 0.38, color="#a8a8a8", label="large trucks to the north")
+b = ax.barh([i - 0.2 for i in at], ship_year, 0.38, color="#0a7550", label="ship to Hai Phong")
 ax.bar_label(a, fmt="{:.0f}", padding=4)
 ax.bar_label(b, fmt="{:.0f}", padding=4)
 ax.set_yticks(list(at), names)

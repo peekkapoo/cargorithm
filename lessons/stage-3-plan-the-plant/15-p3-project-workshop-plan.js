@@ -658,7 +658,7 @@ year = {k: v * 52 / 12 for k, v in twelve_weeks.items()}
 year["Software"] += software
 year = dict(sorted(year.items(), key=lambda x: x[1]))
 fig, ax = plt.subplots(figsize=(7, 3.2))
-bars = ax.barh(list(year), list(year.values()), color=["#0a7a7a", "#0a7a7a", "#9bb3bd", "#c23a1a"])
+bars = ax.barh(list(year), list(year.values()), color=["#0a7550", "#0a7550", "#a8a8a8", "#b83a1c"])
 ax.bar_label(bars, fmt="£{:,.0f}", padding=4)
 ax.set_xlim(0, 13500)
 ax.set_title("One new sentence saves 18%, faster changes even more. Software does not", loc="left")

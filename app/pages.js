@@ -77,5 +77,7 @@ const ahead = k => { const n = Lessons[k].handoff?.[0]; if (Lessons[n]?.stub) se
 addEventListener('hashchange', () => route());
 // Progress from the account arrives a moment after the page. Draw again only if the reader has not started.
 document.addEventListener('saved-loaded', () => { if (now === 'home') home(view); else if (now === 'progress') route(true); else if (Lessons[now] && scrollY < 40 && !$('dialog[open]')) route(true); });
-$('#mode').onclick = () => { const r = document.documentElement, dark = (r.dataset.theme || (matchMedia('(prefers-color-scheme:dark)').matches ? 'dark' : 'light')) === 'dark'; r.dataset.theme = dark ? 'light' : 'dark'; try { localStorage.setItem('upstream-theme', r.dataset.theme); } catch {} };
+/* The other ground spreads out from the button as a circle. */
+$('#mode').onclick = () => { const r = document.documentElement, dark = (r.dataset.theme || (matchMedia('(prefers-color-scheme:dark)').matches ? 'dark' : 'light')) === 'dark', turn = () => { r.dataset.theme = dark ? 'light' : 'dark'; }; if (calm.matches || !document.startViewTransition) turn(); else { const b = $('#mode').getBoundingClientRect(); r.style.setProperty('--x', b.left + b.width / 2 + 'px'); r.style.setProperty('--y', b.top + b.height / 2 + 'px'); r.classList.add('sun'); document.startViewTransition(turn).finished.finally(() => r.classList.remove('sun')); }
+  try { localStorage.setItem('upstream-theme', dark ? 'light' : 'dark'); } catch {} };
 $('.skip').onclick = e => { e.preventDefault(); main.focus(); }; route();
