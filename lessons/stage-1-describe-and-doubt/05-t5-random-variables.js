@@ -168,7 +168,7 @@ $$\mathrm{Cov}(X, Y) = E(XY) - \mu_X\mu_Y - \mu_X\mu_Y + \mu_X\mu_Y = E(XY) - \m
 <p>With this number the spread of a sum is easy. The distance of the sum from its average is the sum of the two distances. Square it, as you did at school with $(a + b)^2$:</p>
 $$\big((X - \mu_X) + (Y - \mu_Y)\big)^2 = (X - \mu_X)^2 + (Y - \mu_Y)^2 + 2\,(X - \mu_X)(Y - \mu_Y)$$
 <p>Take the expected value of each part, and you have the most important line of this lesson:</p>
-<div class="key"><p>$\mathrm{Var}(X + Y) = \mathrm{Var}(X) + \mathrm{Var}(Y) + 2\,\mathrm{Cov}(X, Y)$</p></div>
+<div class="key">$$\mathrm{Var}(X + Y) = \mathrm{Var}(X) + \mathrm{Var}(Y) + 2\,\mathrm{Cov}(X, Y)$$</div>
 <p>Check it with the three worlds. On the hot street it gives $0.6 + 0.6 + 2 \cdot 0.2 = 1.6$, as the figure said. With shared customers it gives $0.6 + 0.6 - 2 \cdot 0.2 = 0.8$. So the connection between the shops is a part of the risk of the truck, and it stands in no report about a single shop.</p>
 <p>If the two are independent, the covariance is zero, and the last term disappears. Independent means that every cell of the table is the product of its two edges. Then the double sum falls apart into two simple sums:</p>
 $$E(XY) = \sum_x\sum_y x\,y\,P(X = x)\,P(Y = y) = \Big(\sum_x x\,P(X = x)\Big)\Big(\sum_y y\,P(Y = y)\Big) = \mu_X\,\mu_Y$$
@@ -304,7 +304,7 @@ $$E(D \mid l) = \mu\,l \qquad\qquad E(D^2 \mid l) = \sigma^2 l + \mu^2 l^2$$
 <p>Why do we go through $E(D^2)$ and not simply average the variances? Because the average of $D$ also changes with $l$, and this change is a part of the uncertainty. $E(D^2)$ keeps both. Now take the average over the possible values of $L$. Averages add up, so</p>
 $$E(D) = \mu\,E(L) \qquad\qquad E(D^2) = \sigma^2 E(L) + \mu^2 E(L^2)$$
 <p>And the variance is $E(D^2) - (E(D))^2 = \sigma^2 E(L) + \mu^2\big(E(L^2) - E(L)^2\big)$. The last bracket is the variance of $L$:</p>
-<div class="key"><p>$\mathrm{Var}(D) = E(L)\,\sigma^2 + \mu^2\,\mathrm{Var}(L)$</p></div>
+<div class="key">$$\mathrm{Var}(D) = E(L)\,\sigma^2 + \mu^2\,\mathrm{Var}(L)$$</div>
 <p>The first part comes from the customers, the second from the truck. For our truck, $\mathrm{Var}(L) = 0.25 \cdot 4 + 0.25 \cdot 4 = 2$:</p>
 $$\mathrm{Var}(D) = 5 \cdot 900 + 10{,}000 \cdot 2 = 4{,}500 + 20{,}000 = 24{,}500 \qquad \sigma_D = ${plain(Math.sqrt(vD(5, 2, 100, 30)), 1)}$$
 <p>More than twice as much as with the exact truck, and ${pc(20000 / 24500)} of the variance comes from the truck. Few people guess this. The formula explains it if you look at the letters in front. A day of delay costs a whole day of <b>average</b> sales. That is why $\mu$, and not $\sigma$, stands in front of $\mathrm{Var}(L)$. The customers may be completely regular, and a late truck still empties the shelf.</p>

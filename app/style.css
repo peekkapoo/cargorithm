@@ -63,7 +63,7 @@ code,pre{font-family:"JetBrains Mono",ui-monospace,monospace}
 .rail{order:2;position:sticky;top:max(84px,26vh);max-height:48vh;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;font-size:13.500px;--t:0px;--b:0px;-webkit-mask-image:linear-gradient(#0000,#000 var(--t),#000 calc(100% - var(--b)),#0000);mask-image:linear-gradient(#0000,#000 var(--t),#000 calc(100% - var(--b)),#0000)}.rail::-webkit-scrollbar{display:none}
 .rail ol{list-style:none;margin:0;padding:0}.rail li{margin:0}.rail a{display:flex;gap:9px;align-items:flex-start;padding:6px 0;color:var(--soft);text-decoration:none;line-height:1.35}.rail a .lens{width:16px;height:16px;margin-top:1px;opacity:.5}.rail a:hover{color:var(--ink)}.rail [aria-current]{color:var(--ink);font-weight:600}.rail [aria-current] .lens,.rail .read .lens{opacity:1}
 .sec{padding-bottom:54px}.sec>h2{display:flex;gap:12px;align-items:flex-start;margin-bottom:18px}.sec>h2 .lens{width:26px;height:26px;margin-top:3px}.sec>h3{margin:28px 0 10px}
-.eq{overflow-x:auto;overflow-y:hidden;padding:4px 0 14px}.eq .katex-display{margin:0;text-align:left}.eq .katex-display>.katex{text-align:left}.katex{font-size:1.060em}
+.eq{overflow-x:auto;overflow-y:hidden;padding:10px 0 20px}.eq .katex-display{margin:0;text-align:center}.eq .katex-display>.katex{text-align:center}.katex{font-size:1.060em}
 .key{background:var(--mist);border-radius:var(--r);padding:16px 20px;margin:0 0 1.2em}.key p:last-child{margin:0}
 .t{display:inline;text-align:left;min-height:0;padding:0;border-radius:3px;background:none;font:inherit;text-decoration:underline dotted var(--acci) 2px;text-underline-offset:4px}.t:hover{background:var(--tint)!important}
 .c{min-height:20px;min-width:22px;padding:2px 7px;margin:0 2px;font-size:12px;font-weight:600;vertical-align:2px;color:var(--acci);position:relative}.c::after{content:"";position:absolute;inset:-6px -2px}
@@ -365,3 +365,5 @@ input[type=search]::-webkit-search-cancel-button{filter:grayscale(1);cursor:poin
 @media(max-width:600px){.quick{grid-template-columns:1fr}.codes{gap:14px}.codes>div{max-width:none}.test label,.test .num,.test label.idk{margin-left:0}.test fieldset{padding:18px 18px 20px;border-radius:20px}.piece{padding:20px}.lots summary{font-size:18px;gap:12px}.lots summary small{font-size:13.500px;text-align:right}.az button{flex-basis:38px}}
 .codes>div{align-content:flex-start;align-items:flex-start}.top:not(.lt)+.band,.top:not(.lt)+.wide{padding-top:clamp(14px,1.600vw,24px)}.wide.test{max-width:1346px}.test>*{max-width:880px}
 @media(max-width:560px){.months{flex-direction:column-reverse}.month:first-child{display:block}.month:nth-child(-n+2){display:none}}
+/* Displayed formulas stand in the middle of the column. On phones they are a little smaller, so that more of them fit. */
+.key>.eq:only-child{padding:4px 0}.fms section>div:nth-child(2){text-align:center}@media(max-width:600px){.eq{margin:0 -4px}.eq .katex{font-size:1.04em}}

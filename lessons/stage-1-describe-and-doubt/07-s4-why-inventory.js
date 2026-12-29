@@ -88,7 +88,7 @@ $$\text{evening average} = \frac{d \cdot \frac{n(n-1)}{2}}{n} = \frac{(n-1)\,d}{
 <div data-ask="5"></div>` },
   { id: 'floor2', lens: 'math', title: 'With safety stock, and with real demand', html: R`
 <p>The second thing that the saw ignores is uncertainty. Add a safety stock $S$. The saw now stands on a floor. The lowest point is $S$, the highest $S + Q$, and the average is</p>
-<div class="key"><p>$\text{average stock} = S + \dfrac{Q}{2}$</p></div>
+<div class="key">$$\text{average stock} = S + \dfrac{Q}{2}$$</div>
 <p>But real demand is random. The stock does not fall in a straight line, and just before the delivery it is sometimes above $S$ and sometimes below. Is the formula still right? It would be a surprise, since we have derived it from a drawing that is never true.</p>
 <p>T5 helps. Let $D_L$ be the demand between the order and the delivery. You order when $R$ pieces are left. Just before the delivery, $R - D_L$ are there. This is a straight line in $D_L$, and averages go through straight lines, so on average it is $R - E(D_L)$. This is exactly the definition of the safety stock:</p>
 $$S = R - E(D_L)$$
