@@ -20,7 +20,7 @@ Lessons.p5 = { code: 'P5', title: 'Project: the order for 1,000 products', lead:
   sections: [
   { id: 'brief', lens: 'sc', title: 'The assignment', html: R`
 <p>The shop sells gifts and things for the home, to people and to other shops, from one warehouse in England. You know its data from K6. {{rt2}} The owner, Mr. Hall, writes to you:</p>
-<p>"Every fourth Monday, Ms. Green orders the goods for the next four weeks. She orders what we have sold in the last four. Sometimes the shelves are empty, sometimes we cannot close the door of the warehouse. Now a software company offers me an <b>artificial intelligence</b> for 60,000 pounds a year. They say that it is 98% accurate. Ms. Green says that a machine will never understand doormats. Please tell me <b>how we should order</b>. One page, before the next Monday."</p>
+<p>"Every fourth Monday, Ms. Green orders the goods for the next four weeks. She orders what we have sold in the last four. Sometimes the shelves are empty, and sometimes we cannot close the door of the warehouse. Now a software company offers me an <b>artificial intelligence</b> for 60,000 pounds a year, and they say that it is 98% accurate. Ms. Green says that a machine will never understand doormats. Please tell me <b>how we should order</b>. One page, before the next Monday."</p>
 <p>Read the letter twice. He does not ask for a forecast. He asks for a <b>way to order</b>, and there are at least three people in the room: one who pays, one who sells, and one who has done this work for years. A model alone will answer none of them. So before you open the data, you ask for numbers, and write down:</p>
 ${tab(['', ''], [['Products', '1,000, with weekly sales for two years: December 2009 to December 2011'], ['Order', 'Every four weeks, for the next four weeks. The goods come at once'], ['One piece too few', 'The customer buys somewhere else. We lose the margin, 40% of the price'], ['One piece too many', 'It waits for the next month. Space, money and damage: 10% of the price for four weeks'], ['Today', 'As much as was sold in the last four weeks']])}
 <p>The sales are real. The people, the costs and the offer are invented.</p>
@@ -43,7 +43,7 @@ $$\frac{\text{cost of too few}}{\text{cost of too few} + \text{cost of too many}
 <p>So there are two tasks from now on, and we must keep them apart. The <b>plan</b> says what will be sold. The <b>factor</b> says how much more should be on the shelf.</p>
 <div data-ask="2"></div>` },
   { id: 'judge', lens: 'tech', title: '3. The judge', html: R`
-<p>Several plans will compete: the rule of Ms. Green, your rules, your model, and perhaps the software. Who decides? "98% accurate" means nothing. 98% of what? The judge of this project speaks in pounds, and he is the same for everybody. Build him <b>before</b> you have a favorite.</p>
+<p>Several plans will compete: the rule of Ms. Green, your rules, your model, and perhaps the software. Who decides? "98% accurate" means nothing, as long as nobody says 98% of what. The judge of this project speaks in pounds, and he is the same for everybody. Build him <b>before</b> you have a favorite.</p>
 <p>Two details make him fair. First, what is left over is not lost. It stays on the shelf, and next month you order less. Second, no plan may use a number from the future. If a plan is made on Monday $t$, it knows the weeks up to $t$, and nothing else (K6).</p>
 <p>And one rule for yourself. There are eleven Mondays with an order in the last year. You work with the first seven, from 31 January to 18 July 2011. The last four, from 15 August on, go into an <b>envelope</b>. You open it once. All your trying and choosing will make your plan look better than it is on the seven months (K2). The envelope is the only witness who has not listened to you.</p>
 <div data-run="2"></div>
@@ -67,17 +67,17 @@ ${tab(['Rule', 'As it is', 'With its best factor'], [['Today: last 4 weeks', '22
 <p>All plans now stand before the same judge, each with its best factor. Before you run it, write down a guess: how much cheaper will the trees be than the best rule, in percent?</p>
 <div data-run="5"></div>
 ${tab(['Seven months', 'Factor', 'Pounds'], [['Today', '1.0', '224,400'], ['Smoothing', '1.2', '210,400'], ['Trees', '1.2', '<b>197,500</b>'], ['Mean of smoothing and trees', '1.2', '<b>197,400</b>']])}
-<p>The trees save 13,000 pounds against the best simple rule, 6%. Not a miracle. Is it real? They win in five of seven months, and the mean win is 1,853 ± 769 pounds (standard error). That is 2.4 standard errors, but from only seven months. This is promising, and no proof.</p>
-<p>And who is the winner? The mean of both is 54 pounds cheaper than the trees alone. In a sum of 197,000! If you choose by the last digit, you choose by luck. (K7 and K8 have shown you how easily luck looks like a law.) So the table gives you two equal winners, and you need another reason to choose between them.</p>
+<p>The trees save 13,000 pounds against the best simple rule, 6%. This is not a miracle, but is it real? They win in five of seven months, and the mean win is 1,853 ± 769 pounds (standard error). That is 2.4 standard errors, but from only seven months. So this is promising, but no proof.</p>
+<p>And who is the winner? The mean of both is 54 pounds cheaper than the trees alone, in a sum of 197,000. If you choose by the last digit, you choose by luck. (K7 and K8 have shown you how easily luck looks like a law.) So the table gives you two equal winners, and you need another reason to choose between them.</p>
 <div data-ask="6"></div>` },
   { id: 'where', lens: 'data', title: '7. Look inside the bill', html: R`
 <p>A sum hides where a plan is good. You have seen in the second section that there are three jobs. So take the bill apart, and ask in which of them the model earns its money.</p>
 <div data-run="6"></div>
 <p>Two thirds of the win come from the 100 largest products. For the long tail, trees and smoothing are nearly the same. A product that sells three pieces a month has no pattern that a model could learn. This is good news for the people who must run it: if the model breaks one day, smoothing can take over 900 products, and nobody will notice.</p>
-<p>And 58% of the bill is still "too few". Should the factor be higher? No, you have already found the best one. A higher factor would cost even more for the pieces that nobody buys. What is left is not a wrong setting. It is something that the plan does not know. We will come back to it.</p>
+<p>And 58% of the bill is still "too few". Should the factor be higher? It should not, because you have already found the best one, and a higher factor would cost even more for the pieces that nobody buys. So what is left is not a wrong setting, but something that the plan does not know. We will come back to it.</p>
 <div data-ask="7"></div>` },
   { id: 'choose', lens: 'sc', title: '8. Write down your choice', html: R`
-<p>This is the moment that separates honest work from a nice story. You have seen seven months from all sides. Choose one plan and one factor, with everything that you know: the bill, the uncertainty, and the people who must work with it. Write them down. <b>Then</b> open the envelope. No second try.</p>
+<p>This is the moment that separates honest work from a nice story. You have seen seven months from all sides. Choose one plan and one factor, with everything that you know: the bill, the uncertainty, and the people who must work with it. Write them down. <b>Then</b> open the envelope. There is no second try.</p>
 <div data-fig="board"></div>
 <p>Why so strict? If you look into the envelope, change the factor, and look again, then the envelope is only a part of your working data. Its answer will be too good, and the next real autumn will show it (K2, "The best of nineteen monkeys").</p>
 <div data-ask="8"></div>
@@ -88,21 +88,21 @@ ${tab(['Seven months', 'Factor', 'Pounds'], [['Today', '1.0', '224,400'], ['Smoo
 <div data-fig="months"></div>
 <p>The trees with the factor 1.2 cost <b>149,900</b> pounds, smoothing 181,700, today's rule 201,600. That is 17% less than the best simple rule and 26% less than today, and they win in all four months.</p>
 <p>The win is larger than in the first seven months. Be suspicious of good news, too, and ask why. In September, all simple rules look back at a quiet summer. The trees remember that last year something happened in autumn. This is the situation in which a memory is worth most. So there is a reason, and it is the one that we have seen when we trained the model.</p>
-<p>How sure is it? Draw the 1,000 products again by chance (T10), and the win over smoothing lies between 23,000 and 41,000 pounds. But this only covers the luck with the <b>products</b>. There was only <b>one</b> autumn. Nobody can calculate how different the next one will be.</p>
+<p>How sure is it? Draw the 1,000 products again by chance (T10), and the win over smoothing lies between 23,000 and 41,000 pounds. But this only covers the luck with the <b>products</b>. There was only <b>one</b> autumn, and nobody can calculate how different the next one will be.</p>
 <p>In a year: smoothing instead of today saves about 43,500 pounds, and the trees save another 52,000.</p>
 <div data-ask="9"></div>` },
   { id: 'misses', lens: 'data', title: '10. Eight bad mistakes', html: R`
 <p>You could stop here and write the page. Do not. 150,000 pounds in four months are still lost. The model has done what it can, so another model will not help much. Look at the worst mistakes instead, one by one, with your own eyes. This is slow, and it is the best hour of the whole project.</p>
 <div data-run="8"></div>
-<p>Doormats! Ms. Green was right. On 15 and 28 September, <b>customer 2</b> bought 2,900 doormats with 7 order lines. In the other autumn months, the shop sells 550 to 1,600 of them, to everybody together. One customer, two days, and 11% of the whole autumn bill.</p>
-<p>No model can learn this from the past. There is nothing in the past. We say "it was impossible to know". But that is not true. The information did exist. It was in the head of customer 2, weeks before he clicked.</p>
+<p>They are doormats, so Ms. Green was right. On 15 and 28 September, <b>customer 2</b> bought 2,900 doormats with 7 order lines. In the other autumn months, the shop sells 550 to 1,600 of them, to everybody together. So one customer on two days made 11% of the whole autumn bill.</p>
+<p>No model can learn this from the past, because there is nothing in the past. So we say "it was impossible to know". But that is not true. The information did exist. It was in the head of customer 2, weeks before he clicked.</p>
 <div data-ask="10"></div>` },
   { id: 'calls', lens: 'sc', title: '11. The telephone', html: R`
-<p>One story proves nothing. How often does it happen? In 44 weeks, there were 591 order lines with 200 pieces or more. That is 13 a week. They come from about 150 customers, and 20 of them buy two thirds of these pieces. So it is not an accident. It is a part of the business, and it is small enough to have names and telephone numbers.</p>
+<p>One story proves nothing, so ask how often it happens. In 44 weeks, there were 591 order lines with 200 pieces or more, and that is 13 a week. They come from about 150 customers, and 20 of them buy two thirds of these pieces. So it is not an accident. It is a part of the business, and it is small enough to have names and telephone numbers.</p>
 <p>So change the question. Not "how can we forecast them better?", but <b>"why do we forecast something that somebody knows?"</b> Suppose large customers get 3% off if they tell us their large orders four weeks before. Then we order these pieces exactly, and the model forecasts only the rest.</p>
 <div data-run="9"></div>
 <div data-fig="calls"></div>
-<p>If all of them call, this saves about <b>93,000 pounds</b> a year. If one half calls, 49,000. Now attack your own number, before Mr. Hall does it. Large customers pay lower prices, so a missing piece hurts less. Counted with the prices that they really paid, 52,000 are left of the 93,000. And the discount costs money, too.</p>
+<p>If all of them call, this saves about <b>93,000 pounds</b> a year, and if one half calls, 49,000. Now attack your own number, before Mr. Hall does it. Large customers pay lower prices, so a missing piece hurts less. Counted with the prices that they really paid, only 52,000 are left of the 93,000. And the discount costs money, too.</p>
 <p>But even the careful number is as large as the whole win of the trees over smoothing. S9 told you the same story from the other side: a supply chain does not only need better guesses. It needs people who <b>tell each other</b> what they know.</p>
 <p class="key">First ask who already knows the answer. Only then forecast.</p>
 <div data-ask="11"></div>` },
@@ -123,16 +123,16 @@ ${tab(['Pounds a year', 'Bill', 'Saves on top'], [['Today', '509,600', ''], ['Sm
 <div data-fig="talk"></div>
 <div data-essay="1"></div>` },
   { id: 'picture', lens: 'data', title: '15. One chart', html: R`
-<p>One chart fits on the page. Mr. Hall does not want to see a WAPE. He wants to see money, and the order of the steps. So the chart must do one thing only: start with today, and show how each step makes the bill smaller.</p>
+<p>One chart fits on the page. Mr. Hall does not want to see a WAPE. He wants to see money, and the order of the steps. So the chart must do one thing only: it starts with today, and shows how each step makes the bill smaller.</p>
 <div data-run="10"></div>
 <div data-ask="14"></div>` },
   { id: 'write', lens: 'sc', title: '16. Write the page', html: R`
-<p>You know much more than fits on one page. That is as it should be. For Mr. Hall, at most 350 words, in English. Ms. Green will read it, too. He has one minute, so the answer comes first, and the reasons follow in the order in which he will ask for them:</p>
+<p>You know much more than fits on one page, and that is as it should be. The page is for Mr. Hall, with at most 350 words, in English, and Ms. Green will read it, too. He has one minute, so the answer comes first, and the reasons follow in the order in which he will ask for them:</p>
 <ol><li>The answer in two sentences: how to order from next Monday on.</li><li>The three steps, each with its saving in a year: the rule, the model, the calls.</li><li>How you know it: the same judge for everybody, and four months that nobody had touched.</li><li>The role of Ms. Green: 30 products, and the large customers.</li><li>The offer: no for now, with a fair test. One polite sentence.</li><li>What you do not know: only one autumn, sold is not wanted, 40% and 10% are estimates, and nobody has asked the customers yet.</li><li>What you need from him: one decision, and a date for the next look.</li></ol>
-<p>Numbers for the page, in pounds a year for 1,000 products: today 510,000. Smoothing with 20% on top 466,000. Our own model 414,000. With calls, 320,000 to 390,000, depending on how many customers join and how you count.</p>
+<p>Here are the numbers for the page, in pounds a year for 1,000 products. Today it is 510,000, with smoothing and 20% on top 466,000, and with our own model 414,000. With calls it is 320,000 to 390,000, depending on how many customers join and how you count.</p>
 <div data-fig="paper"></div>` },
   { id: 'grade', lens: 'sc', title: '17. Check yourself', html: R`
-<p>Do not check it now. You still know what you wanted to say, and you will read it into the page. Read your page tomorrow morning, once, as Mr. Hall. Then tick what is really there.</p>
+<p>Do not check it now, because you still know what you wanted to say, and you will read it into the page. Read your page tomorrow morning, once, as Mr. Hall. Then tick what is really there.</p>
 <div data-fig="rubric"></div>` }],
   mine: [[R`Explain it`, R`Explain to Mr. Hall in three sentences, without the word "model", where the money comes from: the rule, the memory of last autumn, and the telephone.`], [R`Use it`, R`Think of something that you try to guess regularly. Does somebody already know the answer? How could you make it easy for this person to tell you?`], [R`Doubt it`, R`Your page promises about 95,000 pounds a year, and you have seen one autumn. Which event would make this number wrong, and what would you measure in the first two months to notice it early?`]],
   asks: [

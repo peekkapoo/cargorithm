@@ -42,26 +42,26 @@ ${tab(['Column', 'Meaning', 'Typical customer', 'Largest'], [['value', 'pounds i
 <p>First, two decisions (T16, "Shorten the shop"). The numbers jump over many sizes, from 2 pounds to 300,000. So take <b>logarithms</b>: from 100 to 200 is the same step as from 10,000 to 20,000. And pounds, orders and days cannot be compared. So give each column the mean 0 and the <b>standard deviation 1</b>. Now "+2" means the same in each column: unusually much. These two lines look like housework. In Part 2 you will see that they decide nearly everything.</p>
 <div data-ask="0"></div>` },
     { id: 'comp', lens: 'math', title: 'The main directions have a name', html: R`
-<p>Take the SVD of this table $Z$ with 4,220 rows and 6 columns. The directions $v_1, v_2, \dots$ are called [[principal components::The directions of a table with the largest variance, one after the other, at right angles. Short: PCA]]. The method is PCA. There is nothing new in it. It was born in another science, so it speaks another language, and you only need a dictionary:</p>
+<p>Take the SVD of this table $Z$ with 4,220 rows and 6 columns. The directions $v_1, v_2, \dots$ are called [[principal components::The directions of a table with the largest variance, one after the other, at right angles. Short: PCA]], and the method is called PCA. There is nothing new in it. It was born in another science, so it speaks another language, and you only need a dictionary:</p>
 ${tab(['Word', 'What it is', 'In T16'], [['[[loadings::The numbers of a principal component: how much of each column is in it]]', 'the six numbers of a direction: how much of each column is in it', '$v_i$'], ['[[scores::The place of a row (a customer, a product) on a principal component]]', 'the place of a customer on this direction', '$Z v_i$'], ['explained variance', 'the share of the squares', '$\\sigma_i^2 / \\sum \\sigma^2$']])}
 <p>Why "variance", if T16 spoke of squares? Because the columns of $Z$ have the mean 0. Then $\frac1n Z^{\mathsf T}Z$ is the table of all correlations, and its eigenvalue $\lambda_i = \sigma_i^2/n$ is the variance of the customers along $v_i$. All six together are 6, one for each column. So an eigenvalue of 2 says: this one direction carries as much as two of the original columns.</p>
 <div data-run="0"></div>
 <p>The six components have the shares 46%, 25%, 13%, 11%, 4% and 0.1%. The first two hold <b>71%</b>. By the theorem of Eckart and Young, no other flat map of these customers can show more. It shows more than two thirds of what there is to see, and nearly a third is missing. Keep both halves of this sentence in mind when you look at it.</p>
 <div data-ask="1"></div>` },
     { id: 'map', lens: 'data', title: 'Read the map', html: R`
-<p>A map needs names on its axes. Each axis is a mixture of the six columns. To name it, look at its loadings. The large ones count, and also their sign:</p>
+<p>A map needs names on its axes. Each axis is a mixture of the six columns. To name it, look at its loadings, because the large ones count, and also their sign:</p>
 ${tab(['', 'value', 'orders', 'products', 'price', 'lot', 'rest'], [['Component 1', '<b>0.55</b>', '<b>0.54</b>', '<b>0.49</b>', '−0.07', '0.04', '<b>−0.39</b>'], ['Component 2', '0.12', '0.01', '−0.25', '<b>−0.60</b>', '<b>0.75</b>', '0.05']])}
 <p><b>Component 1</b> is high for people who buy for a lot of money, often, many different things, and not long ago. Call it <b>size</b>. All four go together, so one number can speak for them. <b>Component 2</b> is high for people who take many pieces of one thing, at a low price for each. Call it <b>style</b>: on top, somebody who orders 200 candles for a wedding. At the bottom, somebody who picks one piece of this and one of that.</p>
 <div data-fig="map"></div>
-<p>Color the points by different columns, and test the names. Orders grow from left to right: this is the first axis. The lot grows from the bottom to the top. The names are good.</p>
-<p>Now do what the boss wants. Look at the shape. How many types of customers do you see? Four? Three? Be honest, and forget that somebody expects a number from you. <b>I see one cloud.</b> Keep this in mind until Part 5.</p>
+<p>Color the points by different columns, and test the names. Orders grow from left to right, and this is the first axis. The lot grows from the bottom to the top. So the names are good.</p>
+<p>Now do what the boss wants, and look at the shape. How many types of customers do you see? Are there four, or three? Be honest, and forget that somebody expects a number from you. <b>I see one cloud.</b> Keep this in mind until Part 5.</p>
 <div data-ask="2"></div>` },
     { id: 'drill1', lens: 'math', title: 'Practice: a place on the map', html: '<div data-drills="0-4"></div>' },
     { id: 'lines', lens: 'math', title: 'Not a regression', html: R`
 <p>Before we go on, let us be sure that we understand what a component is. Two columns, value and products. The first component is a line through the cloud. But K1 also gave you a line through a cloud. Is it the same one? Switch between the three lines, and watch the thin ones:</p>
 <div data-fig="lines"></div>
 <p>They are different, because they answer different questions. <b>Regression</b> wants to forecast $y$ from $x$, so it makes the <b>vertical</b> distances small. Turn the question around, $x$ from $y$, and you get <b>another</b> line, because now the horizontal distances count. <b>PCA</b> has no question. No column is the answer, so no direction is special, and it makes the distances at a <b>right angle</b> to the line small. Karl Pearson described this line in 1901, with the title "On lines and planes of closest fit". {{prs}} The proof is the one of T16: the largest shadows are the smallest distances.</p>
-<p>Move the correlation to its ends. At 1, all points lie on one line, and all three methods find it. Near 0, the regression from $x$ is flat, the one from $y$ stands upright, and PCA still says 1, although there is no line to find. The regression says honestly "x does not help me". PCA cannot say this. A method without a question always gives an answer. This sentence will come back.</p>
+<p>Move the correlation to its ends. At 1, all points lie on one line, and all three methods find it. Near 0, the regression from $x$ is flat, the one from $y$ stands upright, and PCA still says 1, although there is no line to find. The regression says honestly "x does not help me", but PCA cannot say this. A method without a question always gives an answer. This sentence will come back.</p>
 <p>For two standardized columns with the correlation $r$, the slopes are $r$, $1/r$, and always exactly 1 for PCA. The eigenvalues are $1 + r$ and $1 - r$. With $r = 0.71$, the first component holds $\frac{1.71}{2} = 85\%$.</p>
 <div data-ask="3"></div>` },
     { id: 'unit', lens: 'data', title: 'The unit decides everything', html: R`
@@ -73,26 +73,26 @@ ${tab(['', 'value', 'orders', 'products', 'price', 'lot', 'rest'], [['Component 
 <p>So this choice belongs in the report: "logarithms, each column with the same weight". Is this the right opinion? It is one opinion, and a sensible one if you know nothing better. If the money is really twice as important to you as the rest, you may give it a larger weight. But then say so.</p>
 <div data-ask="4"></div>` },
     { id: 'law', lens: 'math', title: 'The smallest one tells a secret', html: R`
-<p>Everybody looks at the first component. Look at the last one! It holds 0.1%. In this direction, all 4,220 customers stand almost at the same place. Most people throw it away, because nothing happens there. But think again. In a table full of accidents, why should there be a direction in which <b>nobody ever moves</b>? That is not boring. It is a law.</p>
+<p>Everybody looks at the first component, but look at the last one! It holds 0.1%. So in this direction, all 4,220 customers stand almost at the same place. Most people throw it away, because nothing happens there. But think again. In a table full of accidents, why should there be a direction in which <b>nobody ever moves</b>? That is not boring, because it is a law.</p>
 <div data-run="2"></div>
 <p>In logarithms, the last component says</p>
 $$\log(\text{value}) - \log(\text{price}) - \log(\text{lot}) - \log(\text{products}) \approx \text{the same for all}$$
-<p>and without logarithms: value = price · lot · number of lines. Of course! We have <b>calculated</b> price and lot from the value ourselves. The program did not know it, and found it again.</p>
+<p>Without logarithms this is value = price · lot · number of lines. We have <b>calculated</b> price and lot from the value ourselves. The program did not know it, and found it again.</p>
 <p>This is useful in two ways. A tiny last component is a warning before a regression: these columns are twins (T16, "Why some equations explode"). And in a factory, where 20 sensors always move together, the smallest components are an alarm. If a machine suddenly moves in a direction in which nothing ever moved, something is broken. The first components tell you what is usual, and the last ones what is forbidden.</p>
 <div data-ask="5"></div>` },
     { id: 'drill2', lens: 'math', title: 'Practice: units and lines', html: '<div data-drills="5-8"></div>' },
     { id: 'idea', lens: 'sc', title: 'Where shall we meet?', html: R`
-<p>The map did not show types. But perhaps our eyes are not good enough, and the map has only two of six dimensions. Let a program look for groups in all six. How would it do that?</p>
+<p>The map did not show types. But perhaps our eyes are not good enough, and the map has only two of six dimensions. So let a program look for groups in all six. How would it do that?</p>
 <p>Begin with a problem that you know. A company has 180 customers in a region, and wants 4 pick-up points. Each customer goes to the nearest one. Where should they be? In R6 you could choose only among given towns, and counted kilometers. Now each place is allowed, and we count <b>squared</b> distances:</p>
 $$\min_{c_1, \dots, c_k}\ \sum_{i} \min_j \lVert x_i - c_j \rVert^2$$
 <p>Now take the step that makes this formula so famous. It does not know that it speaks about a map. The "place" of a customer can also be his six numbers, and then the same formula finds groups in <b>any</b> table. All customers with the same nearest center $c_j$ are one [[cluster::A group of rows that lie near each other. Here: all rows with the same nearest center]]. This is called [[k-means::A method that divides rows into k groups. It makes the sum of the squared distances to the centers small]].</p>
-<p>Why squares? Because then the best center of a group is easy: it is the <b>mean</b>. You know it from T3. With normal distances it would be the median, and in the plane there is not even a formula for it.</p>
+<p>Why does it use squares? Because then the best center of a group is easy to find. It is the <b>mean</b>, as you know from T3. With normal distances it would be the median, and in the plane there is not even a formula for it.</p>
 <div data-ask="6"></div>` },
     { id: 'steps', lens: 'tech', title: 'Two easy steps', html: R`
-<p>The whole problem is hard, because everything depends on everything. To know the groups, you need the centers. To know the centers, you need the groups. It is the dog with its tail from T16. But each half alone is easy! So do one after the other:</p>
+<p>The whole problem is hard, because everything depends on everything. To know the groups, you need the centers, and to know the centers, you need the groups. It is the dog with its tail from T16. But each half alone is easy, so do one after the other:</p>
 <ol><li><b>Sort.</b> The centers stand still. Each point goes to its nearest center.</li>
 <li><b>Move.</b> The groups stand still. Each center goes to the mean of its group.</li></ol>
-<p>Repeat until nothing changes. Stuart Lloyd described this at Bell Labs in 1957, to send voices over the telephone with few numbers. It was printed only in 1982. {{lly}} Press the button step by step, and say before each step what will happen:</p>
+<p>Repeat until nothing changes. Stuart Lloyd described this at Bell Labs in 1957, to send voices over the telephone with few numbers, but it was printed only in 1982. {{lly}} Press the button step by step, and say before each step what will happen:</p>
 <div data-fig="steps"></div>
 <p>By hand, with six orders of 1, 2, 3, 10, 11 and 18 pallets, and the first centers 1 and 2:</p>
 ${tab(['Round', 'Centers', 'Groups', 'Sum of the squares'], [[1, '1 and 2', '{1} {2, 3, 10, 11, 18}', '402'], [2, '1 and 8.8', '{1, 2, 3} {10, 11, 18}', '95.9'], [3, '2 and 13', '{1, 2, 3} {10, 11, 18}', '<b>40</b>']])}
@@ -107,13 +107,13 @@ $$\underbrace{\sum_i \lVert x_i - \bar x \rVert^2}_{\text{all}} = \underbrace{\s
 <div data-ask="8"></div>` },
     { id: 'drill3', lens: 'math', title: 'Practice: sort and move', html: '<div data-drills="9-13"></div>' },
     { id: 'stops', lens: 'math', title: 'Why it must come to an end', html: R`
-<p>The method runs until nothing changes. How do we know that this moment comes? Could the points jump between the groups for ever? No, and the proof is a jewel. Look at the sum of the squares $W$.</p>
+<p>The method runs until nothing changes. How do we know that this moment comes? Could the points jump between the groups for ever? They cannot, and the proof is short and beautiful. Look at the sum of the squares $W$.</p>
 <p><b>Sort</b> never makes $W$ larger: each point changes only to a center that is nearer. <b>Move</b> never makes $W$ larger either: the mean is the best place for its group. If a group with $n$ points had its center at $c$, then moving it to the mean $m$ saves exactly $n \lVert c - m \rVert^2$. So $W$ goes down in each round, or it stays the same and we stop.</p>
-<p>Is this enough? Not yet. A number could fall for ever, in smaller and smaller steps. So here is the second half. There are many ways to divide $n$ points into $k$ groups, but the number is <b>finite</b> (T4). And because $W$ always falls, no division can come back a second time. A finite list, and never the same twice: it must end. $\blacksquare$</p>
+<p>This is not yet enough, because a number could fall for ever, in smaller and smaller steps. So here is the second half. There are many ways to divide $n$ points into $k$ groups, but the number is <b>finite</b> (T4). And because $W$ always falls, no division can come back a second time. A finite list, in which nothing comes twice, must end. $\blacksquare$</p>
 <p>This idea is worth remembering. To prove that something stops, find a number that always falls and cannot fall for ever. You have used it before: the simplex method climbs from corner to corner (R2).</p>
 <div data-ask="9"></div>` },
     { id: 'stuck', lens: 'math', title: 'An end, but which one?', html: R`
-<p>Read the theorem exactly. It says that k-means stops. It does <b>not</b> say that it stops at the best place. After R7 you should be suspicious. Here is a small example. Four points: $(0, 0), (0, 1), (10, 0), (10, 1)$, and two groups.</p>
+<p>Read the theorem exactly. It says that k-means stops. It does <b>not</b> say that it stops at the best place. After R7 you should be suspicious. Here is a small example with four points, $(0, 0), (0, 1), (10, 0), (10, 1)$, and two groups.</p>
 <p>Everybody sees the answer: left and right, with $W = 4 \cdot 0.5^2 = 1$. But start with the centers $(5, 0)$ and $(5, 1)$. The two lower points go to the first one, the two upper ones to the second. The means are $(5, 0)$ and $(5, 1)$ again. <b>Nothing changes.</b> k-means stops, with $W = 4 \cdot 5^2 = 100$. A hundred times too large, and it is satisfied.</p>
 <p>Each half step was the best possible step, and the whole is bad. It is a local minimum, like the second valley in T8. To find the best division for sure is NP-hard, as for the routes of R7. {{kpp}} And the program does not tell you. Its last line looks the same in both cases.</p>
 <div data-ask="10"></div>` },
@@ -122,16 +122,16 @@ $$\underbrace{\sum_i \lVert x_i - \bar x \rVert^2}_{\text{all}} = \underbrace{\s
 <p>The second one is to <b>start well</b>. What went wrong in most bad ends? Two first centers stood in the same group, and another group had none. So the first centers should be far apart. In 2007, David Arthur and Sergei Vassilvitskii proposed a simple rule, called [[k-means++::A good way to start k-means: each new center is a point, chosen with a chance that grows with its squared distance to the centers that are already there]]. {{kpp}} The first center is a point chosen by chance. Each next one is again a point chosen by chance, but far points have better chances: the chance grows with the <b>squared</b> distance to the nearest center that is already there. So the centers spread out, but one crazy point far away does not always win.</p>
 <div data-fig="starts"></div>
 <div data-run="4"></div>
-<p>The run shows something strange. With eight invented groups that lie far apart, most starts end badly. With our customers, it does not matter where you start. All results are nearly equally good. Good news? Think about it: if there were clear groups, a wrong start would hurt. A detective would write this down.</p>
+<p>The run shows something strange. With eight invented groups that lie far apart, most starts end badly. With our customers, it does not matter where you start, and all results are nearly equally good. Is this good news? Think about it. If there were clear groups, a wrong start would hurt. A detective would write this down.</p>
 <div data-ask="11"></div>` },
     { id: 'drill4', lens: 'math', title: 'Practice: ends and starts', html: '<div data-drills="14-18"></div>' },
     { id: 'elbow', lens: 'data', title: 'The famous elbow', html: R`
-<p>We can now give the boss his groups. How many? k-means finds $k$ groups. But who says what $k$ is? You do. The method has no opinion about it. And we have seen that more groups always explain more, so the largest number does not help either.</p>
+<p>We can now give the boss his groups. But how many? k-means finds $k$ groups, but you must say what $k$ is, because the method has no opinion about it. And we have seen that more groups always explain more, so the largest number does not help either.</p>
 <p>Most books tell you to draw $W$ for $k = 1, 2, 3, \dots$ and to look for the "elbow", the place where the curve becomes flat. For our customers, $W$ per cell is 1.00, 0.69, 0.59, 0.52, 0.48, 0.44, 0.42, 0.39. Where is the elbow? One person says 2, the next one says 4, and the manager has already decided that it is 5.</p>
-<p>The problem is not your eye. The curve <b>always</b> looks like this, also for a cloud with no groups at all. Think of a stick. It has no groups. If you cut it into $k$ equal parts, the sum of the squares falls to $\frac{1}{k^2}$: 100%, 25%, 11%, 6%. A lovely elbow at 2 or 3, and it is a stick!</p>
+<p>The problem is not your eye. The curve <b>always</b> looks like this, also for a cloud with no groups at all. Think of a stick, which has no groups. If you cut it into $k$ equal parts, the sum of the squares falls to $\frac{1}{k^2}$, so to 100%, 25%, 11%, 6%. It is a lovely elbow at 2 or 3, although it is only a stick.</p>
 <div data-ask="12"></div>` },
     { id: 'cloud', lens: 'data', title: 'Compare with nothing', html: R`
-<p>So the question "how many groups?" comes too early. First ask: <b>are there any?</b> You know what to do. T11 and T16 did the same: compare with a world in which nothing is going on. Three statisticians from Stanford made a method out of it in 2001, the <b>gap statistic</b>. {{gap}}</p>
+<p>So the question "how many groups?" comes too early. First ask: <b>are there any?</b> You know what to do, because T11 and T16 did the same. They compared with a world in which nothing is going on. Three statisticians from Stanford made a method out of it in 2001, the <b>gap statistic</b>. {{gap}}</p>
 <ol><li>Make a cloud <b>without groups</b>, but with the same size, the same variances and the same correlations. (We use a normal distribution for it.)</li>
 <li>Do k-means there, too.</li>
 <li>Compare: $\text{gap}(k) = \log W_{\text{cloud}} - \log W_{\text{real}}$. If the real table has groups, its $W$ falls much faster than the one of the cloud.</li></ol>
@@ -141,18 +141,18 @@ $$\underbrace{\sum_i \lVert x_i - \bar x \rVert^2}_{\text{all}} = \underbrace{\s
 <div data-run="5"></div>
 <div data-ask="13"></div>` },
     { id: 'halves', lens: 'data', title: 'Ask twice', html: R`
-<p>This is not what the boss wants to hear, so he will ask for a second opinion. A good one is repetition. Real things can be found twice. Divide the customers by chance into two halves. Find $k$ centers in each half. Now let both sets of centers sort <b>all</b> customers. Do they agree?</p>
+<p>This is not what the boss wants to hear, so he will ask for a second opinion. A good one is repetition, because real things can be found twice. Divide the customers by chance into two halves, and find $k$ centers in each half. Now let both sets of centers sort <b>all</b> customers. Do they agree?</p>
 <p>To measure it, take all pairs of customers. Both groupings answer for each pair: same group, or not? Count how often they agree, and subtract what chance alone would give. The result is 1 for the same groups and 0 for pure chance (the "adjusted Rand index").</p>
 <div data-run="6"></div>
-<p>Two groups are found again very well: 0.95. So they are real, and the gap was wrong? Look at the next column. In the cloud <b>without</b> groups, the agreement is 0.91! The reason is simple. The cloud is longer in one direction (the size). k-means always cuts across the long axis, in each half at the same place. It finds the same thing twice, and the thing is only the shape of the cloud. Without the second column, we would have believed it.</p>
+<p>Two groups are found again very well, with 0.95. So are they real, and was the gap wrong? Look at the next column. In the cloud <b>without</b> groups, the agreement is 0.91! The reason is simple. The cloud is longer in one direction (the size), and k-means always cuts across the long axis, in each half at the same place. So it finds the same thing twice, but the thing is only the shape of the cloud. Without the second column, we would have believed it.</p>
 <p class="key">Not stable: surely not real. Stable: not yet a proof.</p>
 <div data-ask="14"></div>` },
     { id: 'drill5', lens: 'data', title: 'Practice: how many?', html: '<div data-drills="19-22"></div>' },
     { id: 'trap', lens: 'data', title: '22 standard errors from nothing', html: R`
-<p>An analyst has found two groups in another table. To be sure, he does the test of T11: is the mean of group A different from group B? "The difference is 22 standard errors. Highly significant!" In T11, 3 standard errors were already strong. Everybody is impressed.</p>
+<p>An analyst has found two groups in another table. To be sure, he does the test of T11: is the mean of group A different from group B? "The difference is 22 standard errors. Highly significant!" In T11, 3 standard errors were already strong, so everybody is impressed.</p>
 <p>Do the same with 400 random points:</p>
 <div data-run="7"></div>
-<p>Again 22 standard errors, in 400 of 400 trials. From nothing! What went wrong? The test of T11 asks: "Two groups were made <b>without looking at x</b>. Could the difference in $x$ be luck?" But k-means has made the groups <b>by</b> $x$. It put the high ones here and the low ones there. Of course they are different. It is as if you divide children by height, and then discover with surprise that one group is taller. The formula was calculated correctly, and its condition was broken from the beginning.</p>
+<p>Again there are 22 standard errors, in 400 of 400 trials, and they come from nothing. What went wrong? The test of T11 asks: "Two groups were made <b>without looking at x</b>. Could the difference in $x$ be luck?" But k-means has made the groups <b>by</b> $x$. It put the high ones here and the low ones there, so of course they are different. It is as if you divide children by height, and then discover with surprise that one group is taller. The formula was calculated correctly, but its condition was broken from the beginning.</p>
 <p>Can he save himself with new customers? Lucy Gao, Jacob Bien and Daniela Witten have shown how bad this is, and that a second, fresh data set does <b>not</b> help if you sort it with the same centers. {{gbw}} The new ones are sorted by $x$ as well. They also found a correct test, but it is difficult. For us, a simple rule is enough. Never test groups with the columns that made them. Test them with something that they have <b>not</b> seen: another column, or the future.</p>
 <div data-ask="15"></div>` },
     { id: 'shapes', lens: 'math', title: 'What k-means believes', html: R`
@@ -163,8 +163,8 @@ $$\underbrace{\sum_i \lVert x_i - \bar x \rVert^2}_{\text{all}} = \underbrace{\s
 <div data-ask="16"></div>` },
     { id: 'drill6', lens: 'data', title: 'Practice: from nothing', html: '<div data-drills="23-27"></div>' },
     { id: 'next', lens: 'data', title: 'Ask the next year', html: R`
-<p>So the groups are not real. Are they useless? This is a different question! There is no gap between "small" and "tall" people, and still shops sell S, M and L. We should not ask any more whether the groups are <b>true</b>, but what they are <b>good for</b>.</p>
-<p>A fair judge is something that the groups have not seen. We know what these customers did in the <b>following</b> twelve months. 64% of them came back. Can the groups tell us who?</p>
+<p>So the groups are not real. Are they useless, then? This is a different question. There is no gap between "small" and "tall" people, and still shops sell S, M and L. So we should not ask any more whether the groups are <b>true</b>, but what they are <b>good for</b>.</p>
+<p>A fair judge is something that the groups have not seen. We know what these customers did in the <b>following</b> twelve months, and 64% of them came back. Can the groups tell us who?</p>
 <div data-fig="slices"></div>
 <p>The four groups of k-means are very different: 39%, 50%, 70% and 94% came back. So they do say something, and it would look good in a report. But compare them with something simple: sort all customers by component 1 (size), and cut the line into four equal <b>slices</b>. 34%, 55%, 75%, 92%. With the measure of K3 (how often is a returning customer ranked higher?), k-means has 0.741 and the slices have <b>0.762</b>. And the score itself, without any cut, has 0.775.</p>
 <p>Why does cutting hurt? Two customers on both sides of a border are nearly twins, and the groups say that they are different. Two customers at the ends of one group are very different, and the groups say that they are the same.</p>
@@ -172,9 +172,9 @@ $$\underbrace{\sum_i \lVert x_i - \bar x \rVert^2}_{\text{all}} = \underbrace{\s
 <div data-run="8"></div>
 <div data-ask="17"></div>` },
     { id: 'names', lens: 'sc', title: 'Four letters, not 4,220', html: R`
-<p>And people need groups. Marketing cannot write 4,220 different letters. A warehouse cannot have a rule for each customer. For this purpose, four groups are fine. They need not be natural. You only have to be able to describe them:</p>
+<p>And people need groups. Marketing cannot write 4,220 different letters, and a warehouse cannot have a rule for each customer. For this purpose, four groups are fine. They need not be natural, as long as you are able to describe them:</p>
 <div data-fig="profile"></div>
-<p>925 regulars, 22% of all customers, bring 71% of the money (S3 showed you such a curve). 94% come back. They need a person who calls them, not a discount. The group "many of one thing" is interesting: 23 pieces per line, cheap goods, 12 products. Weddings, perhaps, or market sellers. Offer them a price for whole boxes.</p>
+<p>There are 925 regulars, 22% of all customers, and they bring 71% of the money (S3 showed you such a curve). 94% of them come back. They need a person who calls them, not a discount. The group "many of one thing" is interesting, with 23 pieces per line, cheap goods and 12 products. These may be weddings or market sellers, so offer them a price for whole boxes.</p>
 <p>Companies often use only three columns for this: how long ago, how often, how much. It is called <b>RFM</b> (recency, frequency, monetary value). A team in London did it with this same shop and k-means, one year later. {{rfm}} Our component 1 is nearly the same thing: rest, orders and value have large loadings.</p>
 <p>So how many groups should you make? Now this question has an answer. A group is a drawer for a <b>decision</b>. If you do the same thing for two groups, make them one. If you have three different letters, you need three groups, not the number that a curve has suggested. The number comes from what you want to do, and not from the data.</p>
 <div data-ask="18"></div>
@@ -185,7 +185,7 @@ $$\underbrace{\sum_i \lVert x_i - \bar x \rVert^2}_{\text{all}} = \underbrace{\s
 <div data-essay="0"></div>
 <p>The marketing team says: "If the groups are not real, we stop the project with the four letters."</p>
 <div data-essay="1"></div>
-<p>And a colleague is happy: "I did a PCA of our 30 supplier numbers. The first component explains 98%! So we need only one number to judge a supplier."</p>
+<p>And a colleague is happy: "I did a PCA of our 30 supplier numbers, and the first component explains 98%! So we need only one number to judge a supplier."</p>
 <div data-essay="2"></div>` },
     { id: 'drill7', lens: 'sc', title: 'Practice: groups for decisions', html: '<div data-drills="28-31"></div>' }],
   mine: [[R`Explain it`, R`Explain why k-means always finds groups, also where there are none, and how a cloud without groups helps you to notice it. Use a stick that you cut into three parts.`], [R`Use it`, R`Divide the people or places that you know into three groups for a decision. Are there gaps between the groups, or did you cut a line? What would you do differently for each group?`], [R`Doubt it`, R`An agency shows five types of customers, "highly significant". Say in two sentences why the test proves nothing, and which data could show that the types are useful.`]],

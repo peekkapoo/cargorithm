@@ -28,14 +28,14 @@ Lessons.k6 = { code: 'K6', title: 'Forecasting thousands of items', cpim: 3,
     ['Every Monday', ['monday', 'eyes', 'm5', 'report', 'drill7'], 60, 'You will plan how such a system runs, which 50 products a human should look at, and what the largest competition teaches.']],
   sections: [
     { id: 'lonely', lens: 'data', title: 'Each product for itself', html: R`
-<p>You know the British online shop from S3 and S6. Now you get more of it: 1,000 products, and <b>two</b> years, 104 weeks from December 2009 to December 2011. {{rt2}} Each Monday, the shop orders. Goods need four weeks. So the question is always the same: <b>how many pieces will be sold in the next four weeks?</b></p>
+<p>You know the British online shop from S3 and S6. Now you get more of it, 1,000 products and <b>two</b> years, 104 weeks from December 2009 to December 2011. {{rt2}} Each Monday, the shop orders, and the goods need four weeks. So the question is always the same: <b>how many pieces will be sold in the next four weeks?</b></p>
 <p>In K5, each series had its own model, and the clever ones lost because they had too few numbers to learn from. Perhaps we gave them too little to look at? Now you know regression with many columns (K1) and how to test it (K2). So give each product its own regression: the sales of the next four weeks from the last 1, 2, 4, 8, 13 and 26 weeks, the share of weeks with a sale, and the growth of its family. With the column of ones, there are 9 numbers. After 80 weeks, a product has about 60 examples, and they overlap. We test on the last 24 weeks, six times four weeks.</p>
 ${tab(['', 'WAPE'], [['Smoothing, α = 0.2 (S6)', '<b>51.8%</b>'], ['1,000 own regressions', '159%'], ['The same, with a little ridge (K2)', '80%'], ['The same, with the best ridge', '57%']])}
 <p>A disaster. For 100 pieces sold, the forecasts are wrong by 159! With 9 numbers and 60 noisy examples, each model learns the accidents of its own product. The last lines of the table show what is going on. The more you hold the models back, the better they become. This is a bad sign for a method: it is at its best when it does nearly nothing. And smoothing wins, because it learns only <b>one</b> number, or none.</p>
-<p>So we are stuck between two evils. A simple model cannot see the season or the family. A rich model has too few examples. For a single product, there is no way out. But the shop does not have a single product.</p>
+<p>So we are stuck between two evils. A simple model cannot see the season or the family, and a rich model has too few examples. For a single product, there is no way out. But the shop does not have a single product.</p>
 <div data-ask="0"></div>` },
     { id: 'share', lens: 'math', title: 'One for all', html: R`
-<p>Now something that sounds crazy. Take <b>one</b> regression for all products together. A silk fan, a kitchen cabinet and a Christmas card get the same 9 numbers. Every manager will protest: "But our products are so different!" Look:</p>
+<p>Now comes something that sounds crazy. Take <b>one</b> regression for all products together, so that a silk fan, a kitchen cabinet and a Christmas card get the same 9 numbers. Every manager will protest: "But our products are so different!" Look at the result:</p>
 ${tab(['', 'Numbers to learn', 'Examples for each number', 'WAPE'], [['1,000 own regressions, a little ridge', '9,000', 'about 6', '80%'], ['One regression for all, same ridge', '<b>9</b>', '<b>about 5,900</b>', '<b>54%</b>']])}
 <p>From 80 to 54, with the same columns. Why does it work, although the products are really different?</p>
 <p>In K2 you took an error apart: bias², plus variance, plus noise. The common model has <b>bias</b>: it is not exactly right for any product. The own models have no bias, but an enormous <b>variance</b>. With short and noisy histories, variance is the larger enemy. A rule that is a little wrong for everybody is better than a thousand rules that are right on average and wild in each case. You have seen this trade in the forest of K4.</p>
@@ -44,19 +44,19 @@ ${tab(['', 'Numbers to learn', 'Examples for each number', 'WAPE'], [['1,000 own
 <div data-run="0"></div>
 <div data-ask="1"></div>` },
     { id: 'between', lens: 'math', title: 'Between me and all of us', html: R`
-<p>"Everybody alone" was terrible, and "all the same" was good. Is there something between them that is even better? Give each product its own numbers, but <b>pull</b> them to the common ones. You know this from ridge (K2). There, the pull goes to zero. Here it goes to the common model:</p>
+<p>"Everybody alone" was terrible, and "all the same" was good. Is there something between them that is even better? Give each product its own numbers, but <b>pull</b> them to the common ones. You know this from ridge (K2). There, the pull goes to zero, and here it goes to the common model:</p>
 $$\min_{w_i}\ \sum_t \big(y_{it} - x_{it}^{\mathsf T} w_i\big)^2 + \lambda\,\lVert w_i - w_{\text{all}} \rVert^2$$
 <p>With $\lambda = 0$ every product is alone. With an enormous $\lambda$ everybody gets the common numbers. For the simplest case, a single mean, the solution is very readable. A product with $n$ examples and the own mean $\bar y_i$ gets</p>
 $$\hat y_i = \frac{n}{n + \lambda}\,\bar y_i + \frac{\lambda}{n + \lambda}\,\bar y_{\text{all}}$$
-<p>It is a mixture of two opinions. With few data, you believe the family. With many, you believe the product. This is called [[partial pooling::Each case gets its own estimate, but it is pulled towards the estimate for all. The fewer data it has, the stronger the pull]]. It is how a sensible person judges a new colleague: at first like the others of his profession, and later more and more by what he has done.</p>
+<p>It is a mixture of two opinions. With few data, you believe the family, and with many, you believe the product. This is called [[partial pooling::Each case gets its own estimate, but it is pulled towards the estimate for all. The fewer data it has, the stronger the pull]]. It is how a sensible person judges a new colleague: at first like the others of his profession, and later more and more by what he has done.</p>
 <p>Pull harder and harder with the slider. One curve comes back up at the end, and the other one does not. Before you read on, find out why: to where does each of them pull?</p>
 <div data-fig="pull"></div>
 <p>The ridge pulls to zero, and a model with zeros says "nobody buys anything". The other one pulls to a good model, so even the strongest pull does no harm. For our shop, the stronger the pull to all, the better. The best one is nearly infinite. The products have so much noise that their "own character" cannot be seen in 60 examples. This does not say that they have none. It says that we cannot see it yet. In other companies, the best point is between.</p>
 <div data-ask="2"></div>` },
     { id: 'drill1', lens: 'math', title: 'Practice: alone or together', html: '<div data-drills="0-4"></div>' },
     { id: 'slide', lens: 'tech', title: 'Slide a window over the past', html: R`
-<p>A global model has the data for something richer than nine weights. K4 has shown that trees find bends and combinations by themselves. But trees know nothing about time. They only know tables. How do you make a table from a time series without losing the order that K5 found so precious?</p>
-<p>Stand at a week $t$ in the past, and look in both directions. <b>Back</b> lies all that was known at that time. These are the columns. <b>Forward</b> lie the next four weeks. This is the answer. So the order is not lost. It sits inside each row. Then go one week further, and do the same. Each product gives one example for each week:</p>
+<p>A global model has the data for something richer than nine weights. K4 has shown that trees find bends and combinations by themselves. But trees know nothing about time, because they only know tables. How do you make a table from a time series without losing the order that K5 found so precious?</p>
+<p>Stand at a week $t$ in the past, and look in both directions. <b>Back</b> lies all that was known at that time, and these are the columns. <b>Forward</b> lie the next four weeks, and this is the answer. So the order is not lost, because it sits inside each row. Then go one week further, and do the same. Each product gives one example for each week:</p>
 <div data-fig="slide"></div>
 <p>One line is dangerous, and nearly everybody makes the mistake once. Today is after week 80. Which examples may you use? The one of week 80 has no answer yet. The ones of 77, 78 and 79 also not: their four weeks are not over. <b>The last complete example is from week 76.</b> If you take the others, you teach the model with weeks that it must forecast later. That is a leak (K2), and it is a quiet one. The program does not stop, and the results look better.</p>
 $$t + 4 \le \text{today}$$
@@ -66,13 +66,13 @@ $$t + 4 \le \text{today}$$
     { id: 'known', lens: 'data', title: 'What do you tell the model?', html: R`
 <p>A row needs columns. What do you tell the model about a product and a week? We give it 15 columns, in four groups:</p>
 ${tab(['Group', 'Columns', 'What the model can learn'], [['Its own past', 'Sales of the last 1, 2, 4, 8, 13, 26 and 52 weeks', 'Level and trend, as smoothing does'], ['Its last year', 'The same four weeks one year ago, share of weeks with a sale', 'Its own season, and if it is a slow product'], ['The calendar', 'Week of the year', 'The season of <b>all</b> products'], ['Its relatives', 'Price, age, family, how the family grows now, and how it moved last year', 'What happens to products of this kind']])}
-<p>Each group sounds sensible. This is exactly the moment to be careful, because every column sounds sensible to the person who has invented it. What does each group really bring? Take some away and train again. Use two judges: the error for single products, and the error for the sum of the whole shop.</p>
+<p>Each group sounds sensible. This is exactly the moment to be careful, because every column sounds sensible to the person who has invented it. What does each group really bring? To find out, take some away and train again. Use two judges, the error for single products, and the error for the sum of the whole shop.</p>
 ${tab(['Columns', 'Single products', 'The whole shop'], [['Only the own past', '50.9%', '17.7%'], ['+ last year and calendar', '49.9%', '<b>7.2%</b>'], ['+ price and relatives', '49.9%', '7.2%']])}
 <p>Read this carefully, first down the left column and then down the right one. For single products, the calendar hardly helps: one point. For the whole shop, the error falls to less than half. The same column, the same model, and two judges who disagree completely about its value. Part 4 explains this strange difference. And the relatives, for which we had such a nice reason, bring almost nothing here. Do not add columns because they sound clever. Measure.</p>
 <div data-ask="4"></div>` },
     { id: 'size', lens: 'math', title: 'Large and small in one table', html: R`
 <p>There is a problem that a single product never had. The glider with aircraft of the Second World War sells 1,000 pieces a week. The blue kitchen cabinet sells one in a month. In one table, 1,000 and 0.3 stand side by side. What should a tree cut there? If it asks "more than 200 last week?", it has learned something about gliders, and nothing about cabinets.</p>
-<p>We want them to learn from each other. So divide everything by the usual size of the product, its <b>scale</b>: half from the last 8 weeks, half from the last 26, plus 0.5, so that it is never zero. Then "1.4" means for both: 40% more than usual. Now an example of the glider can teach something about the cabinet. After the forecast, multiply back.</p>
+<p>We want them to learn from each other. So divide everything by the usual size of the product, its <b>scale</b>. It is half from the last 8 weeks and half from the last 26, plus 0.5, so that it is never zero. Then "1.4" means the same for both, 40% more than usual, and an example of the glider can teach something about the cabinet. After the forecast, multiply back.</p>
 $$x = \frac{\text{pieces per week}}{\text{scale}}, \qquad y = \frac{\text{pieces in the next four weeks}}{4 \cdot \text{scale}}, \qquad \text{forecast} = \hat y \cdot 4 \cdot \text{scale}$$
 <p>This solves one problem and makes another. Now a mistake of 0.1 counts the same for both, and for the shop, 0.1 of a glider is 100 pieces. So give each example a <b>weight</b>: its scale. Then the model takes care of what costs money. You have divided to make them comparable, and you multiply to make them important again.</p>
 <p>There is one more reason for the ratio. In K4 you learned that a tree cannot say more than it has seen. The ratio repairs this: a product that grows from 100 to 300 stays near 1.</p>
@@ -81,49 +81,49 @@ $$x = \frac{\text{pieces per week}}{\text{scale}}, \qquad y = \frac{\text{pieces
     { id: 'drill2', lens: 'data', title: 'Practice: windows and scales', html: '<div data-drills="5-9"></div>' },
     { id: 'count', lens: 'math', title: 'A loss for things that you count', html: R`
 <p>The rows and columns are ready. Now say what a good answer is. Which mistake should the model make small? The usual choice, squared errors (K1), punishes a miss of 100 pieces as if it were 10,000 small ones. One Christmas order of 5,000 fans then rules the whole training. We need something calmer. But it must still aim at the mean, because K5 has shown what happens if it does not.</p>
-<p>Think of K3. There, we asked: which model makes the data least surprising? Do it again, with the distribution for counts: Poisson (T6). The chance of $y$ pieces, if $\mu$ are expected, is $\frac{\mu^y e^{-\mu}}{y!}$. Take minus the logarithm, and drop the part without $\mu$:</p>
+<p>Think of K3. There, we asked which model makes the data least surprising. Do it again, with the distribution for counts, Poisson (T6). The chance of $y$ pieces, if $\mu$ are expected, is $\frac{\mu^y e^{-\mu}}{y!}$. Take minus the logarithm, and drop the part without $\mu$:</p>
 $$\text{loss} = \mu - y \ln \mu$$
-<p>Where is it smallest? The derivative is $1 - \frac{y}{\mu}$. It is zero for $\mu = y$. And over many examples: for the <b>mean</b> of all $y$. Good, no lie wins.</p>
+<p>Where is it smallest? The derivative is $1 - \frac{y}{\mu}$, and it is zero for $\mu = y$. Over many examples, it is smallest for the <b>mean</b> of all $y$. So here, too, nobody can win by lying.</p>
 <p>A forecast of pieces can never be negative. In K3 a chance had two walls, and we went to the log-odds. Here there is only one wall, at zero, so the logarithm is enough. Let the trees add up there, $\mu = e^F$. Now the wish of each example (K4), against the slope for $F$:</p>
 $$-\frac{\partial}{\partial F}\big(e^F - yF\big) = y - e^F = \boxed{\,y - \mu\,}$$
-<p><b>Happened minus said.</b> For the third time! Squared error, chance, count: always the same wish. It is no accident. Each time we asked for the least surprising world, and each time we let the sum live in the place without walls. Only the bend is different: here it is $\mu$. So a leaf moves by $\frac{\sum (y - \mu)}{\sum \mu}$. You could change your twelve lines of K4 in one minute.</p>
+<p>It is <b>happened minus said</b>, for the third time. With squared error, chance and count, it is always the same wish. This is no accident. Each time we asked for the least surprising world, and each time we let the sum live in the place without walls. Only the bend is different, and here it is $\mu$. So a leaf moves by $\frac{\sum (y - \mu)}{\sum \mu}$. You could change your twelve lines of K4 in one minute.</p>
 <div data-ask="6"></div>` },
     { id: 'judge', lens: 'data', title: 'The judge who chooses the wrong winner', html: R`
 <p>Does this choice matter in practice, or is it only elegant? Let three models compete. They are equal, except for the loss that they learn with:</p>
 ${tab(['Learned with', 'WAPE', 'All forecasts together'], [['Squared error', '52.1%', '1% too low'], ['Poisson', '49.9%', '5% too low'], ['Absolute error', '<b>49.1%</b>', '<b>25% too low</b>']])}
-<p>The WAPE says: take the absolute error. It is the best of the three, in the measure that most companies use. And if you do, your shop orders <b>a quarter too little</b>. Every month.</p>
-<p>You know why (S6, K5). The sales of a small product jump: 2, 0, 3, 1, 40, 0. The absolute error loves the median: 1.5. The mean is 7.7. If you are only judged by the absolute error, the best answer is far too low, for each product, always in the same direction. In the sum, nothing cancels.</p>
+<p>The WAPE says that you should take the absolute error, because it is the best of the three in the measure that most companies use. But if you do, your shop orders <b>a quarter too little</b>, every month.</p>
+<p>You know the reason (S6, K5). The sales of a small product jump, for example 2, 0, 3, 1, 40, 0. The absolute error loves the median, 1.5, while the mean is 7.7. So if you are only judged by the absolute error, the best answer is far too low, for each product, and always in the same direction. In the sum, nothing cancels.</p>
 <p>Be the forecaster yourself. First make the absolute error as small as you can. Then read how many pieces you have ordered, and how many the customers want.</p>
 <div data-fig="judge"></div>
-<p>Nobody has cheated here. The model has done exactly what it was asked to do. This is the danger of learning machines. They do not misunderstand us, they take us literally.</p>
+<p>Nobody has cheated here, because the model has done exactly what it was asked to do. This is the danger of learning machines. They do not misunderstand us, they take us literally.</p>
 <p class="key">Never choose between forecasts with the WAPE alone. Look at the bias next to it. A low WAPE with a large bias is a trick, and not a forecast.</p>
 <div data-run="2"></div>
 <div data-ask="7"></div>` },
     { id: 'teach', lens: 'tech', title: 'Train it', html: R`
 <p>Everything is ready: 52,737 examples, 15 columns, answers as ratios, weights, the Poisson loss, and LightGBM from K4. 300 small trees with a learning rate of 0.03. It takes a few seconds, for all 1,000 products together. A thousand ARIMA models with 190 tries each would need more.</p>
-<p>Many people would begin only now, with the question of the best settings. How much is there to win? We tried 1,000 deep trees with 63 leaves: 50.1%. Other random numbers: 49.8% and 49.9%. It does not matter much. Look back at where the large steps came from. From 159 to 54 by <b>one model for all</b>. From 18 to 7 for the whole shop by the right columns. From orders that are a quarter too low to 5% by the right loss. None of these was a knob. Each of them was a thought about the problem. Think first, turn knobs last.</p>
+<p>Many people would begin only now, with the question of the best settings. How much is there to win? We tried 1,000 deep trees with 63 leaves, and got 50.1%. Other random numbers gave 49.8% and 49.9%. So it does not matter much. Look back at where the large steps came from. <b>One model for all</b> brought the error from 159 to 54. The right columns brought it from 18 to 7 for the whole shop. The right loss brought the orders from a quarter too low to 5%. None of these was a knob. Each of them was a thought about the problem. So think first, and turn knobs last.</p>
 <div data-run="3"></div>
 <div data-ask="8"></div>` },
     { id: 'drill3', lens: 'math', title: 'Practice: counts and judges', html: '<div data-drills="10-14"></div>' },
     { id: 'race', lens: 'data', title: 'Six tests', html: R`
 <p>Now the test, and it must be like life. Six times, we stand at a Monday of 2011 and forecast four weeks. The model learns again each time, with all that is known at that moment.</p>
 ${tab(['Single products', 'WAPE', 'Bias'], [['The last four weeks again', '55.2%', '−11%'], ['Mean of 8 weeks', '53.4%', '−14%'], ['One line for all', '53.6%', '−12%'], ['Smoothing', '51.8%', '−14%'], ['One set of trees for all', '<b>49.9%</b>', '<b>−5%</b>'], ['Mean of smoothing and trees', '49.7%', '−9%']])}
-<p>Trees win. 49.9 against 51.8, better in five of six tests. But honestly: is this worth the work? Two points! You learned many things in five lessons, and you win 4% against a formula from the 1950s. Many projects are stopped here. "Artificial intelligence brings nothing."</p>
+<p>Trees win, with 49.9 against 51.8, and they are better in five of six tests. But honestly, is this worth the work? You learned many things in five lessons, and you win two points, or 4%, against a formula from the 1950s. Many projects are stopped here, because "artificial intelligence brings nothing."</p>
 <p>Look at the sums before you agree. For each test, add up the forecasts of all 1,000 products and compare them with what the shop really sold:</p>
 <div data-fig="six"></div>
-<p>Look at the test that starts on 12 September. Smoothing says 127,000, because August was calm. The truth is 190,000: the shops of England order for Christmas. Switch to the trees. They say <b>183,000</b>. They have seen one autumn before, with 1,000 products, and they remember it. Smoothing cannot remember anything. It only follows, some weeks behind.</p>
+<p>Look at the test that starts on 12 September. Smoothing says 127,000, because August was calm. The truth is 190,000, because the shops of England order for Christmas. Switch to the trees. They say <b>183,000</b>. They have seen one autumn before, with 1,000 products, and they remember it. Smoothing cannot remember anything. It only follows, some weeks behind.</p>
 <p>So the same two sets of forecasts, which differ by 4%, tell two completely different stories about September. How is this possible?</p>
 <div data-run="4"></div>
 <div data-ask="9"></div>` },
     { id: 'top', lens: 'math', title: 'Why the win hides', html: R`
 <p>Measure the same forecasts at three heights:</p>
 <div data-fig="levels"></div>
-<p>For single products, the trees are 4% better. For the whole shop, their error is <b>less than half</b>. And it is the same forecast! Nothing was calculated anew, only added up.</p>
+<p>For single products, the trees are 4% better. For the whole shop, their error is <b>less than half</b>. And it is the same forecast, for nothing was calculated anew, only added up.</p>
 <p>To understand it, take one error apart. Write the error of product $i$ as $e_i = b + n_i$. $n_i$ is its own noise, $b$ is a mistake that all products share: "autumn is coming, and I do not know it". For one product, $n_i$ is huge and hides $b$. Now add up $N$ products (T5):</p>
 $$\text{Var}\Big(\sum_i n_i\Big) = N\sigma^2 \ \text{ grows like } N, \text{ but } \Big(\sum_i b\Big)^2 = N^2 b^2 \ \text{ grows like } N^2$$
 <p>Take small numbers. Each product has its own noise of 20 and a common mistake of only 2. For one product you see nothing but noise. For 100 products, the noise of the sum is $20 \cdot \sqrt{100} = 200$, and the common mistake is $2 \cdot 100 = 200$: equally large. For 1,000 products it is 632 against 2,000. A mistake that nobody could see in a single product now rules the whole shop.</p>
-<p>You have met this wave before. In S18, it was a tiny correlation that made November too large for the warehouse. In the sum, the own noise cancels, and the <b>common</b> mistake remains alone. The trees have hardly less noise, because nobody can forecast noise. They have a smaller common mistake. This is only visible from above.</p>
-<p>And who stands above? The people who plan trucks, workers, warehouse space and money. They do not care about one silk fan. They care about 60,000 pieces that nobody expected.</p>
+<p>You have met this wave before. In S18, it was a tiny correlation that made November too large for the warehouse. In the sum, each product's own noise cancels, and the <b>common</b> mistake remains alone. The trees have hardly less noise, because nobody can forecast noise, but they have a smaller common mistake. And this is only visible from above.</p>
+<p>And who stands above? It is the people who plan trucks, workers, warehouse space and money. They do not care about one silk fan, but they care about 60,000 pieces that nobody expected.</p>
 <div data-ask="10"></div>` },
     { id: 'who', lens: 'data', title: 'Better for whom?', html: R`
 <p>There is a third way to look at the same forecasts, and it is a little uncomfortable. Cut the 1,000 products into groups, and look at the error again:</p>
@@ -135,13 +135,13 @@ ${tab(['Products', 'Smoothing', 'Trees'], [['Fewer than 5 pieces a week', '<b>88
     { id: 'three', lens: 'sc', title: 'Three planners, three truths', html: R`
 <p>We have looked at sums from different heights. In a company, the heights are people, and each of them makes a forecast of his own. The buyer forecasts each product. The manager of the family "lights" forecasts all lights. The finance department forecasts the whole company. Three meetings later, somebody adds up (numbers invented):</p>
 ${tab(['', 'Forecast'], [['Finance: whole company', '<b>100</b>'], ['Lights', '45'], ['Paper', '65'], ['Lights + paper', '<b>110</b>']])}
-<p>100 is not 110. Who is right? Finance orders money for 100. The warehouse gets goods for 110. In August they notice it.</p>
+<p>100 is not 110, so who is right? Finance orders money for 100, while the warehouse gets goods for 110. In August they notice it.</p>
 <p>Forecasts that add up are called [[coherent::The forecasts of the parts add up exactly to the forecast of the whole]]. The truth is always coherent. Forecasts that were made apart from each other never are, even if each one is as good as possible. So the gap of 10 is nobody's fault, and it is still not allowed to stay.</p>
 <p>The quick solution is that the strongest person wins. But look at what each one knows. Finance looks at a calm line and sees the season clearly. The buyer sees that a new lamp starts well. Both know something. If you let one of them win, you throw the knowledge of the other away. First we look at the two old ways, which do just this, and then for a better one.</p>
 <div data-ask="12"></div>` },
     { id: 'up', lens: 'math', title: 'From the bottom', html: R`
-<p>The first way: forecast only the single products, and <b>add up</b>. This is called [[bottom-up::Forecast the smallest units and add them up]]. It is coherent by construction. Nothing is lost, each product keeps its own story, and nobody has to negotiate.</p>
-<p>What does it cost? You can answer with the formula of the last part. If the errors are independent, they cancel, and the sum is excellent. But if all products share a mistake, it adds up. For our shop with smoothing, bottom-up is 16.7% wrong at the top. With trees, 7.2%. So the question is not whether the forecasts at the bottom are exact. They never are. The question is whether they are wrong in the same direction.</p>
+<p>The first way is to forecast only the single products, and to <b>add them up</b>. This is called [[bottom-up::Forecast the smallest units and add them up]]. It is coherent by construction. Nothing is lost, each product keeps its own story, and nobody has to negotiate.</p>
+<p>What does it cost? You can answer with the formula of the last part. If the errors are independent, they cancel, and the sum is excellent. But if all products share a mistake, it adds up. For our shop with smoothing, bottom-up is 16.7% wrong at the top, and with trees 7.2%. So the question is not whether the forecasts at the bottom are exact, because they never are. The question is whether they are wrong in the same direction.</p>
 <p class="key">Bottom-up is good if the bottom is unbiased.</p>
 <div data-run="5"></div>
 <div data-ask="13"></div>` },
@@ -156,15 +156,15 @@ ${tab(['', 'Whole', 'Families', 'Products'], [['From the bottom (trees)', '7.2%'
 <p>Bottom-up is bad if all share a mistake, and top-down is always bad at the bottom. Is there a way in which everybody gives a little? Back to the planners: finance 100, lights 45, paper 65. The parts are 10 too high, or the whole is 10 too low, or a bit of both. How do you divide these 10?</p>
 <p>A fair judge would ask how reliable each one is. In the past, the errors had these variances: total 16, lights 4, paper 20. We look for new numbers $T, A, B$ with $T = A + B$, as near as possible to the old ones, and a step costs more if the forecast was good:</p>
 $$\min\ \frac{(T - 100)^2}{16} + \frac{(A - 45)^2}{4} + \frac{(B - 65)^2}{20} \quad \text{with } A + B - T = 0$$
-<p>A rule with an equals sign: use a price $\mu$ (T15). The derivatives give $\frac{2(A-45)}{4} = -\mu$, $\frac{2(B-65)}{20} = -\mu$ and $\frac{2(T-100)}{16} = +\mu$. So <b>each number moves in proportion to its variance</b>. Together they must move by the 10. The sum of all variances is 40:</p>
+<p>This is a rule with an equals sign, so use a price $\mu$ (T15). The derivatives give $\frac{2(A-45)}{4} = -\mu$, $\frac{2(B-65)}{20} = -\mu$ and $\frac{2(T-100)}{16} = +\mu$. So <b>each number moves in proportion to its variance</b>. Together they must move by the 10, and the sum of all variances is 40. So</p>
 $$\boxed{\ \text{each one moves by} \quad \text{gap} \cdot \frac{\text{its variance}}{\text{sum of all variances}}\ }$$
 ${tab(['', 'Before', 'Variance', 'Moves by', 'After'], [['Total', 100, 16, '+4', '<b>104</b>'], ['Lights', 45, 4, '−1', '<b>44</b>'], ['Paper', 65, 20, '−5', '<b>60</b>']])}
-<p>And $44 + 60 = 104$. The manager of lights was good in the past, so he hardly moves. Who has often been wrong must give more. This is called [[reconciliation::Change separate forecasts as little as possible, so that they add up. Good forecasts are changed less]].</p>
+<p>Check it: $44 + 60 = 104$. The manager of lights was good in the past, so he hardly moves, while the one who has often been wrong must give more. This is called [[reconciliation::Change separate forecasts as little as possible, so that they add up. Good forecasts are changed less]].</p>
 <p>Test the formula at its ends. If finance were never wrong, its variance is 0, it does not move at all, and the parts carry the whole 10. If nobody knows who is good, take equal variances, and each one moves by a third. So the usual order "fit your numbers to finance" is a special case of this formula. It is right only if finance makes no mistakes.</p>
 <div data-fig="agree"></div>
 <div data-ask="15"></div>` },
     { id: 'shadow', lens: 'math', title: 'It was a shadow all the time', html: R`
-<p>Three numbers can be done by hand. And 1,000 products in 8 families? Write it with vectors (T12), and something familiar appears. All 1,009 forecasts stand in one long arrow $\hat y$. The coherent ones are not everywhere in this space. If you know the 1,000 products $b$, all others follow:</p>
+<p>Three numbers can be done by hand. But what about 1,000 products in 8 families? Write it with vectors (T12), and something familiar appears. All 1,009 forecasts stand in one long arrow $\hat y$. The coherent ones are not everywhere in this space. If you know the 1,000 products $b$, all others follow:</p>
 $$y = S\,b$$
 <p>$S$ is a table of zeros and ones: row "whole shop" has only ones, row "lights" has ones for the lights, and below stands one row for each product. For our small example:</p>
 $$\begin{pmatrix} T \\ A \\ B \end{pmatrix} = \begin{pmatrix} 1 & 1 \\ 1 & 0 \\ 0 & 1 \end{pmatrix} \begin{pmatrix} A \\ B \end{pmatrix}$$
@@ -182,9 +182,9 @@ $$\tilde y = S\,\big(S^{\mathsf T} W^{-1} S\big)^{-1} S^{\mathsf T} W^{-1}\,\hat
 <div data-run="7"></div>
 <div data-ask="17"></div>` },
     { id: 'here', lens: 'data', title: 'And in our shop?', html: R`
-<p>So we make them agree in the shop as well. For the whole and for the families we take a separate forecast: the last 8 weeks, multiplied with the growth of the same weeks last year. For the products, the trees. What do you expect after Australia?</p>
+<p>So let us make them agree in the shop as well. For the whole and for the families we take a separate forecast, the last 8 weeks multiplied with the growth of the same weeks last year. For the products we take the trees. What do you expect after Australia?</p>
 ${tab(['', 'Whole', 'Families', 'Products'], [['Separate forecasts', '13.3%', '21.6%', '49.9%'], ['Trees, from the bottom', '<b>7.2%</b>', '<b>12.9%</b>', '<b>49.9%</b>'], ['Agreed, by variance', '7.6%', '14.1%', '51.8%']])}
-<p>It does <b>not</b> help. It makes the products worse. Is the theorem wrong? Look at the first line, at the whole. In Australia, the total was the best forecaster, and it had something to teach. Here, the sum of the trees is already better than the separate forecast at the top. The trees see the season of all products, because they have learned from all of them together. If you mix good wine with bad wine, you get less good wine.</p>
+<p>It does <b>not</b> help, and it even makes the products worse. Is the theorem wrong? Look at the first line, at the whole. In Australia, the total was the best forecaster, so it had something to teach. Here, the sum of the trees is already better than the separate forecast at the top. The trees see the season of all products, because they have learned from all of them together. If you mix good wine with bad wine, you get less good wine.</p>
 <p>So the rule: agreement is worth something if different levels <b>know different things</b>. When finance knows about a new large customer, or the family manager about a promotion, this knowledge must come in, and then this formula spreads it fairly. But it cannot make knowledge from nothing.</p>
 <div data-ask="18"></div>` },
     { id: 'drill6', lens: 'math', title: 'Practice: make them agree', html: '<div data-drills="23-27"></div>' },
@@ -197,29 +197,29 @@ ${tab(['', 'Whole', 'Families', 'Products'], [['Separate forecasts', '13.3%', '2
 <li><b>Measure</b> the forecast of four weeks ago: error, bias, at three heights.</li>
 <li><b>Order.</b></li></ol>
 <p>Which step is the most dangerous? The second one, because it fails silently. If the columns are calculated in one way for learning and in another way on Monday, nothing stops. The forecasts are only a little worse, and nobody knows why.</p>
-<p>How often must the model learn again? We trained it once in June and used it until December: 50.2%. Trained again every four weeks: 49.9%. So once a month is more than enough. Checking the data every Monday is much more important than training every Monday.</p>
+<p>How often must the model learn again? We trained it once in June and used it until December, with 50.2%. Trained again every four weeks, it has 49.9%. So once a month is more than enough. Checking the data every Monday is much more important than training every Monday.</p>
 <p>And keep smoothing alive in the background. It has lost the race, and it is your spare wheel. If the model fails at seven o'clock, the shop still orders at eight.</p>
 <div data-ask="19"></div>` },
     { id: 'eyes', lens: 'sc', title: 'Fifty products for human eyes', html: R`
-<p>Step four said "show it to a human". Nobody can look at 1,000 forecasts. But everybody can look at 50. Which ones?</p>
+<p>Step four said "show it to a human". Nobody can look at 1,000 forecasts, but everybody can look at 50. Which ones should these be?</p>
 <p>Not the ones with the largest error in percent. A cabinet that sells 1 and not 0 is infinitely wrong, and nobody cares. Take <b>pieces times price</b>: where do trees and smoothing disagree by the most money? Two methods that think in different ways disagree when something unusual happens, and this is the place for a human. In the week of 7 November, 50 of the 1,000 products hold 38% of all disagreement. On top of the list:</p>
 ${tab(['Product', 'Smoothing', 'Trees', 'Really sold'], [['Vintage blue kitchen cabinet, 295 pounds', '0', '5', '0'], ['Paper chain kit, vintage Christmas', '1,517', '2,064', '<b>3,514</b>'], ['Hot water bottle "tea and sympathy"', '776', '1,030', '<b>1,777</b>'], ['Doormat "keep calm and come in"', '879', '979', '637']])}
 <p>Look at the list like a buyer. The cabinet costs 295 pounds: do not order five because of a formula. The paper chain sold like this last year as well, and it is a cold autumn: hot water bottles! A human sees in one second what no model knows, because he knows what a hot water bottle is <b>for</b>. And you know from S6 how people should correct: seldom, with a reason, and with a record.</p>
 <div data-run="8"></div>
 <div data-ask="20"></div>` },
     { id: 'm5', lens: 'sc', title: 'What the largest competition teaches', html: R`
-<p>We have learned from one gift shop. Is it typical? In S6 you read about the M5 competition: 42,840 series of Walmart, 5,507 teams. The winner was 22% better than the best simple benchmark. At that time it was only a result. Now you can understand <b>how</b>. {{m5,fwt}}</p>
+<p>We have learned from one gift shop. Is it typical? In S6 you read about the M5 competition, with 42,840 series of Walmart and 5,507 teams. The winner was 22% better than the best simple benchmark. At that time it was only a result, but now you can understand <b>how</b> it was possible. {{m5,fwt}}</p>
 <p>The best teams trained few models on thousands of products together, and not one for each. These were <b>global models</b>. Most of them used <b>trees</b> with gradient boosting, mainly LightGBM. Researchers of Amazon wrote that this surprised them, because they had expected neural networks. The winner taught them with <b>a loss for counts</b>, a relative of the Poisson loss. He took the <b>mean</b> of several models that saw the data in different groups: by store, by department. And things that are known in advance, such as <b>prices and holidays</b>, were given as columns.</p>
 <p>You have used all five in this lesson, except that we had no holidays. And a sixth one from the same paper: the win was large at the top and small at the bottom. For single products in single stores, it was only a few percent. You found the same with 1,000 products of a gift shop, and you can prove why.</p>
 <p>Why were they 22% better, and we only 4% at the product level? They had five years, 3,049 products in ten stores, prices and holidays. And their judge looked at all 12 heights at once.</p>
 <div data-ask="21"></div>` },
     { id: 'report', lens: 'sc', title: 'Three letters', html: R`
-<p>Three letters, and three numbers that are correct: 4%, 49.1% and 115,000. What does each of them hide?</p>
-<p>The managing director has read your report: "Only 4% better than smoothing? I stop the project."</p>
+<p>You get three letters with three numbers that are correct: 4%, 49.1% and 115,000. What does each of them hide?</p>
+<p>The managing director has read your report: "Only 4% better than smoothing? Then I stop the project."</p>
 <div data-essay="0"></div>
-<p>A colleague is proud: "I changed the loss to the absolute error. The WAPE is now 49.1%, and yours has 49.9%. We should take my model."</p>
+<p>A colleague is proud: "I changed the loss to the absolute error. The WAPE is now 49.1%, while yours has 49.9%. So we should take my model."</p>
 <div data-essay="1"></div>
-<p>Finance forecasts 100,000 pieces for next month, your products add up to 115,000. The boss says: "Make your numbers fit to finance until noon."</p>
+<p>Finance forecasts 100,000 pieces for next month, but your products add up to 115,000. The boss says: "Make your numbers fit to finance until noon."</p>
 <div data-essay="2"></div>` },
     { id: 'drill7', lens: 'sc', title: 'Practice: a Monday', html: '<div data-drills="28-31"></div>' }],
   mine: [[R`Explain it`, R`Explain why one common model for 1,000 different products can be better than 1,000 own ones, although it is not exactly right for any of them. Use the words "accidents" and "rule".`], [R`Use it`, R`Think of two people who give you different numbers for the same thing, such as the time that a trip takes. How good was each of them in the past? Divide the difference between them by the rule of this lesson.`], [R`Doubt it`, R`A new forecast is 4% better for single products. Before you say "not worth it", at which height and in which unit do you look, and what could you find there?`]],
