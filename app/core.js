@@ -18,6 +18,8 @@ const Save = (() => { let d = {}, doc = null, shared = null, timer = 0; try { d 
   return { get: (k, v = null) => d[k] ? d[k][0] : v, set(k, v) { d[k] = [v, Date.now()]; if (STUDY.test(k)) d['log.' + ymd(new Date())] = [1, Date.now()]; local(); push(); },
     /* Days with study: the log, and for older progress the time at which each entry was saved. */
     dates: () => new Set(Object.keys(d).flatMap(k => k.startsWith('log.') ? [k.slice(4)] : STUDY.test(k) && d[k][1] > 1e12 ? [ymd(new Date(d[k][1]))] : [])), keys: p => Object.keys(d).filter(k => k.startsWith(p)),
+    /* For each day, how often each subject was touched: { '2026-12-30': { S: 4, T: 1 } }. */
+    subjects: () => { const o = {}; for (const [k, v] of Object.entries(d)) { const l = k.split(/[.-]/)[1], c = STUDY.test(k) && v[1] > 1e12 && /^[a-z]\d+$/.test(l || '') && l[0].toUpperCase(); if (c) { const y = o[ymd(new Date(v[1]))] ??= {}; y[c] = (y[c] || 0) + 1; } } return o; },
     /* The whole progress as text, and back again. As between two devices, the newer entry wins, so loading an old file loses nothing. */
     file: () => JSON.stringify({ app: 'cargorithm', made: new Date().toISOString(), entries: d }),
     load(t) { let o; try { o = JSON.parse(t); } catch { return null; } if (o?.app !== 'cargorithm' || typeof o.entries !== 'object' || !o.entries) return null; let n = 0; for (const [k, v] of Object.entries(o.entries)) if (/^[a-z]+(\.[\w-]+)*$/.test(k) && Array.isArray(v) && v.length === 2 && Number.isFinite(v[1]) && v[1] < Date.now() + 864e5 && (!d[k] || v[1] > d[k][1])) { d[k] = v; n++; } if (n) { local(); push(); } return n; },
