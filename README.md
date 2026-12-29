@@ -2,7 +2,7 @@
 
 <h1 align="center">Cargorithm</h1>
 
-<p align="center">Cargo + algorithm. An interactive self-study course<br>from basic algebra to operations research and data science for supply chains.</p>
+<p align="center"><b>Learn the math that moves cargo.</b><br>An interactive self-study course, from basic algebra to operations research and data science for supply chains.</p>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/home-dark.png">
