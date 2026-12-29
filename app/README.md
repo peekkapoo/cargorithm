@@ -8,7 +8,9 @@ The program around the lessons. It is plain JavaScript without a framework and w
 | `motion.js` | How figures appear, change and play, the step-by-step player, keyboard answers |
 | `model.js` | The mathematics behind the figures of the first stages. It draws nothing |
 | `lesson.js` | The lesson page: one part at a time, contents list, progress, feedback, "Make it yours" |
-| `home.js` | The pages Today and Path, with the yard of containers |
+| `live.js` | The four live models of the first page: points in WebGL, lines on a second canvas. Without WebGL it draws fewer points |
+| `landing.js` | The first page for a new reader, and the scroll example of the lamp shop |
+| `home.js` | Today for a reader who has begun, Path, and the yard of containers |
 | `pages.js` | Entry test, review, the notebook, the personal menu, and the router |
 | `study.js` | The page Practice with the ten-minute mix, and My results |
 | `exam.js` | The exam of each stage, and the portfolio with its export |

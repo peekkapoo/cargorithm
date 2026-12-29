@@ -6,10 +6,10 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/home-dark.png">
-  <img src="docs/images/home.png" alt="The page Today: the next lesson on a black tile, and a yard of 75 containers that fills up while you learn">
+  <img src="docs/images/home.png" alt="The first page: the slogan, and a delivery route that the computer shortens step by step">
 </picture>
 
-<p align="center"><sub>The pictures show an example of progress.</sub></p>
+<p align="center"><sub>The routes are calculated live, so they look different on every visit. The practice picture shows an example of progress.</sub></p>
 
 The course has **67 lessons and 8 projects in eight stages**. Each lesson starts from a real question, derives the idea by hand, shows where it stops being true, and ends with practice. Python and SQL run inside the page, so nothing has to be installed.
 
@@ -45,11 +45,11 @@ The list of every lesson, with a link to its file: [lessons/README.md](lessons/R
 
 | Page | What it is for |
 |---|---|
-| **Today** | The lesson to go on with, your last 28 days, and the yard: one container for each lesson, filled as far as you have read. Point at one to see what it needs and what it makes possible |
+| **Today** | Before the first lesson: what the course is for, how a lesson works and where to begin. After it: the lesson to go on with, your last 28 days and what is due for review. At the top, four models run live: a delivery route, gradient descent, the simplex method and a demand simulation |
 | **Path** | All eight stages with their lessons, the exam of each stage and the entry test |
 | **Practice** | 2,021 kinds of problems with new numbers each time, a ten-minute mix of eight problems, your mistakes, and free Python and SQL |
 | **Handbook** | 614 terms, 479 formulas with examples and 391 sources, with one search |
-| **Person button** | My results, the portfolio of your projects, the notebook, and a copy of your progress as a file |
+| **Person button** | My results with the yard (one container for each lesson; point at one to see what it needs and what it makes possible), the portfolio of your projects, the notebook, and a copy of your progress as a file |
 
 ![The page Practice: the ten-minute mix and the lessons to choose from](docs/images/practice.png)
 
