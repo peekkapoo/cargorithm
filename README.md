@@ -6,7 +6,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/home-dark.png">
-  <img src="docs/images/home.png" alt="The first page: the slogan, and a delivery route that the computer shortens step by step">
+  <img src="docs/images/home.png" alt="The first page: the slogan, and a small city in which the computer shortens the route of a delivery truck">
 </picture>
 
 <p align="center"><sub>The routes are calculated live, so they look different on every visit. The practice picture shows an example of progress.</sub></p>
@@ -45,7 +45,7 @@ The list of every lesson, with a link to its file: [lessons/README.md](lessons/R
 
 | Page | What it is for |
 |---|---|
-| **Today** | Before the first lesson: what the course is for, how a lesson works and where to begin. After it: the lesson to go on with, your last 28 days and what is due for review. At the top, four models run live: a delivery route, gradient descent, the simplex method and a demand simulation |
+| **Today** | Before the first lesson: what the course is for, how a lesson works and where to begin. After it: the lesson to go on with, your last 28 days and what is due for review. At the top, four small worlds in 3D run real calculations: a truck route, the place of a warehouse, the load of a container, and the bread of a bakery |
 | **Path** | All eight stages with their lessons, the exam of each stage and the entry test |
 | **Practice** | 2,021 kinds of problems with new numbers each time, a ten-minute mix of eight problems, your mistakes, and free Python and SQL |
 | **Handbook** | 614 terms, 479 formulas with examples and 391 sources, with one search |
@@ -95,7 +95,7 @@ cargorithm/
 │   └── generated/       index files made by a tool, never edited by hand
 ├── py/              Python in the browser (Pyodide and packages)
 ├── sql/             SQLite in the browser, with 46,431 real order lines
-├── lib/             KaTeX for formulas, and the fonts
+├── lib/             KaTeX for formulas, three.js for the 3D models, and the fonts
 ├── tools/           scripts that make the index and prepare the data
 └── docs/            how a lesson is written, and the pictures of this page
 ```
@@ -142,4 +142,5 @@ CPIM 9.0 is used only as an outline of topics. The questions were written for th
 | [scikit-learn](https://scikit-learn.org) 1.6, [LightGBM](https://lightgbm.readthedocs.io) 4.5 | `py/learn/` | see `LICENSES.txt` there |
 | [sql.js](https://github.com/sql-js/sql.js) 1.17.0 with SQLite | `sql/` | MIT, see `sql/LICENSE.txt` |
 | [KaTeX](https://katex.org) | `lib/` | MIT |
+| [three.js](https://threejs.org) r180 | `lib/three/` | MIT, see `LICENSE.txt` there |
 | [Funnel Sans and Funnel Display](https://github.com/Dicotype/Funnel) | `lib/fonts/` | SIL Open Font License 1.1, see `OFL.txt` there |
