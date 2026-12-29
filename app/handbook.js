@@ -273,7 +273,7 @@ const R_ = String.raw, Formulas = [
     ['Control limits for means', R_`\bar{\bar x} \pm 3\hat\sigma/\sqrt n`, 'Has the process changed?', '$n$: parts in a sample', '74.0012 ± 0.0131', 's14-five'],
     ['Time until the alarm', R_`ARL = 1/p`, 'How long does a change stay unseen?', '$p$: chance of a signal in each sample', 'No change: 1/0.0027 = 370', 's14-alarm'],
     ['CUSUM', R_`C_i = \max(0,\ C_{i-1} + z_i - k)`, 'Small shifts that last', '$z$: distance in standard deviations, $k = 0.5$, alarm above 4 or 5', '1.2 + 1.8 − 0.5 = 2.5', 's14-small'],
-    ['Could it fit? Does it fit?', R_`C_p = \frac{\text{width}}{6\sigma}, \quad C_{pk} = \frac{\text{nearer wall}}{3\sigma}`, 'A stable process against its tolerance', 'Nearer wall: distance from the centre', 'Rings: 1.70 and 1.66', 's14-cpk'],
+    ['Could it fit? Does it fit?', R_`C_p = \frac{\text{width}}{6\sigma}, \quad C_{pk} = \frac{\text{nearer wall}}{3\sigma}`, 'A stable process against its tolerance', 'Nearer wall: distance from the center', 'Rings: 1.70 and 1.66', 's14-cpk'],
     ['Mean loss', R_`k\,(\sigma^2 + (\mu - T)^2)`, 'What does distance from the target cost?', '$T$: target', '16 + 9 = 25', 's14-loss'],
     ['Noise of the gauge', R_`\sigma^2_{\text{seen}} = \sigma^2_{\text{part}} + \sigma^2_{\text{gauge}}`, 'Is the measuring good enough?', 'Gauge below 10% of what you see: good', '0.0100 − 0.0036 = 0.0064', 's14-gauge'],
     ['Stack or one by one', R_`k\,b\,t \quad \text{or} \quad (k + b - 1)\,t`, 'How long does an order of $b$ pieces need?', '$k$: steps, $t$: time for one step', '250 or 54 minutes', 's14-waste'],
@@ -407,9 +407,9 @@ const R_ = String.raw, Formulas = [
     ['Filter of ridge', R_`\frac{\sigma^2}{\sigma^2 + \lambda}`, 'How much of a direction does ridge keep?', 'Weak directions are forgotten', 'σ = 3, λ = 1: 90%', 't16-filter']]],
   ['Maps and groups', [
     ['Principal components', R_`\text{scores} = Z v_i, \quad \text{share} = \frac{\lambda_i}{\text{number of columns}}`, 'Draw a table with many columns as a map', 'Columns with mean 0 and standard deviation 1', '6 columns, λ = 2.77: 46%', 'k7-comp'],
-    ['k-means', R_`\min \sum_i \min_j \lVert x_i - c_j \rVert^2`, 'Divide rows into k groups', 'Sort to the nearest centre, move the centre to the mean, repeat', '1, 2, 3, 10, 11, 18 with k = 2: centres 2 and 13', 'k7-steps'],
+    ['k-means', R_`\min \sum_i \min_j \lVert x_i - c_j \rVert^2`, 'Divide rows into k groups', 'Sort to the nearest center, move the center to the mean, repeat', '1, 2, 3, 10, 11, 18 with k = 2: centers 2 and 13', 'k7-steps'],
     ['Inside and between', R_`\text{all} = \text{inside} + \sum_j n_j \lVert c_j - \bar x \rVert^2`, 'How much do groups explain?', 'More groups always explain more', '221.5 = 40 + 181.5: 82%', 'k7-inside'],
-    ['k-means++', R_`P(\text{next centre} = x) = \frac{d(x)^2}{\sum d^2}`, 'Choose good first centres', '$d$: distance to the nearest centre that is already there', 'Distances 1, 2, 3: 7%, 29%, 64%', 'k7-seeds'],
+    ['k-means++', R_`P(\text{next center} = x) = \frac{d(x)^2}{\sum d^2}`, 'Choose good first centers', '$d$: distance to the nearest center that is already there', 'Distances 1, 2, 3: 7%, 29%, 64%', 'k7-seeds'],
     ['Gap', R_`\log W_{\text{cloud}} - \log W_{\text{real}}`, 'Are there any groups at all?', 'The cloud has the same variances and correlations, but no groups', 'Near 0: no groups', 'k7-cloud']]],
   ['Cause and effect', [
     ['What you see', R_`E[Y_1 | T{=}1] - E[Y_0 | T{=}0] = \text{effect} + \text{selection}`, 'What does a simple comparison measure?', 'With a coin, the selection is zero', 'Seen 12, groups differ by 9 anyway: effect 3', 'k8-select'],
@@ -430,7 +430,7 @@ const R_ = String.raw, Formulas = [
     ['Error of a mean', R_`\frac{s}{\sqrt n}, \qquad n = \Big(\frac{1.96\,s}{\varepsilon}\Big)^2`, 'How exact is it, and how many independent runs do I need?', 's: from one run to the next', 's = 11, ±1: 465 days', 'r9-howmany'],
     ['Thinning', R_`P(\text{keep at } t) = \lambda(t) / \lambda_{\max}`, 'Arrivals with a rush hour', 'First throw with the highest rate', '4.2 of 13: keep 32%', 'r9-make'],
     ['Nothing seen', R_`p \lt 3/n`, 'How sure is "never"?', '95%, n independent runs without the event', '100 days: below 3%', 'r9-howmany'],
-    ['Neighbours in a long run', R_`n_{\text{eff}} = n\,\frac{1 - \varphi}{1 + \varphi}`, 'What are dependent values worth?', '$\\varphi$: correlation with the neighbour, fading like powers', '3,000 with φ = 0.5: 1,000', 'r9-chain'],
+    ['Neighbors in a long run', R_`n_{\text{eff}} = n\,\frac{1 - \varphi}{1 + \varphi}`, 'What are dependent values worth?', '$\\varphi$: correlation with the neighbor, fading like powers', '3,000 with φ = 0.5: 1,000', 'r9-chain'],
     ['The same luck for both plans', R_`\text{Var}(X - Y) = \sigma_X^2 + \sigma_Y^2 - 2\,\text{Cov}(X, Y)`, 'How exact is a comparison?', 'Common random numbers make the covariance large', '15.1 falls to 1.0 minutes', 'r9-same']]],
   ['Markov chains', [
     ['Several steps', R_`P(i \to j \text{ in } n \text{ steps}) = (P^n)_{ij}`, 'Where will it be in n days?', 'Rows: today. Columns: later. Shares stand on the left: $p\\,P^n$', 'P² for two days', 't17-table'],

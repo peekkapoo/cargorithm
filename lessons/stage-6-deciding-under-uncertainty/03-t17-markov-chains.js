@@ -32,7 +32,7 @@ Lessons.t17 = { code: 'T17', title: 'Markov chains', cpim: null,
     { id: 'machine', lens: 'sc', title: 'Good, worn, broken', html: R`
 <p>A packing machine has three states. When it is <b>good</b>, it stays good until tomorrow with 92%. With 7% it becomes worn, with 1% it breaks at once. When it is <b>worn</b>, it still works, but it breaks with 20%. Nothing heals by itself. When it is <b>broken</b>, the mechanic is there, and the machine is good again tomorrow with 60%. (All numbers are invented.)</p>
 <div data-fig="walk"></div>
-<p>Let some days pass. Sometimes there is no trouble for weeks. Sometimes it is broken three times in a month. The manager asks a simple question: <b>"For how many percent of the time will it be broken, over the years?"</b> Try to say it from the three sentences above. It is not 1%, it is not 20%, and no mean of them. All states play into each other.</p>
+<p>Let some days pass. Sometimes there is no trouble for weeks, and sometimes it is broken three times in a month. The manager asks a simple question: <b>"For how many percent of the time will it be broken, over the years?"</b> Try to say it from the three sentences above. It is neither 1% nor 20%, and it is no mean of them, because all states play into each other.</p>
 <p>You could simulate it (R9). But here is a shorter way, and it gives the exact answer. This machine has a special property: tomorrow depends <b>only on today</b>. It does not matter how old it is, or how often it was broken last year. All that counts is the state in which it is now.</p>
 <p>A process like this is called a [[Markov chain::A process that jumps between states. The chances for the next state depend only on the present state, not on the way there]]. You have met one already. The staircase of R8 was one, and the pallets of T16, too. In this lesson we look at the idea itself. It is not a law of nature. It is a simplification, and in Part 6 it will fail before your eyes. But if you choose the states well, it is often good enough, and then a pencil can replace a thousand simulated years.</p>
 <div data-ask="0"></div>` },
@@ -40,7 +40,7 @@ Lessons.t17 = { code: 'T17', title: 'Markov chains', cpim: null,
 <p>Three sentences are hard to calculate with. Write the chances into a table. The row says where you are today, the column where you are tomorrow:</p>
 $$P = \begin{pmatrix} 0.92 & 0.07 & 0.01 \\ 0 & 0.80 & 0.20 \\ 0.60 & 0 & 0.40 \end{pmatrix} \begin{matrix} \text{good} \\ \text{worn} \\ \text{broken} \end{matrix}$$
 <p>Each row has the sum 1, because the machine must be somewhere tomorrow. This is a [[transition matrix::A table with the chances to go from each state (row) to each state (column) in one step. Each row has the sum 1]].</p>
-<p>The table knows tomorrow. What about the day <b>after</b> tomorrow? From good to broken in two days: there are three ways, over each of the three states. Multiply along each way, and add the ways (T4):</p>
+<p>The table knows tomorrow. What about the day <b>after</b> tomorrow? From good to broken in two days there are three ways, over each of the three states. Multiply along each way, and add the ways (T4):</p>
 $$\underbrace{0.92 \cdot 0.01}_{\text{over good}} + \underbrace{0.07 \cdot 0.20}_{\text{over worn}} + \underbrace{0.01 \cdot 0.40}_{\text{over broken}} = 0.027$$
 <p>Look at what you have just done with your pencil. Row times column! This is the product of matrices from T12. Here you see why the product was defined in this strange way: it goes through all the ways in between. So the table for two days is $P^2$, and for $n$ days</p>
 $$\boxed{\ P(\text{from } i \text{ to } j \text{ in } n \text{ days}) = \left(P^n\right)_{ij}\ }$$
@@ -48,7 +48,7 @@ $$\boxed{\ P(\text{from } i \text{ to } j \text{ in } n \text{ days}) = \left(P^
 <div data-run="0"></div>
 <div data-ask="1"></div>` },
     { id: 'poem', lens: 'data', title: 'It began with a poem', html: R`
-<p>In our example, the chances were given. Where do they come from in reality? You count. The first person who did this was Andrei Markov himself. In 1913, he took the first 20,000 letters of Pushkin's novel in verse "Eugene Onegin", and marked each one: vowel or consonant. By hand. {{hay}}</p>
+<p>In our example, the chances were given. Where do they come from in reality? You count. The first person who did this was Andrei Markov himself. In 1913, he took the first 20,000 letters of Pushkin's novel in verse "Eugene Onegin", and marked each one by hand, as a vowel or a consonant. {{hay}}</p>
 ${tab(['', 'then a vowel', 'then a consonant', 'Chance of a vowel'], [['after a vowel', '1,104', '7,534', '<b>12.8%</b>'], ['after a consonant', '7,535', '3,827', '<b>66.3%</b>']])}
 <p>43% of all letters are vowels. If letters were independent like dice, each row would say 43%. They are not: after a vowel, a consonant is likely. Why would a mathematician do such boring work? Markov wanted to show that the laws of large numbers also work for things that depend on each other. A colleague had said that this was impossible. By the way, he had made the first language model. Today's programs that write texts still do the same thing, only with a much larger "today".</p>
 <p>The estimate is as simple as it can be: <b>count each pair, and divide by the sum of the row.</b> And its error? You may be tempted to say "20,000 letters, so it is exact". But each row is a sample of its own. If you have seen a state only 20 times, its row is uncertain, no matter how long the whole list is (T10). In a list of a good machine, this is the row that you need most: what happens after "broken".</p>
@@ -68,16 +68,16 @@ $$P^{20} \approx \begin{pmatrix} 0.674 & 0.236 & 0.090 \\ 0.674 & 0.236 & 0.090 
 $$\boxed{\ \pi = \pi P, \qquad \textstyle\sum \pi_i = 1\ }$$
 <p>This is the [[stationary distribution::Shares of the states that do not change from one step to the next: π = πP]]. The machine itself does not rest, it jumps every few days. Only the shares rest, as with the pallets in T16. Write the equation for "worn" and for "broken", and read them as a <b>balance</b>: what flows in is what flows out.</p>
 $$\begin{aligned} \text{worn:} && 0.07\,\pi_G &= 0.20\,\pi_W &&\Rightarrow \pi_W = 0.35\,\pi_G \\ \text{broken:} && 0.01\,\pi_G + 0.20\,\pi_W &= 0.60\,\pi_B &&\Rightarrow \pi_B = 0.1333\,\pi_G \end{aligned}$$
-<p>The sum must be 1: $\pi_G\,(1 + 0.35 + 0.1333) = 1$. So $\pi_G = 0.674$, $\pi_W = 0.236$, $\pi_B = 0.090$. Done, with a pencil.</p>
-<p>And the balance for "good"? It gives nothing new. If all other states are in balance, the last one must be, too. With $n$ states, $n - 1$ balances are enough, and the sum 1 is the last equation. In a program, replace one equation by the sum, and let <code>np.linalg.solve</code> do the rest (T13).</p>
+<p>The sum must be 1, so $\pi_G\,(1 + 0.35 + 0.1333) = 1$. This gives $\pi_G = 0.674$, $\pi_W = 0.236$ and $\pi_B = 0.090$, and you needed only a pencil.</p>
+<p>And what does the balance for "good" say? It gives nothing new, because if all other states are in balance, the last one must be, too. So with $n$ states, $n - 1$ balances are enough, and the sum 1 is the last equation. In a program, replace one equation by the sum, and let <code>np.linalg.solve</code> do the rest (T13).</p>
 <p>You know this idea from R8: there, the queue went up as often as down. A queue is a Markov chain, too, and "as often up as down" was its balance.</p>
 <div data-run="2"></div>
 <div data-ask="4"></div>` },
     { id: 'speed', lens: 'math', title: 'How fast is it forgotten?', html: R`
 <p>The long run is 9%. But how long is it until the long run? For our machine, 20 days were enough. Look at $\pi P = 1 \cdot \pi$ with the eyes of T16. $\pi$ is an <b>eigenvector</b> of the table (from the left), with the eigenvalue 1. Every transition matrix has this eigenvalue, because all its rows have the sum 1.</p>
-<p>And the other eigenvalues? For our machine, they are 0.685 and 0.435. Now use the plan of T16. You may write each start as $\pi$ plus a rest, and in each step the rest is multiplied with these numbers. After $n$ days, what is left of the beginning is about $0.685^n$:</p>
+<p>And what are the other eigenvalues? For our machine, they are 0.685 and 0.435. Now use the plan of T16. You may write each start as $\pi$ plus a rest, and in each step the rest is multiplied with these numbers. So after $n$ days, what is left of the beginning is about $0.685^n$:</p>
 ${tab(['Days', '1', '5', '10', '20', '30'], [['$0.685^n$', '0.685', '0.151', '0.023', '0.0005', '0.00001']])}
-<p>So <b>the second eigenvalue is the memory of the chain</b>. 0.685 means: after one week, 7% of the beginning is left. For the pallets in T16, it was 0.6. If it is 0.99, the chain needs months. This also tells you how long the warm-up of a simulation must be, and how much neighbours have in common.</p>
+<p>So <b>the second eigenvalue is the memory of the chain</b>. 0.685 means: after one week, 7% of the beginning is left. For the pallets in T16, it was 0.6. If it is 0.99, the chain needs months. This also tells you how long the warm-up of a simulation must be, and how much neighbors have in common.</p>
 <p>With two states you can see everything in one line. If you leave state 1 with the chance $a$, and state 2 with the chance $b$:</p>
 $$\pi = \left(\frac{b}{a + b},\ \frac{a}{a + b}\right), \qquad \lambda_2 = 1 - a - b$$
 <p>This small formula knows all kinds of memory. If $a + b = 1$, then $\lambda_2 = 0$, and everything is forgotten after one step: both rows of the table are equal, and today says nothing about tomorrow. If $a$ and $b$ are tiny, $\lambda_2$ is close to 1, and the state holds for a long time. If both are 1, then $\lambda_2 = -1$: the chain jumps to and fro, for ever, and forgets nothing. You will meet this case in the next part.</p>
@@ -87,41 +87,41 @@ $$\pi = \left(\frac{b}{a + b},\ \frac{a}{a + b}\right), \qquad \lambda_2 = 1 - a
     { id: 'traps', lens: 'math', title: 'Problem 1: doors that open only one way', html: R`
 <p>We have spoken as if every chain had <b>one</b> long run. This is a claim, and we must test it. Two things can go wrong. The first one: a part of the states that you can enter, but never leave.</p>
 <p>A container goes to port A or to port B, and then it travels between the depots of this port for ever. Where will it be in the long run? It depends on the first day! There are two long runs, one for each side. The equation $\pi = \pi P$ still has solutions, but too many of them. A program would give you one of them and say nothing about the others.</p>
-<p>Or a customer leaves for ever. The state "gone" has the row $(0, 0, 1)$. In the long run, everybody is gone. That is true, but it is not useful. The interesting questions are others: how long does it take, and what happens before? This is Part 4.</p>
+<p>Or a customer leaves for ever. The state "gone" has the row $(0, 0, 1)$, so in the long run, everybody is gone. That is true, but it is not useful. The interesting questions are others: how long does it take, and what happens before? This is Part 4.</p>
 <p>So the first condition is: <b>from every state you can come to every other state</b>, perhaps in several steps. Such a chain is called [[irreducible::From every state, every other state can be reached, perhaps in several steps]]. Draw the arrows, and check with your finger. For our machine: good → worn → broken → good. A circle through all states is always enough.</p>
 <div data-ask="6"></div>` },
     { id: 'swing', lens: 'math', title: 'Problem 2: the pendulum', html: R`
-<p>Is a circle enough for everything? Here is one, the smallest that exists. A truck drives from Hanoi to Haiphong on one day, and back on the next. On Monday it is in Hanoi. Where is it in 1,000 days? You know it exactly: in Hanoi, because 1,000 is even. This chain never forgets. It swings.</p>
+<p>Is a circle enough for everything? Here is one, the smallest that exists. A truck drives from Hanoi to Hai Phong on one day, and back on the next. On Monday it is in Hanoi. Where is it in 1,000 days? You know it exactly. It is in Hanoi, because 1,000 is even. So this chain never forgets. It swings.</p>
 <div data-fig="swing"></div>
-<p>The shares of <b>time</b> still exist: half here, half there. And $\pi = (\frac12, \frac12)$ solves the equation. But $P^n$ does not come to rest. Such a chain is [[periodic::You can come back to a state only after 2, 4, 6 … steps (or 3, 6, 9 …). Then the chances for a certain day never come to rest]].</p>
+<p>The shares of <b>time</b> still exist, half here and half there. And $\pi = (\frac12, \frac12)$ solves the equation. But $P^n$ does not come to rest. Such a chain is [[periodic::You can come back to a state only after 2, 4, 6 … steps (or 3, 6, 9 …). Then the chances for a certain day never come to rest]].</p>
 <p>Now move the slider a little: with 5% the truck stays where it is for a day. How long will the swinging last? After some weeks, nobody can say any more where it is. One lazy day is enough to mix even and odd. A single state with a loop to itself makes the whole chain forget. Real life has nearly always such loops, so you will seldom meet this second problem. But it is good to know why.</p>
 <div data-ask="7"></div>` },
     { id: 'shrink', lens: 'math', title: 'And nothing else can go wrong', html: R`
 <p>Two things can go wrong. Is there perhaps a third one that we have not thought of? Only a proof can tell us, and here it is, almost as Markov did it. Suppose that all entries of the table are at least $\varepsilon &gt; 0$: from everywhere to everywhere in one step.</p>
 <p>Look at <b>one column</b> of $P^n$, for example "broken in $n$ days". It has one number for each start. Let $M_n$ be the largest of them and $m_n$ the smallest. "The chain forgets its start" means that all these numbers become equal. So we want to show that $M_n$ and $m_n$ meet.</p>
-<p>Take one more day <b>at the beginning</b>: $P^{n+1} = P \cdot P^n$. So each new number is a weighted mean of the old numbers in this column, with a row of $P$ as the weights. A mean is never outside, so the largest can only fall and the smallest can only rise. But how much? Every weight is at least $\varepsilon$. So even the largest mean must give at least the weight $\varepsilon$ to the smallest number $m_n$, and at most $1 - \varepsilon$ to the rest, which is not above $M_n$:</p>
+<p>Take one more day <b>at the beginning</b>, $P^{n+1} = P \cdot P^n$. So each new number is a weighted mean of the old numbers in this column, with a row of $P$ as the weights. A mean is never outside, so the largest can only fall and the smallest can only rise. But how much do they move? Every weight is at least $\varepsilon$. So even the largest mean must give at least the weight $\varepsilon$ to the smallest number $m_n$, and at most $1 - \varepsilon$ to the rest, which is not above $M_n$:</p>
 $$M_{n+1} \le \varepsilon\, m_n + (1 - \varepsilon)\, M_n, \qquad m_{n+1} \ge \varepsilon\, M_n + (1 - \varepsilon)\, m_n$$
 <p>Subtract the second line from the first one:</p>
 $$M_{n+1} - m_{n+1} \;\le\; (1 - 2\varepsilon)\,(M_n - m_n)$$
-<p>The gap shrinks by a fixed factor each day. So it goes to 0. And because the largest number can only fall and the smallest can only rise, both go to the <b>same</b> number, whatever the start. This number is $\pi_j$. $\blacksquare$</p>
+<p>The gap shrinks by a fixed factor each day, so it goes to 0. And because the largest number can only fall and the smallest can only rise, both go to the <b>same</b> number, whatever the start. This number is $\pi_j$. $\blacksquare$</p>
 <div data-fig="shrink"></div>
 <p>You will object: our machine has zeros in its table. But $P^2$ has none. Then use the proof for $P^2$, in steps of two days. If some power of the table has no zero, the long run exists. And this is exactly the case if the chain is irreducible and not periodic. So there is no third problem.</p>
 <div data-ask="8"></div>` },
     { id: 'drill3', lens: 'math', title: 'Practice: existence', html: '<div data-drills="10-14"></div>' },
     { id: 'first', lens: 'math', title: 'How long until it breaks?', html: R`
-<p>Shares are one kind of answer. The people at the machine ask another one: "It is good today. How long do we have?" How many days until it is broken for the first time, on average? Call it $m_G$, and from a worn machine $m_W$. You could follow all possible ways, and there are infinitely many. Instead, think only <b>one day ahead</b>. One day passes for sure. Then you are somewhere, and you wait from there:</p>
+<p>Shares are one kind of answer. The people at the machine ask another one: "It is good today. How long do we have?" So they want to know how many days it takes, on average, until it is broken for the first time. Call this $m_G$, and from a worn machine $m_W$. You could follow all possible ways, but there are infinitely many. Instead, think only <b>one day ahead</b>. One day passes for sure. Then you are somewhere, and you wait from there:</p>
 $$\begin{aligned} m_W &= 1 + 0.80\, m_W &&\Rightarrow m_W = 5 \\ m_G &= 1 + 0.92\, m_G + 0.07\, m_W &&\Rightarrow m_G = \frac{1.35}{0.08} = 16.9 \end{aligned}$$
 <p>(If it breaks tomorrow, nothing is added.) About 17 days for a good machine, 5 for a worn one. Look at the trick once more. The unknown number stands on both sides, and just this makes it possible to calculate it. "Take one step, then use the same unknown again" is the key to the next lesson, too.</p>
 <div data-fig="first"></div>
-<p>An average hides a lot. A good machine breaks within one week with 24%. It also runs for more than 40 days with 6%.</p>
-<p>Now a free check, and it connects the two kinds of answers. From "broken" back to "broken" it takes $1 + 0.60 \cdot 16.875 = 11.125$ days on average. And $1/11.125 = 0.0899$. This is $\pi_B$! It is no accident: a state that comes back every 11.1 days is there in one of 11.1 days.</p>
+<p>An average hides a lot. A good machine breaks within one week with 24%, but it also runs for more than 40 days with 6%.</p>
+<p>Now comes a free check, and it connects the two kinds of answers. From "broken" back to "broken" it takes $1 + 0.60 \cdot 16.875 = 11.125$ days on average. And $1/11.125 = 0.0899$, which is $\pi_B$! It is no accident, because a state that comes back every 11.1 days is there in one of 11.1 days.</p>
 $$\pi_j = \frac{1}{\text{average time from } j \text{ back to } j}$$
 <div data-run="4"></div>
 <div data-ask="9"></div>` },
     { id: 'ends', lens: 'math', title: 'Chains with an end', html: R`
 <p>We come back to the first problem of Part 3, the states that nobody leaves. A web shop looks at its customers each month. <b>Active</b> means that he has bought something this month, <b>asleep</b> that he has not. And some are <b>gone</b> for ever.</p>
 $$P = \begin{pmatrix} 0.70 & 0.25 & 0.05 \\ 0.20 & 0.50 & 0.30 \\ 0 & 0 & 1 \end{pmatrix} \begin{matrix} \text{active} \\ \text{asleep} \\ \text{gone} \end{matrix}$$
-<p>"Gone" is an [[absorbing state::A state that is never left, such as "sold", "gone" or "paid"]]. The long run is boring: all are gone. But the shop lives from what happens <b>before</b>. How many months will a customer be active, before he is gone?</p>
+<p>"Gone" is an [[absorbing state::A state that is never left, such as "sold", "gone" or "paid"]]. The long run is boring, because all are gone. But the shop lives from what happens <b>before</b>. How many months will a customer be active, before he is gone?</p>
 <p>Cut the last state off, and keep the part $Q$ with the states that are still alive. He is there now (1), perhaps next month ($Q$), perhaps in two months ($Q^2$). Add it all up. It is a geometric series, but with tables:</p>
 $$N = I + Q + Q^2 + \dots = (I - Q)^{-1} = \begin{pmatrix} 0.30 & -0.25 \\ -0.20 & 0.50 \end{pmatrix}^{-1} = \begin{pmatrix} 5 & 2.5 \\ 2 & 3 \end{pmatrix}$$
 <p>(Multiply $N(I - Q)$ and nearly everything cancels, as in T2.) This is called the [[fundamental matrix::N = (I − Q)⁻¹. It says how many steps the chain spends in each state before it is absorbed]]. Read the first row: a customer who is active today will be active for <b>5 months</b> in total and asleep for 2.5. After 7.5 months he is gone.</p>
@@ -130,7 +130,7 @@ $$N = I + Q + Q^2 + \dots = (I - Q)^{-1} = \begin{pmatrix} 0.30 & -0.25 \\ -0.20
 <div data-ask="10"></div>` },
     { id: 'worth', lens: 'sc', title: 'What is a sleeping customer worth?', html: R`
 <p>Months become money. In each active month, a customer brings 20 euros of margin. So an active customer is worth $5 \cdot 20 = 100$ euros, and a sleeping one $2 \cdot 20 = 40$. This is the [[customer lifetime value::The margin that a customer will still bring until he is gone, on average]], calculated with one small table.</p>
-<p>Now you can price decisions. Waking up a customer turns 40 into 100: it is worth <b>60 euros</b>. So a coupon for 10 euros pays, if it wakes at least one of six sleepers <b>who would not wake up by themselves</b>. (You remember K8: 20% of them come back anyway. Without a coin, you will count them as your success.)</p>
+<p>Now you can price decisions. Waking up a customer turns 40 into 100, so it is worth <b>60 euros</b>. So a coupon for 10 euros pays, if it wakes at least one of six sleepers <b>who would not wake up by themselves</b>. (You remember K8: 20% of them come back anyway. Without a coin, you will count them as your success.)</p>
 <p>And what is the best place to improve? Suppose you can change one number of the table by 5 points. Would you rather keep active customers awake, or wake up more sleepers? If fewer active customers fall asleep (0.25 → 0.20, the rest stays active), a customer is worth 118 in place of 100. If more sleepers wake up (0.20 → 0.25, fewer sleep on), he is worth 107.</p>
 <p>Keeping is better than winning back, in this shop. The words "in this shop" are important: it is a result of these numbers, and not a wisdom for all shops. But you can test each arrow with one line of code. The arrow with the largest effect deserves your attention.</p>
 <div data-run="5"></div>
@@ -138,14 +138,14 @@ $$N = I + Q + Q^2 + \dots = (I - Q)^{-1} = \begin{pmatrix} 0.30 & -0.25 \\ -0.20
     { id: 'drill4', lens: 'sc', title: 'Practice: times and values', html: '<div data-drills="15-19"></div>' },
     { id: 'shelf', lens: 'sc', title: 'The stock on Sunday evening', html: R`
 <p>Machines and customers were easy, because their states had names. Now a place where you would not look for a chain. A spare part is sold about 1.5 times a week (Poisson). Every Sunday evening you count the shelf. The rule: if <b>s = 1</b> or fewer pieces are left, order so many that <b>S = 4</b> are there on Monday morning. (S7 called this an (s, S) rule. Here the delivery comes overnight.) If there are more, do nothing.</p>
-<p>The stock on Sunday is a Markov chain! If you know how many are there tonight, then the rule and the demand of the next week decide the rest. The past does not help. So write the table. From 2 pieces: nothing is ordered. No sale (22%) leaves 2, one sale (33%) leaves 1, and two <b>or more</b> (44%) leave 0.</p>
+<p>The stock on Sunday is a Markov chain! If you know how many are there tonight, then the rule and the demand of the next week decide the rest, and the past does not help. So write the table. Begin with 2 pieces, for which nothing is ordered. No sale (22%) leaves 2, one sale (33%) leaves 1, and two <b>or more</b> (44%) leave 0.</p>
 ${tab(['Tonight', 'Next Sunday 0', '1', '2', '3', '4'], [['0 or 1 (order up to 4)', '0.07', '0.13', '0.25', '0.33', '0.22'], ['2', '0.44', '0.33', '0.22', '0', '0'], ['3', '0.19', '0.25', '0.33', '0.22', '0'], ['4', '0.07', '0.13', '0.25', '0.33', '0.22']])}
 <p>Two rows are equal. Do you see why? With 0, with 1 and with 4 pieces tonight, the week begins with 4.</p>
-<p>The long run: $\pi = (0.19,\ 0.21,\ 0.26,\ 0.22,\ 0.12)$. So in 40% of the weeks you order, and on 19% of the Sundays the shelf is empty.</p>
+<p>The long run is $\pi = (0.19,\ 0.21,\ 0.26,\ 0.22,\ 0.12)$. So in 40% of the weeks you order, and on 19% of the Sundays the shelf is empty.</p>
 <p>You see here what a good <b>state</b> is: everything from the past that still matters for the future, and nothing else. If the delivery took two weeks, the stock alone would not be enough. You would have to know what is on its way, and the state would be a pair. So "is it a Markov chain?" is often the wrong question. Ask: "What must I write down, so that it becomes one?"</p>
 <div data-ask="12"></div>` },
     { id: 'price', lens: 'math', title: 'From shares to money', html: R`
-<p>The manager does not want shares, he wants euros. Each state has a price for the next week. An order costs 30 euros. Each piece that is left on Sunday costs 1.50 (space, money, risk). A customer who finds nothing costs 25.</p>
+<p>The manager does not want shares, he wants euros. Each state has a price for the next week. An order costs 30 euros. Each piece that is left on Sunday costs 1.50 for space, money and risk. A customer who finds nothing costs 25.</p>
 <p>For the state $x$, after ordering you have $y$ pieces ($y = 4$ if $x \le 1$, otherwise $y = x$). So</p>
 $$c(x) = 30 \cdot [x \le 1] + 1.5 \cdot E\big((y - D)^+\big) + 25 \cdot E\big((D - y)^+\big)$$
 <p>Read it from left to right: the order, if there is one, the pieces that are left, and the customers who go home without anything. And the average cost per week in the long run is simply</p>
@@ -163,26 +163,26 @@ $$\boxed{\ \bar c = \sum_x \pi_x\, c(x)\ }$$
 <div data-ask="14"></div>` },
     { id: 'drill5', lens: 'sc', title: 'Practice: the shelf', html: '<div data-drills="20-23"></div>' },
     { id: 'crackers', lens: 'data', title: 'Which crackers next time?', html: R`
-<p>All our chains until now were invented, and so they obeyed us. Now real data. A panel of 136 American households, with 3,292 purchases of crackers, in the order of time. {{jvc}} Four brands: Nabisco, the private label of the shop, Sunshine and Keebler. One household looks like this: <code>NPPPPPNNNPNNNP</code>.</p>
+<p>All our chains until now were invented, and so they obeyed us. Now take real data, a panel of 136 American households, with 3,292 purchases of crackers, in the order of time. {{jvc}} There are four brands: Nabisco, the private label of the shop, Sunshine and Keebler. One household looks like this: <code>NPPPPPNNNPNNNP</code>.</p>
 <p>Do what Markov did with the poem. Count the pairs, but never from the last purchase of one household to the first of the next one:</p>
 ${tab(['Now', 'then Nabisco', 'Private', 'Sunshine', 'Keebler'], [['Nabisco', '<b>84%</b>', '8%', '4%', '4%'], ['Private label', '12%', '<b>81%</b>', '4%', '3%'], ['Sunshine', '35%', '19%', '<b>39%</b>', '7%'], ['Keebler', '30%', '11%', '9%', '<b>50%</b>']])}
 <p>What a table for a manager! "84% of our customers stay with us. Sunshine loses 35% to Nabisco." In 1962, two researchers proposed to study brand loyalty in exactly this way. {{hlp}}</p>
-<p>Is the chain a good model? Calculate its long run and compare. The long run of this table is 54%, 32%, 7%, 7%. The real shares are 54%, 31%, 7%, 7%. It fits perfectly!</p>
+<p>Is the chain a good model? Calculate its long run and compare. The long run of this table is 54%, 32%, 7% and 7%, and the real shares are 54%, 31%, 7% and 7%. It fits perfectly!</p>
 <p>Do not write this into a report. It <b>must</b> fit. If you count pairs in a long list, each state is left as often as it is entered. So the balance is already in the data. Any list of purchases would pass this test, even one from a machine that remembers ten steps. This agreement proves nothing. A test needs a question that you did not use for counting.</p>
 <div data-run="7"></div>
 <div data-ask="15"></div>` },
     { id: 'ten', lens: 'data', title: 'Ten purchases later', html: R`
-<p>Here is such a question. A household buys Nabisco today. With which chance is it Nabisco again, <b>ten purchases later</b>? The chain must give a clear answer, because it forgets: with $P^{10}$, almost nothing is left of today, and it says 55%. And the households?</p>
+<p>Here is such a question. A household buys Nabisco today. With which chance is it Nabisco again, <b>ten purchases later</b>? The chain must give a clear answer, because it forgets. With $P^{10}$, almost nothing is left of today, and it says 55%. And what do the households do?</p>
 <div data-fig="ten"></div>
-<p><b>85%.</b> The real line does not fall at all. After one purchase 84%, after five 85%, after ten 85%. The households do not forget. The chain is not a little wrong. It is wrong completely.</p>
-<p>A second test. How many households buy <b>only one brand</b> during the whole time? The chain says 3%. In reality 21%.</p>
-<p>So always check a chain two steps ahead: count the pairs with a distance of 2, and compare them with $P^2$. It takes one line. Here: 83% against 74%. This would have been enough to become suspicious.</p>
+<p>They stay with <b>85%.</b> The real line does not fall at all, because after one purchase it is 84%, after five 85%, and after ten 85%. So the households do not forget. The chain is not a little wrong, it is wrong completely.</p>
+<p>Make a second test. How many households buy <b>only one brand</b> during the whole time? The chain says 3%, but in reality it is 21%.</p>
+<p>So always check a chain two steps ahead: count the pairs with a distance of 2, and compare them with $P^2$. It takes only one line. Here it gives 83% against 74%, and this would have been enough to become suspicious.</p>
 <div data-ask="16"></div>` },
     { id: 'who', lens: 'data', title: 'No memory, only different people', html: R`
-<p>A model that fails so clearly wants to tell us something. What is behind this? Perhaps people become more and more loyal with each package, and the memory is longer than one step. Test it. Take each household, and <b>shuffle its purchases</b> like cards. Now the order is destroyed. Any memory from one purchase to the next is gone. Only one thing is left: what this household likes.</p>
-<p>Count the pairs again. If the loyalty came from the last package, the 84% must now fall. They fall to <b>83%</b>.</p>
+<p>A model that fails so clearly wants to tell us something. What is behind this? Perhaps people become more and more loyal with each package, and the memory is longer than one step. Test it. Take each household, and <b>shuffle its purchases</b> like cards. Now the order is destroyed, so any memory from one purchase to the next is gone. Only one thing is left, and that is what this household likes.</p>
+<p>Count the pairs again. If the loyalty came from the last package, the 84% must now fall. But they fall only to <b>83%</b>.</p>
 <p>So nearly nothing of the "loyalty" comes from the last purchase. The households are simply <b>different</b>. In half of them, one brand has more than 90% of all purchases. If you know that somebody has just bought Nabisco, you have learned who he is, not what the last package has done to him. Ronald Frank warned of this mistake already in 1962. {{frk}}</p>
-<p>Is it important? Very! A manager who believes the table gives a coupon to a private-label buyer. He thinks: "If she buys Nabisco <b>once</b>, she stays with 84%." The shuffle says: she comes back to her own brand next time. It is the lesson of K8 again. The table shows who goes together with what, and he reads it as what follows from what.</p>
+<p>Is this important? It is very important. A manager who believes the table gives a coupon to a private-label buyer. He thinks: "If she buys Nabisco <b>once</b>, she stays with 84%." The shuffle says that she comes back to her own brand next time. It is the lesson of K8 again. The table shows who goes together with what, and he reads it as what follows from what.</p>
 <p>To be fair: there is a small real memory (77.3% of all purchases repeat the last brand, and 75.4% after the shuffle). Newer work with better methods also finds such a remainder. {{dbh}} But it is 2 points, not 84.</p>
 <p class="key">If you mix different people in one table, the mixture looks as if it had a memory. First ask "who is it?", then "what did he do last time?"</p>
 <div data-run="8"></div>
@@ -199,13 +199,13 @@ $$P_h = \begin{pmatrix} 1 - fh & fh \\ rh & 1 - rh \end{pmatrix}, \qquad \pi = \
 <p>The state is the number $n$ of broken forklifts. Up: $12 - n$ are still running, each breaks with the rate $f$. Down: the mechanics work, at most $c$ at the same time. It is a staircase, so the line between two steps is crossed as often up as down:</p>
 $$(12 - n + 1)\,f\;\pi_{n-1} = \min(n, c)\,r\;\pi_n$$
 <div data-fig="crew"></div>
-<p>With one mechanic, <b>3.2</b> forklifts are down on average, three times as many as the pure repair needs. With two: 1.3. A rented forklift costs 120 euros a day, a mechanic 200. So: $3.2 \cdot 120 + 200 = 584$ against $1.34 \cdot 120 + 400 = 561$ euros. Two are cheaper, but only just. The second one works only half of the day. Give him other work that can wait, and the decision is clear.</p>
+<p>With one mechanic, <b>3.2</b> forklifts are down on average, three times as many as the pure repair needs, and with two it is 1.3. A rented forklift costs 120 euros a day, and a mechanic 200. So $3.2 \cdot 120 + 200 = 584$ stands against $1.34 \cdot 120 + 400 = 561$ euros. Two are cheaper, but only just. The second one works only half of the day. Give him other work that can wait, and the decision is clear.</p>
 <p>A difference from R8: the "customers" are few. If many forklifts are broken, fewer are left that can break. So this queue can never run away.</p>
 <div data-run="9"></div>
 <div data-ask="19"></div>` },
     { id: 'service', lens: 'sc', title: 'Change the table!', html: R`
 <p>At the end, back to the packing machine. It is broken 9% of the time, and a broken day costs 1,000 euros. That is 90 euros a day, on average. Until now we have only <b>watched</b>. The table was given, and we calculated what follows from it. The head of maintenance does not want to watch: "When it is <b>worn</b>, we do not wait. We stop it for one day, and give it a service. Then it is good again." Such a day costs 400 euros.</p>
-<p>What does a decision do to a chain? It changes the rows. The row "worn" becomes $(1, 0, 0)$. The balance: $\pi_W = 0.07\,\pi_G$, $\pi_B = \frac{0.01}{0.60}\,\pi_G = 0.0167\,\pi_G$. So $\pi = (0.920,\ 0.064,\ 0.015)$.</p>
+<p>What does a decision do to a chain? It changes the rows. The row "worn" becomes $(1, 0, 0)$. Then the balance says $\pi_W = 0.07\,\pi_G$ and $\pi_B = \frac{0.01}{0.60}\,\pi_G = 0.0167\,\pi_G$, so $\pi = (0.920,\ 0.064,\ 0.015)$.</p>
 ${tab(['', 'Run until it breaks', 'Service when worn'], [['Broken', '9.0% of the days', '1.5%'], ['In service', '0', '6.4%'], ['Days without production', '9.0%', '8.0%'], ['Cost per day', '90 euros', '<b>41 euros</b>']])}
 <p>The number of lost days is almost the same! If you count only them, the service looks useless. But a planned day is cheaper than an unplanned one. This is the whole idea of preventive maintenance.</p>
 <p>And now the question behind it. Two states, two possible actions: you can compare all plans by hand. But what about 50 states, and 10 actions in each? This makes $10^{50}$ plans. You need a method that finds the best one without trying them all. It exists, and it is the next lesson.</p>
@@ -214,7 +214,7 @@ ${tab(['', 'Run until it breaks', 'Service when worn'], [['Broken', '9.0% of the
 <p>Three letters. Ask in each of them what the state is, and what it really remembers.</p>
 <p>The director of a machine shop writes: "Our machine was good this morning. So the chance that it is broken in three weeks must be much smaller than for the other one, which was broken this morning. Why do you plan the same reserve for both?"</p>
 <div data-essay="0"></div>
-<p>The brand manager of Nabisco has your table and is happy: "84% of our buyers come back. So each new buyer that we win with a coupon is worth 84% of a loyal one. Let us send a million coupons!"</p>
+<p>The brand manager of Nabisco has your table and is happy: "84% of our buyers come back. So each new buyer that we win with a coupon is worth 84% of a loyal one, and we should send a million coupons!"</p>
 <div data-essay="1"></div>
 <p>A colleague models the stock of a product with a delivery time of three weeks. He uses only the stock on the shelf as the state, and wonders why his results do not fit to reality.</p>
 <div data-essay="2"></div>` },
@@ -286,7 +286,7 @@ for a, b in zip(          ):              # each letter and the next one
 P =                 
 print("after a consonant, a vowel:", f"{P[0, 1]:.1%}")
 print("after a vowel, a vowel:    ", f"{P[1, 1]:.1%}")`, check: R`
-assert abs(P.sum(axis=1) - 1).max() < 1e-9 and P[0, 1] > P[1, 1] + .2, "Pairs of neighbours, then divide each row by its sum"`, hint: '<code>vowel[:-1], vowel[1:]</code> and <code>C / C.sum(axis=1, keepdims=True)</code>', answer: IMP + R`import io, contextlib
+assert abs(P.sum(axis=1) - 1).max() < 1e-9 and P[0, 1] > P[1, 1] + .2, "Pairs of neighbors, then divide each row by its sum"`, hint: '<code>vowel[:-1], vowel[1:]</code> and <code>C / C.sum(axis=1, keepdims=True)</code>', answer: IMP + R`import io, contextlib
 with contextlib.redirect_stdout(io.StringIO()):
     import this                                         # it prints its text when it is loaded
 text = "".join(this.d.get(x, x) for x in this.s).lower()     # each letter was moved by 13 places
@@ -609,7 +609,7 @@ for c in (1, 2, 3):
     { q: 'What must be in a state?', opts: [['Everything from the past that still matters for the future', 'And nothing more, if you want small tables.'], ['The complete history', 'Then the table would be endless.'], ['Only what can be measured easily', 'Then the chain may be wrong.']] },
     { q: 'You estimate a table by counting, and its long run fits the data. What have you shown?', opts: [['Nothing. It fits always', 'Test it with pairs at a larger distance.'], ['That the chain is right', 'The crackers fitted, too.'], ['That there is enough data', 'It would also fit with 20 purchases.']] },
     { q: 'Half of the households buy A always, the other half never. Nobody changes. How often does A follow A in the common table, in percent?', num: 100, tol: .01, hint: 'Who buys A?', why: 'It looks like perfect loyalty after a purchase, but it is only who they are.' },
-    { q: 'What did the shuffle of the crackers show?', opts: [['Most of the "loyalty" is that households are different', '84% before, 83% after it.'], ['Households buy at random', 'Each household has clear favourites.'], ['The data was wrong', 'It was the model.']] },
+    { q: 'What did the shuffle of the crackers show?', opts: [['Most of the "loyalty" is that households are different', '84% before, 83% after it.'], ['Households buy at random', 'Each household has clear favorites.'], ['The data was wrong', 'It was the model.']] },
     { q: 'Why does a second mechanic help so much with 12 forklifts?', opts: [['With one, broken forklifts wait for each other', '3.2 are down, and only 0.9 of them are being repaired.'], ['Two mechanics repair one forklift in half the time', 'In our model, each works on his own forklift.'], ['Forklifts then break less often', 'Their rate does not change.']] }],
   handoff: ['r10', 'You compared two plans for the machine: run on, or give it a service. With two plans, this is easy. But a real problem has hundreds of states and a choice in each of them, and what you do today changes what you can do tomorrow. In the 1950s, Richard Bellman found a method that looks at the last day first and goes backwards. It finds the best of millions of plans without trying them. This is dynamic programming.'],
   figs: {

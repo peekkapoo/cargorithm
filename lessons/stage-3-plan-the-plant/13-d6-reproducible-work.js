@@ -48,7 +48,7 @@ order_report_final_2_new_MAI.py`)}
   { id: 'snap', lens: 'tech', title: 'Take a photo of the folder', html: R`
 <p>The five files in the folder were an attempt to remember. The attempt failed, because a file name cannot say what was changed and why. You need a memory for your work that does not depend on file names and good intentions.</p>
 <p>[[Git::A program that saves versions of a folder, with a message for each version, and can bring every version back]] solves this. You work in one folder, with one name for each file. When something is finished, you take a photo of the <b>whole folder</b>. Such a photo is called a [[commit::A saved state of all files, with an ID, a time, an author, a message, and a link to the state before]], and Git keeps all of them.</p>
-<p>Between your folder and the album there is a table. You first put on the table what shall be in the next photo (<code>git add</code>), then you press the button (<code>git commit</code>). Why two steps? So that you can change five files and still make two clean photos: "Correct the lead time" and "New colours in the chart".</p>
+<p>Between your folder and the album there is a table. You first put on the table what shall be in the next photo (<code>git add</code>), then you press the button (<code>git commit</code>). Why two steps? So that you can change five files and still make two clean photos: "Correct the lead time" and "New colors in the chart".</p>
 <div data-fig="git1"></div>
 <p>The part after <code>-m</code> is the message. In half a year, it is the only thing that you will read. Write what the commit <b>does</b>, like an order: "Add the safety stock", "Count returns as negative sales". Not "changes" or "new version". If you need the word "and", it should perhaps be two commits.</p>
 <div data-ask="1"></div>` },
@@ -71,7 +71,7 @@ $$P(\text{two equal}) \approx 1 - e^{-n^2/(2N)}$$
 <p><code>git diff</code> shows old lines with a minus and new lines with a plus. It looks simple, but how does a program find the changes? It only has two texts. It does not know what you did.</p>
 <p>The idea: find the longest list of lines that stand in both texts <b>in the same order</b>. These lines stayed. Everything else was deleted or is new. Let $L(i, j)$ be the length of this list for the first $i$ lines of the old text and the first $j$ lines of the new one:</p>
 $$L(i, j) = \begin{cases} L(i-1, j-1) + 1 & \text{if line } i = \text{line } j \\ \max\big(L(i-1, j),\ L(i, j-1)\big) & \text{else} \end{cases}$$
-<p>In words: if the last lines are equal, keep them, and go on with the rest. If not, one of the two last lines is not in the list, so try both. You fill a table, line by line, and each cell needs only its neighbours. This way of thinking, a large problem made of its own smaller copies, is called <b>dynamic programming</b>. In S5 it found the cheapest weeks to order. Git uses a faster version of the same idea, by Eugene Myers. {{mye}}</p>
+<p>In words: if the last lines are equal, keep them, and go on with the rest. If not, one of the two last lines is not in the list, so try both. You fill a table, line by line, and each cell needs only its neighbors. This way of thinking, a large problem made of its own smaller copies, is called <b>dynamic programming</b>. In S5 it found the cheapest weeks to order. Git uses a faster version of the same idea, by Eugene Myers. {{mye}}</p>
 <div data-ask="3"></div>
 <div data-run="1"></div>` },
   { id: 'undo', lens: 'tech', title: 'Three ways back', html: R`

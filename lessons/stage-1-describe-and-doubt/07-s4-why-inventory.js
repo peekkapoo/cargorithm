@@ -44,7 +44,7 @@ Lessons.s4 = { code: 'S4', title: 'Why inventory exists and what it costs', cpim
 <tr><td>Anticipation stock</td><td>Built up before something that you know: a season, a promotion, a holiday of the factory</td></tr>
 <tr><td>Decoupling stock</td><td>A buffer between two steps, so that one can work when the other one stands still</td></tr>
 <tr><td>Hedge stock</td><td>Bought early because the price or the supply may become worse. This is a bet</td></tr>
-<tr><td>Excess stock</td><td>More than any of these reasons can explain: old models, wrong forecasts, cancelled orders</td></tr></tbody></table></div>
+<tr><td>Excess stock</td><td>More than any of these reasons can explain: old models, wrong forecasts, canceled orders</td></tr></tbody></table></div>
 <p>Do not learn the names. Learn the question behind each one: <b>what would have to change in the world, so that we do not need this box?</b> If orders cost nothing, you could order every day, and there is no cycle stock. If nothing were uncertain, there is no safety stock. If goods moved at the speed of light, there is no pipeline. So every reason points to something real in the world, and only when this changes the stock can fall for good.</p>
 <p>In the figure, build a warehouse from its reasons. Switch them on one after the other. Each has its own shape over the year, and with some practice you can recognize a reason by its shape.</p>
 <div data-fig="year"></div>

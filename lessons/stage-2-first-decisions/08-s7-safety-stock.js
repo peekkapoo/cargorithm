@@ -91,7 +91,7 @@ $$\sqrt{4 \cdot 120^2 + 720^2 \cdot 1^2} = \sqrt{57{,}600 + 518{,}400} = 759$$
 ${tab(['Promise', 'Formula says $R$', 'Really delivered', 'Really needed $R$'], [['89%', '388', '90%', '<b>232</b>'], ['95%', '439', '<b>90%</b>', '600'], ['99%', '521', '<b>90%</b>', '631']])}
 <p>Two things are strange here. At 89%, the formula asks for 156 pieces more than necessary. At 95% and 99%, it asks for more and more pieces, and the service does not move at all. Look for the reason in the figure: slide the red line from 240 to 550 and watch the last number.</p>
 <div data-fig="faces"></div>
-<p>The demand during the lead time has two hills, one near 200 and one near 600, with almost nothing between them. An order point anywhere in the gap covers the first hill completely and the second one not at all, so each piece that you add there costs money and protects nobody. The bell (dashed) puts its centre at 240 and a large part of its weight into the gap, at values that never happen.</p>
+<p>The demand during the lead time has two hills, one near 200 and one near 600, with almost nothing between them. An order point anywhere in the gap covers the first hill completely and the second one not at all, so each piece that you add there costs money and protects nobody. The bell (dashed) puts its center at 240 and a large part of its weight into the gap, at values that never happen.</p>
 <p>Eppen and Martin showed with examples of this kind how far the usual procedure can miss its goal. {{epm}} Chopra, Reinhardt and Dada found that the advice can fail as well: at the service levels that most companies use, a more reliable lead time does not always reduce the stock that is needed. {{chd}} The advice of the last section, "work on the larger term", is therefore safe only if the lead times have one hill.</p>
 <p>So draw the lead times before you calculate with them. If you see two hills, the average describes neither of them, and no value of $z$ repairs this. What helps is information: ask the supplier at each order whether the goods are in his store. Then you know which hill you are on, and each hill alone is narrow.</p>
 <div data-ask="7"></div>` },
@@ -387,7 +387,7 @@ three = [Y[:, t:t + 3].sum(axis=1) - 3 * forecast[:, t] for t in range(4, weeks 
 factor = spread(three) / spread(one)
 print("the root says  ", round(3 ** 0.5, 2))
 print("typical product", round(float(np.median(factor)), 2))
-print("products above the root:", round(100 * float(np.mean(factor > 3 ** 0.5))), "%")`, done: 'The errors of neighbouring weeks point in the same direction, so they add up faster than the root allows. You did not need a new formula, only the old forecasts.' },
+print("products above the root:", round(100 * float(np.mean(factor > 3 ** 0.5))), "%")`, done: 'The errors of neighboring weeks point in the same direction, so they add up faster than the root allows. You did not need a new formula, only the old forecasts.' },
     { wait: 60, task: 'Simulate the lamps with a reorder point that is checked only every few days. Complete the condition for an order: today must be a day on which somebody looks, <b>and</b> the position must have reached <code>R</code>.', start: R`import numpy as np
 import pandas as pd
 

@@ -17,7 +17,7 @@ Lessons.r8 = { code: 'R8', title: 'Queues', cpim: null,
   strands: ['math', 'sc', 'data'],
   days: [
     ['Rush hour at the dock', ['dock', 'little', 'random', 'drill1'], 65, 'You will know the smallest number of doors, and prove a law that holds for every queue in the world.'],
-    ['Up and down one step', ['steps', 'one', 'see', 'drill2'], 70, 'You will write the balance of a queue, and derive its whole behaviour from one line.'],
+    ['Up and down one step', ['steps', 'one', 'see', 'drill2'], 70, 'You will write the balance of a queue, and derive its whole behavior from one line.'],
     ['Several doors', ['several', 'recipe', 'pool', 'drill3'], 70, 'You will derive the formula of Erlang, and calculate it for 300 doors without a single overflow.'],
     ['How many are enough?', ['cost', 'promise', 'root', 'drill4'], 70, 'You will choose the number of doors by money and by promise, and know a rule for the back of an envelope.'],
     ['When the yard is full', ['full', 'away', 'drill5'], 55, 'You will calculate with trucks that are sent away, and see why "no queue" can be bad news.'],
@@ -29,17 +29,17 @@ Lessons.r8 = { code: 'R8', title: 'Queues', cpim: null,
 <p>Begin with the work, and forget the waiting for a moment. Ten trucks an hour bring $10 \cdot \frac12 = 5$ hours of work into each hour:</p>
 $$a = \frac{\lambda}{\mu} = 5$$
 <p>This number is called the [[offered load::Work that arrives per hour, in hours. It says how many servers are busy on average]]. It is measured in erlangs, after the Danish engineer Agner Krarup Erlang. He worked for the telephone company of Copenhagen, and wanted to know how many lines a town needs. {{orh}} On average, five doors are busy. With $c$ doors, each one is busy for the share $\rho = \frac{a}{c}$ of the time.</p>
-<p>So are five doors enough? For the work, yes, exactly. $\rho$ would be 100%. But in S17 you saw what this means: each minute in which a door stands empty is lost for ever, and the queue grows without an end. The work does not come evenly, so five doors can only do it if a truck is always waiting. The question is not "how many for the work?", but <b>"how many more?"</b></p>
+<p>So are five doors enough? For the work alone, they are exactly enough, because $\rho$ would be 100%. But in S17 you saw what this means. Each minute in which a door stands empty is lost for ever, so the queue grows without an end. The work does not come evenly, so five doors can only do it if a truck is always waiting. Therefore the question is not "how many for the work?", but <b>"how many more?"</b></p>
 ${tab(['Doors', 'Busy', 'A truck waits (average)'], [[5, '100%', 'longer and longer'], [6, '83%', '<b>17.6 minutes</b>'], [7, '71%', '4.9 minutes'], [8, '63%', '1.7 minutes'], [10, '50%', '13 seconds']])}
 <p>Read the table twice, because it is strange. The sixth door brings the wait from "endless" to 17.6 minutes. The seventh brings it to little more than a quarter of that. The tenth brings seconds. If a door were simply a door, each one should bring about the same. So behind this table there must be a law, and it is not a straight line. S17 gave you a feeling for it. In this lesson you will derive it, line by line, and at the end you will know for which docks it is true, and for which it lies.</p>
 <div data-ask="0"></div>` },
     { id: 'little', lens: 'math', title: 'A law without any assumption', html: R`
 <p>We begin with a law that holds always. You know Little's law from S2: the number of trucks in the yard is the rate times the time, $L = \lambda W$. There we believed it. Now we prove it, with one picture.</p>
 <div data-fig="area"></div>
-<p>Each truck is a strip, from its arrival to its departure. Look at the colored <b>area</b>. What is it, in which unit? Trucks times hours. Calculate it in two ways.</p>
+<p>Each truck is a strip, from its arrival to its departure. Look at the colored <b>area</b>. What is it, and in which unit? It is trucks times hours. Calculate it in two ways.</p>
 <p><b>By columns:</b> in each minute, count the trucks. The area is the average number $L$, times the length $T$ of the day. <b>By rows:</b> each truck is one strip, and its length is the time that this truck stays. With $n$ trucks, the area is $n$ times the average time $W$. But it is one and the same area:</p>
 $$L \cdot T = n \cdot W \quad\Rightarrow\quad L = \frac{n}{T}\,W = \boxed{\lambda W} \qquad \blacksquare$$
-<p>(The day begins and ends with an empty yard, so that no strip is cut.) This is the whole proof. Now look for the assumptions. We used no Poisson, no order, no number of doors. Nobody asked who is served first. So the law holds for every place with a door: a yard, a shelf, a hospital. {{ltl}}</p>
+<p>(The day begins and ends with an empty yard, so that no strip is cut.) This is the whole proof. Now look for the assumptions. We used no Poisson, no order and no number of doors, and nobody asked who is served first. So the law holds for every place with a door, for a yard, a shelf or a hospital. {{ltl}}</p>
 <p>And you may choose what "the place" is. Take only the queue: $L_q = \lambda W_q$. Take only the doors: a truck stays there for $\frac1\mu$, so the number of busy doors is $\lambda \cdot \frac1\mu = a$. That is where the 5 comes from. We will use this trick in nearly every section: if you know how <b>many</b>, you know how <b>long</b>.</p>
 <div data-run="0"></div>
 <div data-ask="1"></div>` },
@@ -53,7 +53,7 @@ $$L \cdot T = n \cdot W \quad\Rightarrow\quad L = \frac{n}{T}\,W = \boxed{\lambd
     { id: 'steps', lens: 'math', title: 'As often up as down', html: R`
 <p>So let us follow this one number. Let $n$ be the number of trucks in the yard, waiting or at a door. In one moment it can only change by one: up, if a truck comes (rate $\lambda$), or down, if one is finished. How fast does it go down? With $n$ trucks and $c$ doors, $\min(n, c)$ doors are working. So the rate down is $\mu_n = \min(n, c) \cdot \mu$.</p>
 <p>Think of a staircase. The queue walks up and down, by chance, for days. It is hopeless to say where it will be at 9:17. But we can ask in which share of the time it stands on each step. Look at the line between step $n - 1$ and step $n$. Whoever goes up over this line must come down before he can go up again. So in a long time, he crosses it <b>as often upwards as downwards</b>.</p>
-<p>How often does he go up? He must be on step $n-1$, and then a truck must come. How often down? He must be on step $n$, and then a door must finish. Let $p_n$ be the share of the time with $n$ trucks. Then:</p>
+<p>How often does he go up? He must be on step $n-1$, and then a truck must come. How often does he go down? He must be on step $n$, and then a door must finish. Let $p_n$ be the share of the time with $n$ trucks. Then both must be equal:</p>
 $$\boxed{\ \lambda\, p_{n-1} = \mu_n\, p_n\ } \quad\Rightarrow\quad p_n = p_{n-1} \cdot \frac{\lambda}{\mu_n}$$
 <p>That is all. One line, and everything in this lesson follows from it. Start with any number for $p_0$, multiply step by step, and at the end divide by the sum, so that all shares together are 1.</p>
 <p>Now read the factor $\frac{\lambda}{\mu_n}$. As long as it is larger than 1, the next step is <b>more</b> probable than the last one. When it falls below 1, the shares become smaller. For 10 trucks an hour and 6 doors, where will the top of the hill be?</p>
@@ -61,46 +61,46 @@ $$\boxed{\ \lambda\, p_{n-1} = \mu_n\, p_n\ } \quad\Rightarrow\quad p_n = p_{n-1
 <div data-run="1"></div>
 <div data-ask="3"></div>` },
     { id: 'one', lens: 'math', title: 'One door', html: R`
-<p>Take the simplest staircase first. With one door, each step has the same factor $\rho = \frac{\lambda}{\mu}$. So $p_n = \rho^n p_0$. The sum of all is a geometric series (T2): $p_0 (1 + \rho + \rho^2 + \dots) = \frac{p_0}{1 - \rho} = 1$. It has a value only if $\rho &lt; 1$. Otherwise there is no rest, and the queue runs away. So the mathematics finds by itself what we said about the five doors.</p>
+<p>Take the simplest staircase first. With one door, each step has the same factor $\rho = \frac{\lambda}{\mu}$, so $p_n = \rho^n p_0$. The sum of all is a geometric series (T2): $p_0 (1 + \rho + \rho^2 + \dots) = \frac{p_0}{1 - \rho} = 1$. It has a value only if $\rho &lt; 1$. Otherwise there is no rest, and the queue runs away. So the mathematics finds by itself what we said about the five doors.</p>
 $$p_n = (1 - \rho)\,\rho^n, \qquad L = \sum n\,p_n = \frac{\rho}{1 - \rho}, \qquad W = \frac{L}{\lambda} = \boxed{\frac{1}{\mu - \lambda}}$$
 <p>The last step is Little's law. Read the result aloud: the time in the system is one divided by <b>what the door could do more</b>. Not what it does, not how fast it is, only the difference. A ticket window serves 30 people an hour, and 24 come. Then a person stays $\frac{1}{30 - 24}$ hour, 10 minutes, although his ticket takes only 2.</p>
 <p>Test it. If nobody else comes, $\lambda \to 0$, a person stays $\frac1\mu$: only his own ticket. If $\lambda$ comes close to $\mu$, the number below the line goes to zero, and the time grows without a limit. Between these two ends, the formula never becomes gentle. It only looks gentle as long as you are far from the wall.</p>
-<p>And the whole distribution? One can show (with the sums of T6) that the time in the system is exponential, too, with the rate $\mu - \lambda$. So $P(T &gt; t) = e^{-(\mu - \lambda) t}$. At the window, $e^{-6 \cdot 0.5} = 5\%$ stay longer than half an hour. An average of 10 minutes, and one person in twenty is there for half an hour. Ask him about the average.</p>
+<p>And what about the whole distribution? One can show (with the sums of T6) that the time in the system is exponential, too, with the rate $\mu - \lambda$. So $P(T &gt; t) = e^{-(\mu - \lambda) t}$. At the window, $e^{-6 \cdot 0.5} = 5\%$ stay longer than half an hour. So the average is 10 minutes, but one person in twenty is there for half an hour. Ask him about the average.</p>
 <div data-ask="4"></div>` },
     { id: 'see', lens: 'math', title: 'What does the driver see?', html: R`
-<p>There is a small hole in what we have done, and it is easy to miss. $p_n$ is a share of <b>time</b>. But a driver does not ask the clock. He asks: "What do I find when I arrive?" Is this the same?</p>
-<p>Not always! Think of a doctor with appointments at 9:00, 9:30, 10:00. Each patient needs 25 minutes. The doctor is busy 83% of the time. But every patient finds the room <b>empty</b>. The clock and the patients see two different worlds.</p>
+<p>There is a small hole in what we have done, and it is easy to miss. $p_n$ is a share of <b>time</b>. But a driver does not ask the clock. He asks what he finds when he arrives. Is this the same?</p>
+<p>It is not always the same. Think of a doctor with appointments at 9:00, 9:30 and 10:00. Each patient needs 25 minutes, so the doctor is busy 83% of the time. But every patient finds the room <b>empty</b>. The clock and the patients see two different worlds.</p>
 <p>For Poisson arrivals, it <b>is</b> the same. A truck comes in the next moment with the chance $\lambda h$, whatever the yard looks like. So the arrivals choose their moments like a blind man who throws darts at the time axis. If the yard is full for 10% of the time, 10% of the darts hit a full yard. This is known by a tasty name: PASTA, "Poisson arrivals see time averages". {{wlf}}</p>
 <p>We need it for the next step, because "all doors are busy for 58.8% of the time" shall mean "58.8% of the trucks must wait". But it is also a warning. If your trucks have appointments, they do not see the average. They see something better.</p>
 <div data-ask="5"></div>` },
     { id: 'drill2', lens: 'math', title: 'Practice: up and down', html: '<div data-drills="5-9"></div>' },
     { id: 'several', lens: 'math', title: 'The formula of Erlang', html: R`
-<p>Now with $c$ doors. We do not need anything new, only the staircase. For the first $c$ steps, the factor becomes smaller and smaller, because more doors are working: $\frac{a}{1}, \frac{a}{2}, \frac{a}{3}, \dots$ So</p>
+<p>Now take $c$ doors. We do not need anything new, only the staircase. For the first $c$ steps, the factor becomes smaller and smaller, because more doors are working: $\frac{a}{1}, \frac{a}{2}, \frac{a}{3}, \dots$ So</p>
 $$p_n = \frac{a^n}{n!}\,p_0 \quad (n \le c), \qquad\text{and then}\qquad p_n = \rho^{\,n - c}\, p_c \quad (n \ge c)$$
 <p>From step $c$ on, all doors work, and each step has the same factor $\rho = \frac ac$. It is again the staircase with one door! Once every door is busy, $c$ doors behave like one door that is $c$ times as fast.</p>
-<p>A truck must wait if it finds all doors busy: $n \ge c$. Add up this part, a geometric series: $C = p_c\,(1 + \rho + \rho^2 + \dots) = \frac{p_c}{1 - \rho}$. This is the famous <b>Erlang C</b>, the chance to wait. For our dock with 6 doors, it is 58.8%.</p>
-<p>And how long? First count, then use Little. The trucks in the queue: $L_q = \sum_{k} k\,\rho^k p_c = \frac{\rho}{(1-\rho)^2} p_c = C\,\frac{\rho}{1 - \rho}$. Divide by $\lambda$, and use $\rho = \frac{\lambda}{c\mu}$:</p>
+<p>A truck must wait if it finds all doors busy, so if $n \ge c$. Add up this part, which is a geometric series, $C = p_c\,(1 + \rho + \rho^2 + \dots) = \frac{p_c}{1 - \rho}$. This is the famous <b>Erlang C</b>, the chance to wait. For our dock with 6 doors, it is 58.8%.</p>
+<p>And how long does it wait? First count the trucks in the queue, and then use Little. In the queue are $L_q = \sum_{k} k\,\rho^k p_c = \frac{\rho}{(1-\rho)^2} p_c = C\,\frac{\rho}{1 - \rho}$ trucks. Divide by $\lambda$, and use $\rho = \frac{\lambda}{c\mu}$:</p>
 $$\boxed{\ W_q = \frac{C}{c\mu - \lambda}\ }$$
 <p>Again: divided by what the doors could do more. The chance that you must wait, times the wait behind one fast door. $\frac{0.588}{12 - 10} = 0.294$ hours, <b>17.6 minutes</b>. This is the number of the first table, and now you know why the seventh door brings so much. It changes both parts. The number below the line doubles, from 2 to 4, and at the same time fewer trucks must wait at all.</p>
 <div data-ask="6"></div>` },
     { id: 'recipe', lens: 'tech', title: 'Do not calculate 300!', html: R`
-<p>Now you want to calculate it, and there is a nasty surprise. For $C$, you need $\frac{a^c}{c!}$. For a call center with 300 people, $300!$ has 615 digits. Every program breaks. It is not a question of a better computer: both numbers are monstrous, and only their quotient is small. The remedy is old and beautiful. Never build the monsters. Go <b>door by door</b>.</p>
+<p>Now you want to calculate it, and there is a nasty surprise. For $C$, you need $\frac{a^c}{c!}$. For a call center with 300 people, $300!$ has 615 digits, so every program breaks. It is not a question of a better computer, because both numbers are monstrous, and only their quotient is small. The remedy is old and beautiful. Never build the monsters, but go <b>door by door</b>.</p>
 <p>First take a world without a queue: if all $k$ doors are busy, the truck drives away. Let $B_k$ be the chance for this. The staircase has only $k$ steps, and $B_k = p_k$. Compare $k$ doors with $k - 1$ doors: there is one step more, with the factor $\frac ak$. A short calculation gives</p>
 $$B_0 = 1, \qquad B_k = \frac{a\,B_{k-1}}{k + a\,B_{k-1}}$$
-<p>This is <b>Erlang B</b>. All numbers stay between 0 and 1, so nothing can overflow. And the step from B to C is one line:</p>
+<p>This is <b>Erlang B</b>. All numbers stay between 0 and 1, so nothing can overflow. And the step from B to C needs only one line:</p>
 $$C = \frac{B_c}{1 - \rho\,(1 - B_c)}$$
-<p>By hand for $a = 5$: $B_1 = \frac{5}{6} = 0.833$, $B_2 = \frac{5 \cdot 0.833}{2 + 4.167} = 0.676$, then 0.530, 0.398, 0.285, and $B_6 = 0.192$. So $C = \frac{0.192}{1 - 0.833 \cdot 0.808} = 0.588$.</p>
+<p>Do it by hand for $a = 5$. You get $B_1 = \frac{5}{6} = 0.833$ and $B_2 = \frac{5 \cdot 0.833}{2 + 4.167} = 0.676$, then 0.530, 0.398, 0.285, and finally $B_6 = 0.192$. So $C = \frac{0.192}{1 - 0.833 \cdot 0.808} = 0.588$.</p>
 <p>How can you be sure that such a formula is right? A good check for many doors is one door. Take $c = 1$, so $a = \rho$ and $B_1 = \frac{\rho}{1 + \rho}$. Put this into the last line, and you get $C = \rho$. With one door, a truck waits exactly if the door is busy. The large formula contains the small one.</p>
 <div data-run="2"></div>
 <div data-ask="7"></div>` },
     { id: 'pool', lens: 'sc', title: 'One queue for all: the proof', html: R`
-<p>In S17 we promised a proof: with one common queue for two docks, the wait is less than half. There it was an observation. Now it is two lines. For $c = 2$, $a = 2\rho$. The staircase: $p_1 = 2\rho\,p_0$, $p_2 = 2\rho^2 p_0$, and so on. The sum gives $p_0 = \frac{1 - \rho}{1 + \rho}$, and</p>
+<p>In S17 we promised a proof that with one common queue for two docks, the wait is less than half. There it was an observation, and now it needs only two lines. For $c = 2$, $a = 2\rho$. The staircase gives $p_1 = 2\rho\,p_0$, $p_2 = 2\rho^2 p_0$, and so on. The sum gives $p_0 = \frac{1 - \rho}{1 + \rho}$, and</p>
 $$C = \frac{2\rho^2}{1 + \rho}, \qquad W_q = \frac{C}{2\mu(1 - \rho)} = \frac{\rho^2}{1 - \rho^2} \cdot \frac1\mu \qquad \blacksquare$$
 <p>With two separate queues it is $\frac{\rho}{1 - \rho} \cdot \frac1\mu$. The ratio is $\frac{\rho}{1 + \rho}$, always less than one half. You also see the reason in the picture of the two queues. With separate queues, one door may stand idle while trucks wait at the other. With one queue, this can never happen.</p>
 <p>If two doors together are so much better than two alone, what about twenty? Read the four curves at 80%:</p>
 <div data-fig="scale"></div>
 <p>A truck at a single door waits 4 times its unloading time. With 20 doors and one queue, 0.06 times. <b>Large systems may be busier and still be faster.</b> A large call center can be busy for 90% of the time and still answer in seconds. A village post office cannot. So "our utilization must be 90%" is a sensible goal for one of them, and a stupid one for the other.</p>
-<p>One surprise. What is better: two doors, or one door that is twice as fast? The fast door! Waiting in the queue is longer there, but the work itself takes half the time. With $\rho = 0.8$: two doors, 2.8 units in total. One fast door, 2.5. The reason: with only one truck in the yard, the fast door uses all its power, and of the two slow ones, one stands idle.</p>
+<p>There is one surprise. What is better, two doors, or one door that is twice as fast? It is the fast door! Waiting in the queue is longer there, but the work itself takes half the time. With $\rho = 0.8$, two doors need 2.8 units in total, and one fast door 2.5. The reason is that with only one truck in the yard, the fast door uses all its power, while of the two slow ones, one stands idle.</p>
 <div data-ask="8"></div>` },
     { id: 'drill3', lens: 'math', title: 'Practice: several doors', html: '<div data-drills="10-14"></div>' },
     { id: 'cost', lens: 'sc', title: 'Doors for money', html: R`
@@ -108,17 +108,17 @@ $$C = \frac{2\rho^2}{1 + \rho}, \qquad W_q = \frac{C}{2\mu(1 - \rho)} = \frac{\r
 $$40 \cdot c + 60 \cdot L_q(c)$$
 <p>One part rises, the other one falls, as with the order size of S5. Guess the shape before you look: will it be a valley with two equal sides?</p>
 <div data-fig="bill"></div>
-<p>Six doors: 416. <b>Seven: 329.</b> Eight: 337. Nine: 366. So open seven. But the more useful sentence is another one: between seven and eight, the bill is almost flat. <b>Below seven, it explodes.</b> On one side there is a gentle hill, on the other side a wall. And $\lambda$ is only an estimate! If you are not sure about it, take eight.</p>
+<p>Six doors cost 416, <b>seven 329</b>, eight 337 and nine 366. So open seven. But another sentence is more useful: between seven and eight, the bill is almost flat, and <b>below seven, it explodes.</b> On one side there is a gentle hill, and on the other side a wall. And $\lambda$ is only an estimate! If you are not sure about it, take eight.</p>
 <p>And who pays? If the trucks belong to a carrier, their waiting time is not on your bill. Then your own calculation says "six", and the whole chain pays 88 euros an hour more. The same quarrel as in S15. Many contracts have a clause for it: after one free hour, the warehouse pays for each hour of waiting. Now you know what this clause does. It puts the second part of the formula back on the bill of the one who decides.</p>
 <div data-run="3"></div>
 <div data-ask="9"></div>` },
     { id: 'promise', lens: 'sc', title: 'An average is no promise', html: R`
-<p>The carrier has read your plan and is not happy. "4.9 minutes on average" does not help a driver who stood there for forty. He does not want an average. He wants a promise: "At most 5% of my trucks wait longer than 15 minutes."</p>
-<p>So we need the whole distribution of the wait. We have it already. A truck that must wait stands behind a staircase with the rate $c\mu - \lambda$, and this staircase is the one of a single door. So its wait is exponential:</p>
+<p>The carrier has read your plan and is not happy. "4.9 minutes on average" does not help a driver who stood there for forty. He does not want an average, but a promise: "At most 5% of my trucks wait longer than 15 minutes."</p>
+<p>So we need the whole distribution of the wait, and we have it already. A truck that must wait stands behind a staircase with the rate $c\mu - \lambda$, and this staircase is the one of a single door. So its wait is exponential:</p>
 $$P(\text{wait} &gt; t) = C \cdot e^{-(c\mu - \lambda)\,t}$$
 <p>Two parts again: must I wait at all, and if so, for longer than $t$? Try the numbers of doors, and look for the first one that keeps the promise:</p>
 <div data-fig="promise"></div>
-<p>For 7 doors: $0.324 \cdot e^{-4 \cdot 0.25} = 11.9\%$. For 8: 3.7%. So this promise costs the eighth door, and 8 euros an hour more than the cheapest plan. That is cheap. Now you can say the price of a promise, before somebody signs it.</p>
+<p>For 7 doors this is $0.324 \cdot e^{-4 \cdot 0.25} = 11.9\%$, and for 8 it is 3.7%. So this promise costs the eighth door, and that is 8 euros an hour more than the cheapest plan, which is cheap. Now you can say the price of a promise, before somebody signs it.</p>
 <div data-ask="10"></div>` },
     { id: 'root', lens: 'math', title: 'The square root rule', html: R`
 <p>You will not always have a computer with you, when somebody asks "how many people do we need?". You need one rule for your head. Suppose you want that about 20% of the customers must wait. How many doors do you need for different loads? Look at the third column, and try to find its law before you look at the fourth:</p>
@@ -131,12 +131,12 @@ $$\boxed{\ c \approx a + \beta\sqrt a\ }$$
 <div data-ask="11"></div>` },
     { id: 'drill4', lens: 'sc', title: 'Practice: how many?', html: '<div data-drills="15-19"></div>' },
     { id: 'full', lens: 'sc', title: 'Eight places in the yard', html: R`
-<p>Until now, the queue could be endless. A real yard has walls. Our warehouse has 6 doors and 4 more places. When 10 trucks are there, the guard sends the next one away. It comes back tomorrow, or never.</p>
-<p>Do we need a new theory? No. The staircase becomes shorter, and that is the only change! It ends at $K = 10$, and the shares must add up to 1 on these steps. By PASTA, the share of trucks that are sent away is $p_K$.</p>
+<p>Until now, the queue could be endless, but a real yard has walls. Our warehouse has 6 doors and 4 more places. When 10 trucks are there, the guard sends the next one away. It comes back tomorrow, or never.</p>
+<p>Do we need a new theory? We do not, because only the staircase becomes shorter. It ends at $K = 10$, and the shares must add up to 1 on these steps. By PASTA, the share of trucks that are sent away is $p_K$.</p>
 <p>The manager wants a larger yard. What will become better, and what worse?</p>
 <div data-fig="yard"></div>
 <p>With 10 places, 6.2% are sent away, and the others wait 4.8 minutes. With 20 places, 0.8% are lost, but the wait is 13.7 minutes. A larger yard does not serve anybody faster. It only makes <b>more people wait instead of leaving</b>. This may be what you want, but you should know that you have bought it.</p>
-<p>Two traps, if you calculate it yourself. Use Little's law only with the trucks that came in: $\lambda (1 - p_K)$. And now $\rho$ may be larger than 1. The yard cannot run away, because the walls hold it.</p>
+<p>There are two traps, if you calculate it yourself. First, use Little's law only with the trucks that came in, $\lambda (1 - p_K)$. Second, $\rho$ may now be larger than 1, because the yard cannot run away. The walls hold it.</p>
 <div data-run="5"></div>
 <div data-ask="12"></div>` },
     { id: 'away', lens: 'sc', title: 'A short queue as a bad sign', html: R`
@@ -146,7 +146,7 @@ $$\boxed{\ c \approx a + \beta\sqrt a\ }$$
 <div data-ask="13"></div>` },
     { id: 'drill5', lens: 'math', title: 'Practice: a small yard', html: '<div data-drills="20-23"></div>' },
     { id: 'behind', lens: 'math', title: 'What comes out at the back', html: R`
-<p>A truck does not only need a door. First the <b>gate</b> (2 minutes at one window), then a <b>door</b> (30 minutes, 7 doors), then the <b>office</b> for the papers (4 minutes, one clerk). Three queues, one after the other. We can calculate each of them, <b>if</b> its arrivals are Poisson. For the gate, this is so. But the output of the gate is the input of the doors. Is this output still Poisson? If not, our formulas are useless there.</p>
+<p>A truck does not only need a door. First comes the <b>gate</b> (2 minutes at one window), then a <b>door</b> (30 minutes, 7 doors), and then the <b>office</b> for the papers (4 minutes, one clerk). These are three queues, one after the other. We can calculate each of them, <b>if</b> its arrivals are Poisson. For the gate, this is so. But the output of the gate is the input of the doors. Is this output still Poisson? If not, our formulas are useless there.</p>
 <p>It looks bad. While the window is busy, trucks leave every 2 minutes, and when it is idle, nobody leaves. This is not chance, it has a pattern. And still, in 1956, Paul Burke proved a small miracle: <b>the output of an M/M/c queue is a Poisson stream with the same rate λ.</b> {{bke}}</p>
 <p>There is an idea of a proof that takes one minute. Film the queue, and play the film <b>backwards</b>. Now trucks walk in where they walked out before. Look at the staircase: upwards and downwards it is crossed equally often on each line, $\lambda p_{n-1} = \mu_n p_n$. So nobody can say if the film runs forwards or backwards. But in the backward film, the arrivals are the old departures. If both films look the same, the departures must look like arrivals: Poisson, with the rate $\lambda$. $\blacksquare$</p>
 <p>The one line from Part 2 has helped us again. And there is a second gift: what has left until now tells nothing about how many are still inside.</p>
@@ -154,13 +154,13 @@ $$\boxed{\ c \approx a + \beta\sqrt a\ }$$
     { id: 'network', lens: 'math', title: 'A network of queues', html: R`
 <p>So a chain of queues is easy. But real ways have loops. In the office, 10% of the papers have a mistake. The driver corrects them, and stands in the queue again. How many trucks does the clerk see per hour? Not 10, and not 11 either, because some of the corrected papers are wrong again. Write down for each station: what comes from outside, plus what comes from the others.</p>
 $$\lambda_{\text{office}} = \lambda_{\text{doors}} + 0.1\,\lambda_{\text{office}} \quad\Rightarrow\quad \lambda_{\text{office}} = \frac{10}{0.9} = 11.1$$
-<p>For many stations, this is a system of equations (T13). With a table $P$ that says which part goes where: $\lambda = \gamma + P^{\mathsf T} \lambda$. It has the same form as the parts lists of S12.</p>
+<p>For many stations, this is a system of equations (T13). With a table $P$ that says which part goes where, it is $\lambda = \gamma + P^{\mathsf T} \lambda$, and this has the same form as the parts lists of S12.</p>
 <p>With a loop, Burke's film does not help any more, and the stream into the office is not Poisson. But in 1957, James Jackson proved the next miracle: if everything is memoryless, you may calculate <b>each station alone</b>, as if the others did not exist, with its own $\lambda_i$. {{jck}} Even if there are loops.</p>
 ${tab(['Station', 'Trucks per hour', 'Busy', 'Minutes per visit', 'Visits', 'Minutes per truck'], [['Gate', 10, '33%', '3.0', 1, '3.0'], ['7 doors', 10, '71%', '34.9', 1, '34.9'], ['Office', '11.1', '74%', '15.4', '1.11', '<b>17.1</b>'], ['Together', '', '', '', '', '<b>55.0</b>']])}
 <div data-run="6"></div>
 <div data-ask="15"></div>` },
     { id: 'where', lens: 'sc', title: 'Where is a minute cheapest?', html: R`
-<p>Now use the table. Everybody in the warehouse talks about the doors. They are large, loud and expensive. But the work in the office takes 4 minutes, and a truck loses <b>17</b> there.</p>
+<p>Now use the table. Everybody in the warehouse talks about the doors, because they are large, loud and expensive. But the work in the office takes only 4 minutes, and a truck loses <b>17</b> there.</p>
 <p>There is money for one improvement: an eighth door, a second clerk, or an end to the mistakes in the papers. Guess the order first: which one saves most, and which one saves most per euro? Then try the three:</p>
 <div data-fig="net"></div>
 <p>An eighth door saves 3.2 minutes, for 40 euros an hour. A second clerk saves 12.0 minutes, for perhaps 25 euros an hour. The clerk is cheaper <b>and</b> four times as good. And no more mistakes in the papers: 5.1 minutes, almost for free, with a checklist at the gate. Without the calculation, the money would have gone to the door, because everybody can see it.</p>
@@ -168,12 +168,12 @@ ${tab(['Station', 'Trucks per hour', 'Busy', 'Minutes per visit', 'Visits', 'Min
 <div data-ask="16"></div>` },
     { id: 'drill6', lens: 'math', title: 'Practice: networks', html: '<div data-drills="24-27"></div>' },
     { id: 'form', lens: 'math', title: 'Work with a memory', html: R`
-<p>Now we pay our debts. In Part 1 we have made two assumptions to get the staircase. The first one: work without memory. Real unloading times are not exponential. Are all our numbers wrong?</p>
+<p>Now we pay our debts. In Part 1 we made two assumptions to get the staircase. The first one was work without memory. But real unloading times are not exponential. Are all our numbers wrong?</p>
 <p>In S17, Kingman showed for one door that the wait depends on the variation of the gaps and of the work, $\frac{c_a^2 + c_s^2}{2}$. {{kin}} For memoryless work, both are 1, and the factor is 1. So our formula is the middle, and the factor says how far you are from it. For several doors, nobody has an exact formula. But the same correction works well:</p>
 $$W_q \approx \frac{c_a^2 + c_s^2}{2} \cdot W_q^{M/M/c}$$
 <p>We can check it by simulation, with four kinds of work that all have the same mean:</p>
 ${tab(['Unloading time (mean 30 minutes, 6 doors)', '$c_s^2$', 'Formula', 'Simulated'], [['always the same', '0', '8.8', '9.2'], ['like the real times of a snack bar', '0.29', '11.4', '11.7'], ['memoryless', '1', '17.6', '17.8'], ['a few take very long', '4', '44.1', '47.1']])}
-<p>So the calculation with Erlang C is careful if your work is more regular than "memoryless", and most work is. But look at the last line. The mean is the same, and the wait is nearly three times as long. One truck in twenty that needs six hours can ruin the whole morning. Give it its own door.</p>
+<p>So the calculation with Erlang C is careful if your work is more regular than "memoryless", and most work is. But look at the last line. The mean is the same, but the wait is nearly three times as long. One truck in twenty that needs six hours can ruin the whole morning, so give it its own door.</p>
 <div data-run="7"></div>
 <div data-ask="17"></div>` },
     { id: 'rush', lens: 'data', title: 'The rush comes, and the queue comes later', html: R`
@@ -184,21 +184,21 @@ ${tab(['Unloading time (mean 30 minutes, 6 doors)', '$c_s^2$', 'Formula', 'Simul
 <p>Linda Green, Peter Kolesar and Ward Whitt have collected what to do. {{gkw}} If the work is short (minutes, as at a telephone), use the formula for each half hour alone. If the work is as long as the rush itself, calculate step by step, as in the picture, or simulate.</p>
 <div data-ask="18"></div>` },
     { id: 'grill', lens: 'data', title: '1,434 hungry people', html: R`
-<p>Enough of invented trucks. On one day in 2005, students of the University of Richmond wrote down every arrival at the snack bar of their campus, from 7:30 to 21:00: <b>1,434 people</b>. And they measured 110 service times: 60 seconds on average. {{tyl}} Now we can put our whole theory on trial.</p>
-<p>106 people an hour come, and one person at the counter serves 60 an hour. The load is $a = 1.76$. Take four people at the counter. The formula says: the average wait is <b>3 seconds</b>. Wonderful. Now let the 1,434 real arrivals come, one after the other:</p>
+<p>These trucks were invented, so now take real people. On one day in 2005, students of the University of Richmond wrote down every arrival at the snack bar of their campus, from 7:30 to 21:00, <b>1,434 people</b> in all. And they measured 110 service times, which took 60 seconds on average. {{tyl}} Now we can put our whole theory on trial.</p>
+<p>106 people an hour come, and one person at the counter serves 60 an hour, so the load is $a = 1.76$. Take four people at the counter. The formula says that the average wait is <b>3 seconds</b>, which is wonderful. Now let the 1,434 real arrivals come, one after the other:</p>
 <div data-fig="grill"></div>
 <div data-run="8"></div>
 <p>With four people, the real wait is about <b>140 seconds</b>. The formula is wrong by a factor of more than 40! It is not a small mistake that a correction could repair. Look at the arrivals, and you see two reasons. At 12:20, after the lectures, 52 people come within five minutes. And they come in <b>groups</b>: 29% of all gaps are 2 seconds or shorter. With memoryless arrivals, it would be 6%, or 11% if the rate may change every half hour.</p>
-<p>So is the theory worthless? Every line of the proof is still true. The formula has answered another question: "What if the 1,434 people came evenly over the day, each one alone?" Nobody had asked this. The mistake was made before the calculation, when we wrote "106 people an hour" for a day that had no such hour.</p>
+<p>So is the theory worthless? It is not, for every line of the proof is still true. The formula has answered another question: "What if the 1,434 people came evenly over the day, each one alone?" Nobody had asked this. The mistake was made before the calculation, when we wrote "106 people an hour" for a day that had no such hour.</p>
 <p class="key">Before you use a formula for queues, draw the arrivals over the day. One picture is worth more than the third decimal.</p>
 <div data-ask="19"></div>` },
     { id: 'report', lens: 'sc', title: 'Three letters', html: R`
 <p>Three letters. In each of them, somebody has seen one number of a queue and taken it for the whole queue.</p>
-<p>The finance manager writes: "Our six doors are busy only 83% of the time. Please close one, then we have a good utilization."</p>
+<p>The finance manager writes: "Our six doors are busy only 83% of the time. Please close one, and then we have a good utilization."</p>
 <div data-essay="0"></div>
 <p>The yard manager wants to build 10 more parking places for 200,000 euros, "because trucks have to be sent away".</p>
 <div data-essay="1"></div>
-<p>A consultant has calculated for the snack bar: "1,434 customers in 13.5 hours at 60 seconds. With two people at the counter you are at 88%. Two are enough."</p>
+<p>A consultant has calculated for the snack bar: "1,434 customers in 13.5 hours at 60 seconds. With two people at the counter you are at 88%, so two are enough."</p>
 <div data-essay="2"></div>` },
     { id: 'drill7', lens: 'sc', title: 'Practice: careful with formulas', html: '<div data-drills="28-31"></div>' }],
   mine: [[R`Explain it`, R`Explain to a manager why a team that is busy 83% of the time may already have a long queue, and why the last 10% are so expensive. Use a supermarket and no formula.`], [R`Use it`, R`Watch a queue for ten minutes, in a shop or at a counter. Count the people who arrive, and measure how long they stay. Does Little's law fit to the number of people that you see?`], [R`Doubt it`, R`A formula promises an average wait of 3 seconds with four people. Which two things about the arrivals do you ask before you believe it, and which simple picture shows both?`]],
