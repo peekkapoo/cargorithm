@@ -37,7 +37,7 @@ Lessons.d3 = { code: 'D3', title: 'SQL, part 1', cpim: null, lead: 'In a company
 <p>Why four tables and not one large sheet, which would be easier to read? Because then the name "Rabbit night light" would stand in 163 rows, and one day somebody would change it in half of them. A database is built for change, and a sheet is built for reading. Part 6 comes back to this.</p>
 <div data-ask="1"></div>` },
   { id: 'select', lens: 'tech', title: 'SELECT and FROM', html: R`
-<p>The shortest question has two parts. <code>FROM</code> says which table. <code>SELECT</code> says which columns.</p>
+<p>The shortest question has two parts: <code>FROM</code> says which table you want to look at, and <code>SELECT</code> says which of its columns you want to see.</p>
 ${code(`SELECT invoice, day, country
 FROM orders
 LIMIT 5;`)}
@@ -53,7 +53,7 @@ LIMIT 5;`)}
 <tr><td><code>day BETWEEN '2011-11-01' AND '2011-11-30'</code></td><td>Both ends are included</td></tr>
 <tr><td><code>country IN ('Spain', 'Portugal')</code></td><td>One of a list</td></tr>
 <tr><td><code>invoice LIKE 'C%'</code></td><td>Begins with C. The sign <code>%</code> stands for any text</td></tr></tbody></table></div>
-<p>The days are stored as text in the form 2011-11-30. This is no accident. Written from the largest unit to the smallest, the order of the alphabet is also the order of time, so the database can compare dates as if they were words. With 30/11/2011 it could not. You had this trouble in D2.</p>
+<p>The days are stored as text in the form 2011-11-30, and this is no accident. Because the date is written from the largest unit to the smallest, the order of the alphabet is also the order of time, and the database can compare dates as if they were words. With 30/11/2011 it could not, and you had this trouble in D2.</p>
 <p>Now put two conditions together, and the first silent mistake appears. AND binds more strongly than OR, as multiplication binds more strongly than addition. The manager wants the orders of Germany and France since 1 November. A colleague writes "Germany or France and since November", as he would say it. The database reads "Germany, or (France and since November)", and returns every German order of the year. In a conversation, people understand what you mean. A database does what you have written. So use brackets whenever AND and OR meet. Run the first version, look for the wrong rows, and then repair it.</p>
 <div data-run="1"></div>
 <div data-ask="2"></div>` },
@@ -70,14 +70,14 @@ LIMIT 3;`)}
   { id: 'drill1', lens: 'data', title: 'Practice: read a query', html: R`<p>Read the query, do its work by hand, and give the number. A person who can do this finds mistakes that the computer does not report.</p><div data-drills="0-4"></div>` },
   /* ================= Part 2: Unknown is not zero ================= */
   { id: 'none', lens: 'data', title: 'Seventy-three orders without a customer', html: R`
-<p>The table has ${fmt(X.orders)} orders. You ask for the orders of customer 12583 and get 18. Then you ask for all orders of <b>other</b> customers, <code>customer &lt;&gt; '12583'</code>, and get 2,315. Every order is from this customer or from another one, so the two numbers must give the total. Add them.</p>
+<p>The table has ${fmt(X.orders)} orders. You ask for the orders of customer 12583 and get 18. Then you ask for all orders of <b>other</b> customers, <code>customer &lt;&gt; '12583'</code>, and get 2,315. Every order belongs to this customer or to another one, so the two numbers must give the total. Add them and check.</p>
 <div data-ask="3"></div>
-<p>The missing ${X.none} orders have no customer code. The cell contains [[NULL::The sign for "no value here". It is not zero and not an empty text. It means unknown or not given]]. This is not the number 0 and not an empty text. It means: we do not know. Zero is knowledge. If the stock is 0, somebody has looked. If it is NULL, nobody has.</p>
+<p>The missing ${X.none} orders have no customer code. Their cell contains [[NULL::The sign for "no value here". It is not zero and not an empty text. It means unknown or not given]], which is neither the number 0 nor an empty text. It means that we do not know. The difference to zero is important, because zero is knowledge. If the stock is 0, somebody has looked and found nothing. If it is NULL, nobody has looked.</p>
 <p>Now find these orders. The natural idea is <code>WHERE customer = NULL</code>. Try it, look at how many rows you get, and then use the right form.</p>
 <div data-run="3"></div>` },
   { id: 'three', lens: 'math', title: 'Three answers: true, false, unknown', html: R`
 <p>Why does <code>= NULL</code> find nothing, although the 73 rows are there? You can learn the special form by heart, but then the next surprise will hit you again. It is better to follow the thought behind it once.</p>
-<p>Is an unknown customer equal to 12583? Perhaps. Is he different from 12583? Perhaps. So the honest answer to both questions is neither yes nor no. SQL calls it <b>unknown</b>. Even <code>NULL = NULL</code> is unknown, because two unknown customers need not be the same person. {{pgn}}</p>
+<p>Is an unknown customer equal to 12583? Perhaps he is. Is he different from 12583? Perhaps he is that, too. So the honest answer to both questions is neither yes nor no, and SQL calls it <b>unknown</b>. Even <code>NULL = NULL</code> is unknown, because two unknown customers need not be the same person. {{pgn}}</p>
 <p>From this one idea everything else follows. When unknown meets AND, OR or NOT, ask one question: <b>could the missing value still change the result?</b> Take "false AND unknown". Whatever the unknown part is, one part is already false, so the whole is <b>false</b>. Take "true AND unknown". Now it depends on the missing value, so the whole is <b>unknown</b>. For "true OR unknown", one part is enough, so it is <b>true</b>. And the opposite of "I do not know" is still "I do not know", so NOT unknown is <b>unknown</b>.</p>
 <p>Try the conditions in the figure. For each one, say before you press it which of the six rows will stay.</p>
 <div data-fig="logic"></div>
@@ -98,7 +98,7 @@ ${code(`SELECT sum(CASE WHEN country = 'Japan' THEN 1 ELSE 0 END) AS japan,
 FROM orders;`)}
 <p>Why does a sum give a count here? Each row adds a 1 or a 0, so the sum counts the ones. This is the indicator idea from T1 and T4: a count is a sum of ones.</p>` },
   { id: 'revenue', lens: 'sc', title: 'What are "sales"?', html: R`
-<p>With these tools you can answer a question that sounds like the easiest one of all. The manager wants the sales of the year. It looks like one line: <code>sum(quantity * price)</code>. The result is ${fmt(X.total)} pounds. The query is correct. Is the answer?</p>
+<p>With these tools you can answer a question that sounds like the easiest one of all. The manager wants the sales of the year, and it looks like one line: <code>sum(quantity * price)</code>. The result is ${fmt(X.total)} pounds. The query is correct, but this does not yet mean that the answer is.</p>
 <p>Before you send a number, ask what is inside. The strange product with the code M has already warned you. In this company the table <code>lines</code> contains more than goods:</p>
 <ul><li><code>POST</code> and <code>C2</code>: postage that the customer pays</li><li><code>M</code> and <code>D</code>: corrections and discounts, typed by hand</li><li>Invoices that begin with <code>C</code>: [[credit notes::A document that cancels an invoice or a part of it. The customer gets the money back]]. Their quantities are negative</li></ul>
 <p>So the strange "product" for 4,161.06 pounds was a correction by hand. It was booked twice, and later a credit note took both away again. Separate the parts with <code>CASE</code>, and then compare your result with the figure, which shows how the goods become the total.</p>
@@ -127,7 +127,7 @@ ORDER BY orders DESC;`)}
 <p>Which countries send a lot back? First count the credit notes per country, with the sum of ones from Part 2. Then divide by the number of orders, because a large country has more of everything. And there is a third step that beginners forget. Remove the small countries, because in T4 you saw what small numbers do. With 5 orders, one credit note makes 20%, and the country stands at the top of the list by luck.</p>
 <p>"Only countries with at least 50 documents" is a condition on a <b>group</b>. From the steps you know that <code>WHERE</code> cannot do it, because the groups do not exist yet when it works. It belongs into [[HAVING::A condition on groups. It works after GROUP BY, while WHERE works on single rows before it]].</p>
 <div data-run="6"></div>
-<p>Some conditions could stand in both places. Take <code>country &lt;&gt; 'Unspecified'</code>. Put it into <code>WHERE</code>. There it removes the rows early, and the database has less to add up. The result is the same.</p>
+<p>Some conditions could stand in both places, for example <code>country &lt;&gt; 'Unspecified'</code>. The result is the same. Put such a condition into <code>WHERE</code>, because there it removes the rows early, and the database has less to add up.</p>
 <div data-ask="6"></div>` },
   { id: 'counts', lens: 'math', title: 'Three ways to count, two ways to divide', html: R`
 <p>How many customers do we have abroad? Three expressions look alike and give three numbers:</p>
@@ -140,7 +140,7 @@ ORDER BY orders DESC;`)}
   { id: 'drill3', lens: 'data', title: 'Practice: groups', html: R`<div data-drills="8-12"></div>` },
   /* ================= Part 4: Two tables in one query ================= */
   { id: 'join', lens: 'data', title: 'JOIN … ON', html: R`
-<p>The third question was about freight. The price is in the table <code>countries</code>, the orders are in <code>orders</code>. This is the cost of storing every fact only once: to use two facts together, you must bring them together first. A join does this. <code>ON</code> says which rows belong together, and the short names <code>o</code> and <code>c</code> save typing:</p>
+<p>The third question was about freight. The price is in the table <code>countries</code>, and the orders are in <code>orders</code>. This is the cost of storing every fact only once: before you can use two facts together, you must bring them together. A join does this. <code>ON</code> says which rows belong together, and the short names <code>o</code> and <code>c</code> save typing:</p>
 ${code(`SELECT o.invoice, o.country, c.zone, c.freight
 FROM orders AS o
 JOIN countries AS c ON c.country = o.country;`)}
@@ -156,7 +156,7 @@ ${X.lost} orders are gone. Their country is "European Community" or "Unspecified
 <div class="key"><p>In a left join, conditions on the <b>right</b> table belong into <code>ON</code>. Count <code>count(o.invoice)</code>, not <code>count(*)</code>: a country without orders still has one row.</p></div>
 <div data-ask="8"></div>` },
   { id: 'anti', lens: 'data', title: 'Who is missing?', html: R`
-<p>Some of the best questions are about things that are <b>not</b> there. Which products did nobody order? Which customers have not come back? Which orders have no delivery? A table contains only what happened, so how can it tell you what did not happen? You need a second table that says what could have happened, and then you compare. Keep everything on the left, and then keep only the rows that found no partner. This is called an [[anti-join::Rows of one table that have no partner in another table. Often written as a left join with IS NULL]].</p>
+<p>Some of the best questions are about things that are <b>not</b> there. Which products did nobody order? Which customers have not come back? A table contains only what happened, so how can it tell you what did not happen? You need a second table that says what could have happened, for example the list of all products, and then you compare the two. Keep everything on the left, and then keep only the rows that found no partner. This is called an [[anti-join::Rows of one table that have no partner in another table. Often written as a left join with IS NULL]].</p>
 ${code(`SELECT c.country
 FROM countries AS c
 LEFT JOIN orders AS o ON o.country = c.country
@@ -170,7 +170,7 @@ FROM orders
 WHERE customer NOT IN (SELECT customer
                        FROM orders
                        WHERE invoice LIKE 'C%');`)}
-<p>The result has <b>0 rows</b>. It would mean that every customer has sent something back. Do you believe it? Stop here and try to find the reason. You have everything that you need.</p>
+<p>The result has <b>0 rows</b>. It would mean that every customer has sent something back. Do you believe it? Stop here and try to find the reason, because you already have everything that you need for it.</p>
 <p>Suppose the list is 12431, 12662, NULL. Then "customer NOT IN list" means:</p>
 $$x \neq 12431 \;\text{ AND }\; x \neq 12662 \;\text{ AND }\; x \neq \text{NULL}$$
 <p>The last part is unknown for <b>every</b> customer $x$. And you know from Part 2: true AND unknown is unknown, false AND unknown is false. The result can never be true. So one single NULL in the list is enough to make the whole answer empty. In our table, 18 credit notes have no customer code.</p>
@@ -189,7 +189,7 @@ SELECT count(*), avg(amount)
 FROM value;`)}
 <p>The result is ${fmt(X.perOrder, 2)} pounds, not ${X.perLine}. Read such a query like a recipe, from top to bottom, and say after each step what one row is. After the first step, a row is an invoice. So the average in the second step is an average over invoices, as it should be.</p>
 <p>The form has a second advantage that you will learn to love when something is wrong. You can test the steps one at a time: put <code>SELECT * FROM value LIMIT 5</code> at the end and look. A long query is not difficult because it is long. It is difficult when you cannot look inside.</p>
-<p>One thing is still not right. The credit notes are inside, and they pull the average down. The next task takes them out.</p>
+<p>One thing is still not right: the credit notes are inside, and they pull the average down. The next task takes them out.</p>
 <div data-run="9"></div>
 <div data-ask="10"></div>` },
   { id: 'fanout', lens: 'math', title: 'A freight bill that is 19 times too high', html: R`
@@ -198,7 +198,7 @@ ${code(`SELECT sum(c.freight) AS freight, sum(l.quantity * l.price) AS value
 FROM orders AS o
 JOIN countries AS c ON c.country = o.country
 JOIN lines AS l ON l.invoice = o.invoice;`)}
-<p>He gets ${fmt(X.fan)} pounds of freight. The true sum is ${fmt(X.freight)}. This time no row was lost. So what happened? Ask what one row of the joined table is. It is a <b>line</b>. But the freight belongs to the <b>order</b>. An order with $m$ lines appears in $m$ rows, and it carries its freight each time. If $f_i$ is the freight of order $i$ and $m_i$ the number of its lines, he has calculated</p>
+<p>He gets ${fmt(X.fan)} pounds of freight, and the true sum is ${fmt(X.freight)}. This time no row was lost, so something else must have happened. Ask what one row of the joined table is. It is a <b>line</b>, but the freight belongs to the <b>order</b>. An order with $m$ lines appears in $m$ rows, and it carries its freight each time. If $f_i$ is the freight of order $i$ and $m_i$ the number of its lines, he has calculated</p>
 $$\sum_i m_i f_i \quad\text{instead of}\quad \sum_i f_i .$$
 <p>If the number of lines had nothing to do with the freight, the factor would be the average number of lines, ${fmt(X.lines / X.orders, 1)}. It is ${fmt(X.fan / X.freight, 1)}. The value of the goods is right, because it belongs to the line. This makes the mistake so hard to see: one column of the same result is correct, and the other is 19 times too high.</p>
 <div class="key"><p><b>Before you add up a column, ask: what is one row of the joined table, and does this number belong to that row?</b> If not, bring the finer table to the coarser level first. Then join.</p></div>
@@ -230,10 +230,10 @@ ORDER BY value DESC;`)}
 <div data-fig="anomaly"></div>
 <p>In the sheet you need five corrections for one fact, and the sheet does not tell you when you have found all of them. Repeated facts bring trouble in three situations. When something <b>changes</b>, you must find every copy, and if you miss one, the table contradicts itself. When you <b>delete</b> the last order of a product, you lose the name of the product with it. And when you want to <b>insert</b> a new product, you cannot, because nobody has ordered it yet. In all three, two different facts were tied together that should be free to change alone.</p>
 <p>The cure is the principle behind the four tables: <b>every fact stands in exactly one place, in the table whose key it describes.</b> The name describes the product, so it belongs to <code>products</code>. The day describes the order. The quantity describes the line. Codd already showed that repeated facts lead to contradictions. {{cod}} The method of taking a table apart until this is true is called [[normalization::Splitting tables until each fact is stored once, with the key that it describes]].</p>
-<p>Now test your understanding. Where does the country belong? You might say: to the customer, as in the figure. Look at the real data. Eight of the 422 customers have orders in <b>two</b> countries. So the country does not describe the customer. It describes the order, the place where this delivery went. The figure showed a simple world, and the real one is different. A design is a claim about the world. Test it with the data before you build.</p>
+<p>Now test your understanding. Where does the country belong? You might say that it belongs to the customer, as in the figure. But look at the real data: eight of the 422 customers have orders in <b>two</b> countries. So the country does not describe the customer. It describes the order, because it is the place where this delivery went. The figure showed a simple world, and the real one is different. A design is a claim about the world, so test it with the data before you build.</p>
 <div data-ask="13"></div>` },
   { id: 'keys', lens: 'tech', title: 'Is it really a key?', html: R`
-<p>The same warning holds for keys. What identifies a line? The natural answer is the invoice together with the product code, because one order has each product once. If this is true, the pair can be the primary key. But "natural" is a feeling, and a key is a promise. Test it. A key never appears twice, so look for pairs with more than one row.</p>
+<p>The same warning holds for keys. What identifies a line? The natural answer is the invoice together with the product code, because one order should have each product only once. If this is true, the pair can be the primary key. But "natural" is only a feeling, and a key is a promise, so it must be tested. A key never appears twice. So look for pairs with more than one row.</p>
 <div data-run="12"></div>
 ${X.dup} pairs appear more than once. In some cases the same product was put into the basket twice. In others, a correction with the code M appears several times. So the pair is <b>not</b> a key. The usual answer is a line number: line 1, line 2, line 3 of this invoice. Then the key is invoice and line number, and the same product may appear twice.
 <p>What would have happened without the test? Somebody would have joined another table with this pair, and the lines that appear twice would have been doubled, silently, as the freight was in Part 5. The test takes one minute. Do it whenever somebody tells you "this column is unique".</p>` },
@@ -241,7 +241,7 @@ ${X.dup} pairs appear more than once. In some cases the same product was put int
 <p>In D2 you spent two parts cleaning a file. It is cheaper if the wrong rows never come in, because at the moment of typing somebody still knows the right value. When you create a table, you can write rules into it, called [[constraints::Rules that are stored with a table. The database refuses every row that breaks them]].</p>
 <div class="scroll"><table><thead><tr><th>Rule</th><th>What it refuses</th></tr></thead><tbody>
 <tr><td><code>NOT NULL</code></td><td>an empty cell</td></tr><tr><td><code>PRIMARY KEY (…)</code></td><td>the same key twice</td></tr><tr><td><code>CHECK (quantity &gt; 0)</code></td><td>a row for which the condition is false</td></tr><tr><td><code>REFERENCES orders(invoice)</code></td><td>a value that does not exist in the other table</td></tr></tbody></table></div>
-<p>Here eight rows want to go into a new table. Four of them are wrong. At the moment the table accepts everything. Add the rules. <code>INSERT OR IGNORE</code> skips the rows that are refused, so that you can see what remains.</p>
+<p>Here eight rows want to go into a new table, and four of them are wrong. At the moment the table accepts everything, so your task is to add the rules. <code>INSERT OR IGNORE</code> skips the rows that are refused, so that you can see what remains.</p>
 <div data-run="13"></div>
 <p>There is one surprise, and it comes from the third answer again. <code>CHECK</code> refuses a row only if the condition is <b>false</b>. With an empty quantity, <code>NULL &gt; 0</code> is unknown, and the row comes in. In <code>WHERE</code>, unknown means "no". In <code>CHECK</code>, unknown means "yes". So you need <code>NOT NULL</code> as well.</p>
 <p>After this it is tempting to make every table as strict as possible. Do not. If the truck stands at the gate and the system refuses the delivery because a field is missing, somebody will type "XXX" into this field. Then you have a value that looks good and is a lie, and this is worse than a gap. A rule in a table is a rule for people, and people find ways around rules that stop their work. Be strict where a wrong value costs money. Elsewhere accept the gap, and make it visible.</p>

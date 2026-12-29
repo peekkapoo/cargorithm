@@ -21,8 +21,8 @@ Lessons.t10 = { code: 'T10', title: 'From a sample to a conclusion', cpim: null,
   /* ================= Part 1 ================= */
   { id: 'fifty', lens: 'sc', title: 'The boss wants a number until Friday', html: R`
 <p>Your company sends parcels by plane from New York to Chicago. "How late are these flights on average?" asks the boss. You have no access to the data of the airlines. You can look at old flights by hand, one after the other. After 50 flights your eyes hurt, and you stop.</p>
-<p>The average of your 50 flights is <b>+${fmt(AM, 1)} minutes</b>. You write "${fmt(AM, 1)}" into the report. The boss asks: "Is this sure?" What do you answer?</p>
-<p>In this lesson we are in a lucky position. We know the truth. In June 2013, ${N} of these flights arrived, and we have all of them. {{nyc}} Their average is <b>+${fmt(MU, 1)}</b>. All ${N} together are the [[population::All cases that you want to know something about]]. Your 50 are the [[sample::The cases that you have really measured]].</p>
+<p>The average of your 50 flights is <b>+${fmt(AM, 1)} minutes</b>, so you write "${fmt(AM, 1)}" into the report. The boss asks: "Is this sure?" What do you answer?</p>
+<p>In this lesson we are in a lucky position, because we know the truth. In June 2013, ${N} of these flights arrived, and we have all of them. {{nyc}} Their average is <b>+${fmt(MU, 1)}</b>. All ${N} together are the [[population::All cases that you want to know something about]], and your 50 are the [[sample::The cases that you have really measured]].</p>
 <p>So you were wrong by ${fmt(AM - MU, 1)} minutes, although you made no mistake at all. You did not calculate wrongly. You just had this sample and not another one. In real life, you never see the ${fmt(MU, 1)}. You see only your 50 flights, and you must judge from them alone how far you may be off. This sounds impossible. How can a sample know how wrong it is? It can, and that is one of the great ideas of statistics. We will need three steps: where do the results lie, how far do they spread, and what shape do they have?</p>
 <div data-ask="0"></div>` },
   { id: 'luck', lens: 'data', title: 'A thousand Fridays', html: R`
@@ -42,25 +42,25 @@ $$E(\bar{X}) = E\Big(\frac{X_1 + \dots + X_n}{n}\Big) = \frac{\mu + \dots + \mu}
   { id: 'drill1', lens: 'math', title: 'Practice: samples', html: R`<div data-drills="0-3"></div>` },
   /* ================= Part 2 ================= */
   { id: 'error', lens: 'math', title: 'The root in the denominator', html: R`
-<p>The second step: how wide is the narrow picture? You need two rules of T5. For independent numbers, variances add up. And a factor leaves the variance with its square.</p>
+<p>The second step asks how wide the narrow picture is. You need two rules of T5. For independent numbers, variances add up, and a factor leaves the variance with its square. So</p>
 $$\text{Var}(\bar{X}) = \text{Var}\Big(\frac{1}{n}\sum X_i\Big) = \frac{1}{n^2} \cdot n\sigma^2 = \frac{\sigma^2}{n} \qquad\Rightarrow\qquad \boxed{\;\sigma_{\bar{X}} = \frac{\sigma}{\sqrt{n}}\;}$$
 <p>This number has a name of its own, the [[standard error::The standard deviation of a result. For an average: the spread of the single values, divided by the root of their number]]. The word "error" does not mean a mistake. It means: this is how far a result usually lies from the truth, by luck. For the flights, $\sigma = ${fmt(SG, 1)}$ minutes. We put the formula next to a measurement:</p>
 ${tab(['Flights in the sample', 'Standard error', 'Measured in 40,000 samples'], [[10, 17.7], [25, 11.1], [50, 8.0], [100, 5.6], [200, 3.9], [400, 2.8]].map(([n, m]) => [n, `$${fmt(SG, 1)} / \\sqrt{${n}} = ${fmt(SG / root(n), 1)}$`, fmt(m, 1)]))}
-<p>The formula fits perfectly. Now read the first column again. From 50 to 200 flights, four times the work, the error is only halved. From 100 to 400, again. <b>Twice the accuracy costs four times the effort.</b> This is the most important sentence for everybody who plans measurements.</p>
+<p>The formula fits perfectly. Now read the first column again. From 50 to 200 flights you do four times the work, but the error is only halved. From 100 to 400 it is the same. <b>Twice the accuracy costs four times the effort.</b> This is the most important sentence for everybody who plans measurements.</p>
 <p>Do not mix up two numbers. $\sigma = 56$ says how different single flights are. It does not become smaller if you measure more, because it is a property of the world. The standard error says how uncertain your <b>average</b> is. It is a property of your knowledge. A customer who sends one parcel cares about the 56. The boss who plans the year cares about the 7.9.</p>
 <div data-ask="3"></div>` },
   { id: 'estimate', lens: 'math', title: 'Borrow the σ from the sample', html: R`
 <p>A careful reader sees a gap here. The formula needs $\sigma$, the spread of all flights. You do not know it, just as you do not know $\mu$. You only have your 50 values. So take their standard deviation $s$ (with $n - 1$, from T3) and hope that it is close:</p>
 $$SE = \frac{s}{\sqrt{n}} = \frac{${fmt(AS, 1)}}{\sqrt{50}} = ${fmt(SE, 1)} \text{ minutes}$$
 <p>Stop for a moment, because this is the answer to the question of the first section. From one single sample you learn two facts: the average, and <b>how much this average can be trusted</b>. The spread inside your sample tells you how much another sample would differ. If your 50 flights had all been between 10 and 15 minutes late, another 50 would probably look the same. They were not, and so you know that you should be careful. You do not have to repeat the week a thousand times.</p>
-<p>And in our case? You were wrong by ${fmt(AM - MU, 1)} minutes, and the standard error is ${fmt(SE, 1)}. So your mistake was completely normal luck.</p>
+<p>How was it in our case? You were wrong by ${fmt(AM - MU, 1)} minutes, and the standard error is ${fmt(SE, 1)}. So your mistake was completely normal luck.</p>
 <p>In the report, write both numbers: "${fmt(AM, 0)} minutes, with a standard error of ${fmt(SE, 0)}". A number without its error is like a price without its currency.</p>
 <div data-ask="4"></div>
 <div data-run="0"></div>` },
   { id: 'finite', lens: 'math', title: 'Does the size of the world matter?', html: R`
 <p>Now an objection that almost everybody has. You look at 50 of ${N} flights. Your friend looks at 50 of 7 million flights in the whole country. Whose average is less certain, if the spread is the same?</p>
 <p>Most people say: the friend's, because he has seen a much smaller share. Look at the formula. There is no population size in it, only $\sigma$ and $n$. Both are equally uncertain. A cook tastes one spoon of soup, whether the pot has 2 liters or 200. What counts is that he has <b>stirred</b> well.</p>
-<p>But test the edge. If you look at all ${N}, the error must be 0, and the formula says 2.1. So it cannot be complete. Only if the sample is a large part of the whole, you know more than the formula says. The correction is a factor:</p>
+<p>But test the edge. If you look at all ${N}, the error must be 0, while the formula says 2.1. So it cannot be complete. If the sample is a large part of the whole, you know more than the formula says. The correction is a factor:</p>
 $$SE = \frac{s}{\sqrt{n}} \cdot \sqrt{1 - \frac{n}{N}}$$
 <p>For 50 of ${N} the factor is $\sqrt{1 - 0.068} = 0.97$, and for all ${N} it is 0, as it should be. Below 10% you may forget it. For 300 of 500 boxes it is 0.63, and forgetting it means that you measure too much. You need this when you count stock (S4) or check a delivery.</p>
 <div data-ask="5"></div>` },
@@ -68,25 +68,25 @@ $$SE = \frac{s}{\sqrt{n}} \cdot \sqrt{1 - \frac{n}{N}}$$
   /* ================= Part 3 ================= */
   { id: 'shape', lens: 'data', title: 'Single flights are crooked, averages are not', html: R`
 <p>You know now where the averages lie and how wide they spread. The third step is their shape. You need it, because you want to say things like "in 95% of the cases", and this depends on the shape.</p>
-<p>The delays of single flights have a terrible shape: a hill near −15 and a tail that goes to 300 and more. How should you calculate with it? Begin with 1 flight in the figure, and go up step by step. Compare the bars with the bell.</p>
+<p>The delays of single flights have a terrible shape, with a hill near −15 and a tail that goes to 300 and more. How should you calculate with it? Begin with 1 flight in the figure, and go up step by step. Compare the bars with the bell.</p>
 <div data-fig="clt"></div>
 <p>With 1 flight you see the real shape. With 5 the hill becomes rounder. With 50 it is almost a bell, and with 200 you can hardly see a difference any more. Nobody has put a bell into these data. This is the central limit theorem, which you met in T6 for sums. An average is a sum divided by $n$, so the same is true here:</p>
 <div class="key"><p>For large $n$, the average of independent values is almost normal, with the average $\mu$ and the standard deviation $\frac{\sigma}{\sqrt{n}}$, whatever the shape of the single values.</p></div>
-<p>This is why the normal distribution appears so often in statistics. Not because the world is normal. The world is crooked. But <b>averages</b> of it are nearly normal, and most of our questions are about averages. {{obs}}</p>
+<p>This is why the normal distribution appears so often in statistics. It is not because the world is normal, for the world is crooked. But <b>averages</b> of it are nearly normal, and most of our questions are about averages. {{obs}}</p>
 <div data-ask="6"></div>` },
   { id: 'skew', lens: 'math', title: 'How fast does the tail disappear?', html: R`
 <p>"Almost" and "for large $n$" are not words that an engineer likes. How large, and how fast? The complete proof is beyond this course. But an important part of it you can do yourself: that the averages become symmetric, and at which speed.</p>
 <p>Measure how crooked a distribution is with the third power of the distance, in standard units. This is the [[skewness::How crooked a distribution is: the average of the third power of the distance from the mean, in standard deviations. 0 for symmetric shapes]] $\gamma = E\big((X - \mu)^3\big) / \sigma^3$. A tail on the right gives a positive number, because a third power keeps the sign. For our flights, $\gamma = ${fmt(SKEW, 2)}$.</p>
 <p>Now take a sum of $n$ independent values, each measured from its mean, so $E(Y_i) = 0$. Open the third power of the sum. There are three kinds of terms:</p>
 <ul><li>$Y_i^3$: there are $n$ of them. Each has the average $\gamma\sigma^3$.</li><li>$Y_i^2 Y_j$: independent, so the average is $E(Y_i^2) \cdot E(Y_j) = 0$.</li><li>$Y_i Y_j Y_k$: the average is $0 \cdot 0 \cdot 0 = 0$.</li></ul>
-<p>So the third power of the sum has the average $n\gamma\sigma^3$. The standard deviation of the sum is $\sqrt{n}\,\sigma$. Divide:</p>
+<p>So the third power of the sum has the average $n\gamma\sigma^3$. The standard deviation of the sum is $\sqrt{n}\,\sigma$. Divide the first by the third power of the second:</p>
 $$\gamma_{\text{sum}} = \frac{n\,\gamma\,\sigma^3}{(\sqrt{n}\,\sigma)^3} = \boxed{\frac{\gamma}{\sqrt{n}}} \qquad\blacksquare$$
-<p>And dividing the sum by $n$ does not change it. So the crookedness falls with the root of $n$, like the error itself. For 50 flights it should be $\frac{${fmt(SKEW, 2)}}{\sqrt{50}} = ${fmt(SKEW / root(50), 2)}$. In 40,000 samples we measured 0.37. The formula is right.</p>
+<p>Dividing the sum by $n$ does not change it, so the crookedness of the average falls with the root of $n$, like the error itself. For 50 flights it should be $\frac{${fmt(SKEW, 2)}}{\sqrt{50}} = ${fmt(SKEW / root(50), 2)}$. In 40,000 samples we measured 0.37, so the formula is right.</p>
 <div data-ask="7"></div>` },
   { id: 'enough', lens: 'sc', title: 'Is 30 enough?', html: R`
 <p>With this formula you can judge a famous rule. In many books you read: "From 30 values on, the average is normal." This sentence is wrong as a general rule, and now you can see why. It depends on $\gamma$, the crookedness of the single values.</p>
 ${tab(['Data', 'Skewness of single values', 'Skewness of the average of 30'], [['Weight of filled bags', 'about 0', '0. Even 5 values are enough'], ['Waiting times, exponential', '2', '0.37'], ['Our flights', fmt(SKEW, 1), fmt(SKEW / root(30), 2)], ['Order values of a wholesaler', 'for example 10', '1.8. Still very crooked']])}
-<p>For many purposes 0.4 is fine. But the errors sit in the tails, and there we want to be exact. Hesterberg tested the usual methods with skewed data. His summary: 30 is not enough, for exact results think of 5,000. {{hes}}</p>
+<p>For many purposes 0.4 is fine. But the errors sit in the tails, and there we want to be exact. Hesterberg tested the usual methods with skewed data, and he found that 30 is not enough. For exact results you should think of 5,000. {{hes}}</p>
 <p>You do not need to be so strict for every report. But look at your data first. If one value of the sample is responsible for a large part of the sum, no theorem protects you. Then the next sample may have two such values, or none.</p>
 <p>What can you do with very crooked data? Use the median (Part 6), take logarithms (T6), or treat the few large cases separately (D4). And say it in the report.</p>
 <div data-ask="8"></div>` },
@@ -96,24 +96,24 @@ ${tab(['Data', 'Skewness of single values', 'Skewness of the average of 30'], [[
 <p>All three steps are done. The average $\bar{X}$ is almost normal, around $\mu$, with the spread $\frac{\sigma}{\sqrt{n}}$. From T6 you know: in 95% of the cases, it lies within 1.96 standard errors of $\mu$. This sentence starts from the truth, which you do not know, and says something about your result. You need it the other way round.</p>
 <p>Here is a small trick. If I am within 16 meters of you, then you are within 16 meters of me. So in 95% of the cases, <b>$\mu$ lies within 1.96 standard errors of $\bar{X}$</b>:</p>
 $$\bar{X} \pm 1.96 \cdot \frac{s}{\sqrt{n}}$$
-<p>This is the 95% [[confidence interval::A range around the result of a sample. The method catches the true value in, for example, 95 of 100 repetitions]]. For your sample: $${fmt(AM, 1)} \pm 1.96 \cdot ${fmt(SE, 1)}$, so from ${fmt(AM - 1.96 * SE, 0)} to ${fmt(AM + 1.96 * SE, 0)} minutes.</p>
+<p>This is the 95% [[confidence interval::A range around the result of a sample. The method catches the true value in, for example, 95 of 100 repetitions]]. For your sample it is $${fmt(AM, 1)} \pm 1.96 \cdot ${fmt(SE, 1)}$, so it goes from ${fmt(AM - 1.96 * SE, 0)} to ${fmt(AM + 1.96 * SE, 0)} minutes.</p>
 <p>One repair. The $s$ comes from the sample too, and in a small sample it is uncertain. So the range must be a little wider. Use a number $t$ in place of 1.96, from the t distribution:</p>
 ${tab(['Size of the sample', '5', '10', '25', '50', '100', 'very large'], [['$t$ for 95%', '2.78', '2.26', '2.06', '2.01', '1.98', '1.96']])}
-<p>From 30 values on, simply take 2. That is good enough for a meeting: <b>result plus or minus two standard errors</b>. With 2.01 your range is ${fmt(LO, 0)} to ${fmt(HI, 0)}. The truth, ${fmt(MU, 1)}, lies inside.</p>
+<p>From 30 values on, you can simply take 2. That is good enough for a meeting: <b>result plus or minus two standard errors</b>. With the exact 2.01 your range is ${fmt(LO, 0)} to ${fmt(HI, 0)}, and the truth, ${fmt(MU, 1)}, lies inside.</p>
 <p>Look at the range with the eyes of the boss. It contains 0. So from 50 flights you cannot even say whether the flights are late or early on average! A student is often ashamed of such a result and hides it. Do not. It is the honest state of your knowledge, and it is worth more than the number 13.7.</p>
 <div data-ask="9"></div>` },
   { id: 'often', lens: 'data', title: 'Is the promise kept?', html: R`
-<p>95% is a promise. A promise can be tested, because here we know the truth. Draw samples, build a range for each, and count how many catch ${fmt(MU, 1)}. Begin with 10 flights, and look at the red ones. On which side do they miss?</p>
+<p>The 95% is a promise, and a promise can be tested, because here we know the truth. Draw samples, build a range for each, and count how many catch ${fmt(MU, 1)}. Begin with 10 flights, and look at the red ones. On which side do they miss?</p>
 <div data-fig="catch"></div>
 <p>With 40,000 samples of each size, the result is clear:</p>
 ${tab(['Size of the sample', 'The 95% range catches the truth in'], [['10', '86%'], ['25', '90%'], ['50', '93%'], ['100', '94%'], ['400', '94.6%']])}
 <p>The promise is broken for small samples, and it is broken in one direction: nearly always the range lies too <b>low</b>. Why? The few very late flights carry a large part of the average. A small sample often contains none of them. Then its average is too low, <b>and</b> its $s$ is too small, so the range is too short as well. Two mistakes that help each other. It is the skewness of Part 3, now with a price.</p>
-<p>This is typical for our field. Delays, order sizes, damages: they all have a long tail on the right. For such data, a small sample is not only uncertain. It is too optimistic. Remember it when somebody shows you ten deliveries and says: "No problem at all."</p>
+<p>This is typical for our field, because delays, order sizes and damages all have a long tail on the right. For such data, a small sample is not only uncertain but also too optimistic. Remember it when somebody shows you ten deliveries and says: "No problem at all."</p>
 <div data-ask="10"></div>` },
   { id: 'means', lens: 'sc', title: 'What the 95% does not mean', html: R`
-<p>You can calculate the range now. Can you also say what it means? Your range is ${fmt(LO, 0)} to ${fmt(HI, 0)}. Which of these sentences is true?</p>
+<p>You can calculate the range now, but can you also say what it means? Your range is ${fmt(LO, 0)} to ${fmt(HI, 0)}. Which of these sentences is true?</p>
 <ol><li>"95% of the flights are between ${fmt(LO, 0)} and ${fmt(HI, 0)} minutes late."</li><li>"The true average lies in this range with 95% probability."</li><li>"If we repeat the measurement, the new average lies in this range with 95%."</li></ol>
-<p>None of them. Hoekstra and colleagues gave six such sentences to 120 researchers and 442 students. All six were false. On average, both groups marked more than three as true, and the researchers were hardly better than the students. {{hok}} So if you were wrong, you are in good company.</p>
+<p>None of them is true. Hoekstra and colleagues gave six such sentences to 120 researchers and 442 students, and all six were false. On average, both groups marked more than three as true, and the researchers were hardly better than the students. {{hok}} So if you were wrong, you are in good company.</p>
 <p><b>Number 1</b> mixes up single flights and the average, the two pictures of Part 1. In truth only ${pc(L.filter(x => x >= LO && x <= HI).length / N)} of the flights are in this range. <b>Number 3</b> forgets that the second sample has its own luck.</p>
 <p><b>Number 2</b> is the most tempting one. The true average is a fixed number, ${fmt(MU, 1)}. It is in the range, or it is not. What has the 95% is the <b>method</b>: of 100 ranges that you build in your life, about 95 catch the truth. You just never know which ones. It is like a machine that packs 95 of 100 boxes correctly. The box in your hand is right or wrong. The 95% belongs to the machine.</p>
 <p>In a meeting, say it like this: "With this method, the average is most likely between ${fmt(LO, 0)} and ${fmt(HI, 0)} minutes. In about 1 of 20 cases, such a range misses the truth." This is short, honest, and nobody has to study statistics to understand it.</p>
@@ -121,71 +121,71 @@ ${tab(['Size of the sample', 'The 95% range catches the truth in'], [['10', '86%
   { id: 'drill4', lens: 'math', title: 'Practice: intervals', html: R`<div data-drills="11-15"></div>` },
   /* ================= Part 5 ================= */
   { id: 'share', lens: 'math', title: 'How many are late?', html: R`
-<p>Everything so far was about an average. Many questions in a company are about a <b>share</b>. Which share of the flights is more than 15 minutes late? In your sample it is ${AL} of 50, so ${pc(AL / 50)}. The truth is ${pc(LATE)}. Do we need a new theory?</p>
-<p>No. A share is an average too, the average of numbers that are 0 or 1. In D4 you derived the variance of such an indicator: $p(1 - p)$. Put it into the formula of Part 2:</p>
+<p>Everything so far was about an average, but many questions in a company are about a <b>share</b>. Which share of the flights is more than 15 minutes late? In your sample it is ${AL} of 50, so ${pc(AL / 50)}, and the truth is ${pc(LATE)}. Do we need a new theory for this?</p>
+<p>We do not, because a share is an average too, the average of numbers that are 0 or 1. In D4 you derived the variance of such an indicator, $p(1 - p)$. Put it into the formula of Part 2:</p>
 $$SE = \sqrt{\frac{\hat{p}\,(1 - \hat{p})}{n}} = \sqrt{\frac{0.32 \cdot 0.68}{50}} = 6.6\%$$
 <p>The range is $32\% \pm 13\%$, from 19% to 45%. With 50 cases you do not know much about a share. This surprises people, because "50 deliveries" sounds like a lot.</p>
 <p>How large can the error be in the worst case? $p(1 - p)$ is a hill with its top at $p = \frac{1}{2}$, where it is $\frac{1}{4}$ (T8). So the two standard errors are never more than</p>
 $$2 \cdot \sqrt{\frac{1}{4n}} = \boxed{\frac{1}{\sqrt{n}}}$$
-<p>This is the best rule of thumb in statistics. 100 cases: plus or minus 10 points. 400 cases: 5 points. 1,000 people in a survey: 3 points. 10,000: 1 point. You can calculate it in your head while somebody else is still speaking.</p>
+<p>This is the best rule of thumb in statistics. With 100 cases you know a share plus or minus 10 points, and with 400 cases 5 points. A survey of 1,000 people gives 3 points, and 10,000 cases give 1 point. You can calculate it in your head while somebody else is still speaking.</p>
 <p>If the share is close to 0 or 1, be careful. "0 of 50 boxes were damaged" gives $SE = 0$. The formula claims perfect certainty after 50 boxes, and this is nonsense. Then use the rule of three from T4: with 0 of $n$ cases, the true share may be as high as $\frac{3}{n}$, here 6%.</p>
 <div data-ask="12"></div>
 <div data-ask="13"></div>` },
   { id: 'compare', lens: 'math', title: 'Which airline is better?', html: R`
-<p>Decisions are usually comparisons. In our ${N} flights there are two airlines. American: ${AA.length} flights, +${fmt(mean(AA), 1)} minutes on average, $s = ${fmt(sd(AA), 0)}$. United: ${UA.length} flights, +${fmt(mean(UA), 1)} minutes, $s = ${fmt(sd(UA), 0)}$. The difference is ${fmt(mean(UA) - mean(AA), 0)} minutes. Could this be luck?</p>
+<p>Decisions are usually comparisons. In our ${N} flights there are two airlines. American has ${AA.length} flights with +${fmt(mean(AA), 1)} minutes on average and $s = ${fmt(sd(AA), 0)}$. United has ${UA.length} flights with +${fmt(mean(UA), 1)} minutes and $s = ${fmt(sd(UA), 0)}$. The difference is ${fmt(mean(UA) - mean(AA), 0)} minutes. Could this be luck?</p>
 <p>Suppose that these flights are a sample of many months. What is the standard error of a <b>difference</b>? You might think that errors cancel when you subtract. They do not. By T5, the variance of $X - Y$ is the <b>sum</b> of the variances, if both are independent:</p>
 $$SE = \sqrt{\frac{s_1^2}{n_1} + \frac{s_2^2}{n_2}} = \sqrt{\frac{${fmt(sd(AA), 0)}^2}{${AA.length}} + \frac{${fmt(sd(UA), 0)}^2}{${UA.length}}} = ${fmt(root(sd(AA) ** 2 / AA.length + sd(UA) ** 2 / UA.length), 1)} \text{ minutes}$$
-<p>So the difference is $${fmt(mean(UA) - mean(AA), 0)} \pm ${fmt(2 * root(sd(AA) ** 2 / AA.length + sd(UA) ** 2 / UA.length), 0)}$ minutes. The range is far from 0. By this calculation, it is not luck.</p>
+<p>So the difference is $${fmt(mean(UA) - mean(AA), 0)} \pm ${fmt(2 * root(sd(AA) ** 2 / AA.length + sd(UA) ** 2 / UA.length), 0)}$ minutes. This range is far from 0, so by this calculation it is not luck.</p>
 <p>Where does most of the error come from? United gives $\frac{${fmt(sd(UA), 0)}^2}{${UA.length}} = ${fmt(sd(UA) ** 2 / UA.length, 1)}$, American only ${fmt(sd(AA) ** 2 / AA.length, 1)}. So if you can measure more, measure more flights of United. The weaker group decides about the error of the comparison. This is why two groups of the same size are usually the best plan.</p>
 <p>Is United worse, then? Careful. Perhaps it flies more often in the evening, when all planes are late. A difference that is not luck can still have another reason. You saw this with the two suppliers in D1 and will study it in K8. And in Part 7 you will find an even larger problem in this calculation.</p>
 <div data-ask="14"></div>` },
   { id: 'overlap', lens: 'sc', title: 'The mistake with the two bars', html: R`
-<p>In a presentation nobody shows you the formula. You see two bars with their ranges. Supplier A: 82% on time, 75% to 89%. Supplier B: 91%, 85% to 97%. The ranges overlap. "So there is no difference," says somebody. Is he right?</p>
-<p>No. He has compared the ranges, and not calculated the difference. Do it. The half widths are 7 and 6. The half width of the difference is <b>not</b> $7 + 6 = 13$. The squares add up:</p>
+<p>In a presentation nobody shows you the formula. You see two bars with their ranges. Supplier A is on time in 82% of the cases, with a range from 75% to 89%. Supplier B has 91%, with a range from 85% to 97%. The ranges overlap. "So there is no difference," says somebody. Is he right?</p>
+<p>He is not. He has compared the ranges, but he has not calculated the difference. So let us do it. The half widths are 7 and 6. The half width of the difference is <b>not</b> $7 + 6 = 13$, because the squares add up:</p>
 $$\sqrt{7^2 + 6^2} = 9.2 \qquad\Rightarrow\qquad 9 \pm 9.2$$
-<p>The range is −0.2 to 18.2. It just touches 0. So the truth is in the middle: there is probably a difference, but we are not quite sure. The overlap looked much worse than it is, because bad luck on both sides at the same time, in opposite directions, is rare.</p>
+<p>The range is −0.2 to 18.2, so it just touches 0. The truth is in the middle: there is probably a difference, but we are not quite sure. The overlap looked much worse than it is, because bad luck on both sides at the same time, in opposite directions, is rare.</p>
 <p>So read such charts in this way. If the ranges do <b>not</b> overlap, the difference is real, as far as luck is concerned. If they overlap, you do not know it yet, and you must calculate the range of the difference.</p>
 <p>And do not turn a missing proof into a proof. "We are not sure that there is a difference" is not the same as "there is no difference". With 10 deliveries of each supplier, almost every range contains 0. This proves only that 10 is too few.</p>
 <div data-ask="15"></div>` },
   { id: 'drill5', lens: 'math', title: 'Practice: shares and differences', html: R`<div data-drills="15-20"></div>` },
   /* ================= Part 6 ================= */
   { id: 'boot', lens: 'tech', title: 'Use the sample as a small world', html: R`
-<p>All formulas so far were for averages. What is the standard error of a median? Of a 90% quantile? Of the ratio of two costs? There are formulas for some of them, and they are ugly. There is a way without any formula.</p>
+<p>All formulas so far were for averages. What is the standard error of a median, of a 90% quantile, or of the ratio of two costs? There are formulas for some of them, and they are ugly. Fortunately there is also a way without any formula.</p>
 <p>The idea sounds like a trick. You would like to draw many samples from the population, but you have only one. This sample is your best picture of the population. So <b>pretend that the sample is the population</b>, and draw new samples from it: 50 values, <b>with putting back</b>, so that some flights appear twice and others not at all. (Without putting back, every new sample would be the old one.) Calculate your number for each. After some thousand repetitions you see how much it varies.</p>
 <p>This is the [[bootstrap::Draw many new samples from your own sample, with putting back. The variation of the result shows how uncertain it is]]. The name comes from the story of a man who pulls himself out of a swamp by his own boots. Draw one new sample first, and look at which dots become large and which become pale. Then draw 2,000.</p>
 <div data-fig="boot"></div>
 <p>For a 95% range, sort all results and cut off 2.5% on each side. For the average of your 50 flights this gives ${ci(BM).map(v => fmt(v, 0)).join(' to ')}. The formula gave ${fmt(LO, 0)} to ${fmt(HI, 0)}. Almost the same, and no theorem was needed.</p>
-<p>Does this create information out of nothing? No. The middle of the results is your sample average, 13.7, with all its luck, and not the truth. The bootstrap only shows how large the luck is. The man does not leave the swamp. He measures how deep he stands in it.</p>
+<p>Does this create information out of nothing? It does not. The middle of the results is your sample average, 13.7, with all its luck, and not the truth. The bootstrap only shows how large the luck is. The man does not leave the swamp, but he measures how deep he stands in it.</p>
 <div data-ask="16"></div>
 <div data-run="1"></div>` },
   { id: 'median', lens: 'data', title: 'Now for the median', html: R`
-<p>Now the work pays off. The customer does not care about the average. He asks: "What does a normal flight do?" That is the median. In your sample it is ${fmt(quant(A, .5), 0)}. How sure is this?</p>
+<p>Now the work pays off. The customer does not care about the average. He asks what a normal flight does, and that is the median. In your sample it is ${fmt(quant(A, .5), 0)}. How sure is this?</p>
 <p>Change one word in the program, <code>mean</code> to <code>median</code>, and run it again. The range is ${ci(BD).map(v => fmt(v, 0)).join(' to ')} minutes. The true median is ${fmt(quant(L, .5), 0)}, and it lies inside.</p>
 <p>So with the same 50 flights you can ask any question that you can calculate: the 90% quantile of the delay, for a promise to the customer. The difference between two medians. The cost per parcel, a ratio of two averages. Or the best order size, calculated from 50 weeks of demand. How much would it change with other 50 weeks?</p>
 <p>The last one is the most interesting. We are used to the thought that a measurement is uncertain. A <b>decision</b> that comes from data is uncertain too. If the bootstrap says "the best order lies between 180 and 420", then you know that you should not fight about 250 or 260. And you know from T8 that near the best point, the difference costs little anyway.</p>
 <div data-ask="17"></div>` },
   { id: 'fails', lens: 'tech', title: 'When the boots break', html: R`
-<p>A method that needs no formula and answers every question invites people to stop thinking. So ask where it must fail. The bootstrap knows only your sample. What is not in the sample does not exist for it. Four failures follow from this one sentence.</p>
-<p><b>The largest value.</b> "What is the longest delay that can happen?" No new sample can contain a value above the largest one that you have seen. <b>Far quantiles.</b> A 99% quantile from 50 values depends on the last one or two values. The range looks exact and means nothing. <b>Very small samples.</b> With 10 values, its ranges are even a bit too short, shorter than those of the t formula. For small samples the t range is better, for large and crooked samples the bootstrap. {{hes}} <b>Values that belong together.</b> If ten flights of one day all wait for the same storm, you may not draw them one by one. Draw whole <b>days</b>.</p>
+<p>A method that needs no formula and answers every question invites people to stop thinking. So ask where it must fail. The bootstrap knows only your sample, and what is not in the sample does not exist for it. Four failures follow from this one sentence.</p>
+<p><b>The largest value.</b> "What is the longest delay that can happen?" No new sample can contain a value above the largest one that you have seen. <b>Far quantiles.</b> A 99% quantile from 50 values depends on the last one or two values, so the range looks exact and means nothing. <b>Very small samples.</b> With 10 values, its ranges are even a bit too short, shorter than those of the t formula. So for small samples the t range is better, and for large and crooked samples the bootstrap. {{hes}} <b>Values that belong together.</b> If ten flights of one day all wait for the same storm, you may not draw them one by one. Draw whole <b>days</b>.</p>
 <p>And of course it does not repair a bad sample. If you took only flights before 9 o'clock, the bootstrap will tell you very exactly how uncertain the average of the <b>morning</b> flights is.</p>
 <div class="key"><p>A range measures only the luck of the draw. It never measures the mistakes in the plan.</p></div>
 <div data-ask="18"></div>` },
   { id: 'drill6', lens: 'math', title: 'Practice: resampling', html: R`<div data-drills="20-23"></div>` },
   /* ================= Part 7 ================= */
   { id: 'plan', lens: 'math', title: 'Before you measure', html: R`
-<p>So far the sample was given, and you asked how good it is. A professional asks before the work starts: how many do I need? Turn the formula around. How exact must the result be? Call the half width $d$. From $d = 2\frac{\sigma}{\sqrt{n}}$ follows</p>
+<p>So far the sample was given, and you asked how good it is. A professional asks before the work starts how many cases he needs. Turn the formula around for this. Decide how exact the result must be, and call the half width $d$. From $d = 2\frac{\sigma}{\sqrt{n}}$ follows</p>
 $$\boxed{\;n = \Big(\frac{2\sigma}{d}\Big)^2\;} \qquad\qquad \text{for a share, at most} \quad n = \frac{1}{d^2}$$
-<p>The flights: $\sigma \approx 57$ from your first sample. For $\pm 10$ minutes: $\left(\frac{114}{10}\right)^2 = 130$ flights. For $\pm 5$: 520. For $\pm 1$: 13,000. Now you can talk with the boss about something real. "Plus or minus 10 costs me two days. Plus or minus 5 costs eight days. What do you need it for?"</p>
+<p>Take the flights, with $\sigma \approx 57$ from your first sample. For $\pm 10$ minutes you need $\left(\frac{114}{10}\right)^2 = 130$ flights, for $\pm 5$ you need 520, and for $\pm 1$ you need 13,000. Now you can talk with the boss about something real. "Plus or minus 10 costs me two days. Plus or minus 5 costs eight days. What do you need it for?"</p>
 <p>The last question is the best one. If the average delay decides between a buffer of 1 hour and 3 hours, then $\pm 10$ minutes is more than enough. In T8 you learned: near the best point, small errors cost almost nothing. <b>Measure until the answer cannot change the decision any more.</b> Then stop.</p>
 <p>Where does $\sigma$ come from, before you have measured? From old data, from a small test of 20 cases, or from a guess: the range between the usual smallest and largest value, divided by 4.</p>
 <div data-ask="19"></div>` },
   { id: 'days', lens: 'data', title: '740 flights that are only 104', html: R`
-<p>Now to the problem that I promised. Take all ${N} flights as a sample of the summers of several years. The formula says: $SE = \frac{56}{\sqrt{740}} = 2.1$ minutes. So the average is $8 \pm 4$. That looks very exact. Too exact, and you can find the mistake if you go back to the proof in Part 2. Which word did it use?</p>
+<p>Now to the problem that I promised. Take all ${N} flights as a sample of the summers of several years. The formula says $SE = \frac{56}{\sqrt{740}} = 2.1$ minutes, so the average is $8 \pm 4$. That looks too exact, and you can find the mistake if you go back to the proof in Part 2. Which word did it use?</p>
 <p>It used the word <b>independent</b>. In T3 you saw that all flights of a stormy day are late together. On 26 June the average delay was 89 minutes, on 9 June it was −27. Within a day, the flights tell you nearly the same thing again and again. The second flight in a storm is hardly news.</p>
-<p>So do not count flights. Count days. There are 30. Use the bootstrap with whole days: draw 30 days with putting back, and take all their flights. We did it 20,000 times:</p>
+<p>So do not count flights, but count days, and there are only 30 of them. Use the bootstrap with whole days: draw 30 days with putting back, and take all their flights. We did it 20,000 times:</p>
 ${tab(['Way', 'Standard error', '95% range'], [['Flights one by one', '2.1 minutes', '4 to 12'], ['Whole days', '<b>5.5 minutes</b>', '−2 to 19']])}
 <p>The honest error is 2.7 times larger. The ${N} flights have only as much information as <b>104 independent ones</b>, because $740 / 2.7^2 \approx 104$. This is the [[effective sample size::How many independent values would give the same accuracy. Smaller than the number of rows if the values belong together in groups]].</p>
-<p>You will meet this everywhere: 1,000 boxes from 10 pallets, 5,000 orders of 40 customers, 48 weeks of one product. The computer sees many rows and gives you a tiny error. It does not know what a storm is. Ask before each calculation: <b>what was drawn independently?</b> Count that.</p>
+<p>You will meet this everywhere, in 1,000 boxes from 10 pallets, in 5,000 orders of 40 customers, or in 48 weeks of one product. The computer sees many rows and gives you a tiny error, because it does not know what a storm is. So ask before each calculation: <b>what was drawn independently?</b> Count that.</p>
 <div data-ask="20"></div>` },
   { id: 'big', lens: 'data', title: 'Two million answers, as good as 400', html: R`
 <p>"We do not need all this. We have big data." You will hear this sentence. Millions of rows make the standard error almost 0. Then only one thing is left: the mistake in the choice of the cases. And this one does not become smaller with $n$.</p>
@@ -194,7 +194,7 @@ ${tab(['Way', 'Standard error', '95% range'], [['Flights one by one', '2.1 minut
 <p>So a small sample by lot can be worth more than a mountain of data that happened to be there. If you have a mountain, take 200 cases by lot, check them by hand, and compare. If both agree, trust the mountain.</p>
 <div data-ask="21"></div>` },
   { id: 'say', lens: 'sc', title: 'The report for Friday', html: R`
-<p>It is Friday. The boss asked: "Is this sure?" Now you have an answer, and it is not yes or no. Write it so that he can decide:</p>
+<p>It is Friday. The boss asked: "Is this sure?" Now you have an answer, and it is neither yes nor no. Write it so that he can decide:</p>
 <ol><li><b>The result with its range,</b> in his unit. "About 14 minutes late on average, most likely between −3 and 30."</li><li><b>What was measured, and how it was chosen.</b> "50 flights by lot, all of June."</li><li><b>What it means for the decision.</b> "A buffer of one hour covers both ends of this range."</li><li><b>What the range does not contain.</b> "Only one month. In winter there may be snow."</li><li><b>What more would cost, and whether it is worth it.</b> "Four times as many flights would halve the uncertainty. For this decision we do not need it."</li></ol>
 <p>And do not write ${fmt(AM, 2)}. With an error of 8 minutes, the digits after the point are noise. Round a result to the first digit of its error.</p>
 <div data-essay="0"></div>

@@ -45,7 +45,7 @@ Lessons.p2 = { code: 'P2', title: 'Project: stock for 50 products with too littl
   sections: [
   { id: 'brief', lens: 'sc', title: 'The assignment', html: R`
 <p>The owner of the online shop from project 1 writes:</p>
-<p>"You helped us to sort our products. Now I need numbers. In the shelves of our 50 most important products there should be about £${fmt(Math.round(NOW.plan.money / 1000) * 1000)}, says our plan. From July on, I can give you only <b>£60,000</b>. The bank has other wishes than I do. Please send me for each of the 50 products: how much do we order, and at which stock? And tell me what our customers will notice. One page. I decide on Friday."</p>
+<p>"You helped us to sort our products. Now I need numbers. In the shelves of our 50 most important products there should be about £${fmt(Math.round(NOW.plan.money / 1000) * 1000)}, says our plan. From July on, I can give you only <b>£60,000</b>, because the bank has other wishes than I do. Please send me for each of the 50 products how much we order, and at which stock. And tell me what our customers will notice. One page. I decide on Friday."</p>
 <p>You call the planners and learn how they work today:</p>
 <ul><li>On Friday evening they look at the stock. If a product has reached its level, they order. The goods arrive after two full weeks, on a Monday morning.</li><li>Every product is ordered for four weeks. The safety is the usual 95%, so $z = 1.645$.</li><li>With four weeks for each product they write 12 to 13 order lines a week for these 50 products. More is not possible, because they have other work too.</li></ul>
 <p>The sales and the prices are real. {{ret}} You get <code>weekly.csv</code> and <code>prices.csv</code> as in project 1. The letter, the two weeks and the budget are invented, and later we also assume 25% a year for the money and a margin of 40%.</p>
@@ -76,12 +76,12 @@ $$\text{money} = \sum_i v_i\left(\frac{Q_i}{2} + z\,S_i\right)$$
 $$Q_i = c\,\sqrt{\frac{F_i}{v_i}}$$
 <p>The constant $c$ is the same for all products. Choose it so that the planners have exactly the same work as today, $\sum F_i / Q_i = ${fmt(sum(F0.map((f, i) => f / CUT.plan.Q[i])), 1)}$ lines a week.</p>
 <div data-run="3"></div>
-<p>The saving is ${pc(1 - OPT.plan.cyc / CUT.plan.cyc)}. In S5 the same trick brought about 40% for 500 products. Have you made a mistake? No. Go back to the proof in S5: the waste is the variance of the roots. The root rule wins when products are <b>different</b>. There you mixed products of £16 a year with products of £60,000. Your 50 products are all large, from about £8,000 to £47,000 a year, so "the same for all" was not so wrong.</p>
+<p>The saving is ${pc(1 - OPT.plan.cyc / CUT.plan.cyc)}. In S5 the same trick brought about 40% for 500 products. So have you made a mistake? You have not. Go back to the proof in S5: the waste is the variance of the roots, so the root rule wins when products are <b>different</b>. There you mixed products of £16 a year with products of £60,000. Your 50 products are all large, from about £8,000 to £47,000 a year, so "the same for all" was not so wrong.</p>
 <p>This is useful to know before you promise something in a meeting. A method does not have "a saving of 40%". A method <b>with your data</b> has a saving.</p>
 <div data-ask="4"></div>` },
   { id: 'onez', lens: 'math', title: '5. The simple way to share', html: R`
-<p>The lots take ${gbp(OPT.plan.cyc)}. So ${gbp(BUDGET - OPT.plan.cyc)} are left for safety. The simple way: one $z$ for all products, as high as the money allows.</p>
-<p>What does this plan promise? S7 gave you the pieces. In each cycle, $S_i\,L(z)$ pieces are missing on average, and there are $F_i / Q_i$ cycles a week. In pounds:</p>
+<p>The lots take ${gbp(OPT.plan.cyc)}, so ${gbp(BUDGET - OPT.plan.cyc)} are left for safety. The simple way is to use one $z$ for all products, as high as the money allows.</p>
+<p>What does this plan promise? S7 gave you the pieces. In each cycle, $S_i\,L(z)$ pieces are missing on average, and there are $F_i / Q_i$ cycles a week. In pounds this is</p>
 $$\text{missing per week} = \sum_i v_i\,S_i\,L(z_i)\,\frac{F_i}{Q_i}$$
 <div data-run="4"></div>
 <p>So the formula says: with a third less money, still about ${pc(prom(LOTS), 1)} of the goods leave the shelf at once. That sounds too good. Keep this number next to your guess from the beginning. You will meet both again in Part 4.</p>
@@ -104,31 +104,31 @@ $$\frac{0.25}{${fmt(LAM * 52, 2)}} = ${fmt(HOLD / LAM / 52, 2)}$$
 <div data-essay="0"></div>` },
   { id: 'test', lens: 'tech', title: '8. Play the future', html: R`
 <p>Now comes the part that most projects in companies leave out. The plan promises ${pc(prom(OPT), 1)}. Let it work for 24 weeks that it has never seen.</p>
-<p>You are the planner. On Monday the delivery comes in. During the week the customers buy. If the shelf is empty, they wait, so the stock can become negative. On Friday you make a new forecast with the sales of the week, move the reorder level with it, and order whole lots. The safety stock stays as planned.</p>
+<p>You are the planner. On Monday the delivery comes in, and during the week the customers buy. If the shelf is empty, they wait, so the stock can become negative. On Friday you make a new forecast with the sales of the week, move the reorder level with it, and order whole lots. The safety stock stays as planned.</p>
 <p>Two lines are missing. Remember S7 and the game in S9: compare the level with the <b>position</b>, not with the shelf.</p>
 <div data-run="6"></div>
-<p>Promised ${pc(prom(OPT))}, delivered <b>${pc(OPT.fill)}</b>. The missing goods are not ${pc(1 - prom(OPT))} but ${pc(1 - OPT.fill)}, three times as much. The money was fine: ${gbp(OPT.stock)} on average. Compare this with your guess from the first page.</p>
+<p>You promised ${pc(prom(OPT))} and delivered <b>${pc(OPT.fill)}</b>. So the missing goods are not ${pc(1 - prom(OPT))} but ${pc(1 - OPT.fill)}, three times as much. The money was fine, with ${gbp(OPT.stock)} on average. Compare this with your guess from the first page.</p>
 <p>Is this only so at £60,000? The figure plays the test for many budgets. Look at the distance between promise and reality on the right side.</p>
 <div data-fig="money"></div>
 <p>The gap does not close when you pay more. At £100,000 the formula sees no problem at all, and still one pound in twenty is late. The formula counts the errors that it expects. The other ones do not care about your budget. So more money is an answer to the wrong question, and you must find the right one.</p>
 <div data-ask="8"></div>` },
   { id: 'watch', lens: 'data', title: 'Look at the shelves', html: R`
-<p>Do not explain a number before you have seen the cases behind it. The temptation is great now to invent a better formula. Leaf through the products first. The line is the stock at the end of each week. Below zero, customers wait.</p>
+<p>Do not explain a number before you have seen the cases behind it. The temptation is great now to invent a better formula, but leaf through the products first. The line is the stock at the end of each week. Below zero, customers wait.</p>
 <div data-fig="watch"></div>
 <p>Look at least at ten products, and write down one sentence for each: what went wrong, or why did it go well? You will find that the sentences repeat. There are weeks with a giant order. There are products that slowly become popular, while their safety stock stays small. There are others that die, and leave a full shelf. And there are many where nothing special happens and the plan works.</p>
 <div data-ask="9"></div>` },
   { id: 'who', lens: 'data', title: '9. Where are the goods missing?', html: R`
-<p>Sentences from ten products are ideas. Now count. You have written every important line of <code>planner.py</code>. Type <code>print(open("planner.py").read())</code> to read the whole file. The function <code>simulate</code> is your program from Part 4, with a few more switches:</p>
+<p>Sentences from ten products are ideas, and now you must count. You have written every important line of <code>planner.py</code>. Type <code>print(open("planner.py").read())</code> to read the whole file. The function <code>simulate</code> is your program from Part 4, with a few more switches:</p>
 ${tab(['Switch', 'Meaning', 'Normal value'], [['<code>rule</code>', '<code>today</code>, <code>one_z</code> or <code>one_price</code>', '<code>one_price</code>'], ['<code>budget</code>', 'Planned money on the shelves', '60,000'], ['<code>every</code>', 'Make a new plan every so many weeks', '0: never'], ['<code>limit</code>', 'A week above limit × forecast gets a date and does not come from the shelf', '0: no limit'], ['<code>lead</code>', 'Weeks until the delivery', '2']])}
 <p>First question: is the problem everywhere a little, or in few places a lot? The answer decides what kind of medicine you need.</p>
 <div data-run="7"></div>
 <div data-ask="10"></div>` },
   { id: 'same', lens: 'math', title: '10. Is the clever rule better?', html: R`
-<p>You worked hard for the formula with $\lambda$. Is it better than the old rule with less money? You want the answer to be yes, so be careful. Play all three with £60,000:</p>
+<p>You worked hard for the formula with $\lambda$. Is it better than the old rule with less money? You want the answer to be yes, so be careful. Play all three plans with £60,000:</p>
 ${tab(['Plan with £60,000', 'Promised', 'Delivered', 'Money in the test', 'Order lines'], [['Four weeks for all, one $z$', pc(prom(CUT), 1), pc(CUT.fill, 1), gbp(CUT.stock), CUT.lines], ['Root lots, one $z$', pc(prom(LOTS), 1), pc(LOTS.fill, 1), gbp(LOTS.stock), LOTS.lines], ['Root lots, one price', pc(prom(OPT), 1), pc(OPT.fill, 1), gbp(OPT.stock), OPT.lines]])}
-<p>The order is turned around! The plan with the best promise delivers least. Is the theory wrong? Do as in T10 and T11 before you say so. Draw 50 products from your 50, with replacement, and calculate the difference again. Do this 2,000 times.</p>
+<p>The order is turned around, because the plan with the best promise delivers least. Is the theory wrong? Do as in T10 and T11 before you say so. Draw 50 products from your 50, with replacement, and calculate the difference again. Do this 2,000 times.</p>
 <div data-run="8"></div>
-<p>The interval goes from about −1.2 to +2.5 points. Zero is inside. So these 24 weeks <b>cannot say</b> which rule is better. The formula expected an advantage of one point. The noise of the real world is larger than this point.</p>
+<p>The interval goes from about −1.2 to +2.5 points, so zero is inside. These 24 weeks <b>cannot say</b> which rule is better. The formula expected an advantage of one point, and the noise of the real world is larger than this point.</p>
 <p>What do you do with such a result? Take the rule that has the best reason and costs least. The root lots need ${pc(1 - OPT.lines / CUT.lines)} fewer order lines in the test and ${gbp(CUT.stock - OPT.stock)} less money. That is a small advantage, but a real one for the planners. And say honestly that the choice of the formula is not the important decision here. It is the lesson of S6 again: the best methods were close together, and the large errors came from somewhere else.</p>
 <div data-ask="11"></div>` },
   { id: 'change', lens: 'sc', title: '11. Change the work, not the formula', html: R`
@@ -136,11 +136,11 @@ ${tab(['Plan with £60,000', 'Promised', 'Delivered', 'Money in the test', 'Orde
 <ol><li><b>A new plan every 4 weeks.</b> Products grow and die. The money should move with them, and the total stays £60,000.</li><li><b>A date for giants.</b> If a week brings more than 4 times the forecast, this is a wholesaler. He gets a date, and his order comes directly from the supplier (T6, S7).</li><li><b>A faster supplier.</b> One week and not two.</li></ol>
 <div data-run="9"></div>
 <p>From ${pc(OPT.fill)} to ${pc(MON.fill)}, to ${pc(DATE.fill)}, to ${pc(FAST.fill, 1)}. No formula did this. But read your own numbers with care, because two things have changed at once.</p>
-<p><b>The definition.</b> With the limit, ${pc(DATE.big / (DATE.big + DATE.need))} of the sales are no longer counted, because they get a date. Is it only a trick? Compare the same weeks: without the limit, the normal weeks reached ${pc(MON.normal, 1)}. With it, ${pc(DATE.normal, 1)}. So about ${fmt((DATE.normal - MON.normal) * 100, 1)} points are real: the giants no longer take the goods of the small customers. The rest is a new way of counting, and the owner must know this.</p>
+<p><b>The definition.</b> With the limit, ${pc(DATE.big / (DATE.big + DATE.need))} of the sales are no longer counted, because they get a date. Is it only a trick? Compare the same weeks. Without the limit, the normal weeks reached ${pc(MON.normal, 1)}, and with it, ${pc(DATE.normal, 1)}. So about ${fmt((DATE.normal - MON.normal) * 100, 1)} points are real, because the giants no longer take the goods of the small customers. The rest is a new way of counting, and the owner must know this.</p>
 <p><b>The money.</b> The third plan had ${gbp(DATE.stock)} on the shelves on average, and not £60,000. A budget in a plan is an average that nobody controls. When products die, the stock stays. If the bank means exactly 60,000, plan with 54,000. In the test, this gives about 60,000 on the shelves and 95% delivered.</p>
 <div data-ask="12"></div>` },
   { id: 'fresh', lens: 'data', title: '12. Have you fooled yourself?', html: R`
-<p>Stop for a moment. You looked at the test weeks, found the problems, invented three changes, and then tested them <b>with the same weeks</b>. From T11 you know this garden of small decisions. Of course the changes look good. They were made for these weeks.</p>
+<p>Stop for a moment. You looked at the test weeks, found the problems, invented three changes, and then tested them <b>with the same weeks</b>. From T11 you know this garden of small decisions. Of course the changes look good, because they were made for these weeks.</p>
 <p>You need data that had no influence on your ideas. New weeks do not exist yet. But there are products that you have never looked at: numbers 51 to 100 of the list. Give them the same share of their old budget, ${gbp(NB)}, and play again. Before you run it, write down which of your three results you expect to survive.</p>
 <div data-run="10"></div>
 <p>The level is lower, because smaller products are harder. But the message is the same. The clever rule is not better than the simple one (${pc(NOPT.fill)} against ${pc(NCUT.fill)}). A new plan each month helps (${pc(NMON.fill)}). With a date for giants it is ${pc(NDATE.fill)}. And if you compare only the same normal weeks, the date still brings ${fmt((NDATE.normal - NMON.normal) * 100)} points (${pc(NMON.normal)} to ${pc(NDATE.normal)}). Now you may believe it.</p>
@@ -156,12 +156,12 @@ ${tab(['Plan with £60,000', 'Promised', 'Delivered', 'Money in the test', 'Orde
 <div data-run="12"></div>
 <p>Both charts would be correct. You choose the one that answers the question, and you say on the axis what it shows.</p>` },
   { id: 'write', lens: 'sc', title: '15. Write the page', html: R`
-<p>In English, at most 350 words. The owner decides about money, people and suppliers. He does not decide about $\lambda$. A structure that works:</p>
+<p>Write it in English, with at most 350 words. The owner decides about money, people and suppliers, but he does not decide about $\lambda$. A structure that works:</p>
 <ol><li>Your answer in two sentences: is £60,000 possible, and under which conditions?</li><li>What the customers will notice: today, with the cut alone, and with your plan. As missing goods, measured and not promised.</li><li>What must change in the work, who does it, and from when on.</li><li>What the cut saves, and what it costs. Say which numbers are assumed.</li><li>How sure you are, and what you could not test.</li><li>What you need from him on Friday: one or two decisions.</li></ol>
 <p>Here are some numbers for point 4. The cut frees ${gbp(NOW.plan.money - BUDGET)}. At 25% a year, this is worth ${gbp((NOW.plan.money - BUDGET) * HOLD)} a year. If only the budget is cut, the delivered share falls from ${pc(NOW.fill, 1)} to ${pc(OPT.fill, 1)}. In a year, that is about ${gbp((NOW.fill - OPT.fill) * NOW.need * 52 / 24)} more goods that are late. If all these customers went away, the lost margin would be ${gbp((NOW.fill - OPT.fill) * NOW.need * 52 / 24 * MARGIN)}. If one in four goes away, it is ${gbp((NOW.fill - OPT.fill) * NOW.need * 52 / 24 * MARGIN / 4)}. So the answer depends on a number that nobody in the company knows. Say this too. An owner who learns which number he must find out has received more than one who gets a false certainty.</p>
 <div data-fig="paper"></div>` },
   { id: 'grade', lens: 'sc', title: '16. Grade it like a stranger', html: R`
-<p>Wait one day if you can. Then read the page as the owner would on a Friday. Tick only what is really there. The project is passed when all ten are ticked.</p>
+<p>Wait one day if you can. Then read the page as the owner would on a Friday, and tick only what is really there. The project is passed when all ten are ticked.</p>
 <div data-fig="rubric"></div>
 <p>Your page is now in your <a href="#portfolio">portfolio</a>, next to project 1. Together they tell a good story in an interview: first you sorted 500 products, then you planned 50 of them, and you tested both with data that your method had not seen. Stage 2 also has an exam: <a href="#exam-2">36 questions in 120 minutes, with new numbers each time</a>.</p>` }],
   mine: [[R`Explain it`, R`Explain to the owner in five sentences why a plan that promised a few missing goods lost three times as many, and why more money does not close the gap.`], [R`Use it`, R`Which of your notes from the shelves would you look for first in another company? Describe how you would find it in the data in one hour.`], [R`Doubt it`, R`Your own page contains assumptions. Name the one that could turn your recommendation around, and say how the shop could test it in a month.`]],
