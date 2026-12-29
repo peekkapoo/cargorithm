@@ -39,7 +39,7 @@ Lessons.r6 = { code: 'R6', title: 'Where to put warehouses', cpim: null,
 <div data-ask="0"></div>` },
     { id: 'hakimi', lens: 'math', title: 'Never between two cities', html: R`
 <p>Before we calculate, there is a problem. Must the warehouse stand in a city? Perhaps the best place is a village somewhere on the road between Vinh and Dong Hoi. There are infinitely many points on the roads, and a computer cannot test infinitely many points.</p>
-<p>It does not have to. <b>Proof.</b> Take a road from A to B with length $L$, and put the warehouse $t$ km behind A. A customer $c$ can be reached in two directions: back over A, or on over B. You take the shorter one:</p>
+<p>It does not have to, and here is the reason. <b>Proof.</b> Take a road from A to B with length $L$, and put the warehouse $t$ km behind A. A customer $c$ can be reached in two directions, back over A, or on over B. You take the shorter one:</p>
 $$d_c(t) = \min\big(t + d(A, c),\ (L - t) + d(B, c)\big)$$
 <p>Look at one customer alone. If you move the warehouse away from A, the first number grows and the second one falls. The smaller of the two first goes up and then goes down, like a roof. Can you find a point on this road that is better than both ends? Move the warehouse, and watch the thin lines one by one: each goes up, goes down, or does both, but none has a valley in the middle.</p>
 <div data-fig="road"></div>
@@ -58,7 +58,7 @@ $$f(S) = \sum_{c} w_c \cdot \min_{s \in S} d(s, c)$$
 <div data-ask="2"></div>` },
     { id: 'drill1', lens: 'math', title: 'Practice: one place', html: '<div data-drills="0-4"></div>' },
     { id: 'greedy', lens: 'math', title: 'A sensible rule fails', html: R`
-<p>Your company has money for a second warehouse. The first one stands in Da Nang, because this is the best place. Where does the second one go? You test all 24 other cities. HCMC is the best partner. The work falls from 71,471 to 38,996. Nearly half! The boss is happy.</p>
+<p>Your company has money for a second warehouse. The first one stands in Da Nang, because this is the best place. Where does the second one go? You test all 24 other cities, and HCMC is the best partner. The work falls from 71,471 to 38,996, to little more than half. So the boss is happy.</p>
 <p>Then somebody asks: what if we had known from the beginning that there will be two? The best pair is <b>Hanoi and HCMC</b>, with 16,880. Less than half of your plan!</p>
 <p>The rule "always add the best next one" is called greedy (S13). Each step was the best possible step, and the result is bad. Why? Da Nang is a compromise between north and south. With two warehouses nobody needs a compromise any more, because each half of the country gets its own. So Da Nang is a good answer to a question that you no longer ask. But the building is there, and nobody likes to close it.</p>
 <p>This happens in real companies all the time. They grow step by step, each step is reasonable, and after ten years the network is one that nobody would build. Do it with your own hands. Begin with Da Nang and add the best next one. Then use the second button, and see which warehouse has to move.</p>
@@ -66,17 +66,17 @@ $$f(S) = \sum_{c} w_c \cdot \min_{s \in S} d(s, c)$$
 <p>How bad can greedy be? Cornuéjols, Fisher and Nemhauser proved in 1977 that it always reaches at least 63% of the possible <b>gain</b>. {{cfn}} It is a famous result, and it is worth something, because it holds for every map. But read what it promises. "63% of the gain" can still mean twice the cost, as you see here.</p>
 <div data-ask="3"></div>` },
     { id: 'swap', lens: 'math', title: 'Try to move one', html: R`
-<p>Greedy never looks back. So let us repair just this. Take the greedy plan. Try to move each warehouse to each other city. If a move helps, do it, and begin again. Stop when no single move helps. In our case one move is enough: Da Nang goes to Hanoi, and you are at 16,880.</p>
+<p>Greedy never looks back, so let us repair just this. Take the greedy plan, and try to move each warehouse to each other city. If a move helps, do it, and begin again. Stop when no single move helps. In our case one move is enough: Da Nang goes to Hanoi, and you are at 16,880.</p>
 ${tab(['Warehouses', 'Greedy', 'With moves', 'The best plan'], [[1, '71,471', '71,471', '71,471'], [2, '<b>38,996</b>', '16,880', '16,880'], [3, '11,734', '11,734', '11,734'], [4, '9,610', '9,610', '9,610'], [5, '8,104', '8,052', '8,052'], [6, '6,657', '6,657', '6,657']])}
 <p>On this map, moves always find the best plan. Notice also where greedy fails: at two and at five, and not at three. With three places, Da Nang is right again. So a bad step can become a good one later, and you cannot see from the plan of today which one it is.</p>
 <p>Is the repair a proof? No. With more cities you can stop at a plan where no <b>single</b> move helps, but two moves together would. It is a valley, but not the deepest one (T14). Then how do we know the last column? For five warehouses there are ${fmt(comb(25, 5))} plans, and the computer can try them all. For 10 places out of 63 provinces there are 128 billion. Here the clever search and the complete search both end. If you want to <b>know</b>, you need a bound, and for a bound you need a model.</p>
 <div data-run="1"></div>
 <div data-ask="4"></div>` },
     { id: 'pmedian', lens: 'math', title: 'The model', html: R`
-<p>Which decisions are there? You open places, and you say who is served from where. So two kinds of variables: $y_s = 1$ if you open a warehouse in $s$, and $x_{sc} = 1$ if customer $c$ is served from $s$.</p>
+<p>Which decisions are there? You open places, and you say who is served from where. So there are two kinds of variables. $y_s = 1$ if you open a warehouse in $s$, and $x_{sc} = 1$ if customer $c$ is served from $s$. The goal is</p>
 $$\min \sum_{s,c} w_c\, d_{sc}\, x_{sc}$$
 $$\sum_s x_{sc} = 1 \ \text{ for each } c \qquad x_{sc} \le y_s \ \text{ for each } s, c \qquad \sum_s y_s = p$$
-<p>In words: everybody is served; only from open warehouses; and there are exactly $p$ of them. This is the [[p-median problem::Open p warehouses so that the distance to all customers, weighted by their needs, is as small as possible]]. You know the rule in the middle. It is the switch of R4.</p>
+<p>In words, everybody is served, but only from open warehouses, and there are exactly $p$ of them. This is the [[p-median problem::Open p warehouses so that the distance to all customers, weighted by their needs, is as small as possible]]. You know the rule in the middle, because it is the switch of R4.</p>
 <p>It looks heavy: 25 yes-or-no decisions for the places, and 625 for the customers. But the 625 need no whole numbers. As soon as the $y$ are fixed, each customer takes the nearest open warehouse, all by himself. Nobody pushes him away, because no warehouse is ever full. So only the 25 are hard.</p>
 <p>And they are less hard than you think. Switch off the whole numbers and solve. For 1 to 10 warehouses on our map, the relaxed model gives a whole plan in <b>9 of 10</b> cases. Only for six warehouses do you get half ones: 6,639, while the best true plan has 6,657. That is a gap of 0.3%. After all that you have heard about difficult whole numbers in R4, this should surprise you. In Part 4 you will see why this model is so friendly.</p>
 <div data-ask="5"></div>` },
@@ -90,10 +90,10 @@ ${tab(['Warehouses', 1, 2, 3, 4, 5, 6, 8], [['Freight', ...[0, 1, 2, 3, 4, 5, 7]
 <div data-ask="6"></div>` },
     { id: 'flat', lens: 'sc', title: 'The bottom is flat', html: R`
 <p>Now look at the numbers around the best point: 53.2, <b>52.8</b>, 54.2. With three warehouses you pay 0.7% more than with four, and with five 2.6% more. In the meeting, people will fight about "three, four or five?" for hours. It is almost no question of money.</p>
-<p>But look to the left. One warehouse costs four times as much. And look to the right: 25 of them would cost 150 only for rent.</p>
+<p>But look to the left, where one warehouse costs four times as much. And look to the right, where 25 of them would cost 150 only for rent.</p>
 <p class="key">The exact number is not important. The right region is very important. Inside this region, let other reasons decide.</p>
-<p>What are other reasons? How fast the customers get their goods (Part 5). What happens if a warehouse burns (Part 6). What happens if freight becomes expensive (Part 7). A flat bottom is good news: you get these things almost for free. The rest of this lesson lives from this.</p>
-<p>The table also explains something about <b>small</b> companies. With half of the goods the freight is halved, but the rent is not. The falling curve becomes flatter, and the straight line stays. Then the best number is smaller. This is why small companies share warehouses, or pay a service company that has them already. It is not weakness. It is the same curve.</p>
+<p>Which other reasons can decide, then? You can ask how fast the customers get their goods (Part 5), what happens if a warehouse burns (Part 6), or what happens if freight becomes expensive (Part 7). A flat bottom is good news, because you get these things almost for free. The rest of this lesson lives from this.</p>
+<p>The table also explains something about <b>small</b> companies. With half of the goods the freight is halved, but the rent is not. So the falling curve becomes flatter, the straight line stays, and the best number is smaller. This is why small companies share warehouses, or pay a service company that has them already. It is not weakness, because it is the same curve.</p>
 <div data-ask="7"></div>` },
     { id: 'hidden', lens: 'sc', title: 'Two costs that people forget', html: R`
 <p>The curve in most presentations has only these two costs, freight and rent. Two others are often forgotten, and they pull in different directions.</p>
@@ -101,7 +101,7 @@ ${tab(['Warehouses', 1, 2, 3, 4, 5, 6, 8], [['Freight', ...[0, 1, 2, 3, 4, 5, 7]
 $$\text{stock}(n) = \text{stock}(1) \cdot \sqrt n$$
 <p>If the safety stock of one central warehouse costs 7 billion a month, four of them need 14. Put this into the table: three warehouses now cost ${fmt(35.2 + 18 + 7 * Math.sqrt(3), 1)}, four cost ${fmt(28.8 + 24 + 14, 1)}. The best number falls from four to three.</p>
 <p>Is $\sqrt n$ always right? It assumes that the demand of the regions is independent. If all regions rise and fall together, there was no risk to share in the first place, and splitting the stock costs nothing (S7). It also counts only the <b>safety</b> stock. So use the root as a first estimate, and calculate with your own data before you close a warehouse because of it.</p>
-<p>The second is <b>the way in</b>. Goods do not grow in warehouses. If everything comes from a factory in HCMC, a warehouse in Hanoi first needs its goods from there: 1,630 km. Does this speak against a warehouse in the north? Large trucks are cheap, say 0.6 thousand per ton-km against 3 for the small ones that deliver. A ton to Vinh costs:</p>
+<p>The second is <b>the way in</b>. Goods do not grow in warehouses. If everything comes from a factory in HCMC, a warehouse in Hanoi first needs its goods from there, 1,630 km away. Does this speak against a warehouse in the north? Large trucks are cheap, say 0.6 thousand per ton-km against 3 for the small ones that deliver. So a ton to Vinh costs:</p>
 ${tab(['Way', 'Cost per ton, thousand VND'], [['With small trucks directly from HCMC', '3 · 1,335 = 4,005'], ['Large truck to Ninh Binh, small truck to Vinh', '0.6 · 1,535 + 3 · 200 = 1,521']])}
 <p>The second way is longer, it passes Vinh and comes back, and it costs less than half. In a network with a factory, a warehouse is a place where you change from a cheap large truck to an expensive small one. The later you change, the better. So warehouses move <b>away</b> from the factory, towards the customers. This is the job "break" of S16, now with a map.</p>
 <div data-run="2"></div>
@@ -113,7 +113,7 @@ $$\min \sum_s r_s\, y_s + \sum_{s,c} k_{sc}\, x_{sc}$$
 <p>The books call this the [[uncapacitated facility location problem::Open warehouses with fixed costs and serve all customers, so that rent and freight together are as low as possible. No warehouse is ever full]]. The best plan: <b>Ninh Binh, Quang Ngai, HCMC and Can Tho</b> for 56.33 billion a month. Not Hanoi, but its cheaper neighbor, 95 km away. Not Da Nang, but Quang Ngai. Only in HCMC it pays the high rent, because too many people live there.</p>
 <p>How do we write the switch? In R4 you learned that one rule can be written in a weak and in a tight way. Here is the best example that exists. "Only open warehouses serve" can be said like this:</p>
 $$\text{weak: } \sum_c x_{sc} \le 25\, y_s \qquad\qquad \text{tight: } x_{sc} \le y_s \ \text{ for each } c$$
-<p>One rule per warehouse, or 25. For whole numbers both say exactly the same. Most people write the first one, because it is shorter. Now switch off the whole numbers:</p>
+<p>So you write one rule per warehouse, or 25. For whole numbers both say exactly the same. Most people write the first one, because it is shorter. Now switch off the whole numbers:</p>
 ${tab(['', 'Rules', 'Relaxed answer', 'True answer'], [['Weak', 25, '<b>5.40</b>', '56.33'], ['Tight', 625, '<b>56.33</b>', '56.33']])}
 <p>What did the weak model do? Each city opens $\frac{1}{25}$ of a warehouse and serves itself. The sum rule allows this, because $1 \le 25 \cdot \frac{1}{25}$. Its rent is almost zero, and the freight is zero. The answer is ten times too small and tells you nothing. In the tight model, a city that serves itself completely must open a <b>complete</b> warehouse, and there is no trick any more. It gives the true plan directly, without a single branch. 25 times as many rules, and the problem becomes <b>easier</b>.</p>
 <div data-run="3"></div>
@@ -121,17 +121,17 @@ ${tab(['', 'Rules', 'Relaxed answer', 'True answer'], [['Weak', 25, '<b>5.40</b>
     { id: 'offers', lens: 'math', title: 'Let the customers bid', html: R`
 <p>The tight model gives exactly the true answer. When two numbers are equal that need not be equal, there should be a reason, and in R3 the reason was always a price list. Can we find one here? Take a small example with three places and four customers:</p>
 ${tab(['', 'Rent', 'Customer 1', 'Customer 2', 'Customer 3', 'Customer 4'], Object.entries(SMALL).map(([k, [f, c]]) => [`<b>${k}</b>`, f, ...c]))}
-<p>Opening A and C costs $6 + 7 + 2 + 4 + 4 + 2 = 25$. Is there anything cheaper? You could test all seven plans. But listen to this.</p>
+<p>Opening A and C costs $6 + 7 + 2 + 4 + 4 + 2 = 25$. Is there anything cheaper? You could test all seven plans. But there is a more elegant way, so listen to this.</p>
 <p>Every customer writes a number on a card: "I pay so much in all, for freight and for my part of the rent." Say 7, 5, 6 and 7. Now each place looks at the cards. Customer 1 offers 7 and his way from A costs 2, so 5 remain for the rent of A. Customer 2 offers 5, the way costs 4, so 1 remains. Customers 3 and 4 are too far away. Together $5 + 1 = 6$: exactly the rent of A.</p>
 ${tab(['', 'What remains for the rent', 'Rent'], [['A', '5 + 1 = 6', 6], ['B', '2 + 3 = 5', 5], ['C', '2 + 5 = 7', 7]])}
-<p><b>No place gets more than its rent.</b> So nobody can open a place and make a profit with these offers. This means that every plan costs at least as much as all offers together. And the offers are $7 + 5 + 6 + 7 = 25$. Our plan costs 25. Finished. $\blacksquare$</p>
+<p><b>No place gets more than its rent.</b> So nobody can open a place and make a profit with these offers. This means that every plan costs at least as much as all offers together, and the offers are $7 + 5 + 6 + 7 = 25$. Our plan costs 25, so no plan is cheaper. $\blacksquare$</p>
 <p>Go slowly through the step in the middle, because it carries the whole proof. Take any plan, and add up what its open places collect. Each customer goes to one open place and pays there his way and the rest. No place receives more than its rent. So the plan pays all rents and all ways, and the customers together have offered at most this much. It is the weak duality of R3, told with cards.</p>
 <p>Try to find these cards yourself. All four begin with 4. Raise one after the other, and stop as soon as a place would collect more than its rent.</p>
 <div data-fig="offers"></div>
 <p>You have probably seen that the order matters. If one customer goes too far, he fills a place alone, and the others cannot rise any more. To find good offers, let them grow slowly, all at the same time. As soon as a place has its rent together, it opens, and its customers stop. This simple idea gives very good limits, also for large networks, and in R13 it comes back with a name.</p>
 <div data-ask="10"></div>` },
     { id: 'land', lens: 'tech', title: 'The cards of a whole country', html: R`
-<p>Four cards are a toy. For Vietnam the solver writes the cards. They are the shadow prices of the rules "everybody is served". Some of them, in billion VND a month:</p>
+<p>Four cards are a toy. For Vietnam the solver writes the cards, because they are the shadow prices of the rules "everybody is served". Here are some of them, in billion VND a month:</p>
 ${tab(['City', 'People, million', 'Offer', 'Offer per million people'], [['HCMC', 21.4, 8.44, .39], ['Hanoi', 16.8, 6.05, .36], ['Can Tho', 8.7, 4.44, .51], ['Vinh', 4.6, 3.49, .76], ['Lao Cai', 2.0, 2.31, 1.16], ['Dien Bien', .6, .98, 1.63]].map(r => [r[0], fmt(r[1], 1), fmt(r[2], 2), fmt(r[3], 2)]))}
 <p>All 25 offers together are 56.33. It is a proof for the whole country: nobody can build a cheaper network with these numbers, and you can check it with a pencil.</p>
 <p>The cards say even more, and the last column is worth a thought. It says what a million people cost you, in a <b>fair</b> way: their own freight and their part of the rents. A normal cost report cannot do this, because it does not know how to divide a rent among the people who use the same hall. Here nobody pays for a hall that he does not help to open.</p>
@@ -148,7 +148,7 @@ $$\max \sum_c w_c\, z_c \qquad z_c \le \sum_{s:\ d_{sc} \le R} y_s \qquad \sum_s
 <div data-ask="12"></div>` },
     { id: 'center', lens: 'math', title: 'The last person', html: R`
 <p>Suppose that you cover 95% of the people. It sounds excellent, and it will look good in the report. Who are the other 5%? They are 4.8 million people, and they are always the same ones: the mountains in the northwest, the end of the delta. For the circle model they do not exist. A plan that leaves them at 201 km and one that leaves them at 900 km get the same number.</p>
-<p>So there is a third question: how far away is the <b>last</b> person? Make this distance as small as possible. This is the [[p-center problem::Open p places so that the largest distance to a customer is as small as possible]].</p>
+<p>So there is a third question, and it asks how far away the <b>last</b> person is. Make this distance as small as possible. This is the [[p-center problem::Open p places so that the largest distance to a customer is as small as possible]].</p>
 ${tab(['Warehouses', 'Best plan for the last person', 'His distance', 'If you count the average'], [[2, 'Thanh Hoa and Phan Thiet', '620 km', 'Hanoi, HCMC: 780 km'], [3, 'Hanoi, Da Nang, HCMC', '450 km', 'the same plan'], [4, 'Hanoi, Dien Bien, Quang Ngai, HCMC', '395 km', '450 km']])}
 <p>With four places, the fourth one goes to Dien Bien, for 0.6 million people. A shop would never do this. A state that distributes vaccines perhaps must.</p>
 <p>So there are three models for one map: the average, the share within a circle, and the last person. Which one is right? None of them. They are three ideas of what is <b>good</b>, and mathematics cannot choose between them. The danger is that nobody notices the choice. Whoever writes $\min \sum$ on the board has already decided that the last person counts little. <b>You</b> make this decision when you write the model, and you should say it aloud.</p>
@@ -166,32 +166,32 @@ ${tab(['Warehouses', 'Best plan for the last person', 'His distance', 'If you co
 <p>All our halls were infinitely large. In our best plan Ninh Binh serves 43 thousand tons a month, and Can Tho only 12. What if no hall can handle more than 25?</p>
 $$\sum_c w_c\, x_{sc} \le 25\, y_s$$
 <p>It is only one rule more per warehouse. The new best plan has five: Hanoi, Ninh Binh, Quy Nhon, HCMC and Can Tho, for 58.48. And something appears that we have not seen in this lesson: <b>four numbers are broken</b>. In Part 2 each customer took the nearest open place, all by himself. Now the nearest one can be full, so the city gets a part from here and a part from there.</p>
-<p>Is that bad? In freight: no. In real life: often yes. The customer gets two trucks, two invoices and two telephone numbers. Many companies demand [[single sourcing::Every customer is served from exactly one warehouse]]: each $x$ must be 0 or 1. Then the best plan has six warehouses and costs 58.65. Only 0.3% more. But the solver works much harder, because now it must also pack: which cities fit into which hall? This is the knapsack of R4, several times at once.</p>
+<p>Is that bad? For the freight it is not, but in real life it often is, because the customer gets two trucks, two invoices and two telephone numbers. Many companies demand [[single sourcing::Every customer is served from exactly one warehouse]], so each $x$ must be 0 or 1. Then the best plan has six warehouses and costs 58.65, only 0.3% more. But the solver works much harder, because now it must also pack the cities into the halls. This is the knapsack of R4, several times at once.</p>
 <p>So the cost for the company and the cost for the computer are two different things, and a small wish can be expensive for only one of them. This suggests a way to work. First solve the model without capacities. It is easy, and it gives a limit, since a rule can only make the plan worse. Then add what you really need, one rule after the other, and look each time what it costs. At the end you can tell every department the price of its wish.</p>
 <div data-ask="15"></div>` },
     { id: 'closed', lens: 'sc', title: 'If the hall is closed', html: R`
-<p>There is another thing that all our models believe: a warehouse works every day. In September 2024 a typhoon closed roads and halls in the north of Vietnam for days. So test the best plan. Close each of its warehouses for a month. The others must do its work:</p>
+<p>There is another thing that all our models believe, namely that a warehouse works every day. In September 2024 a typhoon closed roads and halls in the north of Vietnam for days. So test the best plan. Close each of its warehouses for a month, so that the others must do its work:</p>
 ${tab(['Closed', 'More freight in this month, billion VND'], GOOD.map(s => [s, fmt(without(GOOD, s) + 0, 1)]))}
-<p>Three of them hurt a little. Ninh Binh is a catastrophe. The whole north, 43 million people, must be served from Quang Ngai, 800 km away. Could the model not see this? It could not, because nobody had asked it. And it is worse than an oversight. The plan is cheap <b>because</b> it has only one place in the north. Whoever asks only for the cheapest plan will usually get one without any reserve.</p>
+<p>Three of them hurt a little, but Ninh Binh is a catastrophe. The whole north, 43 million people, must be served from Quang Ngai, 800 km away. Could the model not see this? It could not, because nobody had asked it. And it is worse than an oversight. The plan is cheap <b>because</b> it has only one place in the north. So whoever asks only for the cheapest plan will usually get one without any reserve.</p>
 <p>Lawrence Snyder and Mark Daskin put this into the model in 2005. {{sny}} If each warehouse is closed with probability $q$, the expected cost is about</p>
 $$\text{cost of the plan} + q \sum_s \text{(additional cost if } s \text{ is closed)}$$
-<p>(For small $q$. Two closed at the same time are rare, and we leave them out.) With $q = 5\%$ the cheapest plan costs $56.3 + 0.05 \cdot 130.2 = 62.8$. A plan with <b>Hanoi and Thanh Hoa</b> costs 57.3 on normal days, only 1.6% more. But with closures it is 59.7.</p>
+<p>(This holds for small $q$. Two closed at the same time are rare, and we leave them out.) With $q = 5\%$ the cheapest plan costs $56.3 + 0.05 \cdot 130.2 = 62.8$. A plan with <b>Hanoi and Thanh Hoa</b> costs 57.3 on normal days, only 1.6% more. But with closures it costs 59.7, and that is less.</p>
 <p>At which $q$ do both plans cost the same? Search for it with the slider. Then ask yourself if your warehouses are safer than that.</p>
 <div data-fig="close"></div>
 <div data-ask="16"></div>` },
     { id: 'backup', lens: 'sc', title: 'The second nearest', html: R`
-<p>What makes the second plan strong? Not that its warehouses are safer. They burn just as easily. It is that every large city has a <b>second</b> warehouse not far away. Hanoi and Thanh Hoa are 155 km apart. If one closes, the other one takes over.</p>
+<p>What makes the second plan strong? Its warehouses are not safer, for they burn just as easily. But every large city has a <b>second</b> warehouse not far away. Hanoi and Thanh Hoa are 155 km apart, so if one closes, the other one takes over.</p>
 <p>This gives you a way to judge a plan without any calculation. For each customer look at two distances: to the nearest and to the second nearest place. The first one is what you pay every day. The second one is what you pay on the bad day. A plan that only looks at the first one puts its warehouses far away from each other, because two neighbors would do the same work twice. And then nobody can help anybody.</p>
 <p>It is the insurance of S15, on a map. There you paid a second supplier so that he is ready. Here you pay 0.9 billion a month for a neighbor. And as always with insurance, it looks like wasted money in every month in which nothing happens. So write down today, when everybody still remembers the storm, why you pay it.</p>
 <div data-ask="17"></div>` },
     { id: 'drill6', lens: 'sc', title: 'Practice: capacity and closing', html: '<div data-drills="24-27"></div>' },
     { id: 'ten', lens: 'data', title: 'Do not bring one plan', html: R`
-<p>The solver says: Ninh Binh, Quang Ngai, HCMC, Can Tho. You could write this on a slide and go home. Do not do it. First ask how many other plans are almost as good:</p>
+<p>The solver says Ninh Binh, Quang Ngai, HCMC and Can Tho. You could write this on a slide and go home, but do not do it. First ask how many other plans are almost as good:</p>
 ${tab(['Within', 'Number of plans'], [['1% of the best cost', 2], ['2%', 10], ['5%', 197]])}
-<p>Your freight rates are rounded. Your rents are guesses. Next year the numbers will be different by more than 2%. So all ten plans are equally good, as far as you can know. And they are very different: some have three places and some five, some have Hanoi and some Ninh Binh.</p>
-<p>A beginner is disappointed. He wanted one answer. But this is the flat bottom of Part 3 again, now with whole plans, and it is the most useful thing that the model can tell you. Now you may choose by other reasons, without paying for them: where people want to work, which hall is really free, where a port will be built, where the boss is from.</p>
+<p>Your freight rates are rounded, your rents are guesses, and next year the numbers will be different by more than 2%. So all ten plans are equally good, as far as you can know. And they are very different, because some have three places and some five, and some have Hanoi and some Ninh Binh.</p>
+<p>A beginner is disappointed, because he wanted one answer. But this is the flat bottom of Part 3 again, now with whole plans, and it is the most useful thing that the model can tell you. Now you may choose by other reasons, without paying for them: where people want to work, which hall is really free, where a port will be built, or where the boss is from.</p>
 <p class="key">A model does not decide. It takes 33 million plans away from the table and leaves ten.</p>
-<p>And what do the ten have in common? HCMC is in all of them. Seven have Can Tho. All have one place in the middle, and one or two in the north. <b>This</b> is your real result. What is the same in all good plans does not depend on your guesses, so you can do it at once: rent the hall in HCMC today. Discuss the rest.</p>
+<p>And what do the ten have in common? HCMC is in all of them, and seven have Can Tho. All have one place in the middle, and one or two in the north. <b>This</b> is your real result. What is the same in all good plans does not depend on your guesses, so you can do it at once. Rent the hall in HCMC today, and discuss the rest.</p>
 <div data-ask="18"></div>` },
     { id: 'future', lens: 'data', title: 'Four futures', html: R`
 <p>A warehouse stays for ten years, and nobody knows these years. One could try to forecast them. A better idea is to admit that we do not know, and to test the plans in several futures. For each future we first find the plan that would have been the best one. Then we ask how much more <b>our</b> plan costs. This difference is called [[regret::How much more a decision costs than the best one would have cost in the same future]].</p>
@@ -203,10 +203,10 @@ ${tab(['Plan', ...FUTURE.map(f => f[0]), 'Worst'], [['Three: Ninh Binh, Quang Ng
 <div data-run="6"></div>
 <div data-ask="19"></div>` },
     { id: 'report', lens: 'sc', title: 'The meeting', html: R`
-<p>The board has 20 minutes for your plan. Three people wrote to you before the meeting. Each of them has found one true sentence and stopped there. Give them the next one.</p>
-<p>The boss: "I read that Da Nang is the best place in Vietnam for a warehouse, because it is in the middle. We have land there. Let us begin with it and add others later."</p>
+<p>The board has 20 minutes for your plan. Three people wrote to you before the meeting. Each of them has found one true sentence and stopped there, so give them the next one.</p>
+<p>The boss writes: "I read that Da Nang is the best place in Vietnam for a warehouse, because it is in the middle. We have land there. Let us begin with it and add others later."</p>
 <div data-essay="0"></div>
-<p>The head of finance: "Your own table says that four warehouses cost 56.3 billion. You suggest a plan for 57.3. Why should we pay a billion a month more?"</p>
+<p>The head of finance writes: "Your own table says that four warehouses cost 56.3 billion. You suggest a plan for 57.3. Why should we pay a billion a month more?"</p>
 <div data-essay="1"></div>
 <p>The head of sales wants 98% of the people within 300 km, and not 91%.</p>
 <div data-essay="2"></div>` },
