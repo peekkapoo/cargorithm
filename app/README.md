@@ -8,10 +8,7 @@ The program around the lessons. It is plain JavaScript without a framework and w
 | `motion.js` | How figures appear, change and play, the step-by-step player, keyboard answers |
 | `model.js` | The mathematics behind the figures of the first stages. It draws nothing |
 | `lesson.js` | The lesson page: one part at a time, contents list, progress, feedback, "Make it yours" |
-| `live.js` | The twelve live models of the first page, drawn with three.js, which is loaded only there. Labels stand on a second canvas. Each model has its calculation, its objects and its explanation in one place |
-| `live-kit.js` | What the models are made of: one shader that draws all surfaces (asphalt, brick, cardboard, steel and so on), the parts of buildings, vehicles that drive on paths, and the camera image with contact shadows and a glow around lamps. Everything that stands still is drawn once and kept; each new picture only adds the things that move and their shadows |
-| `light/` | The light of the models: two photographs of real places, stored as small high dynamic range pictures. They come from [`@pmndrs/assets`](https://github.com/pmndrs/assets) (CC0) |
-| `stills/` | One picture of each model, for browsers without WebGL |
+| `live.js` | The four live models of the first page: points in WebGL, lines on a second canvas. Without WebGL it draws fewer points |
 | `landing.js` | The first page for a new reader, and the scroll example of the lamp shop |
 | `home.js` | Today for a reader who has begun, Path, and the yard of containers |
 | `pages.js` | Entry test, review, the notebook, the personal menu, and the router |
