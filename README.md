@@ -109,6 +109,7 @@ Each folder explains itself:
 | `app/` | [What each program file does, how a page is loaded, where progress is saved](app/README.md) |
 | `tools/` | [What each script makes](tools/README.md) |
 | `docs/` | [How to write a lesson: structure, figures, motion, rules](docs/writing-a-lesson.md) |
+| `docs/models/` | [Every version of the live models on the first page, with pictures](docs/models/README.md) |
 
 **How to read a file name.** `lessons/stage-3-plan-the-plant/04-r1-building-a-model.js` is the fourth lesson of stage 3, and its code is R1. The letter is the subject: **T** mathematics, **S** supply chain, **D** data, **K** data science, **R** operations research, **P** project. The same code opens the page: `#r1`.
 
