@@ -20,6 +20,38 @@ const review = () => { const ks = due(), soon = nextReview(); if (!ks.length) {
   items.forEach((x, i) => { const d = el('<div class="drills"></div>'); $('#list').append(d); if (x.d) { d.innerHTML = '<div class="card"></div>'; drillCard($('.card', d), { ...x.d, s: codeOf(x.k) }, r.int(1, 1e6), z => noteDrill(x.k, x.d.i).solved(z.alone), () => noteDrill(x.k, x.d.i).missed()); } else { const y = el('<div></div>'); d.replaceWith(y); question(y, x.q, `tmp.${Date.now()}.${i}`); } });
   $('#end').onclick = () => { ks.forEach(k => Save.set('rev.' + k, Save.get('rev.' + k, 0) + 1)); location.hash = 'home'; }; };
 
+/* ---------- Credits: what belongs to the course, and what belongs to others ---------- */
+const credits = () => { const rows = a => `<ul class="lic">${a.map(([n, w, l]) => `<li><strong>${n}</strong><span>${w}</span><span>${l}</span></li>`).join('')}</ul>`, out = (u, t) => `<a href="${u}" target="_blank" rel="noopener">${t}</a>`, file = (u, t = 'License text') => `<a href="${u}" target="_blank" rel="noopener">${t}</a>`;
+  main.innerHTML = `<header class="top"><div class="wide"><h1>Credits and licenses</h1><p>What belongs to Cargorithm, and what other people made and allow us to use.</p></div></header>
+  <section class="band wide pg cred"><h2>The course</h2><p>© ${$('#years').textContent} Cargorithm. All rights reserved. This covers the texts of the lessons, the questions and projects, the figures and models, the design, the logo and the program code of this site.</p><p>You may study here, link to any page, and quote a short passage if you name Cargorithm as the source. Please ask before you copy more than that.</p>
+  <h2>Articles and books</h2><p>The lessons explain ideas from published research in their own words. Every source is named in the lesson, and all of them are in the <a href="#handbook-sources">list of sources</a>. The rights to these works stay with their authors and publishers.</p>
+  <h2>Data</h2><p>Some lessons use real data. Companies that were invented for a lesson are called invented there.</p>${rows([
+    ['Online Retail', `D. Chen (2015), UCI Machine Learning Repository, ${out('https://doi.org/10.24432/C5BW33', '10.24432/C5BW33')}. Changed: rows selected, tables split, totals built`, out('https://creativecommons.org/licenses/by/4.0/', 'CC BY 4.0')],
+    ['Online Retail II', 'D. Chen, UCI Machine Learning Repository, as in the R package onlineretail2. Changed: doubled lines and cancelled orders removed', out('https://creativecommons.org/licenses/by/4.0/', 'CC BY 4.0')],
+    ['M3 competition, Australian tourism, plastics sales', 'The R packages Mcomp, tsibble and fma', 'GPL-3'],
+    ['Input-output table of Chile', 'Banco Central de Chile, from the R package leontief', 'Apache 2.0'],
+    ['Deliveries of medicines', 'Delivery history of USAID', 'Public data of the US government'],
+    ['Dominick\'s store sales', 'Montgomery (1997), from the R package bayesm', 'See the package'],
+    ['Flights from New York in 2013', `US Bureau of Transportation Statistics, from the R package ${out('https://github.com/hadley/nycflights13', 'nycflights13')}`, 'Public domain'],
+    ['Freight choices and the e-mail experiment', 'The R package Ecdat, and the MineThatData E-Mail Challenge (2008)', 'See the source']])}
+  <h2>Software and fonts</h2>${rows([
+    [out('https://pyodide.org', 'Pyodide'), 'Runs Python inside the page', 'MPL 2.0'],
+    [out('https://www.python.org', 'Python'), 'The standard library', 'PSF License'],
+    [`${out('https://numpy.org', 'NumPy')} and ${out('https://pandas.pydata.org', 'pandas')}`, 'Calculations and tables', file('py/pkg/LICENSES.txt', 'BSD, license texts')],
+    [out('https://matplotlib.org', 'Matplotlib'), 'Charts in Python', file('py/chart/LICENSES.txt')],
+    [`${out('https://scipy.org', 'SciPy')} and ${out('https://highs.dev', 'HiGHS')}`, 'Optimization', file('py/opt/LICENSES.txt')],
+    [`${out('https://scikit-learn.org', 'scikit-learn')} and ${out('https://lightgbm.readthedocs.io', 'LightGBM')}`, 'Machine learning', file('py/learn/LICENSES.txt')],
+    [out('https://github.com/sql-js/sql.js', 'sql.js'), 'Runs SQL with SQLite inside the page', file('sql/LICENSE.txt', 'MIT, license text')],
+    [out('https://katex.org', 'KaTeX'), 'Mathematical formulas', 'MIT'],
+    [out('https://threejs.org', 'three.js'), 'The models on the first page', file('lib/three/LICENSE.txt', 'MIT, license text')],
+    [out('https://github.com/Dicotype/Funnel', 'Funnel Sans and Funnel Display'), 'The letters of this site', file('lib/fonts/OFL.txt', 'SIL Open Font License 1.1')],
+    [out('https://www.jetbrains.com/lp/mono/', 'JetBrains Mono'), 'The letters of program code', 'SIL Open Font License 1.1']])}
+  <h2>Names of others</h2><p>CPIM is a certification of ASCM. The course only follows its list of topics. The questions were written for Cargorithm, they are not exam questions, and ASCM has no part in this site.</p></section>`; };
+/* The small progress window of a lesson makes room when the foot of the page is in view. */
+new IntersectionObserver(([e]) => document.documentElement.classList.toggle('atend', e.isIntersecting), { rootMargin: '0px 0px -40px' }).observe($('#foot'));
+/* The first year is the year in which the course came out. Later years are added by themselves. */
+{ const y = new Date().getFullYear(); if (y > 2026) $('#years').textContent = `2026–${y}`; }
+
 /* The color of the page: the subject of the open lesson, or of the next lesson on every other page. The crane of the logo takes a parcel in that color. */
 const subject = page => { const k = Lessons[page] ? page : nextDay()?.k, c = k ? codeOf(k)[0] : 'S', r = document.documentElement; if (r.dataset.sub === c) return; const load = $('#bar .load'), first = !r.dataset.sub; r.dataset.sub = c; if (first) return; load.classList.remove('drop'); void load.getBoundingClientRect(); load.classList.add('drop'); };
 /* The pill of the menu slides to the open tab. */
@@ -27,7 +59,7 @@ const slide = () => { const a = $('#bar nav a[aria-current]'), p = $('#bar nav .
 addEventListener('resize', () => slide()); document.fonts?.ready.then(() => slide());
 
 /* ---------- Routing ---------- */
-const PAGES = { home, path, entry, review, practice, progress, handbook, exam, portfolio, notebook }, TAB = { notebook: 'me', progress: 'me', portfolio: 'me', review: 'practice', entry: 'home', exam: 'path' },
+const PAGES = { home, path, entry, review, practice, progress, handbook, exam, portfolio, notebook, credits }, TAB = { notebook: 'me', progress: 'me', portfolio: 'me', review: 'practice', entry: 'home', exam: 'path' },
   /* What a page needs before it can be drawn. The rest comes from the catalog. */
   wants = { exam: v => examOpen(+v || 0) ? need(examList(+v || 0)) : null, portfolio: () => need([...new Set(written().map(x => x.k))]), handbook: needWords, review: () => need(due()), practice: v => need([Lessons[(v || '').split('-')[0]] ? v.split('-')[0] : firstSkill()]) }; let now = '', view = 0, drawn = '';
 const jump = (id, smooth) => { const s = document.getElementById(id); if (!s) return; s.scrollIntoView({ behavior: smooth && !calm.matches ? 'smooth' : 'instant' }); $('h2', s)?.focus({ preventScroll: true }); };

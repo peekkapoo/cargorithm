@@ -74,7 +74,7 @@ The 46,431 export orders for the SQL lessons are in [`sql/export.json`](../sql/e
 | Online Retail | Chen, D. (2015), UCI Machine Learning Repository, [10.24432/C5BW33](https://doi.org/10.24432/C5BW33) | CC BY 4.0. Changed: rows selected, tables split, totals built |
 | Online Retail II | Chen, D., UCI Machine Learning Repository, as in the R package onlineretail2 | CC BY 4.0. Changed: doubled lines and cancelled orders removed |
 | Dominick's | Montgomery (1997), from the R package bayesm. Weekly totals of 58 stores | See the package |
-| Flights 2013 | All flights that left New York in 2013, see `nyc` in the sources | See the source |
+| Flights 2013 | All flights that left New York in 2013, US Bureau of Transportation Statistics, from the R package nycflights13, see `nyc` in the sources | Public domain |
 | Mcomp, tsibble, fma | R packages with the M3 competition, Australian tourism and the plastics series | GPL-3 |
 | SCMS | Delivery history of USAID | Public data of the US government |
 | leontief | R package with the table of the Banco Central de Chile | Apache 2.0 |

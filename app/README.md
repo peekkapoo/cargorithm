@@ -12,7 +12,7 @@ The program around the lessons. It is plain JavaScript without a framework and w
 | `stills/` | One picture of each model, for browsers without WebGL |
 | `landing.js` | The first page for a new reader, and the scroll example of the lamp shop |
 | `home.js` | Today for a reader who has begun, Path, and the yard of containers |
-| `pages.js` | Entry test, review, the notebook, the personal menu, and the router |
+| `pages.js` | Entry test, review, the notebook, the personal menu, credits and licenses, and the router |
 | `study.js` | The page Practice with the ten-minute mix, and My results |
 | `exam.js` | The exam of each stage, and the portfolio with its export |
 | `handbook.js` | Terms, formulas with examples, sources, and the search |
