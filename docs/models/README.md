@@ -1,17 +1,17 @@
 # Versions of the live models
 
-The first page had six versions of its models. Each one is kept here with a picture of every example in its finished state, and as a git tag, so it can be opened or brought back at any time.
+The first page had six versions of its models. Each one is kept here with a picture of every example in its finished state, and as a commit, so it can be opened or brought back at any time.
 
-| Version | Date | Tag | What is special |
+| Version | Date | Commit | What is special |
 |---|---|---|---|
-| [Light and lines](#light-and-lines) | 30 December 2026, 03:07 | [`models-1-light`](https://github.com/peekkapoo/cargorithm/tree/models-1-light) | Four models drawn with points of light. No 3D library, so it is the lightest of all. |
-| [First 3D](#first-3d) | 30 December 2026, 03:38 | [`models-2-first-3d`](https://github.com/peekkapoo/cargorithm/tree/models-2-first-3d) | The same four problems as small 3D worlds with buildings, trucks and goods. |
-| [Twelve simple 3D models](#twelve-simple-3d-models) | 30 December 2026, 11:13 | [`models-3-simple-3d`](https://github.com/peekkapoo/cargorithm/tree/models-3-simple-3d) | Eight more problems, in four groups. Flat pastel colors on a plate with round corners. |
-| [Realistic](#realistic) | 30 December 2026, 12:23 | [`models-4-realistic`](https://github.com/peekkapoo/cargorithm/tree/models-4-realistic) | Real materials, real light and shadows. Beautiful in detail, but heavy and rather dark. |
-| [Realistic, brighter](#realistic-brighter) | 30 December 2026, 12:53 | [`models-5-realistic-bright`](https://github.com/peekkapoo/cargorithm/tree/models-5-realistic-bright) | The realistic models with stronger colors, and still parts drawn only once. |
-| [Current](#current) | 30 December 2026, 13:50 | [`models-6-current`](https://github.com/peekkapoo/cargorithm/tree/models-6-current) | The simple 3D models, improved: clear routes, a real sea, vehicles that never touch, and labels that hide nothing. |
+| [Light and lines](#light-and-lines) | 30 December 2026, 03:07 | [`142ecaa`](https://github.com/peekkapoo/cargorithm/tree/142ecaa) | Four models drawn with points of light. No 3D library, so it is the lightest of all. |
+| [First 3D](#first-3d) | 30 December 2026, 03:38 | [`f2346ac`](https://github.com/peekkapoo/cargorithm/tree/f2346ac) | The same four problems as small 3D worlds with buildings, trucks and goods. |
+| [Twelve simple 3D models](#twelve-simple-3d-models) | 30 December 2026, 11:13 | [`d350315`](https://github.com/peekkapoo/cargorithm/tree/d350315) | Eight more problems, in four groups. Flat pastel colors on a plate with round corners. |
+| [Realistic](#realistic) | 30 December 2026, 12:23 | [`3c2f92c`](https://github.com/peekkapoo/cargorithm/tree/3c2f92c) | Real materials, real light and shadows. Beautiful in detail, but heavy and rather dark. |
+| [Realistic, brighter](#realistic-brighter) | 30 December 2026, 12:53 | [`ebb9743`](https://github.com/peekkapoo/cargorithm/tree/ebb9743) | The realistic models with stronger colors, and still parts drawn only once. |
+| [Current](#current) | 30 December 2026, 13:50 | [`4e0fe3f`](https://github.com/peekkapoo/cargorithm/tree/4e0fe3f) | The simple 3D models, improved: clear routes, a real sea, vehicles that never touch, and labels that hide nothing. |
 
-`git checkout models-3-simple-3d -- app/live.js` brings back the models of one version. Versions 4 and 5 also need `app/live-kit.js`, `app/light` and the line that loads `live-kit.js` in `index.html`.
+`git checkout d350315 -- app/live.js` brings back the models of one version. Versions 4 and 5 also need `app/live-kit.js`, `app/light` and the line that loads `live-kit.js` in `index.html`.
 
 ## Light and lines
 
