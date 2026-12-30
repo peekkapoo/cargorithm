@@ -18,6 +18,8 @@ The program around the lessons. It is plain JavaScript without a framework and w
 | `handbook.js` | Terms, formulas with examples, sources, and the search |
 | `wave.js` | The live signal in lesson S1 |
 | `style.css`, `logo.svg` | Design and logo |
+| `icon-*.png`, `site.webmanifest`, `../favicon.ico` | The logo for browser tabs, bookmarks and the home screen of a phone |
+| `share.jpg` | The picture that Messenger, Zalo and others show with a link to the site |
 | `generated/catalog.js` | The names and parts of all lessons. Made by a tool |
 | `generated/words.js` | The terms and the text for the search. Made by a tool |
 
